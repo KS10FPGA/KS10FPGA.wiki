@@ -8,7 +8,7 @@ The KS10 FPGA IO Bus implementation provides a 36-bit control/address bus and a 
 
 The DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER (DSUBA) will test UBA1, UBA3, and UBA4.  
 
-# Status
+## Status
 
 The diagnostic status of the KS10 IO Bus Bridge (both devices) is summarized below:
 <pre>
