@@ -1,4 +1,4 @@
-| DEC KS10 and KS10 FPGA Instruction Timing Comparison 			|				
+DEC KS10 and KS10 FPGA Instruction Timing Comparison		
 |------------------------------------------|-------|------------------------------------------|-------|------|
 |          DEC KS10 Timing	           |  (uS) |            KS10 FPGA Timing              |  (uS) |Speedup|
 |------------------------------------------|-------|------------------------------------------|-------|------|
