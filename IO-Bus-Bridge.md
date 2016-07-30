@@ -17,4 +17,4 @@ The diagnostic status of the KS10 IO Bus Bridge (both devices) is summarized bel
 DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  . . . . . . . . <span style="color: #00b050">Pass</span>   <span style="color: #00b050">Pass*</span>
 </pre>
 
-/* Includes expected failures because the Maintenance Loopback Mode is not implemented.  The Maintenance Loopback Mode is only used by the diagnostic program and is not required for any of the Monitor programs.
+\* Includes expected failures because the Maintenance Loopback Mode is not implemented.  The Maintenance Loopback Mode is only used by the diagnostic program and is not required for any of the Monitor programs.
