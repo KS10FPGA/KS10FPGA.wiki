@@ -38,4 +38,4 @@ DSKECB0 KS10 - KL-PAGING DIAGNOSTIC  . . . . . . . . . . . . . . <span style="co
 DSKFAA0 DECSYSTEM 2020 INSTRUCTION TIMING DIAGNOSTIC . . . . . . <span style="color: #ff0000">Fail</span>   <span style="color: #00b050">Pass</span>
 </pre>
 
-* Passes relevant tests with paging disabled.
+\* Passes relevant tests with paging disabled.
