@@ -1,6 +1,6 @@
 # Project Goals
 
-The goal of this project is to re-implement the DEC KS10 using modern components and technology. It is intended that this will closely, but not exactly, replicate the KS10 design in FPGA hardware.  I have no desire to exactly replicate the KS10 timing: there are too many places where the logic is difficult to replicate.  The DEC KS10 used a lot of asynchronous parts (memory, FIFOs/SILOs, one-shots, delay lines, RC delays, etc) that don't map very well to modern components - especially FPGAs. I've elected to redesign circuitry as necessary to use the FPGA resources. This project _will_ retain microcode compatibility with the DEC KS10 
+The goal of this project is to re-implement the DEC KS10 using modern components and technology. It is intended that this will closely, but not exactly, replicate the KS10 design in FPGA hardware.  I have no desire to exactly replicate the KS10 timing: there are too many places where the logic is difficult to replicate.  The DEC KS10 used a lot of asynchronous parts (asynchronous memory, FIFOs/SILOs, one-shots, delay lines, RC delays, etc) that don't map very well to modern components - especially FPGAs. I've elected to redesign circuitry as necessary to use the FPGA resources. This project _will_ retain microcode compatibility with the DEC KS10 
 
 # The DEC KS10
 
