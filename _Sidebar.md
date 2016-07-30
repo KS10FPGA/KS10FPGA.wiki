@@ -4,5 +4,5 @@
 +  [CPU](https://github.com/KS10FPGA/KS10FPGA/wiki/The-KS10-FPGA:-Central-Processing-Unit)
 +  [Console Interface](https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA:-Console-Interface)
 +  [Memory](https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA:-Memory-Controller-and-Memory)
-+  [DZ11](https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA:-DZ11-Terminal-Multiplexer)
++  [DZ11](https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer)
 +  [RH11](https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller)
