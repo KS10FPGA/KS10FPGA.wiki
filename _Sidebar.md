@@ -2,7 +2,7 @@
 <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki">Home</a></li>
 <li>Hardware:</li>
 <ol>
-    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Microcontroller">Console MCU</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Microcontroller">Console Microcontroller</a></li>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA">KS10 FPGA</a></li>
 </ol>
 <li>Software:</li>
