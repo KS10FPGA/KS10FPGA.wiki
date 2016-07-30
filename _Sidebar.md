@@ -1,7 +1,7 @@
 1. [Home](https://github.com/KS10FPGA/KS10FPGA/wiki)
-1. 1. Hardware:
-2a. [Console MCU](https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA:-Console-Microcontroller)
-2b. [KS10 FPGA](https://github.com/KS10FPGA/KS10FPGA/wiki/The-KS10-FPGA-System)
+2. Hardware:
+1. [Console MCU](https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA:-Console-Microcontroller)
+1. [KS10 FPGA](https://github.com/KS10FPGA/KS10FPGA/wiki/The-KS10-FPGA-System)
 +  [CPU](https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit (CPU))
 +  [Console Interface](https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface)
 +  [Memory](https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory)
