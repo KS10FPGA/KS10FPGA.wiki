@@ -1,6 +1,6 @@
 1. [Home](https://github.com/KS10FPGA/KS10FPGA/wiki)
-+  [System](https://github.com/KS10FPGA/KS10FPGA/wiki/The-KS10-FPGA-System)
-+  [KS10 CPU](https://github.com/KS10FPGA/KS10FPGA/wiki/The-KS10-FPGA:-Central-Processing-Unit)
++  [KS10 FPGA](https://github.com/KS10FPGA/KS10FPGA/wiki/The-KS10-FPGA-System)
++  [CPU](https://github.com/KS10FPGA/KS10FPGA/wiki/The-KS10-FPGA:-Central-Processing-Unit)
 +  [KS10 Console MCU](https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA:-Console-Microcontroller)
 +  [KS10 Console Interface](https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA:-Console-Interface)
 +  [KS10 Mempry](https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA:-Memory-Controller-and-Memory)
