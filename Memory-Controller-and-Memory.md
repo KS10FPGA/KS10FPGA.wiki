@@ -10,6 +10,9 @@ Why provide 1 MW of memory when the KS10 was limited to 512 KW of memory? It is 
 
 Because the SSRAM memory has a 2 stage pipeline, the memory controller and SSRAM operates at four times the CPU clock rate. This hides the memory pipeline from the CPU and creates the illusion that memory reads and memory writes complete in a single CPU clock cycle.
 
+## Status
+The Memory Controller and Memory is stable with no known deficiencies.
+
 The diagnostic status of the KS10 memory controller (and memory) is summarized below:
 
 <pre>
