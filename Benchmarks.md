@@ -1,7 +1,7 @@
 +------------------------------------------+-------+------------------------------------------+-------+------+
-| DEC KS10 and KS10 FPGA Instruction Timing Comparison		|
+|                      DEC KS10 and KS10 FPGA Instruction Timing Comparison                                  |
 +------------------------------------------+-------+------------------------------------------+-------+------+
-|          DEC KS10 Timing	           |  (uS) |            KS10 FPGA Timing              |  (uS) |Speedup|
+|          DEC KS10 Timing	           |  (uS) |            KS10 FPGA Timing              |  (uS) |Spedup|
 +------------------------------------------+-------+------------------------------------------+-------+------+
 | 1 - BASIC CLOCK CYCLE IS 151 NSEC.       | 0.151 | 1 - BASIC CLOCK CYCLE IS 32 NSEC.        | 0.032 | 4.72 |
 | 2 - INDEXING TAKES 303 NSEC.             | 0.303 | 2 - INDEXING TAKES 80 NSEC.              | 0.080 | 3.79 |
