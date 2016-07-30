@@ -1,3 +1,25 @@
+The DZ11 is an asynchronous multiplexer that provides an interface between the KS10 processor and eight asynchronous serial ports. It provides a means to control baud rate, character length, number of stop bits, parity, and transmitter/receiver interrupts for each of the eight serial ports.  Lastly, the DZ11 provides some FIFO buffering (DEC called it a SILO) so that the KS10 processor did not need to service the DZ11 on every character that was received.
+
+A block diagram of the DZ11 interface is illustrated below.
 <p align="center">
 <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/DZ11.png"/>
 </p>
+
+The DZ11 module is fully parameterized for IO Base Address, Interrupt Number, Interrupt Vector, and supports the four device configuration that are documented in the Appendix B.3 of the KS10 Technical Manual.  The KS10 FPGA currently is only configured for the DZ11 at the 3760010 IO Base Address.
+
+Although the DZ11 supports 8 serial interface, the KS10 FPGA evaluation board only provides two TTY interfaces.  The other six TTY interfaces are tied-off internally.
+
+I have been thinking more and more about providing an alternate DZ11 design that routes the 8 TTY ports through an Ethernet interface. The DZ11 has a FIFO for the receive data which would make a clean interface between a telnet-like daemon in the console and the remainder of the DZ11 hardware. Something similar could be implemented for the transmit data.
+
+The DZ11 Technical Manual is available from <a href="http://bitsavers.org/pdf/dec/unibus/EK-DZ110-TM-002_DZ11_Asynchronous_Multiplexer_Technical_Manual_Oct78.pdf">http://bitsavers.org/pdf/dec/unibus/EK-DZ110-TM-002_DZ11_Asynchronous_Multiplexer_Technical_Manual_Oct78.pdf</a>
+
+## Status
+
+The DZ11 is fully implemented, stable, and passes all diagnostics.
+<pre>
+                           DIAGNOSTIC                            SIM   TARGET
+---------------------------------------------------------------- ----   ----
+DSDZAB0 DECSYSTEM 2020 DZ11 ASYNC L MUX  . . . . . . . . . . . . <span style="color: #00b050">Pass</span>   <span style="color: #00b050">Pass*</span>
+</pre>
+
+* The DSDZA diagnostic needs patched to in order to work correctly with the KS10 FPGA.  The DSDZA diagnostic uses instruction-based timing loops for timeouts and these timeout need to be modified (increased significantly) to work with the faster FPGA implementation.  Fortunately the delay count is tabularized with one entry for each baud rate.  This table is called "DLYTBL:" and is at location 035650.
