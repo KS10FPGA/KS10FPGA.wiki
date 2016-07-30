@@ -1,6 +1,9 @@
 <ol>
-<li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki">Home</li>
+<li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki">Home</a></li>
 <li>Hardware:</li>
+<ol>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA:-Console-Microcontroller">Console Microcontroller (MCU)</a></li>
+</ol>
 </ol>
 
 +[Home](https://github.com/KS10FPGA/KS10FPGA/wiki)
