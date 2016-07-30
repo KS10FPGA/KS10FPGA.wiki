@@ -1,5 +1,3 @@
-Welcome to the KS10 FPGA wiki!
-
 <p align="center">
 <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ks10.png" width="317" height="593"/>
 </p>
