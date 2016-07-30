@@ -1,7 +1,7 @@
 <ol>
   <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki">Home</a></li>
   <ol>
-    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki#Project Goals">Project Goals</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki#project-goals">Project Goals</a></li>
   </ol>
   <li>Hardware:</li>
   <ol>
