@@ -16,10 +16,13 @@ The DZ11 Technical Manual is available from <a href="http://bitsavers.org/pdf/de
 ## Status
 
 The DZ11 is fully implemented, stable, and passes all diagnostics.
+
+Note: The DSDZA diagnostic needs patched to in order to work correctly with the KS10 FPGA.  The DSDZA diagnostic uses instruction-based timing loops for timeouts and these timeout need to be modified (increased significantly) to work with the faster FPGA implementation.  Fortunately the delay count is tabularized with one entry for each baud rate.  This table is called "DLYTBL:" and is at location 035650.
+
+The diagnostic status is summarized below:
+
 <pre>
                            DIAGNOSTIC                            SIM   TARGET
 ---------------------------------------------------------------- ----   ----
-DSDZAB0 DECSYSTEM 2020 DZ11 ASYNC L MUX  . . . . . . . . . . . . <span style="color: #00b050">Pass</span>   <span style="color: #00b050">Pass*</span>
+DSDZAB0 DECSYSTEM 2020 DZ11 ASYNC L MUX  . . . . . . . . . . . . <span style="color: #00b050">Pass</span>   <span style="color: #00b050">Pass</span>
 </pre>
-
-* The DSDZA diagnostic needs patched to in order to work correctly with the KS10 FPGA.  The DSDZA diagnostic uses instruction-based timing loops for timeouts and these timeout need to be modified (increased significantly) to work with the faster FPGA implementation.  Fortunately the delay count is tabularized with one entry for each baud rate.  This table is called "DLYTBL:" and is at location 035650.
