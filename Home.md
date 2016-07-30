@@ -1,4 +1,6 @@
-# The KS10
+# The KS10 FPGA System
+
+The goal of this project is to re-implement the DEC KS10 using modern components and technology. It is intended that this will closely, but not exactly, replicate the KS10 design in FPGA hardware.  I have no desire to exactly replicate the KS10 timing: there are too many places where the logic is difficult to replicate.  The DEC KS10 used a lot of asynchronous parts (memory, FIFOs/SILOs, one-shots, delay lines, RC delays, etc) that don't map very well to modern components - especially FPGAs. I've elected to redesign circuitry as necessary to use the FPGA resources. This project _will_ retain microcode compatibility with the DEC KS10 
 
 ## The DEC KS10 System
 
@@ -16,7 +18,7 @@ The DEC KS10 consisted of the following circuit boards:
 
 The CPU, Console, Memory Controller, and Unibus Adapters boards are all interconnected by the KS10 backplane bus.
 
-## The KS10 FPGA System
+## The KS10 FPGA Implementation
 
 The KS10 FPGA consists of the KS10 CPU, Memory Subsystem, Console Subsystem, and a pair of IO Bus Bridges. An DZ-11 8-Port Terminal Multiplexer is implemented on one IO Bus and an RH-11 Massbus Controller with 8 RP06 Disk Drives is implemented on the other IO Bus.
 
