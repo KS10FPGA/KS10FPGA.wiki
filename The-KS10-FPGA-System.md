@@ -18,7 +18,7 @@ The DEC KS10 consisted of the following circuit boards:
 
 The CPU, Console, Memory Controller, and Unibus Adapters boards are all interconnected by the KS10 backplane bus.
 
-[[blob/master/images/ks10.png]]
+[[images/ks10.png]]
 
 ## The KS10 FPGA Implementation
 
