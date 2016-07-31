@@ -9,6 +9,15 @@ The KS10 FPGA IO Bus implementation provides a 36-bit control/address bus and a 
 The DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER (DSUBA) will test UBA1, UBA3, and UBA4. 
 
 ## Paging
+The KS10 supports a 20-bit physical address while the IO devices only support a limit 16-bit address.  The IO Bus Bridge provides a Paging mechanism that allows IO devices to access the entire physical memory of the KS10.  Additionally the IO devices require 8-bit and 16-bit IO while the KS10 only provides 36-bit operation.  This address translation is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging.png"/></p>
+<p align="center">IO Bus Address Translation (Paging)</p>
+
+Byte and Word translation is based on the two LSBs of the IO address and is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/byteword.png"/></p>
+<p align="center">IO Bus Byte and Word Translation</p>
 
 ### Byte and Word Translation
 
