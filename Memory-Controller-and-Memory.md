@@ -1,9 +1,9 @@
-# The DEC KS10
+# The DEC KS10 Implementation
 The KS10 had a memory controller card plus a maximum of 8 memory cards slots where each DEC memory card provided maximum of 64 MW of memory – for a total of 512 KW of memory.  The memory cards used 16kx1 dynamic RAM chips.
 
 The DEC part number for the Memory Controller was M8618 and is designated as MMC on the schematics.  The DEC part number for the MOS Memory Array was M8629 and is designated as MMA on the schematics.
 
-# The KS10 FPGA
+# The KS10 FPGA Implementation
 The evaluation board includes a single Cypress Semiconductor CY7C1460AV33 1 MW x 36 Synchronous Static RAM (SSRAM) memory device. SSRAM was chosen for the first implementation because it is a single chip, is very fast (166 MHz) which eliminate the need for the cache, and provides a simple interface to the FPGA. Cypress Semiconductor also provides a very accurate simulation model which has been incorporated into the testbench.
 
 Why provide 1 MW of memory when the KS10 was limited to 512 KW of memory? It is common folklore that the KS10 was architecturally limited to 512 KW of memory. This is not true. This was either a memory technology limitation or a marketing limitation but was not an architectural limitation.  The KS10 internal memory address paths have always supported 20-bit addressing.
