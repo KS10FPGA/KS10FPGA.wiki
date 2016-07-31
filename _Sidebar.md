@@ -19,5 +19,6 @@
     </ol>
   </ol>
   <li>Software:</li>
+  <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Benchmarks">Benchmarks</a></li>
 </ol>
 
