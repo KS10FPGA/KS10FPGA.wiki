@@ -44,17 +44,22 @@ The design currently supports 36-bit wide memory but could accommodate an 18-bit
 
 ### SSRAM Read Cycle
 
+For read operations the output enable signal (ssramOE_N) is always asserted.   In this mode, the SSRAM device will configure the direction of the SSRAM data bus based on the operation of the write enable signal (ssramWE_N).  The data bus will be an output from the SSRAM except for two clock cycles after the write enable signal is asserted.
+For reads, the address is sampled continuously but the memory device is enabled only in T4.
+
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/ssram_read.png"/></p>
 <p align="center">SSRAM Read Cycle</p>
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/ssram_read_timing.png"/></p>
 <p align="center">SSRAM Read Cycle Timing Parameters</p>
 
-
-For read operations the output enable signal (ssramOE_N) is always asserted.   In this mode, the SSRAM device will configure the direction of the SSRAM data bus based on the operation of the write enable signal (ssramWE_N).  The data bus will be an output from the SSRAM except for two clock cycles after the write enable signal is asserted.
-For reads, the address is sampled continuously but the memory device is enabled only in T4.
-
 ### SSRAM Write Cycle
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/ssram_write.png"/></p>
+<p align="center">SSRAM Write Cycle</p>
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/ssram_write_timing.png"/></p>
+<p align="center">SSRAM Write Cycle Timing Parameters</p>
 
 ## Status
 
