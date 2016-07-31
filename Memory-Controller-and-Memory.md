@@ -27,8 +27,7 @@ The KS10 FPGA does not require or support memory Error Detection and Correction 
 <p align="center">Memory Status Register (Write)</p>
 
 <p align="center">Memory Status Register Definitions</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/msr_defs.png"/></p>
-
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/msr_def.png"/></p>
 
 ## SSRAM Memory Interface
 
@@ -39,19 +38,21 @@ The device is capable of operating at a 166 MHz clock rate.
 Because the memory device has a 2 stage pipeline, portions of the memory controller operate at four times the CPU clock rate. This creates the illusion that memory reads and memory writes complete in a single CPU clock cycle.
 For writes operations the write enable signal (ssramWE_N) is asserted at the beginning (rising edge) of T2.  The SSRAM device registers the address (ssramADDR[0:19]) and data (ssramDATA[0:35]) on the rising edge of the SSRAM Clock (ssramCLK).  The write operation actually completes two clock cycles later at the beginning (rising edge) of T4.  The address and data buses are generally unstable or contain the previous address and data during T1.   
 
+
+
+The memWRITE signal controls the SSRAM data bus interface direction.   If the memWRITE signal is asserted, the FPGA assertes the busDATAI[0:35] signals onto the SSRAM data bus.   If the memWRITE signal is negated, the FPGA tristates SSRAM data bus and the SSRAM data may be read from the SSRAM device.
+
+The design currently supports 36-bit wide memory but could accommodate an 18-bit wide memory with a two word burst.  Using 18-bit wide memory would save pins and not impact performance.
+
+### SSRAM Read Cycle
+
 For read operations the output enable signal (ssramOE_N) is always asserted.   In this mode, the SSRAM device will configure the direction of the SSRAM data bus based on the operation of the write enable signal (ssramWE_N).  The data bus will be an output from the SSRAM except for two clock cycles after the write enable signal is asserted.
 For reads, the address is sampled continuously but the memory device is enabled only in T4.
 
-The memWRITE signal controls the SSRAM data bus interface direction.   If the memWRITE signal is asserted, the FPGA assertes the busDATAI[0:35] signals onto the SSRAM data bus.   If the memWRITE signal is negated, the FPGA tristates SSRAM data bus and the SSRAM data may be read from the SSRAM device.
-The design currently supports 36-bit wide memory but could accommodate an 18-bit wide memory with a two word burst.  Using18 bit wide memory would save pins and not impact performance.
-The timing diagram of a read cycle is illustrated below in Figure 43.  
-The timing diagram of a write cycle is illustrated below in Figure 44.  
-
-## SSRAM Read Cycle
-
-## SSRAM Write Cycle
+### SSRAM Write Cycle
 
 ## Status
+
 The Memory Controller and Memory is stable with no known deficiencies.
 
 The diagnostic status of the KS10 memory controller (and memory) is summarized below:
