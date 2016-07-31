@@ -20,8 +20,13 @@ The Memory Status Register is a 36-bit IO register located at IO Address o100000
 
 The KS10 FPGA does not require or support memory Error Detection and Correction (EDAC).  The Memory Status Register bits are implemented as required to be compatible with a real KS10 but none of the underlying functionality is implemented. 
 
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/msr_read.png"/></p>
+<p align="center">Memory Status Register (Read)</p>
 
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/msr_write.png"/></p>
+<p align="center">Memory Status Register (Write)</p>
 
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/msr_write.png"/></p>
 
 
 ## SSRAM Memory Interface
