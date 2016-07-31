@@ -19,11 +19,26 @@ Byte and Word translation is based on the two LSBs of the IO address and is illu
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/byteword.png"/></p>
 <p align="center">IO Bus Byte and Word Translation</p>
 
-### Byte and Word Translation
-
 ### Paging Memory
 
+The Address Translation is managed by a Translation (Paging) Memory that is located on the IO Bus Bridge.
+
+The IO Bus Page Translation Memory is a sequence of memory locations at IO Address o76300 – o763077 and is register-compatible with the Unibus Paging Memory of the DEC KS10.
+
+The paging memory is a lookup table that is used to translate the IO Virtual Address to the KS10 Physical Address.   For each of the 64 Virtual Pages there are a possible 2048 Physical Pages
+
+The format of the IO Bridge Paging Memory when written is summarized below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging_write.png"/></p>
+<p align="center">IO Bridge Paging RAM (Write)</p>
+
+The format of the IO Bridge Paging Memory when read is summarized below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging_read.png"/></p>
+<p align="center">IO Bridge Paging RAM (Read)</p
+
 ## Control Status Register (UBACSR)
+
 The IO Bridge Control Status Register (UBACSR) is a 36-bit IO register located at IO Address o763100 and is compatible with the Unibus Status Register of the DEC KS10.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/csr.png"/></p>
