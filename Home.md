@@ -22,7 +22,7 @@ The DEC KS10 consisted of the following circuit boards:
 
 The CPU, Console, Memory Controller, and Unibus Adapters boards are all interconnected by the KS10 backplane bus.
 
-# KS10 Documentation
+# DEC KS10 Documentation
 
 The KS10 Hardware Documents (schematics) are available from:
 [http://www.bitsavers.org/pdf/dec/pdp10/KS10/](http://www.bitsavers.org/pdf/dec/pdp10/KS10/)
