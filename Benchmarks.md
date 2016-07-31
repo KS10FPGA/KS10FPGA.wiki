@@ -1,5 +1,6 @@
 DEC KS10 and KS10 FPGA Instruction Timing Comparison
 
+<sub>
 |          DEC KS10 Timing	           |  (uS) |            KS10 FPGA Timing              |  (uS) |Speedup|
 |------------------------------------------|-------|------------------------------------------|-------|-------|
 | 1 - BASIC CLOCK CYCLE IS 151 NSEC.       | 0.151 | 1 - BASIC CLOCK CYCLE IS 32 NSEC.        | 0.032 |  4.72 |
@@ -17,3 +18,6 @@ DEC KS10 and KS10 FPGA Instruction Timing Comparison
 | 13 - SETZ TAKES 1.52 USEC.               | 1.520 | 13 - SETZ TAKES 482 NSEC.                | 0.482 |  3.15 | 
 | 14 - SETZM TAKES 1.97 USEC.              | 1.970 | 14 - SETZM TAKES 482 NSEC.               | 0.482 |  4.09 | 
 | 15 - SETZB TAKES 2.28 USEC.              | 2.280 | 15 - SETZB TAKES 562 NSEC.               | 0.562 |  4.06 | 
+
+
+</sub>
