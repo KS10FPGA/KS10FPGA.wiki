@@ -6,7 +6,20 @@ Apparently there is a limitation in the KS10 backplane wiring that prevents the 
 
 The KS10 FPGA IO Bus implementation provides a 36-bit control/address bus and a 36-bit data bus whereas Unibus provides a 16-bit address bus and an 18-bit data bus.  The KS10 FPGA IO Bus also uses significantly fewer clock cycles to implement the IO bus protocol.
 
-The DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER (DSUBA) will test UBA1, UBA3, and UBA4.  
+The DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER (DSUBA) will test UBA1, UBA3, and UBA4. 
+
+## Paging
+
+### Byte and Word Translation
+
+### Paging Memory
+
+## Control Status Register (UBACSR)
+
+## Maintenance Register
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/msr_read.png"/></p>
+<p align="center">Memory Status Register (Read)</p>
 
 ## Status
 
