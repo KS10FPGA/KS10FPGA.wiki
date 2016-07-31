@@ -18,8 +18,13 @@ The DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER (DSUBA) will test UBA1, UBA3, and UB
 
 ## Maintenance Register
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/msr_read.png"/></p>
-<p align="center">Memory Status Register (Read)</p>
+The IO Bridge Maintenance Register is a 36-bit IO register located at IO Address o763101 and is compatible with the Unibus Maintenance Register of the DEC KS10.  Only some of the Maintenance Loopback features of the IO Bridge is implemented as required to pass some of the DSUBA diagnostics.
+  
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/mr.png"/></p>
+<p align="center">UBA Maintenance Register</p>
+
+<p align="center">UBA Maintenance Register Definitions</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/mr_def.png"/></p>
 
 ## Status
 
