@@ -26,7 +26,8 @@ The KS10 FPGA does not require or support memory Error Detection and Correction 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/msr_write.png"/></p>
 <p align="center">Memory Status Register (Write)</p>
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/msr_write.png"/></p>
+<p align="center">Memory Status Register Definitions</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/msr_defs.png"/></p>
 
 
 ## SSRAM Memory Interface
