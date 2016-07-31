@@ -17,7 +17,10 @@ The KS10 supports a 20-bit physical address while the IO devices only support a 
 Byte and Word translation is based on the two LSBs of the IO address and is illustrated below.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/byteword.png"/></p>
-<p align="center">IO Bus Byte and Word Translation</p>
+<p align="center">IO Bus Byte and Word Translation into a 36-bit Word</p>
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/translation.png"/></p>
+<p align="center">IO Bus Byte and Word Translation Addressing</p>
 
 ### Paging Memory
 
