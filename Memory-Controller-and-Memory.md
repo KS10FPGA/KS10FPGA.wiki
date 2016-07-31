@@ -41,7 +41,9 @@ The design currently supports 36-bit wide memory but could accommodate an 18-bit
 The timing diagram of a read cycle is illustrated below in Figure 43.  
 The timing diagram of a write cycle is illustrated below in Figure 44.  
 
+## SSRAM Read Cycle
 
+## SSRAM Write Cycle
 
 ## Status
 The Memory Controller and Memory is stable with no known deficiencies.
