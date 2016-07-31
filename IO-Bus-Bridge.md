@@ -35,7 +35,12 @@ The format of the IO Bridge Paging Memory when written is summarized below.
 The format of the IO Bridge Paging Memory when read is summarized below.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging_read.png"/></p>
-<p align="center">IO Bridge Paging RAM (Read)</p
+<p align="center">IO Bridge Paging RAM (Read)</p>
+
+The bit definitions of the Paging RAM are defined below.
+
+<p align="center">IO Bridge Paging RAM Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging_def.png"/></p>
 
 ## Control Status Register (UBACSR)
 
