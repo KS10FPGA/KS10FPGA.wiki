@@ -26,9 +26,20 @@ The DZ11 Technical Manual is available from <a href="http://bitsavers.org/pdf/de
 
 ## DZ11 Transmit Control Register (TCR)
 
+The upper 8-bits of this register control the DTR signals for each line.   The lower 8-bit enable the UART transmitters for each line.
+
+The TCR is read/write and can be accessed as bytes or words
+
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/tcr.png"/></p>
+<p align="center">Transmit Control Register</p>
+
+<p align="center">MTransmit Control Register Definition (IO Address 760014)</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/tcr_def.png"/></p>
+
 ## DZ11 Modem Status Register (MSR)
 
-This register accepts CO and RI inputs for each of the receiver lines.  This register is read-only and the address is shared with the Transmit Data Register.The MSR can be accessed as either bytes or words.
+This register accepts CO and RI inputs for each of the receiver lines.  This register is read-only and the address is shared with the Transmit Data Register. The MSR can be accessed as either bytes or words.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/msr.png"/></p>
 <p align="center">Modem Status Register</p>
