@@ -22,24 +22,43 @@ The DZ11 Technical Manual is available from <a href="http://bitsavers.org/pdf/de
 
 ## DZ11 Receiver Buffer Register (RBUF)
 
+The RBUF contains the received character and receive character status bits. 
+
+The RBUF is read/only and should only be accessed as a word.  The RBUF register is essentially the interface to the receiver data FIFO.  All of the bits in this register (except DVAL) are popped from the receiver data FIFO.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/rbuf.png"/></p>
+<p align="center">Receiver Buffer Register</p>
+
+<p align="center">Receiver Buffer Register Definition (IO Address 760012)</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/rbuf_def.png"/></p>
+
 ## DZ11 Line Parameter Register (LPR)
+
+The LPR controls the UART parameters for the selected UART.
+
+The LPR is write/only and should only be accessed as a word.  This IO address is shared with the Receiver Buffer Register.  A lot of the design is constrained by the COM5016 baud rate generator and the AY-5-1012 UART chip that was selected for the original DZ11.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/lpr.png"/></p>
+<p align="center">Line Parameter Register</p>
+
+<p align="center">Line Parameter Register Definition (IO Address 760012)</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/lpr_def.png"/></p>
 
 ## DZ11 Transmit Control Register (TCR)
 
-The upper 8-bits of this register control the DTR signals for each line.   The lower 8-bit enable the UART transmitters for each line.
+The upper 8-bits of the TCR control the DTR signals for each line.   The lower 8-bits of the TCR enable the UART transmitters for each line.
 
 The TCR is read/write and can be accessed as bytes or words
-
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/tcr.png"/></p>
 <p align="center">Transmit Control Register</p>
 
-<p align="center">MTransmit Control Register Definition (IO Address 760014)</p>
+<p align="center">Transmit Control Register Definition (IO Address 760014)</p>
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/tcr_def.png"/></p>
 
 ## DZ11 Modem Status Register (MSR)
 
-This register accepts CO and RI inputs for each of the receiver lines.  This register is read-only and the address is shared with the Transmit Data Register. The MSR can be accessed as either bytes or words.
+This MSR accepts CO and RI inputs for each of the receiver lines.  This register is read-only and the address is shared with the Transmit Data Register. The MSR can be accessed as either bytes or words.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/msr.png"/></p>
 <p align="center">Modem Status Register</p>
@@ -49,7 +68,7 @@ This register accepts CO and RI inputs for each of the receiver lines.  This reg
 
 ## DZ11 Transmit Data Register (TDR)
 
-Data written to this IO address is transmitted by selected transmitter UART.  This register is write-only and the address is shared with the Modem Status Register.  The TDR can be accessed as either bytes or words.
+Data written to the TDR is transmitted by selected transmitter UART.  This register is write-only and the address is shared with the Modem Status Register.  The TDR can be accessed as either bytes or words.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/tdr.png"/></p>
 <p align="center">Transmit Data Register</p>
