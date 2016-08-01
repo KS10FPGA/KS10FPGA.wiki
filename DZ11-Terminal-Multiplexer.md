@@ -18,7 +18,19 @@ The DZ11 Technical Manual is available from <a href="http://bitsavers.org/pdf/de
 
 # DZ11 Register Set
 
+The KS10 FPGA implementation of the DZ11 attempts to be register compatible with the DEC DZ11.  The register interface is summarized in the following sections.
+
 ## DZ11 Control and Status Register (CSR)
+
+The CSR controls the operation of the DZ11 and provides status information such as flags, interrupts, and maintenance.
+
+The CSR is read/write and can be accessed as bytes or words.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/csr.png"/></p>
+<p align="center">Control and Status Register</p>
+
+<p align="center">Control and Status Register Definition (IO Address 760010)</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/csr_def.png"/></p>
 
 ## DZ11 Receiver Buffer Register (RBUF)
 
