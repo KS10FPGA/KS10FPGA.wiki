@@ -22,6 +22,7 @@
          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-register-set">Register Set</a></li>
          <ol>
            <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-control-and-status-register-csr">DZ11 CSR</a></li>
+           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-receiver-buffer-register-rbuf">DZ11 RBUF</a></li>
          </ol>
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller">RH11</a></li>
