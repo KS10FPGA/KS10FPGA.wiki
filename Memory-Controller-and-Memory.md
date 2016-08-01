@@ -12,7 +12,7 @@ Because the SSRAM memory has a 2 stage pipeline, the memory controller and SSRAM
 
 # Memory Controller
 
-The KS10 FPGA Memory Controller attempts to be fully compatible with the DEC KS10 Memory Controller.  Whereas the DEC KS10 Memory Controller interfaces to multiple dynamic MOS boards, the KS10 FPGA Memory Controller interfaces to a single Pipelined SSRAM device.
+The KS10 FPGA Memory Controller attempts to be fully compatible with the DEC KS10 Memory Controller.  Whereas the DEC KS10 Memory Controller interfaces to multiple boards utilizing dynamic MOS memory, the KS10 FPGA Memory Controller interfaces to a single Pipelined SSRAM device.
 
 ## Memory Status Register
 
