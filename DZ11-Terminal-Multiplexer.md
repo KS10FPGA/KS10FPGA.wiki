@@ -30,7 +30,7 @@ The CSR is read/write and can be accessed as bytes or words.
 <p align="center">Control and Status Register</p>
 
 <p align="center">Control and Status Register Definition (IO Address 760010)</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/csr_def.png"/></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/csr_def.png" width="566" height="1089"/></p>
 
 ## DZ11 Receiver Buffer Register (RBUF)
 
