@@ -16,6 +16,36 @@ I have been thinking more and more about providing an alternate DZ11 design that
 
 The DZ11 Technical Manual is available from <a href="http://bitsavers.org/pdf/dec/unibus/EK-DZ110-TM-002_DZ11_Asynchronous_Multiplexer_Technical_Manual_Oct78.pdf">http://bitsavers.org/pdf/dec/unibus/EK-DZ110-TM-002_DZ11_Asynchronous_Multiplexer_Technical_Manual_Oct78.pdf</a>
 
+# DZ11 Register Set
+
+## DZ11 Control and Status Register (CSR)
+
+## DZ11 Receiver Buffer Register (RBUF)
+
+## DZ11 Line Parameter Register (LPR)
+
+## DZ11 Transmit Control Register (TCR)
+
+## DZ11 Modem Status Register (MSR)
+
+This register accepts CO and RI inputs for each of the receiver lines.  This register is read-only and the address is shared with the Transmit Data Register.The MSR can be accessed as either bytes or words.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/msr.png"/></p>
+<p align="center">Modem Status Register</p>
+
+<p align="center">Modem Status Register Definition (IO Address 760016)</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/msr_def.png"/></p>
+
+## DZ11 Transmit Data Register (TDR)
+
+Data written to this IO address is transmitted by selected transmitter UART.  This register is write-only and the address is shared with the Modem Status Register.  The TDR can be accessed as either bytes or words.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/tdr.png"/></p>
+<p align="center">Transmit Data Register</p>
+
+<p align="center">Transmit Data Register Definition (IO Address 760016)</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/tdr_def.png"/></p>
+
 ## Status
 
 The DZ11 is fully implemented, stable, and passes all diagnostics.
