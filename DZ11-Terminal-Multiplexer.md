@@ -1,11 +1,14 @@
 The DZ11 is an asynchronous multiplexer that provides an interface between the KS10 processor and eight asynchronous serial ports. It provides a means to control baud rate, character length, number of stop bits, parity, and transmitter/receiver interrupts for each of the eight serial ports.  Lastly, the DZ11 provides some FIFO buffering (DEC called it a SILO) so that the KS10 processor did not need to service the DZ11 on every character that was received.
 
 A block diagram of the DZ11 interface is illustrated below.
-<p align="center">
-<img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/DZ11.png"/>
-</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/DZ11.png"/></p>
 
-The DZ11 module is fully parameterized for IO Base Address, Interrupt Number, Interrupt Vector, and supports the four device configuration that are documented in the Appendix B.3 of the KS10 Technical Manual.  The KS10 FPGA currently is only configured for the DZ11 at the 3760010 IO Base Address.
+The DZ11 module is fully parameterized for IO Base Address, Interrupt Number, Interrupt Vector, and supports the four device configuration.  The DZ11 configuration which is documented in the Appendix B.3 of the KS10 Technical Manual is summarized below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/addr.png"/></p>
+<p align="center">DZ11 Configuration</p>
+
+The KS10 FPGA currently is only configured for the DZ11 at the 3760010 IO Base Address.
 
 Although the DZ11 supports 8 serial interface, the KS10 FPGA evaluation board only provides two TTY interfaces.  The other six TTY interfaces are tied-off internally.
 
