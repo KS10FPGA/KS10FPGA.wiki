@@ -16,6 +16,9 @@
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Pager-Problems">Pager-Problems</a>
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory">Memory Controller and Memory</a></li>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory#memory-status-register">Memory Status Register</a></li>
+      </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge">IO Bus Bridge</a></li>
       <ol>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-register-set">Register Set</a></li>
