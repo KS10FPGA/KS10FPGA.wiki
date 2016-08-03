@@ -25,6 +25,8 @@ Byte and Word translation is based on the two LSBs of the IO address and is illu
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/translation.png"/></p>
 <p align="center">IO Bus Byte and Word Translation Addressing</p>
 
+## UBA Register Set
+
 ### Paging Memory
 
 The Address Translation is managed by a Translation (Paging) Memory that is located on the IO Bus Bridge.
@@ -48,7 +50,7 @@ The bit definitions of the Paging RAM are defined below.
 <p align="center">IO Bridge Paging RAM Definition</p>
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging_def.png"/></p>
 
-## Control Status Register (UBACSR)
+### Control Status Register (UBACSR)
 
 The IO Bridge Control Status Register (UBACSR) is a 36-bit IO register located at IO Address o763100 and is compatible with the Unibus Status Register of the DEC KS10.
 
@@ -58,7 +60,7 @@ The IO Bridge Control Status Register (UBACSR) is a 36-bit IO register located a
 <p align="center">UBA Control/Status Register Definitions</p>
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/csr_def.png"/></p>
 
-## Maintenance Register
+### Maintenance Register
 
 The IO Bridge Maintenance Register (UBAMR) is a 36-bit IO register located at IO Address o763101 and controls the maintenance loopback feature of the IO Bus Bridge.  The UBAMR is compatible with the Unibus Maintenance Register of the DEC KS10.  Only some of the Maintenance Loopback features of the IO Bridge is implemented as required to pass some of the DSUBA diagnostics.
   
