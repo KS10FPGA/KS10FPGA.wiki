@@ -14,10 +14,12 @@
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit (CPU)">Central Processing Unit</a></li>
       <ol>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Pager-Problems">Pager-Problems</a>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#status">Status</a>
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory">Memory Controller and Memory</a></li>
       <ol>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory#memory-status-register">Memory Status Register</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory#status">Status</a></li>
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge">IO Bus Bridge</a></li>
       <ol>
@@ -42,7 +44,8 @@
          </ol>
          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#status">Status</a></li>
       </ol>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller">RH11</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller">RH11 Massbus Disk Controller</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RP06-Disk-Simulator">RP06 Disk Simulator</a></li>
     </ol>
   </ol>
   <li>Software:</li>
