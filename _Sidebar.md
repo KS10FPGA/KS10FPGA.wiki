@@ -20,6 +20,7 @@
       <ol>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-register-set">Register Set</a></li>
         <ol>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#paging-memory">Paging Memory</a></li>
           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#control-status-register-ubacsr">Control/Status Register (CSR)</a></li>
           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#maintenance-register">Maintenance Register (MR)</a></li>
         </ol>
