@@ -17,9 +17,16 @@
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory">Memory Controller and Memory</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge">IO Bus Bridge</a></li>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-register-set">Register Set</a></li>
+        <ol>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#control-status-register-ubacsr">Control/Status Register (CSR)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#maintenance-register">Maintenance Register (MR)</a></li>
+        </ol>
+      </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer">DZ11 Terminal Multiplexer</a></li>
       <ol>
-         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-register-set">DZ11 Register Set</a></li>
+         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-register-set">Register Set</a></li>
          <ol>
            <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-control-and-status-register-csr">DZ11 CSR</a></li>
            <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-receiver-buffer-register-rbuf">DZ11 RBUF</a></li>
