@@ -4,16 +4,6 @@ The KS10 Console provides boot and debug functionality to the KS10 Processor.  B
 
 The console microcontroller loads the firmware into the FPGA, loads the KS10 executable into memory, and starts the KS10 processor. Once the KS10 FPGA is operating, the console provides the Console TTY (CTY) interface. The KS10 executable can be either one of the diagnostic programs or the monitor program.
 
-The console microcontroller is a Texas Instruments/Stellaris LM3S9B96 (ARM Cortex-M3) single-chip microcontroller.   This microcontroller operates at 50 MHz and includes:
-
-* 256 KB Flash memory
-* 96 KB SRAM
-* External Peripheral Interface (EPI).   The KS10 FPGA interface is memory mapped using the EPI interface.
-* 3x Universal Asynchronous Receivers/Transmitters (UARTs).   These are used for serial communication
-* Synchronous Serial Interface (SSI).   The Secure Digital (SD) Card interface is built on top of the SSI.
-* Ethernet controller.
-* Universal Serial Bus (USB) controller.
-
 The Console Microcontroller is implemented using a mix of C and C++ software – most of the KS10 console software is implemented in C++ while the COTS FAT32 filesystem software is implemented in plain old C.   All code is built using a GCC embedded ARM toolset.   All the software interacts directly with the hardware – there is no operating system to provide support services.  The code can be loaded into the LM3S9B96 microcontroller using the openocd application via the USB hardware that is included on the board.
 
 Whereas the DEC KS10 could boot from 9 track magtapes or RPxx disks attached to the Massbus, the KS10 FGPA can boot from a FAT32 formatted SD Card connected to the Console, or from an SD Card emulating an RPxx disk attached to the KS10 FPGA.   Both SD Card interfaces support the Secure Digital Card High Capacity (SDHC) devices.  Software and firmware to support the other SD Card formats is untested and should be considered experimental.
