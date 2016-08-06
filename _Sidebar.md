@@ -9,6 +9,9 @@
   <ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware">Console Hardware</a></li>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Software">Console Software</a></li>
+    <ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Software#status">Software Status</a></li>
+    </ol>
   </ol>
   <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA">KS10 FPGA</a></li>
   <ol>
