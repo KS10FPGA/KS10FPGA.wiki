@@ -5,58 +5,57 @@
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki#the-dec-ks10">The DEC KS10</a></li>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki#ks10-documentation">DEC KS10 Documentation</a></li>
   </ol>
-  <li>Hardware:</li>
+  <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Microcontroller">Console Microcontroller</a></li>
+  <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA">KS10 FPGA</a></li>
   <ol>
-    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Microcontroller">Console Microcontroller</a></li>
-    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA">KS10 FPGA</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface">Console Interface</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit (CPU)">Central Processing Unit</a></li>
     <ol>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface">Console Interface</a></li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit (CPU)">Central Processing Unit</a></li>
-      <ol>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Pager-Problems">Pager-Problems</a>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#status">Status</a>
-      </ol>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory">Memory Controller and Memory</a></li>
-      <ol>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory#memory-status-register">Memory Status Register</a></li>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory#status">Status</a></li>
-      </ol>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge">IO Bus Bridge</a></li>
-      <ol>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-register-set">Register Set</a></li>
-        <ol>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#paging-memory">Paging Memory</a></li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#control-status-register-ubacsr">Control/Status Register (CSR)</a></li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#maintenance-register">Maintenance Register (MR)</a></li>
-        </ol>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#status">Status</a></li>
-      </ol>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer">DZ11 Terminal Multiplexer</a></li>
-      <ol>
-         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-register-set">Register Set</a></li>
-         <ol>
-           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-control-and-status-register-csr">Control/Status Register (CSR)</a></li>
-           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-receiver-buffer-register-rbuf">Receiver Buffer Register (RBUF)</a></li>
-           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-line-parameter-register-lpr">Line Parameter Register (LPR)</a></li>
-           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-transmit-control-register-tcr">Transmit Control Register (TCR)</a></li>
-           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-modem-status-register-msr">Modem Status Register (MSR)</a></li>
-           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-transmit-data-register-tdr">Transmit Data Register (TDR)</a></li>
-         </ol>
-         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#status">Status</a></li>
-      </ol>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller">RH11 Massbus Disk Controller</a></li>
-      <ol>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-register-set">Register Set</a></li>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#status">Status</a></li>
-      </ol>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RP06-Disk-Simulator">RP06 Disk Simulator</a></li>
-      <ol>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RP06-Disk-Simulator#rp06-register-set">Register Set</a></li>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RP06-Disk-Simulator#status">Status</a></li>
-      </ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Pager-Problems">Pager-Problems</a>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#status">Status</a>
     </ol>
-  </ol>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory">Memory Controller and Memory</a></li>
+    <ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory#memory-status-register">Memory Status Register</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory#status">Status</a></li>
+    </ol>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge">IO Bus Bridge</a></li>
+    <ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-register-set">Register Set</a></li>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#paging-memory">Paging Memory</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#control-status-register-ubacsr">Control/Status Register (CSR)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#maintenance-register">Maintenance Register (MR)</a></li>
+      </ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#status">Status</a></li>
+    </ol>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer">DZ11 Terminal Multiplexer</a></li>
+    <ol>
+       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-register-set">Register Set</a></li>
+       <ol>
+         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-control-and-status-register-csr">Control/Status Register (CSR)</a></li>
+         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-receiver-buffer-register-rbuf">Receiver Buffer Register (RBUF)</a></li>
+         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-line-parameter-register-lpr">Line Parameter Register (LPR)</a></li>
+         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-transmit-control-register-tcr">Transmit Control Register (TCR)</a></li>
+         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-modem-status-register-msr">Modem Status Register (MSR)</a></li>
+         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-transmit-data-register-tdr">Transmit Data Register (TDR)</a></li>
+       </ol>
+       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#status">Status</a></li>
+    </ol>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller">RH11 Massbus Disk Controller</a></li>
+    <ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-register-set">Register Set</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#status">Status</a></li>
+    </ol>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RP06-Disk-Simulator">RP06 Disk Simulator</a></li>
+    <ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RP06-Disk-Simulator#rp06-register-set">Register Set</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RP06-Disk-Simulator#status">Status</a></li>
+    </ol>
+   </ol>
   <li>Software:</li>
-  <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Benchmarks">Benchmarks</a></li>
+  <ol>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Benchmarks">Benchmarks</a></li>
+  </ol>
 </ol>
 
