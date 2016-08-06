@@ -6,9 +6,16 @@
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki#ks10-documentation">DEC KS10 Documentation</a></li>
   </ol>
   <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Microcontroller">Console Microcontroller</a></li>
+  <ol>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware">Console Hardware</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Software">Console Software</a></li>
+  </ol>
   <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA">KS10 FPGA</a></li>
   <ol>
-    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface">Console Interface</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface">Console Microcontroller Interface</a></li>
+    <ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#status">FPGA Status</a></li>
+    </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit (CPU)">Central Processing Unit</a></li>
     <ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Pager-Problems">Pager-Problems</a>
