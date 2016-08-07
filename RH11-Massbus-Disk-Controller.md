@@ -2,9 +2,7 @@ The KS10 FPGA includes an a Disk Controller that is register compatible with the
 
 A block diagram of the RH11 Disk Controller and the RP06 Disk Drive emulator is illustrated below.
 
-<p align="center">
-<img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/RH11.png"/>
-</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/RH11.png"></p>
 
 Unlike some of the other KS10 circuitry, the RH11 controller in the KS10 FPGA deviates significantly from the DEC RH11 design.  The design uses modern inexpensive solid state Secure Digital High Capacity (SDHC) media for the disk drives.  The design is fully parameterized to support the implementation of varying sized (and geometry) of disk drives.  It can be conditionally compiled to support the the following disk drive types:
 
@@ -37,7 +35,7 @@ The RH11 Compatible Disk Controller maintains state and reports status that is a
 That controller state includes the following registers: 
 
 <p align="center">RH11 Controller Register Summary</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/rh11.png"/></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/rh11.png"></p>
 
 ### RH11 Control and Status #1 (RHCS1) Register 
 
@@ -45,11 +43,23 @@ This register provides high level control and status of the disk system.
 
 This register may be accessed as a byte or a word.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs1.png"/></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs1.png"></p>
 <p align="center">Control and Status #1 Register (RHCS1)</p>
 
 <p align="center">Control and Status #1 Register (RHCS1) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs1_def.png" width="628" height="1089"/></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs1_def.png" width="628" height="1089"></p>
+
+### RH11 Word Count (RHWC) Register
+
+The program loads the RPWC Register with the two-complement number of the words to be read from or written to the disk drive.   Each word that is transferred increments the register.  The transfer is complete when the Word Count register is zero.
+
+The disk always reads and writes full sectors.   On writes, partial sectors are filled with zero.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/wc.png"></p>
+<p align="center">RH11 Word Count Register (RHWC)</p>
+
+<p align="center">RH11 Word Count Register (RHWC) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/wc_def.png"></p>
 
 ## Status
 
