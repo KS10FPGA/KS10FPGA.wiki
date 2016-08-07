@@ -61,6 +61,20 @@ The disk always reads and writes full sectors.   On writes, partial sectors are 
 <p align="center">RH11 Word Count Register (RHWC) Definition</p>
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/wc_def.png"></p>
 
+### RH11 Bus Address (RHBA) Register
+
+The program loads the starting address (virtual address) of source memory (for writes) or the destination memory (for reads).   The LSB is wired to zero, therefore the address is always even – supporting word addressing.  Each time a 36-bit word is transferred, the address is incremented by two (bit 1 is incremented).  If RHCS2[BAI] is asserted, the address increment is elided.
+
+The RH11 supports a magic-mode whereby the bus address can decremented - supporting a 'reverse write-check' and a 'reverse read' operation.  The documents imply that this was never supported and this is not implemented.
+
+This register may be accessed as a byte or a word.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/ba.png"></p>
+<p align="center">RH11 Bus Address Register (RPBA)</p>
+
+<p align="center">RH11 Bus Address Register (RPBA) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/ba_def.png"></p>
+
 ## Status
 
 The RH11 Massbus Controller and RP06 Disk array appears to be working.  I built an RP06 Reliability Exerciser and Diagnostic Pack (RED Pack) from the <a href="http://pdp-10.trailing-edge.com/tapes/red405a2.tap.bz2">tape image</a> in SIMH and copied the disk image to the Secure Digital (SDHC) Card.  To my complete surprise, I can actually navigate around the Tops-20 RP06 Red Pack disk and successfully execute many of the tests successfully.  The RED Pack was used to "demonstrate to the customer, the forty-eight hour Hardware Reliability portion of System Acceptance" - so it is a very useful hardware debugging aid.  A transcript from the TTY has been captured in the document entitled <a href="http://www.techtravels.org/KS10FPGA/Exploring the REDPACK rd00.pdf">Exploring the REDPACK.pdf</a>.
