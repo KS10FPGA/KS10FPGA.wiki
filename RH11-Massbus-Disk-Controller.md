@@ -47,7 +47,7 @@ This register may be accessed as a byte or a word.
 <p align="center">Control and Status #1 Register (RHCS1)</p>
 
 <p align="center">Control and Status #1 Register (RHCS1) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs1_def.png" width="628" height="1089"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs1_def.png" width="561" height="971"></p>
 
 ### RH11 Word Count (RHWC) Register
 
@@ -74,6 +74,19 @@ This register may be accessed as a byte or a word.
 
 <p align="center">RH11 Bus Address Register (RPBA) Definition</p>
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/ba_def.png"></p>
+
+### RH11 Control and Status #2 (RHCS2) Register
+
+This register indicates the status of the controller.
+
+This register may be written as a byte or a word.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs2.png"></p>
+<p align="center">RH11 Control and Status Register #2 (RHCS2)</p>
+
+<p align="center">RH11 Control and Status Register #2 (RHCS2) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs2_def.png" width="561" height="1145"></p>
+
 
 ## Status
 
