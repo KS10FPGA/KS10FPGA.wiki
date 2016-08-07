@@ -60,6 +60,7 @@
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-word-count-rhwc-register">Word Count Register (RHWC)</a></li>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-bus-address-rhba-register">Bus Address Register (RHBA)</a></li>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-control-and-status-2-rhcs2-register">Control/Status Register #2 (RHCS2)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-data-buffer-rhdb-register">Data Buffer Register (RPDB)</a></li>
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#status">FPGA Status</a></li>
     </ol>
