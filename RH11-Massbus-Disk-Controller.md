@@ -87,6 +87,20 @@ This register may be written as a byte or a word.
 <p align="center">RH11 Control and Status Register #2 (RHCS2) Definition</p>
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs2_def.png" width="561" height="1145"></p>
 
+### RH11 Data Buffer (RHDB) Register
+
+The RHDB register interfaces to the data SILO for read and write operations.   The disk unit as implemented does not use the data SILO – disk data flows directly between memory and the SD Card; however, the data SILO operation is tested as part of the DSRPA diagnostic program.   Therefore the RHDB register and data SILO is implemented as required by that diagnostic.   Data can be written to the SILO and read back from the SILO but has no other effect on the disk operation.
+
+The Input Ready flag of the Control and Status #2 (RHCS2[IR]) is asserted when the data SILO is not full.   The 66th write to the data SILO after reset should cause the SILO to indicate that the data SILO is full.
+
+The Output Ready flag of the Control and Status #2 (RHCS2[OR]) is asserted when the data SILO is not empty.
+RHDB is a SILO input/output so I don’t see how it could be byte addressable.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/db.png"></p>
+<p align="center">RH11 Data Buffer Register (RPDB)</p>
+
+<p align="center">RH11 Data Buffer Register (RPDB) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/db_def.png"></p>
 
 ## Status
 
