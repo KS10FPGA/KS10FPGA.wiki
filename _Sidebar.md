@@ -67,7 +67,7 @@
     </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator">RPXX Disk Simulator</a></li>
     <ol>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rp06-register-set">Register Set</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#register-set">Register Set</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#status">FPGA Status</a></li>
     </ol>
    </ol>
