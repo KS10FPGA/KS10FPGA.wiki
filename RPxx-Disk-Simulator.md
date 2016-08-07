@@ -81,10 +81,37 @@ The ECC in the RP06 disk is a “Fire Code” with the following generator polyn
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/fire_poly.png"></p>
 
-The RPEC1 Register reports the error position.  The ECC (Fire Code) in the RP06 is only useful with a record length of 4644 bits or less.    This is a valid assumption because the maximum RP06 record length in 18-bit mode is 4608 bits – which is 128 36-bit words.   The record length is smaller in 16-bit mode.
+The RPEC1 Register reports the error position.  The ECC (Fire Code) in the RP06 is only useful with a record length of 4644 bits or less. This is a valid assumption because the maximum RP06 record length in 18-bit mode is 4608 bits – which is 128 36-bit words. The record length is smaller in 16-bit mode.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ec1.png"></p>
+<p align="center">RPxx Error Position Register (RPEC1)</p>
+
+<p align="center">RPxx Error Position Register (RPEC1) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ec1_def.png"></p>
 
 ### RPxx Error Pattern Register (RPEC2)
 
-The RPEC2 Register reports error correction data.   The ECC (Fire Code) in the RP06 can only correct burst errors with a length of 11 bits or less.
+The RPEC2 Register reports error correction data. The ECC (Fire Code) in the RP06 can only correct burst errors with a length of 11 bits or less.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ec2.png"></p>
+<p align="center">RPxx Error Pattern Register (RPEC2)</p>
+
+<p align="center">RPxx Error Pattern Register (RPEC2) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ec2_def.png"></p>
 
 ## Status
+
+The RH11 Massbus Controller and RP06 Disk array appears to be working. I built an RP06 Reliability Exerciser and Diagnostic Pack (RED Pack) from the tape image in SIMH and copied the disk image to the Secure Digital (SDHC) Card. To my complete surprise, I can actually navigate around the Tops-20 RP06 Red Pack disk and successfully execute many of the tests successfully. The RED Pack was used to “demonstrate to the customer, the forty-eight hour Hardware Reliability portion of System Acceptance” – so it is a very useful hardware debugging aid. A transcript from the TTY has been captured in the document entitled Exploring the REDPACK which is available at <a href="http://www.techtravels.org/KS10FPGA/Exploring%20the%20REDPACK%20rd00.pdf">http://www.techtravels.org/KS10FPGA/Exploring%20the%20REDPACK%20rd00.pdf</a>.
+
+The diagnostic status of the RH11 and RP06 is summarized below:
+
+<pre>
+                           DIAGNOSTIC                            SIM   TARGET
+---------------------------------------------------------------- ----   ----
+DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  Pass   Pass*
+DSRMB0  DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC ????   ????*
+</pre>
+
+\* Includes expected failures because the RP06 Diagnostic Mode is not implemented. The RP06 Diagnostic Mode is only used by the diagnostic program and is not required for any of the Monitor programs.
+
+See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/8">DSRPA DECSYSTEM 2020 RP06-RH11 Basic Drive Diagnostic Failure (Issue #8)</a>
