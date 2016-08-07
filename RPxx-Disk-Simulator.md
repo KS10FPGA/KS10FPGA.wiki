@@ -87,4 +87,4 @@ The RPEC1 Register reports the error position.  The ECC (Fire Code) in the RP06 
 
 The RPEC2 Register reports error correction data.   The ECC (Fire Code) in the RP06 can only correct burst errors with a length of 11 bits or less.
 
-
+## Status
