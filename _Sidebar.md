@@ -68,6 +68,23 @@
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator">RPXX Disk Simulator</a></li>
     <ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#register-set">Register Set</a></li>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-control-and-status-1-register-rpcs1">Disk Address Register (RPDA)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-drive-status-register-rpds">Drive Status Register (RPDS)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-1-register-rper1">Error #1 Register (RPER1)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-attention-summary-register-rpas">Attention Summary Register (RPAS)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-look-ahead-register-rpla">Look Ahead Register (RPLA)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-maintenance-register-rpmr">Maintenance Register (RPMR)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-drive-type-register-rpdt">Drive Type Register (RPDT)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-serial-number-register-rpsn">Serial Number Register (RPSN)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-offset-register-rpof">Offset Register (RPOF)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-desired-cylinder-register-rpdc">Desired Cylinder Register (RPDC)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-current-cylinder-register-rpcc">Current Cylinder Register (RPCC)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-status-2-register-rper2">Error Status #2 Register (RPER2)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-status-3-register-rper3">Error Status #3 Register (RPER3)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-position-register-rpec1">Error Position Register (RPEC1)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-pattern-register-rpec2">Error Pattern Register (RPEC2)</a></li>
+      </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#status">FPGA Status</a></li>
     </ol>
    </ol>
