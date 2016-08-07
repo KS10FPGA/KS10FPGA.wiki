@@ -22,6 +22,35 @@ Having said that, only the RP06 has received any testing at all.  The RMxx serie
 
 The RP06 Disk can be conditionally compiled in one of two modes: "fast and loose" and "slow but accurate". The "slow but accurate" mode is required to pass many of the DSRPA diagnostics. In this mode, the FPGA simulates head motion (seek times), disk rotation (search times), and data transfer rates. The "fast and loose" mode just uses the SD Card with very little external delays. That seems to be good enough for everything but everything except the diagnostics and is consistent with the SIMH implementation. 
 
+## Register Set
+
+The KS10 disk system exposes two different types of registers to the programmer:
+
+<ul>
+  <li> Controller Registers that are located in the RH11 disk controller which apply to all disk drives, and</li>
+  <li>Device Registers that are located inside the individual disk drives and apply only to that disk drive.</li>
+</ul>
+
+In a real KS10, the Controller Registers were part of the RH11 Controller, and the Device Registers were located in the disk drives on the device side of the Massbus cabling.  This hierarchy is maintained in the KS10 FPGA although the cabling is more a logical concept than a physical implementation.
+
+The RH11 Compatible Disk Controller maintains state and reports status that is applicable to the entire disk system.  For example the Controller RPCS2 register has 3 bits which select which of the 8 disks is addressed to receive commands or report status. 
+That controller state includes the following registers: 
+
+<p align="center">RH11 Controller Register Summary</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/rh11.png"/></p>
+
+### RH11 Control and Status #1 (RHCS1) Register 
+
+This register provides high level control and status of the disk system.
+
+This register may be accessed as a byte or a word.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs1.png"/></p>
+<p align="center">Control and Status #1 Register (RHCS1)</p>
+
+<p align="center">Control and Status #1 Register (RHCS1) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs1_def.png" width="628" height="1089"/></p>
+
 ## Status
 
 The RH11 Massbus Controller and RP06 Disk array appears to be working.  I built an RP06 Reliability Exerciser and Diagnostic Pack (RED Pack) from the <a href="http://pdp-10.trailing-edge.com/tapes/red405a2.tap.bz2">tape image</a> in SIMH and copied the disk image to the Secure Digital (SDHC) Card.  To my complete surprise, I can actually navigate around the Tops-20 RP06 Red Pack disk and successfully execute many of the tests successfully.  The RED Pack was used to "demonstrate to the customer, the forty-eight hour Hardware Reliability portion of System Acceptance" - so it is a very useful hardware debugging aid.  A transcript from the TTY has been captured in the document entitled <a href="http://www.techtravels.org/KS10FPGA/Exploring the REDPACK rd00.pdf">Exploring the REDPACK.pdf</a>.
