@@ -67,6 +67,8 @@
     </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator">RPXX Disk Simulator</a></li>
     <ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#disk-parameters">Disk Parameters</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#disk-addressing">Disk Addressing</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#register-set">Register Set</a></li>
       <ol>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-control-and-status-1-register-rpcs1">Disk Address Register (RPDA)</a></li>
