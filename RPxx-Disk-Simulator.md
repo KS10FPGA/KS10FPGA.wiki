@@ -89,11 +89,61 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
 
 ### RPxx Look Ahead Register (RPLA)
 
+This register would normally report the sector “under the head”.  Highly optimized software could look at the current sector and optimally access data based on the actual sector position.  This is not really necessary for Secure Digital (SDHC) media as it has no rotational latency.
+
+HOWEVER –
+
+Some DSRPA diagnostics expect that the bit fields in the RPLA register change in a sensible manner.  Also some diagnostics expect that when a search command completes, the contents of the RPLA register are consistent with the search sector in the RPDA register.
+
+The RPXX has special Diagnostic Mode hardware that allows the sector addressing to be tested via the Maintenance Mode Register (RPMR) and the Look Ahead Register (RPLA).   This is enabled when the unit is in Diagnostic Mode (RPMR[DMD] asserted).
+
+When RPMR[FMT22] is negated (18-bit mode), there are 20 sectors per track.  There are 672 bytes per sector and therefore 13440 bytes per track.  Of the 672 bytes of data per sector, 576 bytes are payload and 96 bytes are pre-header, header, header gap, ECC, data gap, and tolerance gap.
+
+When RPMR[FMT22] is asserted (16-bit mode), there are 22 sectors per track. There are 608 bytes per sector and therefore 13376 bytes per track. Of the 608 bytes of data per sector, 512 bytes are payload and 96 bytes are pre-header, header, header gap, ECC, data gap, and tolerance gap.
+
+Notice that the number of bytes per track is fairly consistent between the two modes.
+
+This can all be tested in Diagnostic Mode.
+
+The sector byte counter can be reset by generating an index pulse via the Diagnostic Index Pulse bit of the Maintenance Register (RPMR[DIND]).  Thereafter, the sector byte counter can be incremented by bit-banging a Diagnostic Sector Clock via the RPMR[DSCK] bit.  The result can be observed via the Look Ahead Register.
+
+The EXT field is incremented to 1 on the 127th clock pulse, incremented to 2 on the 255th clock pulse, and incremented to 3 on the 511th clock pulse.  If RPMR[FMT22] is negated (18-bit mode), the EXT field is incremented back to 0 and the SECTOR field is incremented on the 672nd  clock pulse.   If RPMR[FMT22] is asserted (16-bit mode), the EXT field is incremented back to 0 and the SECTOR field is incremented on the 609th clock pulse.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/la.png"></p>
+<p align="center">RPxx Look Ahead Register (RPLA)</p>
+
+<p align="center">RPxx Look Ahead Register (RPLA) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/la_def.png"></p>
+
 ### RPxx Maintenance Register (RPMR)
+
+The maintenance register is implemented as much as is required to pass diagnostic tests.  
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/la.png"></p>
+<p align="center">RPxx Maintenance Register (RPMR)</p>
+
+<p align="center">RPxx Maintenance Register (RPMR) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/la_def.png"></p>
 
 ### RPxx Drive Type Register (RPDT)
 
+This register indicates the type of disk drive or tape drive that is connected to the controller.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/dt.png"></p>
+<p align="center">RPxx Drive Type Register (RPDT)</p>
+
+<p align="center">RPxx Drive Type Register (RPDT) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/dt_def.png"></p>
+
 ### RPxx Serial Number Register (RPSN)
+
+The RPSN register reports the Serial Number of the disk drive.  The Serial Number is hardwired to the disk drive number. The values implemented in the FPGA are the same values that SIMH uses.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/sn.png"></p>
+<p align="center">RPxx Serial Number Register (RPSN)</p>
+
+<p align="center">RPxx Serial Number Register (RPSN) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/sn_def.png"></p>
 
 ### RPxx Offset Register (RPOF)
 
