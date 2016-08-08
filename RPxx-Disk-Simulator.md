@@ -147,9 +147,33 @@ The RPSN register reports the Serial Number of the disk drive.  The Serial Numbe
 
 ### RPxx Offset Register (RPOF)
 
+An RPxx drive has the ability to offset its heads off of the track centerline in either direction.  This would have been useful to read data of a disk drive where the head position was uncalibrated or where the disk had become damaged.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/of.png"></p>
+<p align="center">RPxx Offset Register (RPOF)</p>
+
+<p align="center">RPxx Offset Register (RPOF) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/of_def.png"></p>
+
 ### RPxx Desired Cylinder Register (RPDC)
 
+A seek operation, implied or otherwise, seeks to the cylinder that is specified in this register.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/dc.png"></p>
+<p align="center">RPxx Desired Cylinder Register (RPDC)</p>
+
+<p align="center">RPxx Desired Cylinder Register (RPDC) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/dc_def.png"></p>
+
 ### RPxx Current Cylinder Register (RPCC)
+
+This register contains the current head position.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/cc.png"></p>
+<p align="center">RPxx Current Cylinder Register (RPCC)</p>
+
+<p align="center">RPxx Current Cylinder Register (RPCC) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/cc_def.png"></p>
 
 ### RPxx Error Status #2 Register (RPER2)
 
