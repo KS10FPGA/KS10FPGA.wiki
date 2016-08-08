@@ -1,5 +1,6 @@
 # RPxx Disk Simulator
 
+## Disk Parameters
 The disk simulator can simulate most types of massbus disk drives.  This includes
 
 <ul>
@@ -12,9 +13,29 @@ The disk simulator can simulate most types of massbus disk drives.  This include
     <li>RP07</li>
 </ul>
 
-The disk type is configured by changing 'condition compiles' in the Verilog code.  Right now, only the RP06 has received any testing at all.  The other disk types will be tested at a later time.
+These disk geometries are summarized as follows:
+
+<p align="center">Massbus Disk Parameters</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/disk_param.png"></p>
+
+The disk type is altered by modifying the 'condition compiles' in the Verilog code.  Right now, only the RP06 has received any testing at all.  The other disk types will be tested at a later time.
 
 Each of the individual disk drives maintains its own state.  In this context, that device state includes everything that would normally be associated with the physical disk drive.  That device state includes the following registers: 
+
+## Disk Addressing
+
+These disks use Cylinder, Track, and Sector addressing.   Because the disk selects the track by enabling the proper read/write head, this is roughly equivalent to the more commonly used (but later) Cylinder, Head, and Sector (CHS) addressing.
+
+As an example, the RP06 has 5 platters.  Each platter has 4 heads - which is a bit unusual in that each surface of the platter has two heads.  One of the heads is a dedicated servo track therefore there are only 19 tracks available for data storage.  
+
+The RP06 has 20 sectors per track in an 18-bit mode and has 22 sectors per track in a 16-bit mode.  Currently, the KS10 FPGA can only read/write data in an 18-bit mode; the 16-bit mode is only partly implemented as required for the DSRPA diagnostics.
+
+The RP06 has 815 cylinders, 19 tracks per cylinder, and 20 sectors per track.   The last 5 cylinders are dedicated to maintenance and are not used by the operating systems.
+
+<p align="center">Massbus Disk Addressing</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/disk_addresssing.png"></p>
+
+## Device Registers Summary
 
 <p align="center">RPxx Device Registers</p>
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/rpxx_regs.png"></p>
