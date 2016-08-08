@@ -177,7 +177,23 @@ This register contains the current head position.
 
 ### RPxx Error Status #2 Register (RPER2)
 
+The RPER2 Register would normally report disk hardware status.   This register is read/write but is never modified by the disk controller.   This is tested by the DSRPA diagnostics.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er2.png"></p>
+<p align="center">RPxx Error Status #2 (RPER2)</p>
+
+<p align="center">RPxx Error Status #2 (RPER2) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er2_def.png"></p>
+
 ### RPxx Error Status #3 Register (RPER3)
+
+The RPER3 Register would normally report error status.   This register is read/write but is never modified by the disk controller.   This is tested by the DSRPA diagnostics.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er3.png"></p>
+<p align="center">RPxx Error Status #3 (RPER3)</p>
+
+<p align="center">RPxx Error Status #3 (RPER3) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er3_def.png"></p>
 
 ### RPxx Error Position Register (RPEC1)
 
