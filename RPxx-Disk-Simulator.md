@@ -59,9 +59,33 @@ This register addresses the sector and track of the selected unit.  The disk add
 
 ### RPxx Drive Status Register (RPDS) 
 
+This register reports the status of the disk drive
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ds.png"></p>
+<p align="center">RPxx Drive Status Register (RPDS)</p>
+
+<p align="center">RPxx Drive Status Register (RPDS) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ds_def.png"></p>
+
 ### RPxx Error #1 Register (RPER1)
 
+This register contains the error status of the addressed drive.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er1.png"></p>
+<p align="center">RPxx Error Register #1 (RPER1)</p>
+
+<p align="center">RPxx Error Register #1 (RPER1) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er1_def.png"></p>
+
 ### RPxx Attention Summary Register (RPAS)
+
+The Attention Summary Pseudo Register allows the program to examine or modify the status of all disk drives in a single operation.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/as.png"></p>
+<p align="center">RPxx Attention Summary Register (RPAS</p>
+
+<p align="center">RPxx Attention Summary Register (RPAS Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/as_def.png"></p>
 
 ### RPxx Look Ahead Register (RPLA)
 
