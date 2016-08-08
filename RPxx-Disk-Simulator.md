@@ -51,6 +51,12 @@ Some of the bits in the RPCS1 Register are implemented in the RH11 Controller an
 
 This register addresses the sector and track of the selected unit.  The disk address is incremented after the sector has been transferred to the controller.
 
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/da.png"></p>
+<p align="center">RPxx Disk Address Register (RPDA)</p>
+
+<p align="center">RPxx Disk Address Register (RPDA) Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/da_def.png"></p>
+
 ### RPxx Drive Status Register (RPDS) 
 
 ### RPxx Error #1 Register (RPER1)
