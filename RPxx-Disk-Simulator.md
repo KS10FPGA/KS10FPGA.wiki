@@ -49,7 +49,30 @@ Some of the bits in the RPCS1 Register are implemented in the RH11 Controller an
 
 ### RPxx Disk Address Register (RPDA)
 
-This register addresses the sector and track of the selected unit.  The disk address is incremented after the sector has been transferred to the controller.
+This register addresses the sector and track of the selected unit.
+
+The Sector Address is used by the "search command" - either implied or otherwise.   The Track Address selects the disk head.
+
+The disk address is incremented after the sector has been transferred to the controller.
+
+The address increment is accomplished as follows:
+
+<pre>
+if (sector == last_sector)
+  begin
+    sector <= 0;
+    if (track == last_track)
+      begin
+        track <= 0
+        cylinder <= cylinder + 1
+      end
+    else
+      track <= track + 1
+  end
+else
+  sector <= sector + 1
+end
+</pre>
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/da.png"></p>
 <p align="center">RPxx Disk Address Register (RPDA)</p>
