@@ -34,6 +34,28 @@
 
 ## RAM File (RAMFILE)
 
+The RAMFILE contains storage for microcode.  This is essentially everything that is not stored in the ALU register set.   The microcode does not use any of the KS10 memory.
+
+The RAMFILE is a dedicated chunk of memory which is organized as 1Kx36.  The RAMFILE is address as follows:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/ramfile_addr.png"/></p>
+
+Access to the RAMFILE ACs are selected using the AC field of the instruction as follows:
+
+<ol>
+  <li>Access to an AC in the current context using the AC field of the instruction.</li>
+  <li>Access to an AC in the current context using the XR field of the instruction.</li>
+  <li>Access to an AC in the previous context using the XR field of the instruction.</li>
+  <li>Access to an AC in the current context using a plain address.</li>
+  <li>Access to an AC in the previous context using a plain address.</li>
+  <li>Access to RAMFILE storage.</li>
+  <li>Access to the cache (Cache is not implemented)</li>
+</ol>
+
+In the original DEC KS10 implementation, this module was controlled only indirectly by the microcode.  The relevant portions of the Control ROM microcode were multiplexed onto the DBM bus by the DBM multiplexer and the contents of the DBM bus were used to control the operation of the RAMFILE.  Presumably this was done in order to limit the interconnect between circuit cards.  The KS10 FPGA is implementation different in that it is controlled directly by the Control ROM microcode.  The RAMFILE control paths through the DBM multiplexer have been elided.  This is faster and simpler than the original design.
+
+This RAMFILE addressing included a 74LS181 ALU in the DEC KS10 which was used for AC register-based indexing.  Only the adder was required and that is all that is implemented.  This adder is controlled by one of the overloaded usages of the CROM Number field.
+
 ## Instruction Register (IR)
 
 This module implements the instruction register.  Various fields of the IR can be independently tested by the hardware.
