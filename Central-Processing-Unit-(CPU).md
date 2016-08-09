@@ -1,4 +1,5 @@
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/CPU.png"/></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/CPU.png"></p>
+<p align="center">CPU Block Diagram</p>
 
 # CPU Module
 
@@ -10,12 +11,12 @@ It turns out that the Verilog (and VHDL) synthesis tools could not infer that th
 
 A complicating architectural features of the PDP-10 ALU is the requirement to operate as a single 36-bit ALU or to operate as two independent 18-bit ALUs with no carry between the lower 18-bits and upper 18-bits.  In order to accomplish this, the DEC engineers inserted an “AND Gate” in the middle of the carry chain to implement this feature.  Again, this limits the speed of the ALU.  A block diagram of the DEC KS10 ALU is illustrated below.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/alu_dec.png"/></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/alu_dec.png"></p>
 <p align="center">DEC KS10 ALU Implementation</p>
 
 In the FPGA implementation, maintaining the integrity of the carry chain is very important to the speed of the ALU. To that end, the KS10 FPGA ALU is implemented both ways: as a single 40-bit wide ALU and as two independent 20-bit ALUs.  Gates are cheap. The two different types of operations occur in parallel and the correct output is selected at the module output.  Instead of the microcode enabling the carry between the two halves of the ALU, the microcode selects between the 40-bit ALU with the carry between the two halves and the 40-bit ALU with no carry between the two halves.   This is illustrated below.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/alu_fpga.png"/></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/alu_fpga.png"></p>
 <p align="center">KS10 FPGA ALU Implementation</p>
 
 This saves ‘cutting’ the 40-bit ALU carry chain in the middle and maintains the ALU speed.
@@ -65,7 +66,8 @@ The RAMFILE contains storage for microcode.  This is essentially everything that
 
 The RAMFILE is a dedicated chunk of memory which is organized as 1Kx36.  The RAMFILE is address as follows:
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/ramfile_addr.png"/></p>
+<p align="center">RAMFILE Addressing</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/ramfile_addr.png"></p>
 
 Access to the RAMFILE ACs are selected using the AC field of the instruction as follows:
 
@@ -103,6 +105,7 @@ The SCAD ALU can perform a load, add, subtract, bit-wise OR, increment, and decr
 SCAD is illustrated below.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/scad.png"/></p>
+<p align="center">SCAD Block Diagram</p>
 
 The SCAD Code is located in the repository at: <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/scad.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/scad.v</a>
 
