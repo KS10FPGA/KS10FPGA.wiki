@@ -4,6 +4,33 @@
 
 ## Arithmetic Logic Unit (ALU)
 
+The DEC KS10 ALU implementation used ten cascaded AM2901 4-bit processor slices.  Some quick study showed that this did not work well with an FPGA implementation.  Most FPGAs have optimized (very fast) carry logic that is provided to support counters and adders.  This carry logic is much faster than the AM2902 parallel carry devices that supported the AM2901 slices in the KS10.
+
+It turns out that the Verilog (and VHDL) synthesis tools could not infer that there was a single 40-bit carry chain from the Register Transfer Logic (RTL) description of the ten cascaded 4-bit slices.  The resulting ALU was very slow.
+
+A complicating architectural features of the PDP-10 ALU is the requirement to operate as a single 36-bit ALU or to operate as two independent 18-bit ALUs with no carry between the lower 18-bits and upper 18-bits.  In order to accomplish this, the DEC engineers inserted an “AND Gate” in the middle of the carry chain to implement this feature.  Again, this limits the speed of the ALU.  A block diagram of the DEC KS10 ALU is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/alu_dec.png"/></p>
+<p align="center">DEC KS10 ALU Implementation</p>
+
+In the FPGA implementation, maintaining the integrity of the carry chain is very important to the speed of the ALU. To that end, the KS10 FPGA ALU is implemented both ways: as a single 40-bit wide ALU and as two independent 20-bit ALUs.  Gates are cheap. The two different types of operations occur in parallel and the correct output is selected at the module output.  Instead of the microcode enabling the carry between the two halves of the ALU, the microcode selects between the 40-bit ALU with the carry between the two halves and the 40-bit ALU with no carry between the two halves.   This is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/alu_fpga.png"/></p>
+<p align="center">KS10 FPGA ALU Implementation</p>
+
+This saves ‘cutting’ the 40-bit ALU carry chain in the middle and maintains the ALU speed.
+
+This design change actually makes the description of the KS10 FPGA much simpler than the alternative.  The operation of the 40-bit Q-shifter and the 40-bit F-shifter is much more visible than in the original DEC KS10 design.
+
+So why is the ALU 40-bits wide instead of 36-bits?
+
+Notice that the ALU is sign extended by two bits on the left, and zero padded by two bits on the right.
+The ALU is implemented with 4-bit wide slices.  This implementation gave the DEC hardware access to the CRY2 (Carry 2) signal which is available at the interface between the first and second ALU chip.   If this was implemented as a 36-bit wide ALU, this signal would be buried inside the am2901 chip and not accessible.   There may be other signals also.
+
+The FPGA implemented the CRY2 output completely differently.
+
+The ALU Code is located in the repository at: <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/alu.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/alu.v</a>
+
 ## Arithmetic Processor Flags (APR)
 
 ## Backplane Bus Interface (BUS)
@@ -56,6 +83,8 @@ In the original DEC KS10 implementation, this module was controlled only indirec
 
 This RAMFILE addressing included a 74LS181 ALU in the DEC KS10 which was used for AC register-based indexing.  Only the adder was required and that is all that is implemented.  This adder is controlled by one of the overloaded usages of the CROM Number field.
 
+The RAMFILE Code is located in the repository at: <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/ramfile.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/ramfile.v</a>
+
 ## Instruction Register (IR)
 
 This module implements the instruction register.  Various fields of the IR can be independently tested by the hardware.
@@ -74,6 +103,8 @@ The SCAD ALU can perform a load, add, subtract, bit-wise OR, increment, and decr
 SCAD is illustrated below.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/scad.png"/></p>
+
+The SCAD Code is located in the repository at: <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/scad.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/scad.v</a>
 
 ## Interval Timer (TIMER)
 
