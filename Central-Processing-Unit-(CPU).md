@@ -1,9 +1,65 @@
-<p align="center">
-<img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/CPU.png"/>
-</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/CPU.png"/></p>
 
+# CPU Module
 
-## Status
+## Arithmetic Logic Unit (ALU)
+
+## Arithmetic Processor Flags (APR)
+
+## Backplane Bus Interface (BUS)
+
+## DBM Multiplexer (DBM)
+
+## DBUS Multiplexer (DBUS)
+
+## Byte Dispatch (DISP_BYTE)
+
+## Next Instruction Dispatch (DISP_NI)
+
+## Page Fail / Interrupt Dispatch (DISP_PF)
+
+## Console Interface (INTF)
+
+## Non-existent Device (NXD)
+
+## Non-existent Memory (NXM)
+
+## Pager (PAGER)
+
+## PC Flags (PCFLAGS)
+
+## Priority Interrupt (PI)
+
+## Previous Context (PXCT)
+
+## RAM File (RAMFILE)
+
+## Instruction Register (IR)
+
+This module implements the instruction register.  Various fields of the IR can be independently tested by the hardware.
+
+## Step Count Adder (SCAD)
+
+The Step Count Adder (SCAD) is a small 10-bit accumulator and register set that is used for loop counting and for floating-point exponentiation.
+
+This block includes the Step Count Register (SC) and the Floating-point Exponent Register (FE).  The SCAD accumulator can be multiplexed to either register. 
+
+The Step Count Register (SC) is controlled by the microcode and used for generic loop counting.  It is used, for example, in multi-bit shifts, multiplication, division, etc.
+
+The Floating-point Exponent Register (FE) is used to keep track of the floating-point exponent during mathematical operations.   In floating-point operation it is common for the exponent to be incremented or decremented as the ALU is shifted right or left.
+
+The SCAD ALU can perform a load, add, subtract, bit-wise OR, increment, and decrement operations. A block diagram of the 
+SCAD is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/scad.png"/></p>
+
+## Interval Timer (TIMER)
+
+## Read/Write Timing (TIMING)
+
+## Virtual Memory Address (VMA)
+
+# Status
 
 The CPU design is very stable with the exception of the Pager.
 
