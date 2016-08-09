@@ -22,8 +22,18 @@
     </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit (CPU)">Central Processing Unit</a></li>
     <ol>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Pager-Problems">Pager-Problems</a>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#arithmetic-logic-unit-alu">Arithmetic Logic Unit (ALU)</a>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#arithmetic-processor-flags-apr">Arithmetic Processor Flags (APR)</a>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#backplane-bus-interface-bus">Backplane Bus Interface (BUS)</a>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#dbm-multiplexer-dbm">DBM Multiplexer (DBM)</a>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#dbus-multiplexer-dbus">DBUS Multiplexer (DBUS)</a>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#byte-dispatch-disp_byte">Byte Dispatch (DISP_BYTE)</a>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#next-instruction-dispatch-disp_ni">Next Instruction Dispatch (DISP_NI)</a>
+
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#status">FPGA Status</a>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Pager-Problems">Pager-Problems</a>
+      </ol>
     </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory">Memory Controller and Memory</a></li>
     <ol>
