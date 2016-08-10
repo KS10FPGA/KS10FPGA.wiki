@@ -86,8 +86,29 @@ A block diagram of the Microsequencer is illustrated below.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/useq.png"></p>
 <p align="center">Microsequencer Block Diagram</p>
 
+The major modules that implement the Microsequencer are detailed in the following sections.
+
 The Microsequencer Code is located in the repository at: <a 
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/useq.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/useq.v</a>
+
+### Microsequencer Dispatch (DISPATCH)
+
+### Microsequencer Skip (SKIP)
+
+### Microsequencer Stack (STACK)
+
+### Microsequencer Control ROM (CROM)
+
+The Control ROM Code is located in the repository at: <a 
+href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.v</a>
+
+### Microsequencer Dispatch ROM (DROM)
+
+The Dispatch ROM Code is located in the repository at: <a 
+href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.v</a>
+
+
+
 
 ## Non-existent Device (NXD)
 
