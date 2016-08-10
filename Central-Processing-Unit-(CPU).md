@@ -111,6 +111,28 @@ The SCAD Code is located in the repository at: <a href="https://github.com/KS10F
 
 ## Interval Timer (TIMER)
 
+The PDP-10 Interval Timer is used by the Monitor to measure run elapsed time, run times, and time-of-day. The timer provides two basic units of time: a 10 microsecond clock where greater precision is required, and a 1 millisecond clock for normal operation.  
+
+The KS10 implements this function by providing a 12-bit timer that is clocked at 4.1 MHz. The RDTIME instruction microcode reads the timer register contents and divides the result by 41 to support the 10 microsecond timing. The 4.1 MHz clock is divided by 4096 in the 12-bit timer which overflows every 0.999024 milliseconds. This timer overflow generates a Timer Interrupt to the CPU. You might note that the timer interrupt actually occurs 0.1 percent fast.  This timing error is fixed in the microcode so that the time-of-date is correct.
+
+The Interval Timer Register is multiplexed into the CPU via the DBM Multiplexer.  In the KS10 implementation (like the KS10), the Interval Timer Register input to the bottom half of the DBM is actually 18-bits wide: there are six bits of padding which are always zero, ten bits of timer, and the two timer LSBs which are always read as zero.  This is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/timer_reg.png"/></p>
+<p align="center">Interval Timer Register</p>
+
+The microcode seems to read all 18-bits that are presented to the DBM and does not perform any masking. Whenever the Interval Timer Register is read, its two least significant bits are ignored so the register’s contents approximately represent a count in microseconds.  The upper 6 bits are just unused and unnecessary.
+
+The time base value is a 71-bit value that is stored in the RAMFILE.  The 12 LSBs of the time base corresponds to the Interval Timer Register.  The Write Time Base instruction (WRTIM) can initialize the time base as a number of milliseconds but cannot alter the Interval Timer contents - the 12 LSBs are ignored.
+
+The KS10 FPGA actually does not contain a 4.1 MHz clock source like the DEC KS10.  The KS10 FPGA generates the 4.1 MHz clock enable signal using a 32-bit Fractional-N divider operating at 50 MHz.  The Fractional-N divider uses an accumulator instead of a divider to create the output signal - the accumulator maintains the fractional time when the count overflows.  The accumulator keeps the average output frequency correct although the output will jitter by 20 nanoseconds as the output is still synchronous to the input clock.  The 32-bit accumulator was chosen so that the frequency error caused by the Fractional-N Divider implementation is less than the frequency error of the oscillator device.  Gates are cheap.
+
+As stated above, a Timer Interrupt is generated when the Interval Timer overflows which is approximately every millisecond.  Once asserted, the Timer Interrupt is cleared by a microcode instruction.
+
+A block diagram of the TIMER module is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/timer_blk.png"/></p>
+<p align="center">Interval Timer Block Diagram</p>
+
 ## Read/Write Timing (TIMING)
 
 ## Virtual Memory Address (VMA)
