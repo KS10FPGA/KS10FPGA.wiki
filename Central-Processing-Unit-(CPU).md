@@ -99,16 +99,50 @@ href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/useq.v
 
 ### Microsequencer Control ROM (CROM)
 
+The Control ROM contains the executable microcode of the microsequencer.
+
+This module of the KS10 FPGA microsequencer is implemented significantly different than the DEC KS10 circuit but performs exactly the same function.
+
+The DEC KS10 implementation has several implementation issues which must be addressed in an FPGA design.   These are:
+<ol>
+   <li>The DEC KS10 microcode is stored in a RAM which must be loaded by the console processor at power-up. This is complicated and unnecessary.  The FPGA can provide ROM for this function.</li>
+   <li>The Control RAM is asynchronous.   The FPGA provides synchronous memory.</li>
+</ol>
+
+In the KS10 FPGA, the Control RAM is replaced by a synchronous ROM which is not writeable.   This simplifies the boot procedure. The Control RAM microcode is post-processed to remove unused fields and rearrange the bits (I assume to optimize the hardware design).  For example, the microcode listing defines a 108-bit wide microcode word whereas the hardware is only 96-bits wide.  In the KS10 FPGA, the post-processing step has been elided as it is unnecessary.  The Verilog synthesis tool is smart enough to identify and remove unused (or constant) data fields in the ROM.  Also, the post-processing also adds parity which is not really necessary for the FPGA.
+
+The DEC KS10 microsequencer had a 12-bit address which could have supported 4096 words of microcode; however, only half of the memory was actually implemented in the production hardware. Unfortunately the microcode grew to be larger 2048 words. Therefore DEC shipped three version of the microcode – each matching a specific application. The various types of microcode are detailed below.
+
+<p align="center">KS10 Microcode Variations</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/microcode.png"></p>
+
+Fortunately all three versions of microcode were derived from a single codebase using conditional compiles to remove microcode as required.
+
+It was desirable for the KS10 FPGA to have the microcode in ROM. The additional microcode memory allowed the KS10 FPGA to support a functional superset of all of the DEC microcode.
+
+Implementing the new version of microcode only required some minor modifications to the conditional compiles and some new build command files.  A small design change was required to move the PAGE-FAIL entry point from 3777 (octal) to 7777 (octal) - which was a hardware constraint.
+
+When a page failure occurs, the PAGE-FAIL address is generated in the hardware by setting all of the microcode address bits to one (using 12 OR gates).  In the DEC KS10, the MSB of the address was unused and the microcode was limited to 2048 words, this created a PAGE-FAIL entry point of 3777 (octal) in the microcode.  Once the full microcode memory was implemented, the correct entry point of 7777 (octal) was exposed to the microcode.
+
 The Control ROM Code is located in the repository at: <a 
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.v</a>
 
 ### Microsequencer Dispatch ROM (DROM)
 
+The Dispatch ROM maps the instruction (from the Instruction Register) to the address of microcode in the Control ROM that decodes and executes that instruction.
+
+The DEC KS10 implementation of the Dispatch ROM is problematic for an FPGA implementation because the DROM in the KS10 is asynchronous whereas FPGA memories are synchronous.
+
+Fortunately the DROM is addressed by the Instruction Register (IR) - which is loaded synchronously.  Therefore the KS10 FPGA absorbed a copy of the OPCODE portion of IR directly into Dispatch ROM addressing.  Simply put: When we load the IR, we also simultaneously and synchronously lookup the contents of the Dispatch ROM.
+
+The Dispatch ROM is a 512 x 36 bit synchronous ROM.  
+
+The DEC KS10 Dispatch ROM contents (as created by the microcode assembler) is post-processed to remove unused microcode fields and rearrange the bits. In the KS10 FPGA implementation, the Dispatch ROM contents match the format of the microcode listing and the post-processing step is elided. The Verilog synthesis tool is smart enough to remove unused microcode fields from the ROM.
+
+The Dispatch ROM contents are extracted from the microcode listing file by a simple AWK script.
+
 The Dispatch ROM Code is located in the repository at: <a 
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.v</a>
-
-
-
 
 ## Non-existent Device (NXD)
 
