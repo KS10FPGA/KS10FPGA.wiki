@@ -62,6 +62,33 @@ href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/dbus.v">htt
 
 ## Console Interface (INTF)
 
+## Microsequencer (USEQ)
+
+The microsequencer is a device that sequences through the microcode. The microsequencer has various inputs that control the execution sequence but the only output from the microsequencer block is the Control ROM (CROM) which provides the KS10 microcode. This microcode is used to control the various blocks of the KS10 hardware.
+
+The DEC KS10 CPU was implemented using 2048 words of 108-bit wide <a href="https://en.wikipedia.org/wiki/Microcode#Horizontal_microcode">horizontal microcode</a> (as opposed to
+<a href="https://en.wikipedia.org/wiki/Microcode#Vertical_microcode">vertical microcode</a>). The microarchitecture supports 12-bit addressing of microcode (4096 words) but the DEC KS10 only implemented 2048 words microcode. The KS10 FPGA implements all 4096 words of microcode.
+
+The microcode begins execution at address 0000.  The microsequencer continuously re-executes instruction at address 0000 while the RESET signal is asserted and will only execute the next instruction after the RESET signal has been negated.  This design assumes that the RESET negation is synchronized to the clock and that the RESET signal is asserted for a few clock cycles minimum to ensure that the instruction at address 0000 has been executed at least once.
+
+The Page Fail hardware is hard coded to vector to the Page Fail handler address.  The Page Fail vector hardware is a bunch of “OR Gates” which just assert all of the microcode ROM address bits - therefore the Page Fail handler is located at 3777 (octal) for the DEC KS10 and 7777 (octal) for the KS10 FPGA.  In general, the hardware addressing (Reset, Page Fail, Skip, and Dispatch) must match the addresses in the microcode.  Therefore the hardware cannot be modified without appropriate changes to the microcode
+
+The addressing the microsequencer is very minimalistic.  Whereas a modern implementation might use a multiplexer to control the addressing, the KS10 uses simple “OR” gates.  Therefore the SKIP, DISPATCH, and PAGE FAIL logic can only modify the addressing by setting bits – never clearing address bits.
+
+On a normal microcode instruction, the SKIP, DISPATCH, and PAGE FAIL addresses are zero.   The Control ROM supplies the next address from the microcode “Jump” field.
+
+When a SKIP is to be performed (a primitive conditional branch-like instruction), the SKIP entity conditionally supplies an address of 0000 or 0001.  This conditionally sets the LSB of the address.   Of course the microcode must be designed such that the two destination addresses are appropriate.
+
+The DISPATCH is similar to a SKIP except that an N-way branch can be executed.   Again, the microcode must be designed such that all of the possible destination addresses are correct.   The microcode uses a 512-way branch to quickly decode instruction opcodes, and additional N-way branches to quickly decode addressing modes.   The opcode dispatch address is provided by the Dispatch ROM (DROM).
+
+A block diagram of the Microsequencer is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/useq.png"></p>
+<p align="center">Microsequencer Block Diagram</p>
+
+The Microsequencer Code is located in the repository at: <a 
+href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/useq.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/useq.v</a>
+
 ## Non-existent Device (NXD)
 
 ## Non-existent Memory (NXM)
