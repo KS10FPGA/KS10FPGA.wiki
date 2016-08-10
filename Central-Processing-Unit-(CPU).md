@@ -40,6 +40,20 @@ The ALU Code is located in the repository at: <a href="https://github.com/KS10FP
 
 ## DBUS Multiplexer (DBUS)
 
+The DBUS module is essentially a 36-bit wide 4-to-1 multiplexer. The DBUS multiplexer selects between the FLAGS, the ALU Output (DP), the DBM Multiplexer, and the RAMFILE.  On a memory read operation, the DBUS Multiplexer also selects between the RAMFILE (where the ACs are stored) if an AC is being read and memory if an AC is not being read.
+
+When a memory request is made, the memory contents are supplied to this block via the DBM input. When a memory request is made to one of the AC registers, the forceRAMFILE bit is asserted and the contents of the RAMFILE is selected instead of the memory contents.
+
+The forceRAMFILE signal is implemented very differently than the DEC KS10.  In the KS10 FPGA implementation, the forceRAMFILE signal is asserted when the KS10 Bus input to the DBM Multiplexer is selected (i.e., during a memory read) and the VMA points to one of the ACs.  That is VMA[18:31] is zero.  
+
+The Block Diagram of the DBUS Multiplexer is illustrated below .
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/dbus.png"></p>
+<p align="center">DBUS Block Diagram</p>
+
+The DBUS Code is located in the repository at: <a 
+href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/dbus.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/dbus.v</a>
+
 ## Byte Dispatch (DISP_BYTE)
 
 ## Next Instruction Dispatch (DISP_NI)
@@ -132,6 +146,9 @@ A block diagram of the TIMER module is illustrated below.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/timer_blk.png"/></p>
 <p align="center">Interval Timer Block Diagram</p>
+
+The TIMER Code is located in the repository at: <a 
+href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/timer.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/timer.v</a>
 
 ## Read/Write Timing (TIMING)
 
