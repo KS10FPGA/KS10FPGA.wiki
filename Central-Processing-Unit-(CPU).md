@@ -93,7 +93,30 @@ href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/useq.v
 
 ### Microsequencer Dispatch (DISPATCH)
 
+The dispatch logic allows the microcode to perform an N-way branch based on a set of inputs and is a large multiplexer that is controlled by the microcode that provides a 12-bit dispatch address output.
+
+The multiplexer is broken into two halves: the upper 8-bits are controlled independently from the lower 4-bits. This segregation into halves provides many 16-way dispatches and a few larger (up to 512-way) dispatches.
+
+The instruction opcode decode dispatch is a 512-way dispatch where the address is supplied by the dispatch ROM.
+
+The DEC KS10 dispatch logic was fairly convoluted (and very difficult to understand) in order to minimize logic and limit the size of the Dispatch ROM.  For example, the instruction opcode decode dispatch is constrained to be in the address range between 1400 (octal) and 1700 (octal) in the microcode. The DEC KS10 design used a lot of hardwired logic to generate addresses in this address range - only the least significant bits were stored in the Dispatch ROM. In the KS10 FPGA, the entire dispatch address is stored in the dispatch ROM which significantly simplifies the logic description.
+
+The logic synthesis tool is ‘smart enough’ to determine that the data contents of those ROM bits is constant for all addresses, remove the data from the ROM, and replace the ROM contents with hardwired logic just like the DEC KS10 – except that the design intent is much more evident in the FPGA version.
+
+Obviously the design of dispatch logic and the design of the microcode must be compatible.
+
+The Microsequencer Dispatch Code is located in the repository at: <a 
+href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/dispatch.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/dispatch.v</a>
+
 ### Microsequencer Skip (SKIP)
+
+The skip logic provides a means for the microcode to perform a conditional jump operation based on a boolean value.  For the most part, the SKIP logic is a big 24:1 multiplexer that generates this boolean value.
+
+The skipADDR output is always either 0000 (octal) for “no skip” condition or 0001 (octal) for a “skip” condition.
+Skips always occur from even addresses to odd addresses because the SKIP block addressing is implemented with an "OR Gate".  It is not a multiplex operation
+
+The Microseqencer Skip Code is located in the repository at: <a 
+href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/skip.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/skip.v</a>
 
 ### Microsequencer Stack (STACK)
 
@@ -127,6 +150,12 @@ When a page failure occurs, the PAGE-FAIL address is generated in the hardware b
 The Control ROM Code is located in the repository at: <a 
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.v</a>
 
+The microcode output listing is located in the repository at: <a 
+href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/ks10.mcr">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/ks10.mcr</a>
+
+The microcode field definitions of the Control ROM is located in the repository at: <a 
+href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.vh">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.vh</a>
+
 ### Microsequencer Dispatch ROM (DROM)
 
 The Dispatch ROM maps the instruction (from the Instruction Register) to the address of microcode in the Control ROM that decodes and executes that instruction.
@@ -143,6 +172,12 @@ The Dispatch ROM contents are extracted from the microcode listing file by a sim
 
 The Dispatch ROM Code is located in the repository at: <a 
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.v</a>
+
+The microcode output listing is located in the repository at: <a 
+href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/ks10.mcr">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/ks10.mcr</a>
+
+The microcode field definitions of the Dispatch ROM is located in the repository at: <a 
+href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.vh">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.vh</a>
 
 ## Non-existent Device (NXD)
 
