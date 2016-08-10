@@ -142,7 +142,10 @@ This implementation saves all the KS10 logic to dynamically change RAM address d
 
 The ‘call’ and ‘return’ operation of the microcode is quite a bit different than modern computers.  The microsequencer stores the address of the ‘call’ instruction on the stack. The microcoded ‘return’ instruction must include a dispatch offset to the address in order to return to an instruction after the ‘call’ instruction.
 
-When a Page Fail exception occurs, the microcode vectors to the ‘Page Fail’ handler - and simultaneously asserts the 'call' input.  When the Page Fail handler code has completed execution, the microsequencer returns to the microcode instruction (the read or write operation that caused the Page Fail exception) and re-executes that instruction
+When a Page Fail exception occurs, the microcode vectors to the ‘Page Fail’ handler - and simultaneously asserts the 'call' input.  When the Page Fail handler code has completed execution, the microsequencer returns to the microcode instruction (the read or write operation that caused the Page Fail exception) and re-executes that instruction.
+
+The Microseqencer Stack Code is located in the repository at: <a 
+href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/stack.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/stack.v</a>
 
 ### Microsequencer Control ROM (CROM)
 
