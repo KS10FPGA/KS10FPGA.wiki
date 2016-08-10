@@ -93,7 +93,7 @@ href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/useq.v
 
 ### Microsequencer Dispatch (DISPATCH)
 
-The dispatch logic allows the microcode to perform an N-way branch based on a set of inputs and is a large multiplexer that is controlled by the microcode that provides a 12-bit dispatch address output.
+The dispatch logic allows the microcode to perform an N-way branch based on a set of inputs.  Implementation wise, it is a large multiplexer that is controlled by the microcode that provides a 12-bit dispatch address output.
 
 The multiplexer is broken into two halves: the upper 8-bits are controlled independently from the lower 4-bits. This segregation into halves provides many 16-way dispatches and a few larger (up to 512-way) dispatches.
 
@@ -119,6 +119,30 @@ The Microseqencer Skip Code is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/skip.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/skip.v</a>
 
 ### Microsequencer Stack (STACK)
+
+This microsequencer stack provides a mechanism for the microcode to ‘call’ and ‘return’ from microcode subroutines.
+
+The microsequencer stack is implemented quite a bit differently than the KS10 simply because the FPGA provides Dual Port RAMs.
+
+<ul>
+  <li>The addrOUT 'read' port of the Dual Port RAM provides the return address. This port always points to the top-of-stack and can always be read independently.</li>
+  <li>The addrIN 'write' port of the Dual Port RAM is used to store the next 'call' address.  This port always points to the address past the top-of-stack and can always be written independently.</li>
+</ul>
+
+A block diagram of the microseqencer stack is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/stack.png"></p>
+<p align="center">Microseqencer Stack</p>
+
+When the ‘call’ input to the block is asserted, the 'call' address is stored, the stack pointer is incremented and the return address automatically becomes available at the new top-of-stack.
+
+When the ‘ret’ (return) input to the block is asserted, the stack pointer is decremented. The return address is always available at the addrOUT[0:11] port.
+
+This implementation saves all the KS10 logic to dynamically change RAM address depending if a 'call' or 'return' instruction is being processed.  It also allows the stack to always update in a single clock cycle.
+
+The ‘call’ and ‘return’ operation of the microcode is quite a bit different than modern computers.  The microsequencer stores the address of the ‘call’ instruction on the stack. The microcoded ‘return’ instruction must include a dispatch offset to the address in order to return to an instruction after the ‘call’ instruction.
+
+When a Page Fail exception occurs, the microcode vectors to the ‘Page Fail’ handler - and simultaneously asserts the 'call' input.  When the Page Fail handler code has completed execution, the microsequencer returns to the microcode instruction (the read or write operation that caused the Page Fail exception) and re-executes that instruction
 
 ### Microsequencer Control ROM (CROM)
 
