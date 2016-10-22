@@ -159,11 +159,11 @@ The Look Ahead Extension (RPLA[LAE]) field is incremented to 1 on the 127th cloc
 
 The maintenance register is implemented as much as is required to pass diagnostic tests.  
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/la.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/mr.png"></p>
 <p align="center">RPxx Maintenance Register (RPMR)</p>
 
 <p align="center">RPxx Maintenance Register (RPMR) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/la_def.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/mr_def.png"></p>
 
 ### RPxx Drive Type Register (RPDT)
 
