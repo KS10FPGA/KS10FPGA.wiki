@@ -20,8 +20,6 @@ These disk geometries are summarized as follows:
 
 The disk type is altered by modifying the 'condition compiles' in the Verilog code.  Right now, only the RP06 has received any testing at all.  The other disk types will be tested at a later time.
 
-Each of the individual disk drives maintains its own state.  In this context, that device state includes everything that would normally be associated with the physical disk drive.  That device state includes the following registers: 
-
 ## Disk Addressing
 
 These disks use Cylinder, Track, and Sector addressing.   Because the disk selects the track by enabling the proper read/write head, this is roughly equivalent to the more commonly used (but later) Cylinder, Head, and Sector (CHS) addressing.
@@ -37,10 +35,10 @@ The RP06 has 815 cylinders, 19 tracks per cylinder, and 20 sectors per track.   
 
 ## Device Registers Summary
 
+Each of the individual disk drives maintains its own state.  In this context, that device state includes everything that would normally be associated with the physical disk drive.  That device state includes the following registers: 
+
 <p align="center">RPxx Device Registers</p>
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/rpxx_regs.png"></p>
-
-Each device maintains its own set of registers.
 
 The disk simulator does not actually read or write data.  The disk simulator strictly simulates the physical operation (timing) of a disk drive.  The disk simulator can simulate rotational latency, and seek timing.  The simulator maintains a notion of the current ‘head position’ and will simulate a delay that would appropriate for a disk drive as the heads are moved to different tracks or sectors based on the command inputs.  This can be accomplished with varying degrees of precision: it goes without saying that the Secure Digital (SD) disk chip has zero seek delay and zero rotational latency. This is done strictly for compatibility with the original disk systems.  Some experimentation will be required to determine if this simulation fidelity is required, or not.
 
