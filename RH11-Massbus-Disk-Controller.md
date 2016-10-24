@@ -51,9 +51,11 @@ This register may be accessed as a byte or a word.
 
 ### RH11 Word Count (RHWC) Register
 
-The program loads the RPWC Register with the two-complement number of the words to be read from or written to the disk drive.   Each word that is transferred increments the register.  The transfer is complete when the Word Count register is zero.
+The program loads the RPWC Register with the two-complement number of the words to be read from or written to the disk drive.
 
-The disk always reads and writes full sectors.   On writes, partial sectors are filled with zero.
+Each time a 36-bit word is transferred, the word count is incremented by two. The disk always reads and writes full sectors. On writes, partial sectors are filled with zero.
+
+This register may be accessed as a byte or a word.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/wc.png"></p>
 <p align="center">RH11 Word Count Register (RHWC)</p>
