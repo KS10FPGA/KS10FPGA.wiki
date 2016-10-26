@@ -86,7 +86,7 @@ The Debug Control/Status Register controls the operation of the Debug Interface.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dcsr.png"/></p>
 <p align="center">Debug Control/Status Register</p>
 
-The bit definitions of the Firmware Version Register is defined below.
+The bit definitions of the Debug Control/Status Register is defined below.
 
 <p align="center">Debug Control/Status Register Definition</p>
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dcsr_def.png"/></p>
@@ -104,7 +104,7 @@ It goes without saying that there are a lot of bus-cycles that could be detected
 The Debug Breakpoint Address Register is illustrated below:
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbar.png"/></p>
-<p align="center">Debug Breakpoint Mask Register</p>
+<p align="center">Debug Breakpoint Address Register</p>
 
 The bit definitions of the Breakpoint Address Register Definition is illustrated below:
 
