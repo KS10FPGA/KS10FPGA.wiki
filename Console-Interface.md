@@ -25,6 +25,68 @@ This interface is illustrated below:
 <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cslregs.png"/>
 </p>
 
+## Console Interface Bus Design
+
+## Console Interface Memory Map
+
+## Console Interface Register Set
+
+### Console Control/Status Register
+
+### Console Data Register
+
+### Console Address Register
+
+### Console Instruction Register
+
+### DZ11 Console Control Register
+
+### RH11 Console Control Register
+
+### RH11 Debug Register
+
+### Firmware Version Register (FVR)
+
+The Firmware Version Register is used for basic diagnostics and to allow the console to print the firmware revision of the FPGA.
+
+One of the first tests that the console will perform is to attempt to read the contents of the Firmware Version Register from the FPGA.  If the result is not consistent with the expected results, the console will print an error message and not attempt to boot the KS10 processor.
+
+This test verifies that the FPGA is programmed and that there is a working bus connection between the console microcontroller and the FPGA.
+
+The format of the Firmware Version Register is summarized below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/fvr.png"/></p>
+<p align="center">Firmware Version Register</p>
+
+The bit definitions of the Firmware Version Register is defined below.
+
+<p align="center">Firmware Version Register Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/fvr_def.png"/></p>
+
+### KS10 Debug Registers
+
+The KS10 FPGA has a number of new control registers that are not present on a DEC KS10. These exist to work around oddities in the modern peripheral devices and to add debug/trace capabilities to the KS10 CPU.
+
+These registers are enumerated in the following sections.
+
+#### KS10 Debug Control/Status Register (DCSR)
+
+The Debug Control/Status Register controls the operation of the Debug Interface.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dcsr.png"/></p>
+<p align="center">Debug Control/Status Register</p>
+
+The bit definitions of the Firmware Version Register is defined below.
+
+<p align="center">Debug Control/Status Register Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dcsr_def.png"/></p>
+
+#### KS10 Debug Breakpoint Address Register (DBAR)
+
+#### KS10 Debug Breakpoint Mask Register (DBMR)
+
+#### KS10 Debug Instruction Trace Register (ITR)
+
 ## Status
 
 The Console Interface is stable with no known deficiencies.
