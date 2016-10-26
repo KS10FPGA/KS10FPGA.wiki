@@ -45,6 +45,16 @@ This interface is illustrated below:
 
 ### RH11 Debug Register
 
+The RH11 Debug Register is a register that is not present on a DEC KS10.  It is present only to facilitate debugging the KS10 FPGA RH11 Disk Controller.  The FPGA design makes it difficult to probe inside the RH11 and RP06 controllers to get status.  This register also provides Disk Drive blinking lights.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/rh11debug.png"/></p>
+<p align="center">RH11 Debug Register</p>
+
+The bit definitions of the RH11 Debug Register is defined below.
+
+<p align="center">RH11 Debug Register Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/rh11debug_def.png"/></p>
+
 ### Firmware Version Register (FVR)
 
 The Firmware Version Register is used for basic diagnostics and to allow the console to print the firmware revision of the FPGA.
@@ -85,7 +95,33 @@ The bit definitions of the Firmware Version Register is defined below.
 
 #### KS10 Debug Breakpoint Mask Register (DBMR)
 
-#### KS10 Debug Instruction Trace Register (ITR)
+The Debug Breakpoint Mask Register (DBMR) provides a mechanism to include or ignore the various address and flag bits that are associated with the Backplane.   When a bit is asserted in the DBMR, the associated bit in the Debug Breakpoint Address Register (DBAR) will be included in the breakpoint comparison.  When the bit is negated in the DBMR, the bit will be ignored in the breakpoint comparison.
+
+The Debug Breakpoint Mask Register is illustrated below:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ditr.png"/></p>
+<p align="center">Debug Breakpoint Mask Register</p>
+
+The bit definitions of the Breakpoint Mask Register Definition is illustrated below:
+
+<p align="center">Debug Breakpoint Mask Register Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ditr_def.png"/></p>
+
+#### KS10 Debug Instruction Trace Register (DITR)
+
+The Instruction Trace Register allows certain CPU registers to be stored as program execution occurs.  When the trace facility is triggered, the Program Counter (PC) and the Instruction Register (IR) is stored in the Trace Buffer when an instruction is executed.
+
+The Trace Buffer is a simple FIFO. When the most significant word (bits 0-15) of the Instruction Trace Register is read, the buffer state is updated.
+
+The Debug Instruction Trace Register is defined below:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ditr.png"/></p>
+<p align="center">Debug Instruction Trace Register</p>
+
+The bit definitions of the Debug Instruction Trace Register is defined below:
+
+<p align="center">Debug Instruction Trace Register Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ditr_def.png"/></p>
 
 ## Status
 
