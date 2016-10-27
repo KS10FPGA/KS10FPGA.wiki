@@ -27,9 +27,9 @@ A block diagram of the hardware platform is illustrated below:
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hw/block.png"/></p>
 <p align="center">KS10 Hardware Block Diagram</p>
 
-## The FPGA
+## Xilinx XC6SLX45 FPGA
 
-The FPGA Xilinx Spartan 6 XC6SLX45-2-FGG676.  The XC6SLX45 FPGA provides the following features:
+The FPGA is a Xilinx Spartan 6 XC6SLX45-2-FGG676.  The XC6SLX45 FPGA provides the following features:
 
 <ul>
   <li>43,661 logic cells.</li>
