@@ -12,12 +12,12 @@ The RH11 Debug Register is a read-only register that contains status information
 
 The Console Microcontroller and KS10 are interconnected by a simple non-multiplexed 16-bit bi-directional data bus.
 
-The TI/Stellaris microcontroller address mapping is perhaps a little confusing: the External Peripheral Interface (EPI) **A0** pin is really the microcontroller **A1** signal.   The **A0** signal from the microcontroller is not available for use.  Instead, the microcontroller provides two “byte lane” signals: Bus Low Enable (**conBLE_N**) and Bus High Enable (**conBHE_N**).   The **conBLE_N** signal is asserted (low) when data should be written to the FPGA from the low 8-bits of the 16-bit data bus and **conBHE_N** is asserted (low) when data should be written to the FPGA from the high 8-bits of the 16-bit data bus.  In this configuration, it can be assumed that the microcontroller **A0** signal is always zero and therefore it is not necessary for the microcontroller to supply the signal.   The byte lanes are not decoded for read access to the FPGA: the microcontroller simply ignores any bus signals that are not relevant to the access being performed.
+The TI/Stellaris microcontroller address mapping is perhaps a little confusing: the External Peripheral Interface (EPI) <code>A0</code> pin is really the microcontroller <code>A1</code> signal. The <code>A0</code> signal from the microcontroller is not available for use. Instead, the microcontroller provides two “byte lane” signals: Bus Low Enable (<code>conBLE_N</code>) and Bus High Enable (<code>conBHE_N</code>). The <code>conBLE_N</code> signal is asserted (low) when data should be written to the FPGA from the low 8-bits of the 16-bit data bus and <code>conBHE_N</code> is asserted (low) when data should be written to the FPGA from the high 8-bits of the 16-bit data bus.  In this configuration, it can be assumed that the microcontroller <code>A0</code> signal is always zero and therefore it is not necessary for the microcontroller to supply the signal.   The byte lanes are not decoded for read access to the FPGA: the microcontroller simply ignores any bus signals that are not relevant to the access being performed.
 
-The read (**conRD_N**) and write (**conWR_N**) signals control FPGA access.
+The read (<code>conRD_N</code>) and write (<code>conWR_N</code>) signals control FPGA access.
 
-Although the processor status can be obtained by polling the Console Status Register, the (**haltLED**) signal is provided to indicate when the processor is halted.  This is mostly useful in the simulation environment.
-Lastly, an interrupt signal (**conINTR_N**) is required to implement the KS10 FPGA/Console CTY Interface protocol.
+Although the processor status can be obtained by polling the Console Status Register, the (<code>haltLED</code>) signal is provided to indicate when the processor is halted.  This is mostly useful in the simulation environment.
+Lastly, an interrupt signal (<code>conINTR_N</code>) is required to implement the KS10 FPGA/Console CTY Interface protocol.
 
 This interface is illustrated below:
 
@@ -30,7 +30,7 @@ This interface is illustrated below:
 The console microcontroller bus interface is asynchronous and must be synchronized to the KS10 clock where necessary.
 The console read operation is kept asynchronous. The read hardware consists of an address decoder, a data bus multiplexer, and a bidirectional bus interface.
 
-The console write operation is synchronized to the KS10 bus clock – this includes the <b>conWR_N</b>, the <b>conBLE_N</b>, and the <b>conBHE_N</b> signals.
+The console write operation is synchronized to the KS10 bus clock – this includes the <code>conWR_N</code>, the <code>conBLE_N</code>, and the <code>conBHE_N</code> signals.
 
 A timing diagram of a console bus read/write operation is illustrated below:
 
