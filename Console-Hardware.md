@@ -20,6 +20,8 @@ The KS10 FPGA development platform was designed by Emanuel Stiebler and consists
   <li>64-Mbit 3.0 V SPI Flash Memory (S25FL064P) for FPGA firmware storage.  Note the prototypes have a S25FL032P installed.</li>
 </ul>
 
+## Hardware Block Diagram
+
 A block diagram of the hardware platform is illustrated below:
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hw/block.png"/></p>
