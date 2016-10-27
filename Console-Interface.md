@@ -6,9 +6,7 @@ The Console Instruction register is used by the console to execute a single inst
 The FPGA Version register is a read-only register that contains a version identifier set by the FPGA firmware.
 The RH11 Debug Register is a read-only register that contains status information from the RH11.
 
-<p align="center">
-<img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/CSL.png"/>
-</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/CSL.png"/></p>
 
 The Console Microcontroller and KS10 are interconnected by a simple non-multiplexed 16-bit bi-directional data bus.
 
@@ -21,9 +19,7 @@ Lastly, an interrupt signal (<code>conINTR_N</code>) is required to implement th
 
 This interface is illustrated below:
 
-<p align="center">
-<img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cslregs.png"/>
-</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cslregs.png"/></p>
 
 ## Console Interface Bus Design
 
