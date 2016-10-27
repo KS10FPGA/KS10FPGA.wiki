@@ -1,6 +1,8 @@
-<p align="center">
-<img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ks10.png" width="317" height="593"/>
-</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ks10.png" width="317" height="593"/></p>
+<p align="center">The DEC KS10 - A classic look</p>
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mini_itx.png" width="375" height="106"/></p>
+<p align="center">KS10 FPGA in Mini-ITX chassis</p>
 
 # Project Goals
 
