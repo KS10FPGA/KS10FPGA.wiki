@@ -39,7 +39,8 @@ In addition to the peripherals that are included in the Console Microcontroller,
   <li>PS/2 connector for mouse and keyboard connection (not used)</li>
   <li>Micro Secure Digital (SD) connector</li>
   <li>64-Mbit 3.0 V SPI Flash Memory (S25FL064P) for bulk storage</li>
-  <li>64-Mbit 3.0 V SPI Flash Memory (S25FL064P) for FPGA firmware storage.  Note prototypes have S25FL032P installed.</li>
+  <li>64-Mbit 3.0 V SPI Flash Memory (S25FL064P) for FPGA firmware storage.  Note the prototypes have a S25FL032P installed.</li>
+</ul>
 
 A block diagram of the hardware platform is illustrated below:
 
