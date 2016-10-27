@@ -25,6 +25,23 @@ A block diagram of the hardware platform is illustrated below:
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hw/block.png"/></p>
 <p align="center">KS10 Hardware Block Diagram</p>
 
+## The FPGA
+
+The FPGA Xilinx Spartan 6 XC6SLX45-2-FGG676.  The XC6SLX45 FPGA provides the following features:
+
+<ul>
+  <li>43,661 logic cells.</li>
+  <li>Configurable Logic Blocks (CLBs) which provide:</li>
+  <ul>
+    <li>6,822 slices. Each slice contains four 6-input Look-Up Tables (LUTs) and eight flip-flops.</li>
+    <li>54,576 flip-flops.</li>
+    <li>401 Kb of distributed RAM</li>
+  </ul>
+  <li>132 DSP slices.  The DSP slices contain multipliers among other things.</li>
+  <li>2.088 Mb of block RAM</li>
+  <li>358 IO pins</li>
+</ul>
+
 ## Console Microcontroller
 
 The Console Microcontroller is implemented almost entirely by a Texas Instruments/Stellaris LM3S9B96 (ARM Cortex-M3) single-chip microcontroller. The microcontroller operates at 50 MHz and includes:
