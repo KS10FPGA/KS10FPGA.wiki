@@ -11,7 +11,7 @@
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware">Console Hardware</a></li>
     <ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware#hardware-block-diagram">Hardware Block Diagram</a></li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware#the-fpga">The FPGA</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware#xilinx-xc6slx45-fpga">Xilinx XC6SLX45 FPGA</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware#console-microcontroller">Console Microcontroller</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware#hardware-status">Hardware Status</a></li>
     </ol>
