@@ -7,6 +7,8 @@ The Console Microcontroller is implemented almost entirely by a Texas Instrument
   <li>3x Universal Asynchronous Receivers/Transmitters (UARTs). These are used for serial communication.</li>
   <li>Synchronous Serial Interface (SSI). The Secure Digital (SD) Card interface uses the SSI interface.</li>
   <li>Ethernet controller.</li>
+  <li>USB Controller with power distribution switch for OTG (not used)</li>
+  <li>I2C Interface.  This is attached to the Real time clock (not used)</li>
   <li>Universal Serial Bus (USB) controller. The USB interface is currently unused.</li>
   <li>ROM Containing:</li>
   <ul>
@@ -17,3 +19,29 @@ The Console Microcontroller is implemented almost entirely by a Texas Instrument
     <li>Cyclic Redundancy Check (CRC) error detection functionality</li>
   </ul>
 </ul>
+
+## Hardware
+
+In addition to the peripherals that are included in the Console Microcontroller, the hardware includes the following devices attached to the FPGA.
+
+<ul>
+  <li>Xilinx Spartan 6 XC6SLX45-2-FGG676 FPGA</li>
+  <li>Hi-Speed Quad USB UART IC</li>
+  <ul>
+     <li>Port 1 is a JTAG interface that is used to program the Console Microcontroller's Flash Memory and for Software in-circuit emulation</li>
+     <li>Port 2 is connected to the DZ11 Terminal Multiplexer</li>
+     <li>Port 3 is connected to the DZ11 Terminal Multiplexer</li>
+     <li>Port 4 is the KS10 console serial port.</li>
+  </ul>
+  <li>1 MW x 36 SSRAM (166 MHz)</li>
+  <li>32MW x 16 SDRAM (133MHz) (not used)</li>
+  <li>256 color Video Graphics Array (VGA) digital to analog converter and connector (not used)</li>
+  <li>PS/2 connector for mouse and keyboard connection (not used)</li>
+  <li>Micro Secure Digital (SD) connector</li>
+  <li>64-Mbit 3.0 V SPI Flash Memory (S25FL064P) for bulk storage</li>
+  <li>64-Mbit 3.0 V SPI Flash Memory (S25FL064P) for FPGA firmware storage.  Note prototypes have S25FL032P installed.</li>
+
+A block diagram of the hardware platform is illustrated below:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hw/block.png"/></p>
+<p align="center">KS10 Hardware Block Diagram</p>
