@@ -33,15 +33,60 @@ This interface is illustrated below:
 
 ### Console Control/Status Register
 
+The Console Control/Status Register is used to control the KS10 FPGA and to obtain status from the KS10 FPGA.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ccsr.png"/></p>
+<p align="center">Console Control/Status Register</p>
+
+<p align="center">Console Control/Status Register Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ccsr_def.png"/></p>
+
 ### Console Data Register
+
+The Console Data Register is a 36-bit register that provides the data during a console-initiated memory or IO write transaction. The Console Data Register also receives the data that that is read during a console-initiated memory or IO read transaction.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cdr.png"/></p>
+<p align="center">Console Data Register</p>
 
 ### Console Address Register
 
+The address that is used by the KS10 FPGA backplane bus is supplied by the Console Address Register.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car.png"/></p>
+<p align="center">Console Address Register</p>
+
+The address register definition is identical to the backplane bus definition that is described in Section 3.1, i.e., the bits of the Console Address Register are directly applied, 1:1, to the address bus of the backplane.
+
 ### Console Instruction Register
+
+The Console Instruction Register is a 36-bit IO register located at IO Address o200000.  After the KS10 Microcode initializes the KS10 micro-machine it fetches the contents of the Console Instruction Register and executes that instruction.
+
+Normally this is a JRST instruction that jumps to the starting address of the boot loader or diagnostic code although the implementation places no constraints on the instruction that placed in this register.  A JRST Instruction is opcode o254.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cir.png"/></p>
+<p align="center">Console Instruction Register</p>
 
 ### DZ11 Console Control Register
 
+The DZ11 Modem Control lines are not available external to the KS10 FPGA Board.  The DZ11 Console Control Register is used to configure the DZ11 Modem Status register.  It also controls the DZ11 loopback.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dz11ccr.png"/></p>
+<p align="center">DZ11 Console Control Register</p>
+
+<p align="center">DZ11 Console Control Register Definition</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dz11ccr_def.png"/></p>
+
 ### RH11 Console Control Register
+
+The RH11 Console Control Register controls the status of the various RP06 disk drives. Real RP06 disk drives provided controls are not emulated in the FPGA because of the SDHC media.  These are:
+
+<ol>
+  <li>Disk unit present or absent</li>
+  <li>Disk unit online or offline</li>
+  <li>Disk unit write protected or write enabled</li>
+</ol>
+
+The RH11 Console Control Register provides equivalent functionality.   Console commands have been added to control the disk operation.
 
 ### RH11 Debug Register
 
