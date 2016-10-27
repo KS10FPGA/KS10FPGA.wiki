@@ -26,6 +26,7 @@ In addition to the peripherals that are included in the Console Microcontroller,
 
 <ul>
   <li>Xilinx Spartan 6 XC6SLX45-2-FGG676 FPGA</li>
+  <li>Texas Instruments/Stellaris LM3S9B96 (ARM Cortex-M3) single-chip microcontroller</li>
   <li>Hi-Speed Quad USB UART IC</li>
   <ul>
      <li>Port 1 is a JTAG interface that is used to program the Console Microcontroller's Flash Memory and for Software in-circuit emulation</li>
