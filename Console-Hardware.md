@@ -11,7 +11,7 @@ The KS10 FPGA development platform was designed by Emanuel Stiebler and consists
      <li>Port 3 is connected to the DZ11 Terminal Multiplexer</li>
      <li>Port 4 is the KS10 console serial port.</li>
   </ul>
-  <li>1 MW x 36 SSRAM (166 MHz)</li>
+  <li>1 MW x 36 Synchronous Static RAM (SSRAM) (166 MHz)</li>
   <li>32MW x 16 SDRAM (133MHz) (not used)</li>
   <li>256 color Video Graphics Array (VGA) digital to analog converter and connector (not used)</li>
   <li>PS/2 connector for mouse and keyboard connection (not used)</li>
