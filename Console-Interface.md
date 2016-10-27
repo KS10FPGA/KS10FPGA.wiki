@@ -27,9 +27,32 @@ This interface is illustrated below:
 
 ## Console Interface Bus Design
 
+The console microcontroller bus interface is asynchronous and must be synchronized to the KS10 clock where necessary.
+The console read operation is kept asynchronous. The read hardware consists of an address decoder, a data bus multiplexer, and a bidirectional bus interface.
+
+The console write operation is synchronized to the KS10 bus clock – this includes the <b>conWR_N</b>, the <b>conBLE_N</b>, and the <b>conBHE_N</b> signals.
+
+A timing diagram of a console bus read/write operation is illustrated below:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/bus_timing.png"/></p>
+<p align="center">Console Microcontroller Interface Read/Write Cycle Timing Diagram</p>
+
 ## Console Interface Memory Map
 
+The Console Interface Registers are memory mapped from the point-of-view of the Console Microcontroller and are otherwise not visible to the KS10. These registers are little-endian.
+
+A 64-bit aligned address space is reserved for each of the 36-bit register and each 36-bit register is right justified in that 64-bit address space.
+
+The Console Interface Memory Map is summarized below:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/memmap1.png"/></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/memmap2.png"/></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/memmap3.png"/></p>
+<p align="center">Console Interface Memory Map</p>
+
 ## Console Interface Register Set
+
+The following sections detail the Console Interface register set.
 
 ### Console Control/Status Register
 
