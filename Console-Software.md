@@ -132,7 +132,9 @@ This SD Card has mostly diagnostic programs loaded on it.
 
 ## Console Commands
 
-The following KS10 console commands have been implemented:
+The KS10 FPGA implementation is quite a bit different than the original DEC KS10.  Commands to manipulate magtape parameters, microcode RAM contents, start/stop/single-step clocks, KLINK mode, 8080 microprocessor register and memory have been deleted and will not be implemented.
+
+The following table enumerates the details and status of the Console Commands.
 
 | Command | Argument | Description                    |    Detailed Description                                                                                                                |     Status      |
 |---------|----------|--------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|-----------------|
