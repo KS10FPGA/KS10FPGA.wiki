@@ -214,7 +214,8 @@ SafeRTOS is a multi-thread Real Time Operating System (RTOS) for embedded proces
 
 The LM3S9B96 microcontroller begins execution at the reset vector.  The Main Task performs some basic hardware initialization, prints a startup message on the CTY serial port, ensures the processor is at an appropriated revision, and starts the SafeRTOS operating system. This task also immediately starts the telnet/lwIP task, the Console Task, and then starts the SafeRTOS scheduler.  
 
-The SafeRTOS scheduler never returns to the Main Task and therefore the Main Task no longer exists once the SafeRTOS scheduler is started.
+The SafeRTOS scheduler never returns back 
+to the Main Task and therefore the Main Task no longer exists once the SafeRTOS scheduler is started.
 
 ### Console Task
 
@@ -235,6 +236,10 @@ The SD Task is very simple.  It simply polls SD Card detection input and determi
 When the card is ejected, the SD card is no longer accessible.
 
 When the SD card is inserted, the card is initialized.  If the initialization is successful, the FAT filesystem is mounted on top of the SD Card.  If that is successful, the SD Card can be accessed by the KS10 Console.
+
+### Idle Task
+
+The Idle Task is executed when no other task needs to be executing.  In this application, it does absolutely nothing but waste CPU cycles.
 
 ### UART Interrupt
 
