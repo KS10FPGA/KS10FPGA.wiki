@@ -206,6 +206,52 @@ The following table enumerates the details and status of the Console Commands.
 |   VT    |          | Verify Tape                    | Verify CRAM against tape.                                                                                                              | Not implemented |
 |   ZM    |          | Zero Memory                    | Deposit 0 into all KS10 memory locations.                                                                                              |                 |
 
+## SafeRTOS Threading
+
+SafeRTOS is a multi-thread Real Time Operating System (RTOS) for embedded processors.  This RTOS is built into the microcontroller ROM so it does not require any ROM storage. The KS10 Console operating context includes 4 threads and 4 interrupts.  The following section describes how the KS10 Console software is hosted by the operating system.
+
+### Main Task
+
+The LM3S9B96 microcontroller begins execution at the reset vector.  The Main Task performs some basic hardware initialization, prints a startup message on the CTY serial port, ensures the processor is at an appropriated revision, and starts the SafeRTOS operating system. This task also immediately starts the telnet/lwIP task, the Console Task, and then starts the SafeRTOS scheduler.  
+
+The SafeRTOS scheduler never returns to the Main Task and therefore the Main Task no longer exists once the SafeRTOS scheduler is started.
+
+### Console Task
+
+### Command Task
+
+### Telnet/lwIP Task
+
+This task provides a very basic telnet echo program on top of lwIP that is used to exercise the Ethernet capabilities of the Console Microcontroller.
+
+Currently this has no practical purpose. In the future, the software may allow the DZ11 Terminal Multiplexer to be accessed via Ethernet instead of RS-232. It would be nice to implement KS10 networking.
+
+For now this is just a place-holder for useful functionality.
+
+### Secure Digital (SD) Task
+
+The SD Task is very simple.  It simply polls SD Card detection input and determines if an SD Card had been inserted or ejected.
+
+When the card is ejected, the SD card is no longer accessible.
+
+When the SD card is inserted, the card is initialized.  If the initialization is successful, the FAT filesystem is mounted on top of the SD Card.  If that is successful, the SD Card can be accessed by the KS10 Console.
+
+### UART Interrupt
+
+### KS10 CTY Interrupt
+
+### KS10 Halt Interrupt
+
+The KS10 FPGA provides a RUN/HALT signal that is attached to a console microcontroller interrupt pin.  When this RUN/HALT signal transitions state in either direction, a Halt Interrupt is created.
+When the KS10 transitions from RUN to HALT, a halt message and a Halt Status Dump is displayed on the CTY.
+When the KS10 transitions from HALT to RUN, a run message is displayed on the CTY.
+
+### Ethernet Interrupt
+
+An Ethernet Interrupt is generated when an Ethernet packet is received.  The Ethernet interrupt does not actually read the packet from the hardware; it simply notifies the Telnet/lwIP task that Ethernet data is available.
+
+The interrupt simply writes dummy data to a SafeRTOS queue that ‘wakes’ the Telnet/lwIP Task which is performing a “blocking wait” on the queue status.
+
 ## Status
 
 Right now the Console Microcontroller’s software functionality is still very basic. Software is being added as required to debug the KS10 FPGA firmware and hardware.
