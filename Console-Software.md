@@ -208,7 +208,14 @@ The following table enumerates the details and status of the Console Commands.
 
 ## SafeRTOS Threading
 
-SafeRTOS is a multi-thread Real Time Operating System (RTOS) for embedded processors.  This RTOS is built into the microcontroller ROM so it does not require any ROM storage. The KS10 Console operating context includes 4 threads and 4 interrupts.  The following section describes how the KS10 Console software is hosted by the operating system.
+SafeRTOS is a multi-thread Real Time Operating System (RTOS) for embedded processors.  This RTOS is built into the microcontroller ROM so it does not require any ROM storage. The KS10 Console operating context includes 6 threads and 4 interrupts. 
+
+A threading diagram is illustrated below:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/sw/threading.png"></p>
+<p align="center">KS10 Console Threading Diagram</p>
+
+The sections that follow describe how the KS10 Console software is hosted by the operating system.
 
 ### Main Task
 
@@ -219,7 +226,32 @@ to the Main Task and therefore the Main Task no longer exists once the SafeRTOS 
 
 ### Console Task
 
+The bulk of the Console operation occurs within the context of the Console Task.  This task executes from startup approximately as follows:
+
+<ol>
+  <li>Start the Telnet/lwIP Task.</li>
+  <li>Start the SD Task.</li>
+  <li>Program the FPGA with firmware.</li>
+  <li>Once the FPGA is programmed, check the FPGA Version Register to ensure an appropriate response.</li>
+  <li>Selftest the various KS10 interface registers.</li>
+  <li>Enable KS10 interrupts.</li>
+  <li>Release the KS10 from reset.  The KS10 will perform a rudimentary ALU self-test, compute some constants (power-of-ten tables), halt, and indicate self-test status back to the console microcontroller.</li>
+  <li>Wait for the KS10 to halt.</li>
+  <li>Create the UART character queue that allows the UART Interrupt to transfer characters to the RTOS tasks.</li>
+  <li>Configure the KS10.</li>
+  <li>Once the KS10 is configured, the Console Task receives characters, performs line buffering, and creates a command line.  When a newline is detected, a Command Task is created and a pointer to the command line is provided as an argument to the task.  The command is processed by the Command Task.   When the command is completed it terminates, and the Console Task resumes operation.</li>
+</ol>
+
+
 ### Command Task
+
+All commands execute within the context of the Command Task.  When a command is to be executed, the task is created.  When the command completes execution, the Command Task terminates.
+
+The Console Task can suspend the Command Task when an XOFF (^S) character is received. This suspends the UART output.
+
+The Console Task can resume the Command Task when an XON (^Q) character is received.  This resumes the UART output.
+
+The Command Task is terminated (deleted) when an ETX (^C) character is received.  When the Console Task terminates, the processing resumes in the Console Task - which outputs the command prompt.
 
 ### Telnet/lwIP Task
 
@@ -243,7 +275,13 @@ The Idle Task is executed when no other task needs to be executing.  In this app
 
 ### UART Interrupt
 
+The UART receiver is serviced by the UART Interrupt.  The UART interrupt simply queues received characters to either the Console Task or the Command Task.  The UART transmitter is serviced by the Console Task or Command Task directly.
+
 ### KS10 CTY Interrupt
+
+The CTY communication between the KS10 and the Console includes and interrupt in both the KS10 Processor and in the Console Microcontroller and a chunk of KS10 that is accessible by both devices.
+
+The CTY Interrupt simply gets a character from the console communications block and prints it.
 
 ### KS10 Halt Interrupt
 
