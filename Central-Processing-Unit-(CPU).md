@@ -212,6 +212,47 @@ href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.v
 
 ## Pager (PAGER)
 
+The KS10 CPU proper provides an 18-bit virtual address space for programs. The Pager provides an address translation mechanism that allows the KS10 CPU to access more than 256K words of memory.
+
+The Pager adds two more bits of addressing which creates a 20-bit physical address from the 18-bit virtual address.
+
+The Pager translates virtual addresses/page numbers to physical addresses/page numbers. There are 512 virtual pages which map to 2048 physical pages.
+
+The address translation is illustrated below:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/pager_translation.png"></p>
+<p align="center">Pager Address Translation</p>
+
+Physically, the pager sits between the CPU and the KS10 Backplane Bus on the address bus.
+
+The DEC KS10 Page Translation Memory (Page Tables) were implemented using asynchronous memory which does not translate to an FPGA very efficiently. Since the Page Translation Memory is addressed by the VMA register and the VMA register is loaded synchronously, the FPGA implementation simply absorbs the VMA register into the Page Translation Memory addressing.  In other words, when the VMA register is loaded, the VMA address is synchronously loaded into the Page Translation Memory.
+The Page Table is interleaved with odd and even memories so that the memory can be swept two entries at a time.
+The Page Table addressing is rearranged from that of the DEC KS10.  On the DEC KS10 the two memories are interleaved by the MSB of the address. On the KS10 FPGA, the two memories are interleaved by the LSB of the address.  When the interleaving is done this way, the Xilinx synthesis tool can infer a dual port memory with different aspect ratios on the two ports as follows:
+
+<ul>
+  <li>The Page Table is address by the write port as 256 x 30-bit memory. The 30-bit wide write port allows the page memory to be written and swept two entries at a time.</li>
+  <li>The Page Table is address by the read port as 512 x 15-bit memory.  The 15-bit wide read port allows for simple page lookups.</li>
+</ul>
+
+Referring to the block diagram below, the CPU writes data into the Page Table via the left port of dual port memory.  The page translation data which consists of the virtual page number and the page flags is written to the dual port memory two entries at a time.  This is consistent with the format of the User Page Tables and the Executive Page Tables. In general, the 'dp' (ALU) bus is the source of the data. The Page Table is also swept two entries at a time.  This port is write-only.
+
+On the right port of the dual port memory, the virtual address is used to address the Page Translation Memory.  The output of this memory provides the Physical Page Number that is used to build the Physical Address.  This port is read-only.  
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/pager.png"></p>
+<p align="center">Pager Block Diagram</p>
+
+The Page Flags are:
+<ul>
+  <li>Page Valid - this flag indicates that the page information has been initialized.</li>
+  <li>Page Writable - this flag indicates that the page can be written.</li>
+  <li>Page Cacheable – this flag indicates that the page is cacheable.</li>
+  <li>Page User – this flag indicates that the page has only user-mode access privledges.</li>
+</ul>
+
+Note: All page flags are cleared when the Page Table is swept, although clearing the Page Valid flag is sufficient.
+
+The Pager Code is located in the repository at: <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/pager.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/pager.v</a>
+
 ## PC Flags (PCFLAGS)
 
 ## Priority Interrupt (PI)
