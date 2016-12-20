@@ -38,6 +38,32 @@ The ALU Code is located in the repository at: <a href="https://github.com/KS10FP
 
 ## DBM Multiplexer (DBM)
 
+The CPU Backplane Interface is the interface between the CPU and the backplane peripherals.  The major function of the backplane is to determine the KS10 addressing mode.  The KS10 understands four addressing modes.  Namely:
+
+<ol>
+  <li>Extended Address – This is a full 20-bit address</li>
+  <li>Physical Address – This is a 18-bit address</li>
+  <li>Paged Address – This is a 20-bit virtual address</li>
+  <li>WRU Address – A "Who Are You (WRU)" cycle is part of the interrupt acknowledge bus cycle.  It addresses whatever device is asserting the highest priority interrupt request</li>
+</ol>
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/extd_addr.png"></p>
+<p align="center">Extended Address</p>
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/phys_addr.png"></p>
+<p align="center">Physical Address</p>
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/paged_addr.png"></p>
+<p align="center">Paged Address</p>
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/wru_addr.png"></p>
+<p align="center">WRU Address</p>
+
+The Bus Address Multiplexer is simply a 36-bit wide 4-input multiplexer as illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/bus.png"></p>
+<p align="center">Bus Interface Block Diagram</p>
+
 ## DBUS Multiplexer (DBUS)
 
 The DBUS module is essentially a 36-bit wide 4-to-1 multiplexer. The DBUS multiplexer selects between the FLAGS, the ALU Output (DP), the DBM Multiplexer, and the RAMFILE.  On a memory read operation, the DBUS Multiplexer also selects between the RAMFILE (where the ACs are stored) if an AC is being read and memory if an AC is not being read.
