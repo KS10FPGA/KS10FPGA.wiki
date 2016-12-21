@@ -62,6 +62,9 @@ The Bus Address Multiplexer is simply a 36-bit wide 4-input multiplexer as illus
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/bus.png"></p>
 <p align="center">Bus Interface Block Diagram</p>
 
+The BUS Interface Code is located in the repository at: <a 
+href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/bus.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/bus.v</a>
+
 ## DBM Multiplexer (DBM)
 
 ## DBUS Multiplexer (DBUS)
