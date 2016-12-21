@@ -59,6 +59,8 @@ The CPU Backplane Interface is the interface between the CPU and the backplane p
 
 The Bus Address Multiplexer is simply a 36-bit wide 4-input multiplexer as illustrated below.
 
+The Bus Interface Block diagram is illustrated belo
+
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/bus.png"></p>
 <p align="center">Bus Interface Block Diagram</p>
 
@@ -66,6 +68,18 @@ The Bus Interface Code is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/bus.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/bus.v</a>
 
 ## DBM Multiplexer (DBM)
+
+The DBM Mux is used to access the SCAD, Timer, VMA Register, Bus Interface, and the Number field of the microcode.   It can perform left-half/right-half bus swap and it is also used to do hardware byte selection when the byte is exactly 7 bits.
+
+The DBM Mux is controlled by the microcode DBM Select (DBM_SEL) field, the byte select mux is controlled by the microcode SPECIAL (DBM_SPEC) field.
+
+The DBM Block diagram is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/dbm.png"></p>
+<p align="center">DBM Block Diagram</p>
+
+The DBM Code is located in the repository at: <a 
+href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/dbm.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/dbm.v</a>
 
 ## DBUS Multiplexer (DBUS)
 
