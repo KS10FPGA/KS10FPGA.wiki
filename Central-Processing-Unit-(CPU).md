@@ -36,8 +36,6 @@ The ALU Code is located in the repository at: <a href="https://github.com/KS10FP
 
 ## Backplane Bus Interface (BUS)
 
-## DBM Multiplexer (DBM)
-
 The CPU Backplane Interface is the interface between the CPU and the backplane peripherals.  The major function of the backplane is to determine the KS10 addressing mode.  The KS10 understands four addressing modes.  Namely:
 
 <ol>
@@ -63,6 +61,8 @@ The Bus Address Multiplexer is simply a 36-bit wide 4-input multiplexer as illus
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/bus.png"></p>
 <p align="center">Bus Interface Block Diagram</p>
+
+## DBM Multiplexer (DBM)
 
 ## DBUS Multiplexer (DBUS)
 
