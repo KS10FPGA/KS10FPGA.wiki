@@ -1,3 +1,5 @@
+The following table is the result of executing the "DSKFAA0 DECSYSTEM 2020 INSTRUCTION TIMING DIAGNOSTIC" on the KS10 FPGA and on a DEC KS10.
+
 | # |          DEC KS10 Timing                                  | (uS ) |            KS10 FPGA Timing                             | (uS) |Speedup|
 |---|-----------------------------------------------------------|-------|---------------------------------------------------------|------|-------|
 | 1 |BASIC CLOCK CYCLE IS 151 NSEC.                             |  0.151|BASIC CLOCK CYCLE IS 32 NSEC.                            | 0.032|   4.72|
