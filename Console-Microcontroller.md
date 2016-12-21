@@ -6,7 +6,7 @@ After the console microcontroller loads the firmware into the FPGA, the microcon
 
 Because the console microcontroller has full access to the KS10 Backplane Bus, the microcontroller can access KS10 memory and peripherals including IO Bus (Unibus) peripherals.
 
-Whereas the DEC KS10 could boot from 9 track magtapes or RPxx disks attached to the Massbus, the KS10 FPGA can boot from a FAT32 formatted SD Card connected to the Console, or from an SD Card emulating an RPxx disk attached to the KS10 FPGA.   Both SD Card interfaces support the SDHC devices. Software and firmware to support the other SD Card formats is untested and should be considered experimental.
+Whereas the DEC KS10 could boot from 9 track magtapes or RPxx disks attached to the Massbus, the KS10 FPGA can boot from a FAT32 formatted SD Card connected to the Console, or from an SD Card emulating an RPxx disk attached to the KS10 FPGA.   The Console software supports both SDSC and SDHC type devices while the RPxx FPGA firmware only supports SDHC devices.
 
 ## Status
 
