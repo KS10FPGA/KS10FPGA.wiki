@@ -300,6 +300,33 @@ The Pager Code is located in the repository at: <a href="https://github.com/KS10
 
 ## Priority Interrupt (PI)
 
+The KS10 Priority Interrupt Controller is responsible for controlling the KS10 CPU’s response to interrupt requests.  The Priority Interrupt Controller maintains a notion of the Current Interrupt Priority, whether an individual interrupt is enabled and whether the Priority Interrupt Controller is enabled.
+
+When an interrupt input is asserted, the interrupt controller determines if the new interrupt is of a higher priority than the current interrupt state.  If it is, and interrupt request to the KS10 CPU is made.
+
+The KS10 supports three interrupt sources which are enumerated below:
+<ol>
+  <li>Arithmetic Processor (APR) Interrupts</li>
+  <li>IO Bus (UBA) Interrupts</li>
+  <li>Software Interrupts (Program Requests)</li>
+</ol>
+
+Each of the interrupt sources can provide 7 interrupt requests.  Tb he highest interrupt request priority is interrupt 1; the lowest interrupt request priority is interrupt 7.
+
+The Priority Interrupt Register state is stored inside the ALU Register 14 (octal).  When the “specLOADPI” microcode instruction is executed, the Priority Interrupt Register state is loaded from the ALU into the Priority Interrupt hardware via the DP bus.  Notice that the format of the Priority Interrupt Register is closely resembles the operand of the Executive Mode RDPI instruction.
+
+The format of the Priority Interrupt Register is enumerated in the following diagram:
+
+<p align="center">Priority Interrupt Register (Inside ALU)</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/pi_reg.png"></p>
+
+The block diagram of the Priority Interrupt controller is illustrated below:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/pi_block.png"></p>
+<p align="center">Priority Interrupt Block Diagram</p>
+
+The Priority Interrupt code is located in the repository at: <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/pi.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/pi.v</a>
+
 ## Previous Context (PXCT)
 
 ## RAM File (RAMFILE)
