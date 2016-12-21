@@ -70,4 +70,4 @@ The Console Microcontroller is implemented almost entirely by a Texas Instrument
 
 ## Hardware Status
 
-The KS10 FPGA hardware platform is well designed and extremely stable.  The KS10 Diagnostic Software from the RED Pack executes for weeks at a time without crashing.
+The KS10 FPGA hardware platform is well designed and extremely stable.  The KS10 Diagnostic Software from the RED Pack executes for months at a time without crashing.
