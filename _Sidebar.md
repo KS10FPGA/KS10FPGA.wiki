@@ -128,6 +128,8 @@
   <li>Software:</li>
   <ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Benchmarks">Benchmarks</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Exploring-the-REDPACK">Exploring the REDPACK</a></li>
+
   </ol>
 </ol>
 
