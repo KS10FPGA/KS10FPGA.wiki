@@ -108,7 +108,7 @@ RHDB is a SILO input/output so I don’t see how it could be byte addressable.
 
 ## Status
 
-The RH11 Massbus Controller and RP06 Disk array appears to be working.  I built an RP06 Reliability Exerciser and Diagnostic Pack (RED Pack) from the <a href="http://pdp-10.trailing-edge.com/tapes/red405a2.tap.bz2">tape image</a> in SIMH and copied the disk image to the Secure Digital (SDHC) Card.  To my complete surprise, I can actually navigate around the Tops-20 RP06 Red Pack disk and successfully execute many of the tests successfully.  The RED Pack was used to "demonstrate to the customer, the forty-eight hour Hardware Reliability portion of System Acceptance" - so it is a very useful hardware debugging aid.  A transcript from the TTY has been captured in the document entitled <a href="http://www.techtravels.org/KS10FPGA/Exploring the REDPACK rd00.pdf">Exploring the REDPACK.pdf</a>.
+The RH11 Massbus Controller and RP06 Disk array appears to be working.  I built an RP06 Reliability Exerciser and Diagnostic Pack (RED Pack) from the <a href="http://pdp-10.trailing-edge.com/tapes/red405a2.tap.bz2">tape image</a> in SIMH and copied the disk image to the Secure Digital (SDHC) Card.  To my complete surprise, I can actually navigate around the Tops-20 RP06 Red Pack disk and successfully execute many of the tests successfully.  The RED Pack was used to "demonstrate to the customer, the forty-eight hour Hardware Reliability portion of System Acceptance" - so it is a very useful hardware debugging aid.  A transcript from the TTY has been captured in the document entitled <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Exploring-the-REDPACK">Exploring the REDPACK</a>.
 
 The diagnostic status of the RH11 and RP06 is summarized below:
 
