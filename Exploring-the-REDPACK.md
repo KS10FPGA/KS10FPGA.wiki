@@ -29,8 +29,7 @@
     DSKB    RP06    TOPS10 
     DSKC    RP06    TOPS10 
     PS      1,0     RP06    TOPS20 
-    
-        
+            
     DISK:<DIRECTORY> OR DISK:[P,PN] - PS:? 
     
     ACCOUNTS.DIRECTORY 
