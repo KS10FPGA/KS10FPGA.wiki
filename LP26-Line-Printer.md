@@ -51,7 +51,7 @@ These are described in the following sections.
 
 In this mode, the DAVFU moves directly to the next line in the form having the specified channel number.
 This occurs when the RAMD[PI] bit is asserted, and data bit-5 of the data (SLEW) is not asserted.
-Under these conditions, the four least significant bits of the data specify the DVFU channel number.  The DVFU moves the paper downward, on line at a time, until the associated channel is found.  The channel number must be between 1 and 12 else and error condition exists.
+Under these conditions, the four least significant bits of the data specify the DVFU channel number.  The DVFU moves the paper downward, on line at a time, until the associated channel is found.  The channel number must be between 1 and 12 otherwise an error condition exists.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp26/davfu_chan.png"></p>
 <p align="center">DAVFU Channel Commands</p>
