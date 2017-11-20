@@ -124,7 +124,15 @@
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#status">FPGA Status</a></li>
     </ol>
-   </ol>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer">LP26 Line Printer</a></li>
+    <ol>
+       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#vertical-format-units">Vertical Format Units</a></li>
+       <ol>
+         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#tape-controlled-vertical-format-unit-tcvfu">Tape Controlled Vertical Format Units (TCVFU)</a></li>
+         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#direct-access-vertical-format-unit-davfu">Direct Access Vertical Format Units (DAVFU)</a></li>
+       </ol>
+  </ol>
+  </ol>
   <li>Software:</li>
   <ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Benchmarks">Benchmarks</a></li>
