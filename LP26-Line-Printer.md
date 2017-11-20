@@ -72,7 +72,7 @@ Under these conditions, the four least significant bits of the data specify the 
 
 *Note: Treated as a Carriage Return.
 
-#### Error Conditions
+### Error Conditions
 
 ANSI compliant printers support up to 143 lines-per-page.  Attempting to load more than 143 lines will result in the printer going off-line and asserting a not ready DAVFU status (CSRA[DAVFU] = 0) indication.  This length is not arbitrary but is consistent with the ANSI standard and is tested by the DSLPA Diagnostic Test 112.
 
