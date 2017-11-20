@@ -130,6 +130,7 @@
        <ol>
          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#tape-controlled-vertical-format-unit-tcvfu">Tape Controlled Vertical Format Units (TCVFU)</a></li>
          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#direct-access-vertical-format-unit-davfu">Direct Access Vertical Format Units (DAVFU)</a></li>
+         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#error-conditions">Error Conditions and Responses</a></li>
        </ol>
   </ol>
   </ol>
