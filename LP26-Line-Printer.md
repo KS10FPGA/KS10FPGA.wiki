@@ -30,7 +30,7 @@ The DVFU Start Load Code of 156 (octal) with the PI line asserted initiates the 
 
 Note: When the DVFU is being loaded, the data bits transferred to the printer are munged as follows:
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp26/data_mung.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp26/data_mung.PNG"></p>
 <p align="center">Printer Data Munging</p>
 
 Note: Not only are the bits munged, the bits are renumbered from [7:0] to [8:1] at the printer interface.
