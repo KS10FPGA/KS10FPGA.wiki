@@ -18,14 +18,35 @@ The Control/Status A Register provide general printer control and status and is 
 
 ## Control/Status B Register (CSRB)
 
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/csrb_reg_def.png"></p>
+<p align="center">Control/Status B Register (CSRB)</p>
+
 ## Bus Address Register (BAR)
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/bar_reg_def.png"></p>
+<p align="center">Bus Address Register (BAR)</p>
 
 ## Byte Count Register (BCTR)
 
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/bctr_reg_def.png"></p>
+<p align="center">Byte Count Register (BCTR)</p>
+
 ## Page Count Register (PCTR)
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/pctr_reg_def.png"></p>
+<p align="center">Page Count Register (PCTR)</p>
 
 ## RAM Data Register (RAMD)
 
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/ramd_reg_def.png"></p>
+<p align="center">RAM Data Register (RAMD)</p>
+
 ## Column Counter Register (CCTR) / Character Buffer Register (CBUF)
 
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/cctr_cbuf_reg_def.png"></p>
+<p align="center">Column Counter Register (CCTR) / Character Buffer Register (CBUF)</p>
+
 ## Checksum Register (CKSM) / Printer Data Register (PDAT)
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/cksm_pdat_reg_def.png"></p>
+<p align="center">Printer Data Register (PDAT) / Checksum Register (CKSM)</p>
