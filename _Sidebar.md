@@ -124,6 +124,12 @@
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#status">FPGA Status</a></li>
     </ol>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller">LP20 Printer Controller</a></li>
+    <ol>
+      <li></li>
+      <li></li>
+      <li></li>
+    </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer">LP26 Line Printer</a></li>
     <ol>
        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#vertical-format-units">Vertical Format Units</a></li>
