@@ -139,6 +139,12 @@
         </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#lp20-interrupts">LP20 Interrupts</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#lp20-modes">LP20 Modes</a></li>
+        <ol>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#print-mode">Print Mode</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#test-mode">Test Mode</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#load-davfu-mode">Load DAVFU Mode</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#load-translation-ram-mode">Load Translation RAM Mode</a></li>
+        </ol>
      </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#lp20-registers">LP26 Line Printer</a></li>
     <ol>
