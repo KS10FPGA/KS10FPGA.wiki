@@ -137,11 +137,9 @@
           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#column-counter-register-cctr--character-buffer-register-cbuf">Column Counter Register (CCTR) / Character Buffer Register (CBUF)</a></li>
           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#checksum-register-cksm--printer-data-register-pdat">Printer Data Register (PDAT) / Checksum Register (CKSM)</a></li>
         </ol>
-      <li>LP20 Interrupts</li>
-      <li>LP20 Modes</li>
-      <li></li>
-      <li></li>
-    </ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#lp20-interrupts">LP20 Interrupts</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#lp20-modes">LP20 Modes</a></li>
+     </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#lp20-registers">LP26 Line Printer</a></li>
     <ol>
        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#vertical-format-units">Vertical Format Units</a></li>
