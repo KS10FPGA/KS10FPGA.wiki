@@ -126,11 +126,23 @@
     </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller">LP20 Printer Controller</a></li>
     <ol>
-      <li></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer">LP20 Registers</a></li>
+        <ol>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#controlstatus-a-register-csra">Control/Status Register A (CSRA)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#controlstatus-b-register-csra">Control/Status Register B (CSRB)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#bus-address-register-bar">Bus Address Register (BAR)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#byte-count-register-bctr">Byte Count Register (BCTR)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#page-count-register-pctr">Page Count Register (PCTR)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#ram-data-register-ramd">RAM Data Register (RAMD)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#column-counter-register-cctr--character-buffer-register-cbuf">Column Counter Register (CCTR) / Character Buffer Register (CBUF)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#checksum-register-cksm--printer-data-register-pdat">Printer Data Register (PDAT) / Checksum Register (CKSM)</a></li>
+        </ol>
+      <li>LP20 Interrupts</li>
+      <li>LP20 Modes</li>
       <li></li>
       <li></li>
     </ol>
-    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer">LP26 Line Printer</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#lp20-registers">LP26 Line Printer</a></li>
     <ol>
        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#vertical-format-units">Vertical Format Units</a></li>
        <ol>
