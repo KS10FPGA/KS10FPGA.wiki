@@ -75,6 +75,6 @@ The Control/Status A Register provide general printer control and status and is 
 
 ## Load DAVFU Mode
 
-## Load RAM Mode
+## Load Translation RAM Mode
 
 
