@@ -50,3 +50,31 @@ The Control/Status A Register provide general printer control and status and is 
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/cksm_pdat_reg_def.png"></p>
 <p align="center">Printer Data Register (PDAT) / Checksum Register (CKSM)</p>
+
+# LP20 Interrupts
+
+# LP20 Modes
+
+## Print Mode
+
+## Test Mode
+
+### Normal Test Mode
+
+### Demand Timeout Test Mode
+
+### SSYN Timeout Test Mode
+
+### RAM Parity Test Mode
+
+### Memory Parity Test Mode
+
+### Line Printer Parity Test Mode
+
+### Page Counter Test Mode
+
+## Load DAVFU Mode
+
+## Load RAM Mode
+
+
