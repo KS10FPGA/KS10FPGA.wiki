@@ -104,51 +104,8 @@ This section provides programming and implementation details of the LP20 registe
 
 The Control/Status A Register provide general printer control and status and is both byte and word addressable.
 
-<div>
-  <table border=1>
-    <thead>
-      <tr>
-        <td colspan="16"><p align="center"><strong>Control/Status A Register (CSRA)</strong></p></td>
-      </tr>
-      <tr>
-        <td><p align="center"><small>ERR</small></p></td>
-        <td><p align="center">PCZ</p></td>
-        <td><p align="center">UNDC</p></td>
-        <td><p align="center">VFUR</p></td>
-        <td><p align="center">ONLN</p></td>
-        <td><p align="center">DHLD</p></td>
-        <td><p align="center">ECLR</p></td>
-        <td><p align="center">INIT</p></td>
-        <td><p align="center">DONE</p></td>
-        <td><p align="center">IE</p></td>
-        <td colspan="2"><p align="center">ADDR[17:16]</p></td>  
-        <td colspan="2"><p align="center">MODE[1:0]</p></td>  
-        <td><p align="center">PAR</p></td>
-        <td><p align="center">GO</p></td>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><p align="center">15</p></td>
-        <td><p align="center">14</p></td>
-        <td><p align="center">13</p></td>
-        <td><p align="center">12</p></td>
-        <td><p align="center">11</p></td>
-        <td><p align="center">10</p></td>
-        <td><p align="center">9</p></td>
-        <td><p align="center">8</p></td>
-        <td><p align="center">7</p></td>
-        <td><p align="center">6</p></td>
-        <td><p align="center">5</p></td>
-        <td><p align="center">4</p></td>
-        <td><p align="center">3</p></td>
-        <td><p align="center">2</p></td>
-        <td><p align="center">1</p></td>
-        <td><p align="center">0</p></td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/csra_reg_def.png"></p>
+<p align="center">Control/Status Register A (CSRA)</p>
 
 <div>
   <div align="center">
