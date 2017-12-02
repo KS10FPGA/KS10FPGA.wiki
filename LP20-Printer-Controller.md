@@ -142,7 +142,7 @@ The Control/Status A Register provide general printer control and status and is 
         <td colspan="2"><p align="center">MODE[1:0]</p></td>  
         <td><p align="center">PAR</p></td>
         <td><p align="center">GO</p></td>
-</small>
+
       </tr>
     </thead>
     <tbody>
