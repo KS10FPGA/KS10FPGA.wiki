@@ -1,9 +1,100 @@
 The LP20 Line Printer System is a Unibus-based hard-copy line printer system.  In this implementation, the LP20 interfaces the KS10 FPGA IO Bus to a simulated LP26 Line Printer.  This design is fully register compatible with the DEC LP20 and passes all relevant diagnostics.  The interface to an external printer is via a simple full-duplex RS232 connection.  Handshaking uses the XON/XOFF protocol.
 
-A summary of LP20 registers is shown below.
+A summary of LP20 registers is shown below:
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/reg_summary.png"></p>
-<p align="center">LP20 Register Summary</p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="80">
+        <col width="80">
+        <col width="80">
+        <col width="80">
+        <col width="800">
+        <tr>
+          <td colspan="5"><p align="center"><strong>LP20 Register Summary</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>IO Addr<br>(Dev 1)</strong></p></td>
+          <td><p align="center"><strong>IO Addr<br>(Dev 2)</strong></p></td>
+          <td><p align="center"><strong>Register<br>Name</strong></p></td>
+          <td><p align="center"><strong>Access</strong></p></td>
+          <td><p align="center"><strong>Register Description</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">775400</p></td>
+        <td><p align="center">775420</p></td>
+        <td><p align="center">CSRA</p></td>
+        <td><p align="center">Byte</p></td>
+        <td><p>Control/Status A Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">775402</p></td>
+        <td><p align="center">775422</p></td>
+        <td><p align="center">CSRB</td>
+        <td><p align="center">Byte</td>
+        <td><p>Control/Status B Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">775404</p></td>
+        <td><p align="center">775424</p></td>
+        <td><p align="center">BAR</p></td>
+        <td><p align="center">Word</p></td>
+        <td><p>Bus Address Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">775406</p></td>
+        <td><p align="center">775426</p></td>
+        <td><p align="center">BCTR</p></td>
+        <td><p align="center">Word</p></td>
+        <td><p>Byte Count Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">775410</p></td>
+        <td><p align="center">775430</p></td>
+        <td><p align="center">PCTR</p></td>
+        <td><p align="center">Word</p></td>
+        <td><p>Page Count Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">775412</p></td>
+        <td><p align="center">775422</p></td>
+        <td><p align="center">RAMD</p></td>
+        <td><p align="center">Word</p></td>
+        <td><p>Translation RAM Data Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">775414</p></td>
+        <td><p align="center">775434</p></td>
+        <td><p align="center">CBUF</p></td>
+        <td><p align="center">Byte</p></td>
+        <td><p>Character Buffer Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">775415</p></td>
+        <td><p align="center">775435</p></td>
+        <td><p align="center">CCTR</p></td>
+        <td><p align="center">Byte</p></td>
+        <td><p>Column Counter Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">775416</p></td>
+        <td><p align="center">775426</p></td>
+        <td><p align="center">PDAT</p></td>
+        <td><p align="center">Byte</p></td>
+        <td><p>Printer Data Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">775417</p></td>
+        <td><p align="center">775437</p></td>
+        <td><p align="center">CKSM</p></td>
+        <td><p align="center">Byte</p></td>
+        <td><p>Checksum Register</p></td>
+      </tr>
+    </table>
+  </div>
+</div>
 
 # LP20 Registers
 
@@ -19,726 +110,367 @@ The Control/Status A Register provide general printer control and status and is 
 <div>
   <div align="center">
     <table border="1">
-    <thead>
-      <col width="51">
-      <col width="79">
-      <col width="41">
-      <col width="855">
-      <tr>
-        <td style="border: 1pt solid windowtext;" colspan="5" align="center">
-          <p><strong>Control/Status A Register (CSRA) - IO Address 775400</strong></p>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center"><strong>Bit(s)</strong></p></td>
-        <td><p align="center"><strong>Mnemonic</strong></p></td>
-        <td><p align="center"><strong>R/W</strong></p></td>
-        <td><p align="center"><strong>Description</strong></p></td>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><p align="center">15</p></td>
-        <td><p align="center">ERR</p></td>
-        <td><p align="center">R</p></td>
-        <td>
-          <p>Composite Error</p>
-          <p>This bit is set when any of the following transition to active</p>
-          <ol>
-            <li>Memory Parity Error (CSRB[MPE]), or</li>
-            <li>RAM Parity Error (CSRB[RPE]), or</li>
-            <li>Line Printer Parity Error (CSRB[LPE]), or</li>
-            <li>Unibus Time-out Error (CSRB[MTE]), or</li>
-            <li>Demand time-out Error (CSRB[DTE]), or</li>
-            <li>Printer Offline (CSRB[OFFL]), or</li>
-            <li>DAVFU Not Ready (CSRB[DVOF]), or</li>
-            <li>Go Error (CSRB[GOE]).</li>
-          </ol>
-          <p>This bit is cleared by:</p>
-          <ol>
-            <li>Issuing and <em>Error Clear</em> (CSRA[ECLR] = 1), or</li>
-            <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
-            <li>Issuing an <em>IO </em>Bridge<em> Clear </em>(UBACSR[INI] = 1).</li>
-          </ol>
-          <p>Writes ignored.</p>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">14</p></td>
-        <td><p align="center">PCZ</p></td>
-        <td><p align="center">R</p></td>
-        <td>
-          <p>Page Counter Zero.</p>
-          <p>This bit is set when the Page Counter is decremented to zero.</p>
-          <p>This bit is cleared by:</p>
-          <ol>
-            <li>Writing to the Page Count Register, or</li>
-            <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
-            <li>Issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1).</li>
-          </ol>
-          <p>Writes ignored</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">13</p></td>
-        <td><p align="center">UNDC</p></td>
-        <td><p align="center">R</p></td>
-        <td>
-          <p>Undefined Character</p>
-          <p>This bit is set when:</p>
-          <ol>
-            <li>Mode is Load RAM Mode (CSRA[MODE] = 3), and</li>
-            <li>DMA read occurs, and</li>
-            <li>One or more of the following conditions exists:</li>
+      <thead>
+        <col width="51">
+        <col width="79">
+        <col width="41">
+        <col width="41">
+        <col width="814">
+        <tr>
+          <td colspan="5"><p align="center"><strong>Control/Status A Register (CSRA) - IO Address 775400</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td colspan="2"><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p align="center">ERR</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Composite Error</p>
+            <p>This bit is set when any of the following transition to active</p>
             <ol>
-              <li>The output of the Translation RAM indicates Interrupt asserted (RAMD[INT] = 1) and Translate negated (RAMD[TRANS]  = 0), or</li>
-              <li>The output of the Translation RAM indicates Interrupt asserted (RAMD[INT] = 1) and Delimiter Hold asserted (CSRA[DHLD] = 1) and Translate asserted (RAMD[TRANS] = 1).</li>
-              <li>This bit is cleared by issuing a Go Command (CSRA[GO] = 1).</li>
+              <li>Memory Parity Error (CSRB[MPE]), or</li>
+              <li>RAM Parity Error (CSRB[RPE]), or</li>
+              <li>Line Printer Parity Error (CSRB[LPE]), or</li>
+              <li>Unibus Time-out Error (CSRB[MTE]), or</li>
+              <li>Demand time-out Error (CSRB[DTE]), or</li>
+              <li>Printer Offline (CSRB[OFFL]), or</li>
+              <li>DAVFU Not Ready (CSRB[DVOF]), or</li>
+              <li>Go Error (CSRB[GOE]).</li>
             </ol>
-          </ol>
-          <p>Writes ignored.</p>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">12</p></td>
-        <td><p align="center">VFURDY</p></td>
-        <td><p align="center">R</p></td>
-        <td>
-          <p>Direct Access Vertical Format Unit  (DAVFU) Ready</p>
-          <p>This bit is asserted when the DAVFU is loaded properly and is ready to use.  The VFU is physically located in the printer.</p>
-          <p>This bit is set when:</p>
-          <ol>
-            <li>The printer is configured to use an Optical Vertical Format Unit (CSRB[OVFU] = 1), or</li>
-            <li>The printer is configured for a DAVFU and a START character, at least one data word (two bytes of DMA), and a STOP character is written to the DAVFU.</li>
-          </ol>
-          <p>This bit is cleared when:<p>
-            <ol>
-            <li>The LP20 is configured to load the DAVFU (CSRA[MODE] = 2) and a START character is written to the DAVFU with no corresponding STOP character, or</li>
-            <li>The LP20 is configured to load the DAVFU (CSRA[MODE] = 2) and a START character is written to the DAVFU followed immediately by a STOP character (no data), or</li>
-            <li>The LP20 is configured to load the DAVFU (CSRA[MODE] = 2) and a STOP character is written to the DAVFU which is not preceded by a START character.</li>
-            <li>The LP20 is configured to load the DAVFU (CSRA[MODE] = 2) and a START character is written to the DAVFU and the DMA completes without transmitting a STOP character, or</li>
-            <li>The printer's VFU overruns the end of the DAVFU or OVFU tape.</li>
-            <li>The printer is re-configured from an Optical Vertical Format Unit to a DAVFU.</li>
-          </ol>
-          <p>The selection between an Optical Vertical Format Unit (OVFU) and Direct Access Vertical Format Unit (DAVFU) is controlled by the OVFU Field in the LP20 Console
-             Control Register (LPCCR) (LPCCR{OVFU]).  Therefor the console microcontroller can select between the two types of printers.  The DAVFU is physically located in
-             the printer; therefore, resetting the LP20 does not reset the DAVFU.</p>        
-          <p>Writes ignored.</p>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">11</p></td>
-        <td><p align="center">ONLINE</p></td>
-        <td><p align="center">R</p></td>
-        <td>
-          <p>Online</p>
-          <p>This bit indicates the printer online/offline status.</p>
-          <p>This bit is set when the Console Microcontroller manually commands the printer to be online by asserting the LPCCR[SETONLN] bit in the LP20 Console Control Register.</p>
-          <p>This bit is cleared when:</p>
-          <ol>
-            <li>The Console Microcontroller manually commands the printer to be offline by asserting the LPCCR[SETOFFLN] bit in the LP20 Console Control Register, or</li>
-            <li>Any error programming the DAVFU.  Specifically:</li>
-            <ol>
-              <li>Writing more than 144 words (288 bytes) to the DAVFU, or</li>
-              <li>Writing an odd number of bytes to the DAVFU.</li>
-              <li>The printer's VFU overruns the end of the OVFU tape or the end of the DAVFU.</li>
-            </ol>
-          </ol>
-          <p>Writes ignored.</p>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">10</p></td>
-        <td><p align="center">DHLD</p></td>
-        <td><p align="center">R/W</p></td>
-        <td>
-          <p>Delimiter Hold</p>
-          <p>This bit is set when the last received character was a Delimiter.</p>
-          <p>This bit is set under the following conditions:</p>
-          <ol>
-            <li>Writing a one to it, or</li>
-            <li>Set during a DMA read cycle as follows:</li>
-            <ol>
-              <li>DMA read cycle, and</li>
-              <li>The Mode is Print Mode (CSRA[MODE] = 0) or the Mode is Test Mode (CSRA[MODE] = 1), and</li>
-              <li>A Composite Error condition is not present (CSRA[ERR] = 0) , and</li>
-              <li>The Delimiter Bit in the Translation RAM is set (RAMD[DEL] = 1).</li>
-            </ol>
-          </ol>
-          <p>This bit is cleared when:</p>
-          <ol>
-            <li>Writing a zero to it, or</li>
-            <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
-            <li>Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1).</li>
-          </ol>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">9</p></td>
-        <td><p align="center">ECLR</p></td>
-        <td><p align="center">W</p></td>
-        <td>
-          <p>Error Clear</p>
-          <p>Asserting this bit clears the following status bits:</p>
-          <ol>
-            <li>Composite Error (CSRA[ECLR]), and</li>
-            <li>Go Bit (CSRA[GO])</li>
-            <li>Memory Parity Error (CSRB[MPE])</li>
-            <li>RAM Parity Error (CSRB[RPE])</li>
-            <li> IO Bus Timeout Error (CSRB[MSYN])</li>
-            <li>Go Error (CSRB[GOE])</li>
-          </ol>
-          <p>This bit is always read as zero.</p>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">8</p></td>
-        <td><p align="center">INIT</p></td>
-        <td><p align="center">W</p></td>
-        <td>
-          <p>Controller Clear.</p>
-          <p>Asserting this bit does the following:</p>
-          <ol>
-            <li>Resets the Base Address Register (BAR) to zero,</li>
-            <li>Resets the Column Counter Register (CCTR) to zero,</li>
-            <li>Resets the Byte Counter Register (BCTR) to zero,</li>
-            <li>Reset the Page Counter Register (PCTR) to zero,</li>
-            <li>Clears the <em>Delimiter Hold</em> (CSRA[DHLD]),</li>
-            <li>Clears the <em>Interrupt Enable</em> (CSRA[IE])</li>
-            <li>Clears the <em>Mode</em> (CSRA[MODE[3:2]])</li>
-            <li>Clears the <em>Parity Test</em> (CSRA[PAR])</li>
-            <li>Clears the <em>Go Bit</em> (CSRA[GO])</li>
-            <li>Sets the <em>Done Status</em> (CSRB[DONE])</li>
-            <li>Clears the <em>Test Mode </em>(CSRB[TEST[10:8]])</li>
-          </ol>
-          <p>Setting this bit does not alter the Checksum Register (LPCKSM), the Character Buffer Register (LPCBUF), the Translation RAM, or the Translation RAM Address.</p>
-          <p>This bit is always read as zero.</p>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">7</p></td>
-        <td><p align="center">DONE</p></td>
-        <td><p align="center">R</p></td>
-        <td>
-          <p>Done</p>
-          <p>This bit indicates the status of the DMA controller.</p>
-          <p>This bit is set when:</p>
-          <ol>
-            <li>Byte Counter is incremented to zero, or</li>
-            <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
-            <li>Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1).</li>
-          </ol>
-          <p>This bit is cleared when the Byte Counter is written.</p>
-          <p>Writes are ignored.</p>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">6</p></td>
-        <td><p align="center">IE</p></td>
-        <td><p align="center">R/W</p></td>
-        <td>
-          <p>Interrupt Enable</p>
-          <p>These bits are set by writing to this register.</p>
-          <p>These bits are cleared by:</p>
-          <ol>
-            <li>Writing to this register, or</li>
-            <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
-            <li>Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1).</li>
-          </ol>
-          <p>When this bit is asserted, the following conditions will cause an interrupt:</p>
-          <ol>
-            <li>Composite Error (CSRA[ERR] = 1), or</li>
-            <li>Page Zero (CSRA[PCZ] = 1), or</li>
-            <li>Undefined Characters (CSRA[UNDC] = 1), or</li>
-            <li>The DMA completes (CSRA[DONE] = 1).</li>
-            <li>DAVFU Ready (CSRA[DVON]) changes state, or</li>
-            <li>On-line (CSRA[ONLINE]) changes state.</li>
-          </ol>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">5-4</p></td>
-        <td><p align="center">ADDR</p></td>
-        <td><p align="center">R/W</p></td>
-        <td>
-          <p>Bus Address Extension [17:16]</p>
-          <p>These bits are set by writing to this register.</p>
-          <p>These bits are cleared by:</p>
-          <ol>
-            <li>Writing to this register, or</li>
-            <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
-            <li>Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1).</li>
-          </ol>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">3-2</p></td>
-        <td><p align="center">MODE</p></td>
-        <td><p align="center">R/W</p></td>
-        <td>
-          <p>Mode</p>
-          <p>These bits are set by writing to this register.</p>
-          <p>These bits are cleared by:</p>
-          <ol>
-            <li>Writing to this register, or</li>
-            <li>Issuing a <em>Controller Clear</em> (CSRA[INIT] = 1), or</li>
-            <li>Issuing an IO <em>Bridge Clear</em> (UBACSR[INI] = 1).</li>
-          </ol>
-          <p>The Modes are:<p>
-          <ol>
-            <li>
-              <p>Print Mode<p>
-              <p>This mode allows data to be printed via DMA.</p>
-            </li>
-            <li>
-              <p>Test Mode</p>
-              <p>This mode allows data to be printed via DMA.  Except it is never printed.</p>
-            </li>
-            <li>
-              <p>Load DAVFU Mode</p>
-              <p>This mode allows the DAVFU to be loaded via DMA.</p>
-            </li>
-            <li>
-              <p>Load RAM Mode</p>
-              <p>This mode allows the translation RAM to be loaded via DMA.</p>
-            </li>
-          </ol>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">1</p></td>
-        <td><p align="center">PAR</p></td>
-        <td><p align="center">R/W</p></td>
-        <td>
-          <p>Parity Test Enable</p>
-          <p>When asserted, this bit enables the following parity errors to be reported as errors, otherwise they are ignored.</p>
-          <ol>
-            <li>Translation RAM Parity Errors, and</li>
-            <li>Line Printer Parity Errors, and</li>
-            <li>Memory Parity Errors.</li>
-            <li>This bit is set by writing one to this register.</li>
             <p>This bit is cleared by:</p>
             <ol>
-              <li>Writing zero to this register, or</li>
+              <li>Issuing and <em>Error Clear</em> (CSRA[ECLR] = 1), or</li>
+              <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
+              <li>Issuing an <em>IO </em>Bridge<em> Clear </em>(UBACSR[INI] = 1).</li>
+            </ol>
+            <p>Writes ignored.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p align="center">PCZ</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Page Counter Zero.</p>
+            <p>This bit is set when the Page Counter is decremented to zero.</p>
+            <p>This bit is cleared by:</p>
+            <ol>
+              <li>Writing to the Page Count Register, or</li>
+              <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
+              <li>Issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1).</li>
+            </ol>
+            <p>Writes ignored</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="center">UNDC</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Undefined Character</p>
+            <p>This bit is set when:</p>
+            <ol>
+              <li>Mode is Load RAM Mode (CSRA[MODE] = 3), and</li>
+              <li>DMA read occurs, and</li>
+              <li>One or more of the following conditions exists:</li>
+              <ol>
+                <li>The output of the Translation RAM indicates Interrupt asserted (RAMD[INT] = 1)
+                  and Translate negated (RAMD[TRANS]  = 0), or</li>
+                <li>The output of the Translation RAM indicates Interrupt asserted (RAMD[INT] = 1)
+                  and Delimiter Hold asserted (CSRA[DHLD] = 1) and Translate asserted (RAMD[TRANS] = 1).</li>
+                <li>This bit is cleared by issuing a Go Command (CSRA[GO] = 1).</li>
+              </ol>
+            </ol>
+            <p>Writes ignored.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">VFURDY</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Direct Access Vertical Format Unit  (DAVFU) Ready</p>
+            <p>This bit is asserted when the DAVFU is loaded properly and is ready to use.  The VFU is
+              physically located in the printer.</p>
+            <p>This bit is set when:</p>
+            <ol>
+              <li>The printer is configured to use an Optical Vertical Format Unit (CSRB[OVFU] = 1), or</li>
+              <li>The printer is configured for a DAVFU and a START character, at least one data word
+                (two bytes of DMA), and a STOP character is written to the DAVFU.</li>
+            </ol>
+            <p>This bit is cleared when:<p>
+              <ol>
+                <li>The LP20 is configured to load the DAVFU (CSRA[MODE] = 2) and a START character is
+                  written to the DAVFU with no corresponding STOP character, or</li>
+                <li>The LP20 is configured to load the DAVFU (CSRA[MODE] = 2) and a START character is
+                  written to the DAVFU followed immediately by a STOP character (no data), or</li>
+                <li>The LP20 is configured to load the DAVFU (CSRA[MODE] = 2) and a STOP character is
+                  written to the DAVFU which is not preceded by a START character.</li>
+                <li>The LP20 is configured to load the DAVFU (CSRA[MODE] = 2) and a START character is
+                  written to the DAVFU and the DMA completes without transmitting a STOP character, or</li>
+                <li>The printer's VFU overruns the end of the DAVFU or OVFU tape.</li>
+                <li>The printer is re-configured from an Optical Vertical Format Unit to a DAVFU.</li>
+              </ol>
+            <p>The selection between an Optical Vertical Format Unit (OVFU) and Direct Access Vertical
+              Format Unit (DAVFU) is controlled by the OVFU Field in the LP20 Console Control Register
+              (LPCCR) (LPCCR{OVFU]).  Therefor the console microcontroller can select between the two
+              types of printers.  The DAVFU is physically located in the printer; therefore, resetting
+              the LP20 does not reset the DAVFU.</p>        
+            <p>Writes ignored.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">ONLINE</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Online</p>
+            <p>This bit indicates the printer online/offline status.</p>
+            <p>This bit is set when the Console Microcontroller manually commands the printer to be
+              online by asserting the LPCCR[SETONLN] bit in the LP20 Console Control Register.</p>
+            <p>This bit is cleared when:</p>
+            <ol>
+              <li>The Console Microcontroller manually commands the printer to be offline by asserting
+                the LPCCR[SETOFFLN] bit in the LP20 Console Control Register, or</li>
+              <li>Any error programming the DAVFU.  Specifically:</li>
+              <ol>
+                <li>Writing more than 144 words (288 bytes) to the DAVFU, or</li>
+                <li>Writing an odd number of bytes to the DAVFU.</li>
+                <li>The printer's VFU overruns the end of the OVFU tape or the end of the DAVFU.</li>
+              </ol>
+            </ol>
+            <p>Writes ignored.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">DHLD</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Delimiter Hold</p>
+            <p>This bit is set when the last received character was a Delimiter.</p>
+            <p>This bit is set under the following conditions:</p>
+            <ol>
+              <li>Writing a one to it, or</li>
+              <li>Set during a DMA read cycle as follows:</li>
+              <ol>
+                <li>DMA read cycle, and</li>
+                <li>The Mode is Print Mode (CSRA[MODE] = 0) or the Mode is Test Mode (CSRA[MODE] = 1), and</li>
+                <li>A Composite Error condition is not present (CSRA[ERR] = 0) , and</li>
+                <li>The Delimiter Bit in the Translation RAM is set (RAMD[DEL] = 1).</li>
+              </ol>
+            </ol>
+            <p>This bit is cleared when:</p>
+            <ol>
+              <li>Writing a zero to it, or</li>
               <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
               <li>Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1).</li>
             </ol>
-          </ol>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">0</p></td>
-        <td><p align="center">GO</p></td>
-        <td><p align="center">R/W</p></td>
-        <td>
-          <p>Go.</p>
-          <p>This bit starts a DMA transfer from KS10 memory to the LP20.</p>
-          <p>This bit is set and DMA will start when:</p>
-          <ol>
-            <li>Writing one to this register, and</li>
-            <li>Composite Error (CSRA[ERR]) is not asserted.</li>
-          </ol>
-          <p>This bit is cleared and DMA will stop when:</p>
-          <ol>
-            <li>Writing zero to this register, or</li>
-            <li>The Byte Counter increments to zero (CSRA[DONE] = 1), or</li>
-            <li>The Page Counter decrements to zero (CSRA[PGZ] = 1),or </li>
-            <li>An Undefined Character (CSRA[UNDC]).</li>
-          </ol>
-          <p>If an Composite Error (CSRA[ERR]) condition exists at the time this command is issued:</p>
-          <ol>
-            <li>the DMA operation will not start, and</li>
-            <li>the GO Error indication (CSRB[GOE]) will be indicated.</li>
-          </ol>
-          <p>Note: CSRA[GO] must be asserted after all of the other bits in CSRA are set to the desired state.  Changing the register contents
-            simultaneously with setting the GO bit can result in undefined behavior.</p>
-        </td>
-      </tr>
-    </tbody>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">9</p></td>
+          <td><p align="center">ECLR</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>Error Clear</p>
+            <p>Asserting this bit clears the following status bits:</p>
+            <ol>
+              <li>Composite Error (CSRA[ECLR]), and</li>
+              <li>Go Bit (CSRA[GO])</li>
+              <li>Memory Parity Error (CSRB[MPE])</li>
+              <li>RAM Parity Error (CSRB[RPE])</li>
+              <li> IO Bus Timeout Error (CSRB[MSYN])</li>
+              <li>Go Error (CSRB[GOE])</li>
+            </ol>
+            <p>This bit is always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="center">INIT</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>Controller Clear.</p>
+            <p>Asserting this bit does the following:</p>
+            <ol>
+              <li>Resets the Base Address Register (BAR) to zero,</li>
+              <li>Resets the Column Counter Register (CCTR) to zero,</li>
+              <li>Resets the Byte Counter Register (BCTR) to zero,</li>
+              <li>Reset the Page Counter Register (PCTR) to zero,</li>
+              <li>Clears the <em>Delimiter Hold</em> (CSRA[DHLD]),</li>
+              <li>Clears the <em>Interrupt Enable</em> (CSRA[IE])</li>
+              <li>Clears the <em>Mode</em> (CSRA[MODE[3:2]])</li>
+              <li>Clears the <em>Parity Test</em> (CSRA[PAR])</li>
+              <li>Clears the <em>Go Bit</em> (CSRA[GO])</li>
+              <li>Sets the <em>Done Status</em> (CSRB[DONE])</li>
+              <li>Clears the <em>Test Mode </em>(CSRB[TEST[10:8]])</li>
+            </ol>
+            <p>Setting this bit does not alter the Checksum Register (LPCKSM), the Character Buffer
+              Register (LPCBUF), the Translation RAM, or the Translation RAM Address.</p>
+            <p>This bit is always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">DONE</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Done</p>
+            <p>This bit indicates the status of the DMA controller.</p>
+            <p>This bit is set when:</p>
+            <ol>
+              <li>Byte Counter is incremented to zero, or</li>
+              <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
+              <li>Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1).</li>
+            </ol>
+            <p>This bit is cleared when the Byte Counter is written.</p>
+            <p>Writes are ignored.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">IE</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Interrupt Enable</p>
+            <p>These bits are set by writing to this register.</p>
+            <p>These bits are cleared by:</p>
+            <ol>
+              <li>Writing to this register, or</li>
+              <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
+              <li>Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1).</li>
+            </ol>
+            <p>When this bit is asserted, the following conditions will cause an interrupt:</p>
+            <ol>
+              <li>Composite Error (CSRA[ERR] = 1), or</li>
+              <li>Page Zero (CSRA[PCZ] = 1), or</li>
+              <li>Undefined Characters (CSRA[UNDC] = 1), or</li>
+              <li>The DMA completes (CSRA[DONE] = 1).</li>
+              <li>DAVFU Ready (CSRA[DVON]) changes state, or</li>
+              <li>On-line (CSRA[ONLINE]) changes state.</li>
+            </ol>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">5-4</p></td>
+          <td><p align="center">ADDR</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Bus Address Extension [17:16]</p>
+            <p>These bits are set by writing to this register.</p>
+            <p>These bits are cleared by:</p>
+            <ol>
+              <li>Writing to this register, or</li>
+              <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
+              <li>Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1).</li>
+            </ol>
+          </td>
+        </tr>
+        <tr>
+          <td rowspan="5"><p align="center">3-2</p></td>
+          <td rowspan="5"><p align="center">MODE</p></td>
+          <td rowspan="5"><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Mode</p>
+            <p>These bits are set by writing to this register.</p>
+            <p>These bits are cleared by:</p>
+            <ol>
+              <li>Writing to this register, or</li>
+              <li>Issuing a <em>Controller Clear</em> (CSRA[INIT] = 1), or</li>
+              <li>Issuing an IO <em>Bridge Clear</em> (UBACSR[INI] = 1).</li>
+            </ol>
+            <p>The LP20 Modes are:<p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td>
+            <p>Print Mode<p>
+            <p>This mode allows data to be printed via DMA.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td>
+            <p>Test Mode</p>
+            <p>This mode allows data to be printed via DMA.  Except it is never printed.</p>
+          </td>            
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td>
+            <p>Load DAVFU Mode</p>
+            <p>This mode allows the DAVFU to be loaded via DMA.</p>
+          </td>            
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td>
+            <p>Load RAM Mode</p>
+            <p>This mode allows the translation RAM to be loaded via DMA.</p>
+          </td>            
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">PAR</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Parity Test Enable</p>
+            <p>When asserted, this bit enables the following parity errors to be reported as errors,
+              otherwise they are ignored.</p>
+            <ol>
+              <li>Translation RAM Parity Errors, and</li>
+              <li>Line Printer Parity Errors, and</li>
+              <li>Memory Parity Errors.</li>
+              <li>This bit is set by writing one to this register.</li>
+              <p>This bit is cleared by:</p>
+              <ol>
+                <li>Writing zero to this register, or</li>
+                <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
+                <li>Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1).</li>
+              </ol>
+            </ol>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">GO</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Go.</p>
+            <p>This bit starts a DMA transfer from KS10 memory to the LP20.</p>
+            <p>This bit is set and DMA will start when:</p>
+            <ol>
+              <li>Writing one to this register, and</li>
+              <li>Composite Error (CSRA[ERR]) is not asserted.</li>
+            </ol>
+            <p>This bit is cleared and DMA will stop when:</p>
+            <ol>
+              <li>Writing zero to this register, or</li>
+              <li>The Byte Counter increments to zero (CSRA[DONE] = 1), or</li>
+              <li>The Page Counter decrements to zero (CSRA[PGZ] = 1),or </li>
+              <li>An Undefined Character (CSRA[UNDC]).</li>
+            </ol>
+            <p>If an Composite Error (CSRA[ERR]) condition exists at the time this command is issued:</p>
+            <ol>
+              <li>the DMA operation will not start, and</li>
+              <li>the GO Error indication (CSRB[GOE]) will be indicated.</li>
+            </ol>
+            <p>Note: CSRA[GO] must be asserted after all of the other bits in CSRA are set to the
+              desired state.  Changing the register contents simultaneously with setting the GO bit
+              can result in undefined behavior.</p>
+          </td>
+        </tr>
+      </tbody>
     </table>
   </div>
-</div>
-
-## Control/Status B Register (CSRB)
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/csrb_reg_def.png"></p>
-<p align="center">Control/Status B Register (CSRB)</p>
-
-<div>
-<div align="center">
-<table style="border-collapse: collapse; border: none; width: 755px;" border="1" cellspacing="0" cellpadding="0">
-<thead>
-<tr style="page-break-inside: avoid;">
-<td style="width: 676px; border: 1pt solid windowtext; background: #c6d9f1; padding: 0in 5.4pt; text-align: center;" colspan="5" valign="top" align="center">
-<p style="page-break-after: avoid;"><strong>Control/Status B Register (CSRB) &ndash; IO Address 775402</strong></p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid;">
-<td style="width: 51px; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #c6d9f1; padding: 0in 5.4pt; text-align: center;" valign="top">
-<p style="page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center"><strong>Bit(s)</strong></p>
-</td>
-<td style="width: 79px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; background: #c6d9f1; padding: 0in 5.4pt; text-align: center;" valign="top">
-<p style="page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center"><strong>Mnemonic</strong></p>
-</td>
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; background: #c6d9f1; padding: 0in 5.4pt; text-align: center;" valign="top">
-<p style="page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center"><strong>R/W</strong></p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; background: #c6d9f1; padding: 0in 5.4pt; text-align: center;" colspan="2" valign="top">
-<p style="break-after: avoid; margin: 3pt 0in; text-align: center;" align="center"><strong>Description</strong></p>
-</td>
-</tr>
-</thead>
-<tbody>
-<tr style="page-break-inside: avoid;">
-<td style="width: 51px; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; padding: 0in 5.4pt;">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">15</p>
-</td>
-<td style="width: 79px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">VAL</p>
-</td>
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">R</p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;" colspan="2" valign="top">
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">Valid Data</p>
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit toggles with each character that is sent to the printer.</p>
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit is held clear when DMA is not active (CSRA[GO] = 0).</p>
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit toggles when DMA is active and a character is sent to the printer.</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid;">
-<td style="width: 51px; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">14</p>
-</td>
-<td style="width: 79px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">-</p>
-</td>
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">R</p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;" colspan="2" valign="top">
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Reserved.</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Always read as zero.</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid;">
-<td style="width: 51px; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">13</p>
-</td>
-<td style="width: 79px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">NRDY</p>
-</td>
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">R</p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;" colspan="2" valign="top">
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Printer Not Ready</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">According to the LP26 manual, this bit is NEGATED when:</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">1.&nbsp;&nbsp;&nbsp;&nbsp; Power and DC voltage are up, and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">2.&nbsp;&nbsp;&nbsp;&nbsp; All interlocks are closed, and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">3.&nbsp;&nbsp;&nbsp;&nbsp; Paper has been loaded, and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">4.&nbsp;&nbsp;&nbsp;&nbsp; No printer faults are present, and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">5.&nbsp;&nbsp;&nbsp;&nbsp; The alarm indicator is off.</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This is not implemented.&nbsp; The printer is always ready and this bit is always read as zero.</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Writes are ignored.</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid;">
-<td style="width: 51px; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">12</p>
-</td>
-<td style="width: 79px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">DPAR</p>
-</td>
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">R</p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;" colspan="2" valign="top">
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">LPT Data Parity</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit reflects the printer data parity as sent to the printer.&nbsp; The printer expects odd parity; therefore, if the data has an even number of bits set to &lsquo;1&rsquo;, the parity (reflected in the CSRB[DPAR] bit) will be &lsquo;1&rsquo;.</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">The parity is inverted in LPT Parity Test Mode (CSRB[TEST] == 5).&nbsp; This is used to test the parity.</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Writes are ignored.</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid; height: 73.3pt;">
-<td style="width: 51px; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; padding: 0in 5.4pt; height: 73.3pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">11</p>
-</td>
-<td style="width: 79px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 73.3pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">OVFU</p>
-</td>
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 73.3pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">R</p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 73.3pt;" colspan="2" valign="top">
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Optical vertical format unit</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This OVFU bit is asserted when an Optical Vertical Format Unit is installed.</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit reflects the LPCCR[OVFU] configuration parameter of the 2LP20 Console Control Register (LPCCR).</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid; height: 10.4pt;">
-<td style="width: 51px; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; padding: 0in 5.4pt; height: 10.4pt;" rowspan="9">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">10-8</p>
-</td>
-<td style="width: 79px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 10.4pt;" rowspan="9">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">TEST</p>
-</td>
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 10.4pt;" rowspan="9">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">R/W</p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 10.4pt;" colspan="2" valign="top">
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">Test Mode</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid; height: 9.6pt;">
-<td style="width: 35px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 9.6pt;" valign="top">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">0</p>
-</td>
-<td style="width: 470px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 9.6pt;" valign="top">
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">Normal operation</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid; height: 6.4pt;">
-<td style="width: 35px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 6.4pt;" valign="top">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">1</p>
-</td>
-<td style="width: 470px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 6.4pt;" valign="top">
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">DEM Time Test</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid; height: 9.6pt;">
-<td style="width: 35px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 9.6pt;" valign="top">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">2</p>
-</td>
-<td style="width: 470px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 9.6pt;" valign="top">
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">MSYN Time Test</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid; height: 6.4pt;">
-<td style="width: 35px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 6.4pt;" valign="top">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">3</p>
-</td>
-<td style="width: 470px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 6.4pt;" valign="top">
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">RAM Parity Test</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid; height: 9.6pt;">
-<td style="width: 35px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 9.6pt;" valign="top">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">4</p>
-</td>
-<td style="width: 470px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 9.6pt;" valign="top">
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">Memory Parity Test</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid; height: 13.6pt;">
-<td style="width: 35px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 13.6pt;" valign="top">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">5</p>
-</td>
-<td style="width: 470px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 13.6pt;" valign="top">
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">LPT Parity Test</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid; height: 6.3pt;">
-<td style="width: 35px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 6.3pt;" valign="top">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">6</p>
-</td>
-<td style="width: 470px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 6.3pt;" valign="top">
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">Page Counter Test</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid; height: 15.25pt;">
-<td style="width: 35px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 15.25pt;" valign="top">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">7</p>
-</td>
-<td style="width: 470px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 15.25pt;" valign="top">
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Not used.&nbsp; Does nothing.</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid;">
-<td style="width: 51px; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">7</p>
-</td>
-<td style="width: 79px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">OFFLINE</p>
-</td>
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">R</p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;" colspan="2" valign="top">
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Off-line</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit reflects the negation of the Online status (CSRA[ONLINE]). Refer there for a description of this bit.</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid;">
-<td style="width: 51px; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">6</p>
-</td>
-<td style="width: 79px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">VFUE</p>
-</td>
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">R</p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;" colspan="2" valign="top">
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">DAVFU Error</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This is the negation of the Direct Access Vertical Format Unit (DAVFU) Ready (CSRA[VFURDY]).</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Refer there for a description of this bit.</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid;">
-<td style="width: 51px; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">5</p>
-</td>
-<td style="width: 79px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">LPE</p>
-</td>
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">R</p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;" colspan="2" valign="top">
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Line Printer Parity Error</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit would normally indicate parity error when transferring data to the line printer.&nbsp;&nbsp; Line printer parity is not implemented in the KS10 FPGA however this is implemented as required to pass the diagnostic tests.</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit is set when:</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">6.&nbsp;&nbsp;&nbsp;&nbsp; The controller is in LPT Parity Test Mode (CSRB[TEST] = 5), and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">7.&nbsp;&nbsp;&nbsp;&nbsp; DMA Data is written to the printer, and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">8.&nbsp;&nbsp;&nbsp;&nbsp; Parity Test is enabled (CSRA[PAR] = 1)</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit is cleared when:</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">1.&nbsp;&nbsp;&nbsp;&nbsp; Parity Test is disabled (CSRA[PAR] = 0) or</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">2.&nbsp;&nbsp;&nbsp;&nbsp; The controller is no longer in LPT Parity Test Mode (CSRB[TEST]&nbsp; !=5 ) and DMA Data is written to the printer</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Writes are ignored.</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1), <em>Controller Clear</em> (CSRA[INIT] = 1), or <em>Error Clear</em> (CSRA[ECLR] = 1) does not clear LPE.</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid;">
-<td style="width: 51px; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">4</p>
-</td>
-<td style="width: 79px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">MPE</p>
-</td>
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">R</p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;" colspan="2" valign="top">
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Memory Parity Error</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit would normally indicate a memory parity error during a DMA operation.&nbsp; Memory parity is not implemented in the KS10 FPGA but this is implemented as required to pass the diagnostic tests.</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit is set when:</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">1.&nbsp;&nbsp;&nbsp;&nbsp; Parity Tests are enabled (CSRA[PAR] = 1), and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">2.&nbsp;&nbsp;&nbsp;&nbsp; The Mode is set to <em>Load RAM Mode</em> (CSRA[MODE] = 3), and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">3.&nbsp;&nbsp;&nbsp;&nbsp; The Selected Test is Memory Parity Test (CSRB[TEST] = 4), and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">4.&nbsp;&nbsp;&nbsp;&nbsp; A DMA cycle is issued (CSRA[GO] = 1) which accesses memory.</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit is cleared when</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">1.&nbsp;&nbsp;&nbsp;&nbsp; Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1), or</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">2.&nbsp;&nbsp;&nbsp;&nbsp; Issuing a <em>Controller </em>Clear (CSRA[INIT] = 1), or</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">3.&nbsp;&nbsp;&nbsp;&nbsp; Issuing an <em>Error Clear</em> (CSRA[ECLR] = 1).</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid;">
-<td style="width: 51px; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">3</p>
-</td>
-<td style="width: 79px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">RPE</p>
-</td>
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">R</p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;" colspan="2" valign="top">
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">RAM Parity Error</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit indicates a parity failure of the Translation RAM.</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Note: The parity stored in the Translation RAM is inverted by setting the Test Mode to RAM Parity (CSRB[TEST] = 3).&nbsp; Similarly, the parity read from the Translation RAM is inverted by setting the Test Mode to RAM Parity (CSRB[TEST] = 3).&nbsp;&nbsp; Errors do not occur when the data is written and read with the same state of the RAM Parity Test Mode.</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit is set by:</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">1.&nbsp;&nbsp;&nbsp;&nbsp; Parity Test are enabled (CSRA[PAR] = 1) , and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">2.&nbsp;&nbsp;&nbsp;&nbsp; Not in Load DAVFU Mode (CSRA[MODE]&nbsp; != 2), and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">3.&nbsp;&nbsp;&nbsp;&nbsp; Enabling Parity Test (CSRA[PAR] = 1) , and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">4.&nbsp;&nbsp;&nbsp;&nbsp; Reading RAM data which was stored with inverted parity. This occurs when the data is written with the RAM Test mode in one state and is read with the RAM Test mode in the other state.</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit is cleared by:</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">1.&nbsp;&nbsp;&nbsp;&nbsp; Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1), or</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">2.&nbsp;&nbsp;&nbsp;&nbsp; Issuing a Controller<em> Clear </em>(CSRA[INIT] = 1), or</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">3.&nbsp;&nbsp;&nbsp;&nbsp; Issuing an Error Clear (CSRA[ECLR] = 1).</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Writes are ignored.</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid;">
-<td style="width: 51px; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">2</p>
-</td>
-<td style="width: 79px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">MSYN</p>
-</td>
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">R</p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;" colspan="2" valign="top">
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">IO Bus Time-out Error</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit is set if the LP20 issues a bus request that is not acknowledged.</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit is set by:</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">1.&nbsp;&nbsp;&nbsp;&nbsp; Enabling Parity Test (CSRA[PAR] = 1) , and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">2.&nbsp;&nbsp;&nbsp;&nbsp; Enabling Test Mode (CSRA[MODE] = 2), and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">3.&nbsp;&nbsp;&nbsp;&nbsp; Setting the Test to MSYN Time Test (CSRB[TEST] = 2), and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">4.&nbsp;&nbsp;&nbsp;&nbsp; Issuing a DMA operation (CSRA[GO] = 1).</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit is cleared by:</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">1.&nbsp;&nbsp;&nbsp;&nbsp; Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1), or</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">2.&nbsp;&nbsp;&nbsp;&nbsp; Issuing a Controller<em> Clear </em>(CSRA[INIT] = 1), or</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">3.&nbsp;&nbsp;&nbsp;&nbsp; Issuing an Error Clear (CSRA[ECLR] = 1).</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Writes are ignored.</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid;">
-<td style="width: 51px; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">1</p>
-</td>
-<td style="width: 79px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">DTE</p>
-</td>
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">R</p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt;" colspan="2" valign="top">
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Demand Time-out Error</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit would normally indicate a handshaking timeout issue between the LP20 and the printer.&nbsp; This interface is not implemented in the KS10 FPGA.</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit is set by:</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">1.&nbsp;&nbsp;&nbsp;&nbsp; Enabling Test Mode (CSRA[MODE] = 2), and</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">2.&nbsp;&nbsp;&nbsp;&nbsp; Setting the Test to Demand Time Test (CSRB[TEST] = 1)</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit is cleared by:</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">1.&nbsp;&nbsp;&nbsp;&nbsp; Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1), or</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">2.&nbsp;&nbsp;&nbsp;&nbsp; Issuing a Controller<em> Clear </em>(CSRA[INIT] = 1), or</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt .25in;" align="left">3.&nbsp;&nbsp;&nbsp;&nbsp; Issuing an Error Clear (CSRA[ECLR] = 1).</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Writes are ignored.</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid; height: .7in;">
-<td style="width: 51px; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; padding: 0in 5.4pt; height: 0.7in;" rowspan="2">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">0</p>
-</td>
-<td style="width: 79px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 0.7in;" rowspan="2">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">GOE</p>
-</td>
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 0.7in;">
-<p style="text-align: center; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="center">R</p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 0.7in;" colspan="2" valign="top">
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">Go Error</p>
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit is set when an Composite Error (CSRA[ERR]) is present and a GO Command (CSRA[GO]) is issued.</p>
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">This bit is cleared by:</p>
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt .25in;" align="left">1.&nbsp;&nbsp;&nbsp;&nbsp; Writing to this register, or</p>
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt .25in;" align="left">2.&nbsp;&nbsp;&nbsp;&nbsp; Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1), or</p>
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt .25in;" align="left">3.&nbsp;&nbsp;&nbsp;&nbsp; Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1)</p>
-<p style="text-align: left; page-break-after: avoid; margin: 3.0pt 0in 3.0pt 0in;" align="left">The Go Error Indication is read-only.</p>
-</td>
-</tr>
-<tr style="page-break-inside: avoid; height: 33.7pt;">
-<td style="width: 41px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 33.7pt;">
-<p style="text-align: center; margin: 3.0pt 0in 3.0pt 0in;" align="center">W</p>
-</td>
-<td style="width: 505px; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0in 5.4pt; height: 33.7pt;" colspan="2" valign="top">
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">Page Decrement</p>
-<p style="text-align: left; margin: 3.0pt 0in 3.0pt 0in;" align="left">This is unrelated to the Go Error status described above: when the LP20 is in Page Counter Test Mode ((CSRA[MODE] = 1) and (CSRB[TEST] = 6)), asserting this bit will decrement the Page Counter in the Page Count Register.&nbsp; This magic test mode is write-only.</p>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>&nbsp;</p>
 </div>
 
 ## Bus Address Register (BAR)
