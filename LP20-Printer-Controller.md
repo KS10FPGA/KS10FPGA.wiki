@@ -799,13 +799,98 @@ The Control/Status A Register provide general printer control and status and is 
 
 ## Bus Address Register (BAR)
 
+The Bus Address Register provides the virtual address of the DMA data.  This virtual address is translated to a physical address by the IO Bus Bridge (UBA).
+
+The Bus Address Register is written under the following conditions:
+1.  Cleared by issuing a Controller Clear (CSRA[INIT] = 1), or
+2.  Cleared by issuing an IO Bridge Clear (UBACSR[INI] = 1), or
+3.  Modified by a program write to the BAR register, or
+4.  Incremented in every DMA mode after each DMA transaction.
+
+The Bus Address Register is only word addressable.
+
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/bar_reg_def.png"></p>
 <p align="center">Bus Address Register (BAR)</p>
 
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>Bus Address Register (BAR) &ndash; IO Address 775404</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15:0</p></td>
+        <td><p align="center">ADDR</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p>Bus Address</p></td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
+
 ## Byte Count Register (BCTR)
+
+The Byte Count Register controls the length of a DMA operation.  The twos-complement of the number of bytes to load is written into the BCTR.  Each DMA cycle increments the BCTR.  When the BCTR increments to zero, the DMA operation is complete.
+
+The Byte Count Register is word addressable.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/bctr_reg_def.png"></p>
 <p align="center">Byte Count Register (BCTR)</p>
+
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>Byte Count Register (BCTR) &ndash; IO Address 775406</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15:12</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">R</p></td>
+        <td><p>Reserved</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">11:0</p></td>
+        <td><p align="center">COUNT</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p>Byte Counter</p></td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
+
 
 ## Page Count Register (PCTR)
 
