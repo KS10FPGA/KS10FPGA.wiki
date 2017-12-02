@@ -127,8 +127,8 @@ The Control/Status A Register provide general printer control and status and is 
         <td colspan="16"><p align="center"><strong>Control/Status A Register (CSRA)</strong></p></td>
       </tr>
       <tr >
-<small>
-        <td><p align="center">ERR</p></td>
+
+        <td><p align="center"><small>ERR</small></p></td>
         <td><p align="center">PCZ</p></td>
         <td><p align="center">UNDC</p></td>
         <td><p align="center">VFUR</p></td>
