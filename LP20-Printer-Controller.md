@@ -995,25 +995,37 @@ The RAM Data Register is word addressable.
         <td><p align="center">11</p></td>
         <td><p align="center">INT</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p>Interrupt Bit</p></td>
+        <td>
+           <p>Interrupt Bit</p>
+           <p>When asserted, causes the controller to generate an interrupt to the processor instead of generating a data strobe to the line printer.</p>
+        </td>
       </tr>
       <tr>
         <td><p align="center">10</p></td>
         <td><p align="center">DEL</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p>Delimiter Bit</p></td>
+        <td>
+          <p>Delimiter Bit</p>
+          <p>When asserted causes the current and next printer data characters to be taken from the Translation RAM (RAMD) instead of the character buffer (CBUF).</p>
+         </td>
       </tr>
       <tr>
         <td><p align="center">9</p></td>
         <td><p align="center">TRAN</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p>Translate Bit</p></td>
+        <td>
+          <p>Translate Bit</p>
+          <p>When asserted causes the character in RAM be sent to the printer otherwise the character in the character buffer is sent to the printer. </p>
+        </td>
       </tr>
       <tr>
         <td><p align="center">8</p></td>
         <td><p align="center">PI</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p>Paper Instruction Bit</p></td>
+        <td>
+          <p>Paper Instruction Bit</p>
+          <p>When asserted causes the printer to interpret the character as a carriage control character rather than data to be printed.</p>
+        </td>
       </tr>
       <tr>
         <td><p align="center">7:0</p></td>
@@ -1026,18 +1038,113 @@ The RAM Data Register is word addressable.
   </div>
 </div>
 
-
-
-
 ## Column Counter Register (CCTR) / Character Buffer Register (CBUF)
+
+The column counter is normally used by the DEC LP20 to implement tab characters.  When a tab character is found, the LP20 replaces the tab character with a sequence of 1 to 8 spaces.  Similarly, the LP20 also causes the printer to wrap text to the next line after column 132.
+
+The Character Buffer Register is written under the following conditions:
+1.  Cleared by issuing a Controller Clear (CSRA[INIT] = 1), or
+2.  Cleared by issuing an IO Bridge Clear (UBACSR[INI] = 1), or
+3.  Modified by a program write to the CBUF register, or
+4.  Modified by a DMA write in Print Mode (CSRA[MODE] = 0), or
+5.  Modified by a DMA write in Test Mode (CSRA[MODE] = 1), or
+6.  Modified by a DMA write in Load DVFU Mode (CSRA[MODE] = 2).
+
+The Column Counter Register altered when loading Translation RAM via DMA.
+
+The Column Counter Register and Character Buffer Register are byte addressable.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/cctr_cbuf_reg_def.png"></p>
 <p align="center">Column Counter Register (CCTR) / Character Buffer Register (CBUF)</p>
 
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>CCTR and CBUF Register</strong></p>
+          <p><strong>Column Counter Register (CCTR) – IO Address 775414</strong></p>
+          <p><strong>Character Buffer Register (CBUF) – IO Address 775415</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15:8</p></td>
+        <td><p align="center">CCTR</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p>Column Counter</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">7:0</p></td>
+        <td><p align="center">CBUF</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p>Character Buffer</p></td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
+
 ## Checksum Register (CKSM) / Printer Data Register (PDAT)
+
+The Checksum Register is used to verify the integrity of DMA transfers.  The Checksum Register is set to zero when the DMA operation starts and the register accumulates the data bytes during the DMA operation. When the DMA operation has completed, the checksum is reported in this register.
+
+The Checksum Register and Printer Data Register are byte addressable.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/cksm_pdat_reg_def.png"></p>
 <p align="center">Printer Data Register (PDAT) / Checksum Register (CKSM)</p>
+
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>PDAT and CKSM Register</strong></p>
+          <p><strong>Printer Data Register (PDAT) – IO Address 775416</strong></p>
+          <p><strong>Checksum Register (CKSM) – IO Address 775417</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15:8</p></td>
+        <td><p align="center">CKSM</p></td>
+        <td><p align="center">R</p></td>
+        <td><p>Checksum</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">7:0</p></td>
+        <td><p align="center">PDAT</p></td>
+        <td><p align="center">R</p></td>
+        <td><p>Printer Data</p></td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
 
 # LP20 Interrupts
 
