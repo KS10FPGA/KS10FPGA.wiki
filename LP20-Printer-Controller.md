@@ -891,16 +891,143 @@ The Byte Count Register is word addressable.
   </div>
 </div>
 
-
 ## Page Count Register (PCTR)
+
+The Page Count is loaded with a prescribed number of pages – presumably the number of pages in a box of fan-fold paper.  As each page is printed, the PCTR is decremented.  When the PCTR is decremented to zero, the Page Count Zero (CSRA[PCZ]) bit is asserted and an interrupt is generated.  Again, presumably to wake up the operator and change the paper.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/pctr_reg_def.png"></p>
 <p align="center">Page Count Register (PCTR)</p>
 
+The Page Count Register is word addressable.
+
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>Page Count Register (PCTR) &ndash; IO Address 775410</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15:12</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">R</p></td>
+        <td><p>Reserved</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">11:0</p></td>
+        <td><p align="center">COUNT</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p>Page Counter</p></td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
+
 ## RAM Data Register (RAMD)
+
+The RAM Data Register is written under the following conditions:
+1.  Program write to the RAMD register, or
+2.  DMA read in Load RAM Mode (CSRA[MODE] = 3)
+
+The RAM Address Register is modified under the following conditions:
+1.  Cleared by issuing a Go Command (CSRA[GO] = 1) in Load RAM Mode (CSRA[MODE] = 3)
+2.  Cleared by issuing a Controller Clear (CSRA[INIT] = 1), or
+3.  Cleared by issuing an IO Bridge Clear (UBACSR[INI] = 1), or
+4.  Modified by a write to the CBUF register, or
+5.  Modified by a DMA write in Print Mode (CSRA[MODE] = 0), or
+6.  Modified by a DMA write in Test Mode (CSRA[MODE] = 1), or
+7.  Incremented in Load RAM Mode (CSRA[MODE] = 3) after each DMA transaction.
+
+The RAM Data Register is word addressable.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/ramd_reg_def.png"></p>
 <p align="center">RAM Data Register (RAMD)</p>
+
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>RAM Data Register (RAMD) &ndash; IO Address 775412</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15:13</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">R</p></td>
+        <td><p>Reserved</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">12</p></td>
+        <td><p align="center">RAP</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p>RAM Parity</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">11</p></td>
+        <td><p align="center">INT</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p>Interrupt Bit</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">10</p></td>
+        <td><p align="center">DEL</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p>Delimiter Bit</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">9</p></td>
+        <td><p align="center">TRAN</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p>Translate Bit</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">8</p></td>
+        <td><p align="center">PI</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p>Paper Instruction Bit</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">7:0</p></td>
+        <td><p align="center">DATA</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p>RAM Data</p></td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
+
+
+
 
 ## Column Counter Register (CCTR) / Character Buffer Register (CBUF)
 
