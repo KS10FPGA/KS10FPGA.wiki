@@ -127,6 +127,7 @@ The Control/Status A Register provide general printer control and status and is 
         <td colspan="16"><p align="center"><strong>Control/Status A Register (CSRA)</strong></p></td>
       </tr>
       <tr >
+<small>
         <td><p align="center">ERR</p></td>
         <td><p align="center">PCZ</p></td>
         <td><p align="center">UNDC</p></td>
@@ -141,6 +142,7 @@ The Control/Status A Register provide general printer control and status and is 
         <td colspan="2"><p align="center">MODE[1:0]</p></td>  
         <td><p align="center">PAR</p></td>
         <td><p align="center">GO</p></td>
+</small>
       </tr>
     </thead>
     <tbody>
