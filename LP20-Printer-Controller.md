@@ -107,22 +107,22 @@ The Control/Status A Register provide general printer control and status and is 
 <div>
   <table border=1>
     <thead>
-      <col width="60">
-      <col width="60">
-      <col width="60">
-      <col width="60">
-      <col width="60">
-      <col width="60">
-      <col width="60">
-      <col width="60">
-      <col width="60">
-      <col width="60">
-      <col width="60">
-      <col width="60">
-      <col width="60">
-      <col width="60">
-      <col width="60">
-      <col width="60">
+      <col width="50">
+      <col width="50">
+      <col width="50">
+      <col width="50">
+      <col width="50">
+      <col width="50">
+      <col width="50">
+      <col width="50">
+      <col width="50">
+      <col width="50">
+      <col width="50">
+      <col width="50">
+      <col width="50">
+      <col width="50">
+      <col width="50">
+      <col width="50">
       <tr>
         <td colspan="16"><p align="center"><strong>Control/Status A Register (CSRA)</strong></p></td>
       </tr>
