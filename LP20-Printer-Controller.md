@@ -431,13 +431,13 @@ The Control/Status A Register provide general printer control and status and is 
               <li>Translation RAM Parity Errors, and</li>
               <li>Line Printer Parity Errors, and</li>
               <li>Memory Parity Errors.</li>
-              <li>This bit is set by writing one to this register.</li>
-              <p>This bit is cleared by:</p>
-              <ol>
-                <li>Writing zero to this register, or</li>
-                <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
-                <li>Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1).</li>
-              </ol>
+            </ol>
+            <p>This bit is set by writing one to this register.</p>
+            <p>This bit is cleared by:</p>
+            <ol>
+              <li>Writing zero to this register, or</li>
+              <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
+              <li>Issuing an <em>IO Bridge Clear </em>(UBACSR[INI] = 1).</li>
             </ol>
           </td>
         </tr>
