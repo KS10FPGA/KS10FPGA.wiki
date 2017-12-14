@@ -267,7 +267,102 @@ The diagnostic status of the RH11 and RP06 is summarized below:
                            DIAGNOSTIC                            SIM   TARGET
 ---------------------------------------------------------------- ----   ----
 DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  Pass   Pass*
-DSRMB0  DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC ????   ????*
+DSRMB0  DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC Pass   Pass*
 </pre>
 
 \* Includes expected failures because the RP06 Diagnostic Mode is not implemented. The RP06 Diagnostic Mode is only used by the diagnostic program and is not required for any of the Monitor programs. See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/8">DSRPA DECSYSTEM 2020 RP06-RH11 Basic Drive Diagnostic Failure (Issue #8)</a>
+
+## Emulated Disk Benchmarks
+
+<pre>
+* SMMON [DSQDC] - DECSYSTEM 2020 DIAGNOSTIC MONITOR - VER 0.3 *
+
+SMMON CMD - DSRMB
+
+DSRMB - DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC
+VERSION 0.2, SV=0.3, CPU#=4097, MCV=130, MCO=470, HO=0, KASW=003740 000000
+
+TTY SWITCH CONTROL ? - 0,S OR Y <CR> - Y
+
+LH SWITCHES <# OR ?> - 10
+RH SWITCHES <# OR ?> - 20000
+SWITCHES = 000010 020000
+
+MEMORY MAP =
+FROM     TO          SIZE/K
+00000000 03777777       1024
+
+
+RH11 - 1 - MASSBUS CONFIGURATION
+DRIVE - STATUS OF UNIT FOUND
+
+0 - RP06, DRIVE SER. NO.=0011., (OFFLINE)
+1 - RP06, DRIVE SER. NO.=0012., (OFFLINE)
+2 - RP06, DRIVE SER. NO.=0013., (ONLINE), WRT PROTECTED
+*** 11 FORMATTED BY, DRIVE SER. NO.=0000.,
+NAME    ID      TYPE
+
+3 - RP06, DRIVE SER. NO.=0014., (OFFLINE)
+4 - RP06, DRIVE SER. NO.=0015., (OFFLINE)
+5 - RP06, DRIVE SER. NO.=0016., (OFFLINE)
+6 - RP06, DRIVE SER. NO.=0017., (ONLINE), WRT ENABLED
+*** 10 FORMATTED BY, DRIVE SER. NO.=0000.,
+NAME    ID      TYPE
+
+7 - RP06, DRIVE SER. NO.=0018., (ONLINE), WRT ENABLED
+*** 10 FORMATTED BY, DRIVE SER. NO.=0000.,
+NAME    ID      TYPE
+
+
+WHAT DRIVE(S) TO BE TESTED (00 TO 77, ALL, H=HELP)? - 7
+
+TYPE "H" FOR TEST NAME HELP MESSAGE
+WHAT TEST ? - 13
+
+PTIME
+
+POSITION TIMING TESTS - ALL TIMES IN MILLISECONDS
+
+DRIVE   HIGH    LOW     RANGE   AVERAGE
+-----   ----    ---     -----   -------
+
+        ROTATIONAL VELOCITY
+
+07      2.3     1.8     0.5     1.9
+
+        RECALIBRATE TEST - 100. ITERATIONS
+
+07      0.0     0.0     0.0     0.0
+
+        ALL SINGLE CYLINDER FORWARD SEEKS
+
+07      5.0     5.0     0.0     5.0
+
+        ALL SINGLE CYLINDER REVERSE SEEKS
+
+07      5.0     5.0     0.0     5.0
+
+        INCREMENTAL FORWARD SEEKS
+
+07      50.1    5.0     45.0    43.8
+
+        INCREMENTAL REVERSE SEEKS
+
+07      50.1    5.0     45.0    43.8
+
+        500. RANDOM SEEKS
+
+07      50.1    5.0     45.0    40.4
+
+        AVERAGE SEEK TIME - 100. ITERATIONS
+
+07      40.0    40.0    0.0     40.0
+
+        MAXIMUM SEEK TIME - 100. ITERATIONS
+
+07      50.1    50.1    0.0     50.1
+
+====================
+
+WHAT TEST ? -
+</pre>
