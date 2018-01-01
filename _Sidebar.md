@@ -46,9 +46,9 @@
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#non-existent-device-nxd">Non-existent Device (NXD)</a>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#non-existent-memory-nxm">Non-existent Memory (NXM)</a>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#pager-pager">Pager (PAGER)</a>
-      <ol>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Pager-Problems">Pager-Problems</a>
-      </ol>
+        <ol>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Pager-Problems">Pager-Problems</a>
+        </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#pc-flags-pcflags">PC Flags (PCFLAGS)</a>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#priority-interrupt-pi">Priority Interrupt (PI)</a>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#previous-context-pxct">Previous Context (PXCT)</a>
@@ -77,16 +77,16 @@
     </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer">DZ11 Terminal Multiplexer</a></li>
     <ol>
-       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-register-set">Register Set</a></li>
-       <ol>
-         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-control-and-status-register-csr">Control/Status Register (CSR)</a></li>
-         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-receiver-buffer-register-rbuf">Receiver Buffer Register (RBUF)</a></li>
-         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-line-parameter-register-lpr">Line Parameter Register (LPR)</a></li>
-         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-transmit-control-register-tcr">Transmit Control Register (TCR)</a></li>
-         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-modem-status-register-msr">Modem Status Register (MSR)</a></li>
-         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-transmit-data-register-tdr">Transmit Data Register (TDR)</a></li>
-       </ol>
-       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#status">FPGA Status</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-register-set">Register Set</a></li>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-control-and-status-register-csr">Control/Status Register (CSR)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-receiver-buffer-register-rbuf">Receiver Buffer Register (RBUF)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-line-parameter-register-lpr">Line Parameter Register (LPR)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-transmit-control-register-tcr">Transmit Control Register (TCR)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-modem-status-register-msr">Modem Status Register (MSR)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-transmit-data-register-tdr">Transmit Data Register (TDR)</a></li>
+      </ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#status">FPGA Status</a></li>
     </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller">RH11 Massbus Disk Controller</a></li>
     <ol>
@@ -127,41 +127,62 @@
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller">LP20 Printer Controller</a></li>
     <ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer">LP20 Registers</a></li>
-        <ol>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#controlstatus-a-register-csra">Control/Status Register A (CSRA)</a></li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#controlstatus-b-register-csra">Control/Status Register B (CSRB)</a></li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#bus-address-register-bar">Bus Address Register (BAR)</a></li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#byte-count-register-bctr">Byte Count Register (BCTR)</a></li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#page-count-register-pctr">Page Count Register (PCTR)</a></li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#ram-data-register-ramd">RAM Data Register (RAMD)</a></li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#column-counter-register-cctr--character-buffer-register-cbuf">Column Counter Register (CCTR) / Character Buffer Register (CBUF)</a></li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#checksum-register-cksm--printer-data-register-pdat">Printer Data Register (PDAT) / Checksum Register (CKSM)</a></li>
-        </ol>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#controlstatus-a-register-csra">Control/Status Register A (CSRA)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#controlstatus-b-register-csra">Control/Status Register B (CSRB)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#bus-address-register-bar">Bus Address Register (BAR)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#byte-count-register-bctr">Byte Count Register (BCTR)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#page-count-register-pctr">Page Count Register (PCTR)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#ram-data-register-ramd">RAM Data Register (RAMD)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#column-counter-register-cctr--character-buffer-register-cbuf">Column Counter Register (CCTR) / Character Buffer Register (CBUF)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#checksum-register-cksm--printer-data-register-pdat">Printer Data Register (PDAT) / Checksum Register (CKSM)</a></li>
+      </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#lp20-interrupts">LP20 Interrupts</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#lp20-modes">LP20 Modes</a></li>
-        <ol>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#print-mode">Print Mode</a></li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#test-mode">Test Mode</a></li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#load-davfu-mode">Load DAVFU Mode</a></li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#load-translation-ram-mode">Load Translation RAM Mode</a></li>
-        </ol>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#print-mode">Print Mode</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#test-mode">Test Mode</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#load-davfu-mode">Load DAVFU Mode</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#load-translation-ram-mode">Load Translation RAM Mode</a></li>
+      </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#fpga-status">FPGA Status</a></li>
     </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#lp20-registers">LP26 Line Printer</a></li>
     <ol>
-       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#vertical-format-units">Vertical Format Units</a></li>
-       <ol>
-         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#tape-controlled-vertical-format-unit-tcvfu">Tape Controlled Vertical Format Units (TCVFU)</a></li>
-         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#direct-access-vertical-format-unit-davfu">Direct Access Vertical Format Units (DAVFU)</a></li>
-         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#error-conditions">Error Conditions and Responses</a></li>
-       </ol>
-  </ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#vertical-format-units">Vertical Format Units</a></li>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#tape-controlled-vertical-format-unit-tcvfu">Tape Controlled Vertical Format Units (TCVFU)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#direct-access-vertical-format-unit-davfu">Direct Access Vertical Format Units (DAVFU)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#error-conditions">Error Conditions and Responses</a></li>
+      </ol>
+    </ol>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface">DUP11 Bit Synchronous Serial Interface</a></li>
+    <ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#synchronous-serial-protocols">Synchronous Serial Protocols</a></li>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#sdlcadccp-protocol">SDLC/ADCCP Protocol</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#ddcmpbisync-protocol"DDCMP/BISYNC Protocol></a></li>
+      </ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-registers">DUP11 Registers</a></li>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-registers">DUP11 Receiver Control/Status Register (RXCSR)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-received-data-buffer-rxdbuf">DUP11 Received Data Buffer (RXDBUF)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-received-data-buffer-rxdbuf">DUP11 Parameter Control/Status Register (PARCSR)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-transmitter-controlstatus-register-txcsr"></a>DUP11 Transmitter Control/Status Register (TXCSR)</li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-transmitter-data-buffer-txdbuf"></a>DUP11 Transmitter Data Buffer (TXDBUF)</li>
+      </ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-interrupts">DUP11 Interrupts</a></li>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#receiver-interrupt">Receiver Interrupt</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#transmitter-interrupt">Transmitter Interrupt</a></li>
+      </ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#fpga-status">FPGA Status</a></li>
+    </ol>
   </ol>
   <li>Software:</li>
   <ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Benchmarks">Benchmarks</a></li>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Exploring-the-REDPACK">Exploring the REDPACK</a></li>
-
   </ol>
 </ol>
 
