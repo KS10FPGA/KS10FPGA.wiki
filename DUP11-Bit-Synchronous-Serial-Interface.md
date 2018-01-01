@@ -337,3 +337,5 @@ The DUP11 Verilog implementation is fully parameterized: the base IO address and
 
 ## Transmitter Interrupt
 
+# FPGA Status
+
