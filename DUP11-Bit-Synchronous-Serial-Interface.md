@@ -226,16 +226,35 @@ The DUP11 Verilog implementation is fully parameterized: the base IO address and
         </td>
       </tr>
       <tr>
-        <td><p align="center">11:0</p></td>
-        <td><p align="center">COUNT</p></td>
-        <td><p align="center">R/W</p></td>
-        <td><p>Byte Counter</p></td>
+        <td><p align="center">9</p></td>
+        <td><p align="center">DSR</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Data Set Ready</p>
+          <p>This bit reflects the state of the Data Set Ready modem signal.</p>
+          <p>Writes ignored.</p>
+        </td>
       </tr>
       <tr>
-        <td><p align="center">11:0</p></td>
-        <td><p align="center">COUNT</p></td>
+        <td><p align="center">8</p></td>
+        <td><p align="center">STRSYN</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p>Byte Counter</p></td>
+        <td>
+          <p>Strip Sync/p>
+          <p>Once the receiver is synchronized, any received characters that match the Sync Character (PARCSR[SYNADR])
+             and are contiguous with the sync sequence are not presented to the program (i.e., the receiver done
+             (RXCSR[RXDONE] will not be set).  This strips extra sync characters that may be present in the sync 
+             sequence./p>
+          <p>This bit is set by writing a 1.</p>
+          <p>This bit is cleared by:</p>
+           <ol>
+             <li>Writing a 0, or</li>
+             <li>Controller Clear (TXCSR[INIT]), or</li>
+             <li>IO Bridge Clear (UBACSR[INI] = 1).</li>
+           </ol>
+          <p>Note: This bit is only used with the DDCMP and BISYNC protocols (PARCSR[DECMD] = 1).  Setting this
+             bit in SDLC and ADCCP mode (PARCSR[DECMD] = 0)  will disable the receiver.</p>
+        </td>
       </tr>
       <tr>
         <td><p align="center">11:0</p></td>
