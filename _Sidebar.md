@@ -167,9 +167,9 @@
       <ol>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-registers">DUP11 Receiver Control/Status Register (RXCSR)</a></li>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-received-data-buffer-rxdbuf">DUP11 Received Data Buffer (RXDBUF)</a></li>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-received-data-buffer-rxdbuf">DUP11 Parameter Control/Status Register (PARCSR)</a></li>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-transmitter-controlstatus-register-txcsr"></a>DUP11 Transmitter Control/Status Register (TXCSR)</li>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-transmitter-data-buffer-txdbuf"></a>DUP11 Transmitter Data Buffer (TXDBUF)</li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-parameter-controlstatus-register-parcsr">DUP11 Parameter Control/Status Register (PARCSR)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-transmitter-controlstatus-register-txcsr">DUP11 Transmitter Control/Status Register (TXCSR)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-transmitter-data-buffer-txdbuf">DUP11 Transmitter Data Buffer (TXDBUF)</a></li>
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-interrupts">DUP11 Interrupts</a></li>
       <ol>
