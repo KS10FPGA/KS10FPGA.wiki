@@ -840,24 +840,14 @@ The Parameter Control/Status Register is word accessible only and is write-only
 
 ## DUP11 Transmitter Control/Status Register (TXCSR)
 
+The TXCSR provides most of the control and status applicable to the transmitter
+operation; it also contains the bits to control the DUP11 operation in
+maintenance mode.
+
+The TXCSR is read/write and is byte addressable.
+
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/txcsr.png"></p>
 <p align="center">Transmitter Control/Status Register (TXCSR)</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 <div>
   <div align="center">
@@ -1084,8 +1074,6 @@ The Parameter Control/Status Register is word accessible only and is write-only
             </ol>
           </td>
         </tr>
-
-
         <tr>
           <td><p align="center">7</p></td>
           <td><p align="center">TXDONE</p></td>
