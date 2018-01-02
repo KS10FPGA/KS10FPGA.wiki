@@ -144,7 +144,7 @@ The DUP11 Verilog implementation is fully parameterized: the base IO address and
              <li>Configuration W5 is installed and any transition on the Data Set Ready Line (RXCSR[DSR]), or</li>
              <li>Configuration W5 is installed and any transition on the Secondary Received Data Line (RXCSR[SECRX]).</li>
            </ol>
-           <p>This bit is cleared when:</p>
+           <p>This bit is cleared by:</p>
            <ol>
              <li>Controller Clear (TXCSR[INIT]), or</li>
              <li>IO Bridge Clear (UBACSR[INI] = 1), or</li>
@@ -203,7 +203,7 @@ The DUP11 Verilog implementation is fully parameterized: the base IO address and
              <li>In DDCMP or BISYNC mode (PARCSR[DECMD] = 1) and the first character after the two SYNC symbols is 
                  received.</li>
            </ol>
-           <p>This bit is cleared when:</p>
+           <p>This bit is cleared by:</p>
            <ol>
              <li>The Receive Enable (RXCSR[RXEN]) transitions to disabled, or</li>
              <li>In SDLC or ADCCP Mode (PARCSR[DECMD] = 0) and an ABORT sequence is received, or</li>
@@ -257,70 +257,161 @@ The DUP11 Verilog implementation is fully parameterized: the base IO address and
         </td>
       </tr>
       <tr>
-        <td><p align="center">11:0</p></td>
-        <td><p align="center">COUNT</p></td>
-        <td><p align="center">R/W</p></td>
-        <td><p>Byte Counter</p></td>
+        <td><p align="center">7</p></td>
+        <td><p align="center">RXDONE</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Receive Done.</p>
+          <p>This bit indicates that data is available in the Receiver Buffer Register (RXDBUF[RXDBUF]).</p>
+          <p>This bit is set when:</p>
+          <p></p>
+           <ol>
+             <li>The receiver is active (RXCSR[RXACT] = 1) and a character is transferred from the Receiver
+               Shift Register into the Receiver Buffer (RXDBUF[RXDBUF]), or</li>
+             <li>In SDLC/ADCCP mode and an Abort Sequence is received, or</li>
+             <li>In DDCMP/BISYNC mode, and the Strip Sync bit is not set (RXCSR[STRSYN] = 0), and a SYN character
+               is received immediately following the SYNC character.</li>
+             <li></li>
+           </ol>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Reading the Receiver Buffer (RXDBUF[RXDBUF]), or</li>
+            <li>Controller Clear (TXCSR[INIT]), or</li>
+            <li>IO Bridge Clear (UBACSR[INI] = 1).</li>
+          </ol>
+          <p>Receiver Done is NOT set when a the Address Character is received and the receiver is configured
+            for Secondary Station Mode  (PARCSR[SSM]  = 1).</p>
+          <p>Writes ignored.</p>
+        </td>
       </tr>
       <tr>
-        <td><p align="center">11:0</p></td>
-        <td><p align="center">COUNT</p></td>
+        <td><p align="center">6</p></td>
+        <td><p align="center">RXIE</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p>Byte Counter</p></td>
+        <td>
+          <p>Receiver Interrupt Enable</p>
+          <p>When this bit is asserted, an receiver interrupt is generated when the receiver has data (RXCSR[RXDONE] = 1).</p>
+          <p>This bit is set by writing a 1.</p>
+          <p>This bit is cleared by:</p>
+           <ol>
+             <li>Writing a 0, or</li>
+             <li>Configuration W3 is installed and Controller Clear (TXCSR[INIT]), or</li>
+             <li>Configuration W3 is installed and IO Bridge Clear (UBACSR[INI] = 1).</li>
+           </ol>
+        </td>
       </tr>
       <tr>
-        <td><p align="center">11:0</p></td>
-        <td><p align="center">COUNT</p></td>
+        <td><p align="center">5</p></td>
+        <td><p align="center">DSCIE</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p>Byte Counter</p></td>
+        <td>
+          <p>Data Set Change Interrupt Enable</p>
+          <p>When enabled causes a receiver interrupt request when the Data Set Change A (RXCSR[DSCA]) bit is set.</p>
+          <p>This bit is set by writing a 1.</p>
+          <p>This bit is cleared by:</p>
+           <ol>
+             <li>Writing a 0, or</li>
+             <li>Configuration W3 is installed and Controller Clear (TXCSR[INIT]), or</li>
+             <li>Configuration W3 is installed and IO Bridge Clear (UBACSR[INI] = 1).</li>
+           </ol>
+        </td>
       </tr>
       <tr>
-        <td><p align="center">11:0</p></td>
-        <td><p align="center">COUNT</p></td>
+        <td><p align="center">4</p></td>
+        <td><p align="center">RXEN</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p>Byte Counter</p></td>
+        <td>
+          <p>Receiver Enable</p>
+          <p>When initially set, this causes the receiver to search for the synchronization sequence irrespective of mode.
+            Once synchronization has been attained, clearing this bit will asynchronously (to the receiver clock) reset
+            the receiver state.</p>
+          <p>This bit is set by writing a 1.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Configuration W3 is installed and Controller Clear (TXCSR[INIT]), or</li>
+            <li>Configuration W3 is installed and IO Bridge Clear (UBACSR[INI] = 1).</li>
+          </ol>
+        </td>
       </tr>
       <tr>
-        <td><p align="center">11:0</p></td>
-        <td><p align="center">COUNT</p></td>
+        <td><p align="center">3</p></td>
+        <td><p align="center">SECTX</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p>Byte Counter</p></td>
+        <td>
+          <p>Secondary Transmitted Data</p>
+          <p>Secondary mode is selected by asserting PARCSR[SECMODE].  The secondary transmit data function is not implemented.
+            It simply loops back to the Secondary Receiver Input.</p>
+          <p>This bit is set by writing a ‘1’.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+             <li>Writing a 0, or</li>
+             <li>Configuration W3 is installed and Controller Clear (TXCSR[INIT]), or</li>
+             <li>Configuration W3 is installed and IO Bridge Clear (UBACSR[INI] = 1).</li>
+           </ol>
+          <p>Note: Configuration W3 is normally installed.</p>
+        </td>
       </tr>
       <tr>
-        <td><p align="center">11:0</p></td>
-        <td><p align="center">COUNT</p></td>
+        <td><p align="center">2</p></td>
+        <td><p align="center">RTS</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p>Byte Counter</p></td>
+        <td>
+          <p>Request to Send</p>
+          <p>This bit asserts the RTS signal to the Modem.</p>
+          <p>This bit is set by writing a ‘1’.</p>
+          <p>This bit is cleared by:</p>
+           <ol>
+             <li>Writing a 0, or</li>
+             <li>Configuration W3 is installed and Controller Clear (TXCSR[INIT]), or</li>
+             <li>Configuration W3 is installed and IO Bridge Clear (UBACSR[INI] = 1).</li>
+           </ol>
+          <p>Note: Configuration W3 is normally installed.</p>
+        </td>
       </tr>
       <tr>
-        <td><p align="center">11:0</p></td>
-        <td><p align="center">COUNT</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">DTR</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p>Byte Counter</p></td>
+        <td>
+          <p>Data Terminal Ready</p>
+          <p>This bit asserts the DTR signal to the Modem.</p>
+          <p>This bit is set by writing a ‘1’.</p>
+          <p>This bit is cleared by:</p>
+           <ol>
+             <li>Writing a 0, or</li>
+             <li>Configuration W3 is installed and Controller Clear (TXCSR[INIT]), or</li>
+             <li>Configuration W3 is installed and IO Bridge Clear (UBACSR[INI] = 1).</li>
+           </ol>
+          <p>Note: Configuration W3 is normally installed.</p>
+        </td>
       </tr>
       <tr>
-        <td><p align="center">11:0</p></td>
-        <td><p align="center">COUNT</p></td>
-        <td><p align="center">R/W</p></td>
-        <td><p>Byte Counter</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">11:0</p></td>
-        <td><p align="center">COUNT</p></td>
-        <td><p align="center">R/W</p></td>
-        <td><p>Byte Counter</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">11:0</p></td>
-        <td><p align="center">COUNT</p></td>
-        <td><p align="center">R/W</p></td>
-        <td><p>Byte Counter</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">DSCB</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Data Set Change B</p>
+          <p>This bit is set when:</p>
+           <ol>
+             <li>Configuration W6 is installed and a transition of the Data Carrier Detect (RXCSR[DCD) signal, or</li>
+             <li>Configuration W6 is installed and a transition of the Data Set Ready (RXCSR[DSR]) signal, or</li>
+             <li>Configuration W6 is installed and a transition of the Secondary Received Data (RXCSR[SECRX]) signal</li>
+          </ol>
+          <p>This bit is cleared by:</p>
+           <ol>
+             <li>RXCSR is read, or</li>
+             <li>Controller Clear (TXCSR[INIT]), or</li>
+             <li>IO Bridge Clear (UBACSR[INI] = 1)</li>
+          </ol>
+          <p>Writes ignored.</p>
+          <p>Note: Configuration W6 is normally installed.</p>
+        </td>
       </tr>
     </tbody>
     </table>
   </div>
 </div>
-
 
 
 ## DUP11 Received Data Buffer (RXDBUF)
