@@ -621,9 +621,154 @@ The RXDBUF is read-only and word-addressable.
 
 ## DUP11 Parameter Control/Status Register (PARCSR)
 
+The high byte of this register contains the bits that control the DEC Mode, secondary address mode, and the
+enabling of the CRC logic. 
+
+The low byte (bits 0-7) contains the 8-bit secondary station address that is used only when the
+secondary mode is enabled in the SDLC protocol. In DEC Mode operation, this register contains the SYNC character. 
+
+The Parameter Control/Status Register is word accessible only and is write-only
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/parcsr.png"></p>
+<p align="center">Parameter Control/Status Register (PARCSR)</p>
+
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>DUP11 Param Control/Status Register (PARCSR) - IO Address 760302</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15</p></td>
+        <td><p align="center">DECMD</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>DEC Mode</p>
+          <p>This controls the operation of the receiver and transmitter protocol state machines.</p>
+          <p>When negated, the device supports SDLC and ADCCP protocols.  When asserted the device
+            supports DDCMP and BISYNC protocols.</p>
+          <p>This bit is set by writing a ‘1’.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Controller Clear (TXCSR[INIT]), or</li>
+            <li>IO Bridge Clear (UBACSR[INI] = 1).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">14-13</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>Reserved</p>
+          <p>Writes ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">12</p></td>
+        <td><p align="center">SSM</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Secondary Station Mode</p>
+          <p>This bit is used in SLDC mode only.  It is cleared in DDCMP and BISYNC modes.  In set,
+            only messages with the correct secondary address are presented to the program.  If cleared,
+            all characters after the last flag character are presented to the program.</p>
+          <p>This bit is set by writing a ‘1’.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+             <li>Controller Clear (TXCSR[INIT]), or</li>
+             <li>IO Bridge Clear (UBACSR[INI] = 1).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">11-10</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>Reserved</p>
+          <p>Writes ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">9</p></td>
+        <td><p align="center">CRCI</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>CRC Inhibit</p>
+          <p>This bit modifies the operation of the receiver and transmitter state machine to inhibit
+            the transmission of the CRC and the testing of the received CRC.</p>
+          <p>This bit is set by writing a ‘1’.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Controller Clear (TXCSR[INIT]), or</li>
+            <li>IO Bridge Clear (UBACSR[INI] = 1).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">8</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>Reserved</p>
+          <p>Writes ignored.</p>
+        </td>
+      </tr>
+       <tr>
+        <td><p align="center">7:0</p></td>
+        <td><p align="center">CBUF</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>DDCMP Sync Character / Secondary Station Address</p>
+          <p>When in DDCMP Mode (PARCSR[DECMD] = 1), this parameter is set to the SYN character
+            and is used by the receiver to synchronize to the data stream.  </p>
+          <p>In SDLC/ADCCP mode and Secondary station mode, this parameter is loaded with the Secondary
+            Station Address which immediately follows the Flag Character.  If the character after Flag
+            Character matches the contents of this field, then receiver synchronization occurs. If it
+            mismatches, the receiver continues to search for a proper synchronization sequence and the message is dropped.</p>
+          <p></p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Controller Clear (TXCSR[INIT]), or</li>
+            <li>IO Bridge Clear (UBACSR[INI] = 1).</li>
+          </ol>
+          <p>Note: This parameter is not used by the transmitter.</p>
+        </td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
+
 ## DUP11 Transmitter Control/Status Register (TXCSR)
 
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/txcsr.png"></p>
+<p align="center">Transmitter Control/Status Register (TXCSR)</p>
+
 ## DUP11 Transmitter Data Buffer (TXDBUF)
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/txdbuf.png"></p>
+<p align="center">Transmitter Data Buffer (TXDBUF)</p>
 
 # DUP11 Interrupts
 
