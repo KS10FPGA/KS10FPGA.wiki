@@ -57,6 +57,8 @@ be moved between SIMH and the target hardware without modification. Universal
 Serial Bus (USB) and Ethernet devices are provided in addition to standard
 legacy RS-232 devices.
 
+The latest revision of the KS10 FPGA Processor Manual is available from: [KS10 Processor Manual (Rev 42)](https://github.com/KS10FPGA/KS10FPGA/wiki/ks10_manual_rd42.pdf)</a>
+
 # DEC KS10 Documentation
 
 The KS10 Hardware Documents (schematics) are available from:
