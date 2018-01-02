@@ -1,6 +1,8 @@
 The DUP11 Synchronous Serial Interface provides a relatively high speed (for the time) interface to other computers.
 
-The DUP11 Verilog implementation is fully parameterized: the base IO address and the interrupt vector are controlled by module parameters. Two DUP11s could be instantiated and attached to the IO Bus Bridge (UBA) adapters - however only on DUP11 is currently instantiated in the code.
+The DUP11 Verilog implementation is fully parameterized: the base IO address and the interrupt vector are controlled
+by module parameters. Two DUP11s could be instantiated and attached to the IO Bus Bridge (UBA) adapters - however only
+one DUP11 is currently instantiated in the code.
 
 <div>
   <div align="center">
@@ -40,13 +42,7 @@ The DUP11 Verilog implementation is fully parameterized: the base IO address and
   </div>
 </div>
 
-# Synchronous Serial Protocols
-
-## SDLC/ADCCP Protocol
-
-## DDCMP/BISYNC Protocol
-
-# DUP11 Registers
+A summary of DUP11 registers is shown below:
 
 <div>
   <div align="center">
@@ -107,7 +103,27 @@ The DUP11 Verilog implementation is fully parameterized: the base IO address and
   </div>
 </div>
 
+# Synchronous Serial Protocols
+
+The DUP11 supports several synchronous serial protocols in hardware.  This slightly lessens the CPU loading required to
+process these data streams.
+
+## SDLC/ADCCP Protocol
+
+## DDCMP/BISYNC Protocol
+
+# DUP11 Registers
+
+This section provides programming and implementation details of the DUP11 registers.
+
 ## DUP11 Receiver Control/Status Register (RXCSR)
+
+The RXCSR provides most of the control and status applicable to the serial receiver operation, including the modem control signals.
+
+The RXCSR is read/write and is word- and byte-addressable.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/rxcsr.png"></p>
+<p align="center">Receiver Control/Status Register (RXCSR)</p>
 
 <div>
   <div align="center">
@@ -155,10 +171,11 @@ The DUP11 Verilog implementation is fully parameterized: the base IO address and
            <p>Writes ignored.</p>
            <p>Note: Configuration W5 is normally not installed.</p>
            <p>The manual entitled DUP11Bit Synchronous Interface Maintenance Manual (EK-DUP11-MM-003) says that
-              "A positive transition on the Ring line greater than 10 ms” will set DSCA.  This statement is misleading
-               if not incorrect.  Refer to Figure 4-31 for the schematic of the Ring Indication Line.  This circuit
-               detects both rising and falling edges.  The DSDUA diagnostic Test 61 will fail if the circuit only
-               detects rising edges.  The 10 millisecond debounce is not implemented."</p>
+             "A positive transition on the Ring line greater than 10 ms" will set DSCA.  This statement is misleading
+             if not incorrect.  Refer to Figure 4-31 for the schematic  of the Ring Indication Line.  This circuit
+             detects both rising and falling edges.  The DSDUA diagnostic Test 61 will fail if the circuit only
+             detects rising edges.</p>
+           <p>The 10 millisecond debounce is not implemented.</p>
           </td>
       </tr>
       <tr>
@@ -413,8 +430,194 @@ The DUP11 Verilog implementation is fully parameterized: the base IO address and
   </div>
 </div>
 
-
 ## DUP11 Received Data Buffer (RXDBUF)
+
+The upper byte of this register contains the remainder of the receiver status information, including the
+receiver error flags.  The lower bytes provides access to the Receiver Buffer Register which contains the received data.
+
+The RXDBUF is read-only and word-addressable.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/rxdbuf.png"></p>
+<p align="center">Received Data Buffer (RXDBUF)</p>
+
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>DUP11 RX Data Buffer Register (RXDBUF) – IO Address 760302</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15</p></td>
+        <td><p align="center">RXERR</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Receiver Error</p>
+          <p>This bit is set when any of the following bits are set:</p>
+          <ol>
+            <li>Receiver Overrun Error (RXDBUF[RXOVRE]), or</li>
+            <li>In SDLC/ADCCP Mode (PARCSR[DECMD] = 0) and Receiver CRC Error (RXDBUF[RXCRCE]), or</li>
+            <li>In SDLC/ADCCP Mode (PARCSR[DECMD] = 0) and Receiver Abort Error (RXDBUF[RXABRT]</li>
+          </ol>
+          <p>Clearing the errors above will clear this error.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">14</p></td>
+        <td><p align="center">RXOVRE</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Receiver Overrun Error</p>
+          <p>An overrun occurs data is present (RXCSR[RXDONE] = 1) but the data is not read from the Receiver
+            Data Buffer (RXDBUF[RXDAT]) before the next character is received and stored in the Receiver Data Buffer.</p>
+          <p>This bit is set when a receiver overrun occurs and data is lost.</p>
+          <p>This bit is cleared by:</p>
+           <ol>
+             <li>Clearing Receiver Enable (RXCSR[RXEN]), or</li>
+             <li>Controller Clear (TXCSR[INIT]), or</li>
+             <li>IO Bridge Clear (UBACSR[INI] = 1).</li>
+          </ol>
+          <p>Note: When set, this bit is only set until the next transfer from the receiver shift register to
+            the Receiver Data Register (RXDBUF[RXDAT]).</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">13</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Reserved.</p>
+          <p>Always read as zero.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">12</p></td>
+        <td><p align="center">RXCRCE</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Receiver CRC Error</p>
+          <p>This bit is set when:</p>
+           <ol>
+             <li>In SDLC/ADCCP mode (PARCSR[DECMD] = 0) and the receiver detects a CRC error in the message, or</li>
+             <li>In DDCMP/BISYNC mode (PARCSR[DECMD=1) and the internal receiver CRC register is zero, or</li>
+          </ol>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Clearing the Receiver Enable (RXCSR[RXEN])</li>
+            <li>Controller Clear (TXCSR[INIT]), or</li>
+            <li>IO Bridge Clear (UBACSR[INI] = 1).</li>
+          </ol>
+          <p>Note: When set, this bit is only set until the next transfer from the receiver shift register
+            to the Receiver Data Register (RXDBUF[RXDAT]).</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">11</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Reserved</p>
+          <p>Always read as zero.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">10</p></td>
+        <td><p align="center">RXABRT</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Receiver Abort Error</p>
+          <p>This bit is set in SDLC/ADCCP Mode (PARCSR[DECMD] = 1) when an SDLC Abort Sequence is received.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Reading this register (RXDBUF), or </li>
+            <li>Clearing the Receiver Enable (RXCSR[RXEN])</li>
+            <li>Controller Clear (TXCSR[INIT]), or</li>
+            <li>IO Bridge Clear (UBACSR[INI] = 1).</li>
+          </ol>
+          <p>This bit is only asserted in SDLC/ADCCP mode (PARCSR[DECMD] = 0) – it is never asserted in DDCMP/ BISYNC mode.</p>
+          <p>Note: An SDLC Abort Sequence is defined as a sequence of eight contiguous ones.  When an Abort
+            Sequence is received, the receiver state is reset.</p>
+          <p>When an abort is detected, RXDONE is asserted, and RXACT if negated.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">9</p></td>
+        <td><p align="center">RXEOM</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Receiver End of Message</p>
+          <p>This bit is set in SDLC/ADCCP mode (PARCSR[DECMD] = 1), and receiver synchronization was
+            previously attained, and an End Flag character is received.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Clearing Receiver Enable (RXCSR[RXEN]), or</li>
+            <li>Controller Clear (TXCSR[INIT]), or</li>
+            <li>IO Bridge Clear (UBACSR[INI] = 1).</li>
+          </ol>
+          <p>This bit is only asserted in SDLC/ADCCP mode (PARCSR[DECMD] = 0) – it is never asserted in DDCMP/BISYNC mode.</p>
+          <p>When the End Flag is received, the contents of the Receiver Data Register (RXDBUF[RXDAT]) are undefined.</p>
+          <p>Note: When set, this bit is only set until the next transfer from the receiver shift register
+            to the Receiver Data Register (RXDBUF[RXDAT]).</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">8</p></td>
+        <td><p align="center">RXSOM</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Receiver Start of Message</p>
+          <p>This bit is set when:</p>
+           <ol>
+             <li>In SDLC/ADCCP Mode (PARCSR[DECMD] = 0) and Primary Station Mode (PARCSR[SSM] = 0) and
+               the first bit of the Control Character is received, or</li>
+             <li>In SDLC/ADCCP Mode (PARCSR[DECMD] = 0) and Secondary Station Mode (PARCSR[SSM] = 1) and
+               the first bit of the Address Character is received.</li>
+          </ol>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Clearing Receiver Enable (RXCSR[RXEN]), or</li>
+            <li>Controller Clear (TXCSR[INIT]), or</li>
+            <li>IO Bridge Clear (UBACSR[INI] = 1).</li>
+          </ol>
+          <p>This bit is only asserted in SDLC/ADCCP mode (PARCSR[DECMD] = 0) – it is never asserted in DDCMP/ BISYNC mode</p>
+          <p>In Primary Station Mode, the Address Character is treated like part of the synchronization process –
+            if the address is incorrect, the hardware keeps searching for a flag character followed by the correct
+            station address.  In Secondary Station Mode, the Address character is reported to the KS10.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">7-0</p></td>
+        <td><p align="center">RXDAT</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Receiver Data</p>
+          <p>This field is set when by data is transferred to this receiver from the receiver shift register.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Clearing Receiver Enable (RXCSR[RXEN]), or</li>
+             <li>Controller Clear (TXCSR[INIT]), or</li>
+             <li>IO Bridge Clear (UBACSR[INI] = 1), or</li>
+          </ol>
+        </td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
 
 ## DUP11 Parameter Control/Status Register (PARCSR)
 
