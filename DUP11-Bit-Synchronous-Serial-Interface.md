@@ -810,7 +810,7 @@ The Parameter Control/Status Register is word accessible only and is write-only
       </tr>
        <tr>
         <td><p align="center">7:0</p></td>
-        <td><p align="center">CBUF</p></td>
+        <td><p align="center">SYNADR</p></td>
         <td><p align="center">R/W</p></td>
         <td>
           <p>DDCMP Sync Character / Secondary Station Address</p>
