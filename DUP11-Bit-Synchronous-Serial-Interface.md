@@ -29,14 +29,14 @@ one DUP11 is currently instantiated in the code.
         <td><p align="center">DUP11 #1</p></td>
         <td><p align="center">UBA 3</p></td>
         <td><p align="center">5</p></td>
-        <td><p align="center">00560</p></td>
+        <td><p align="center">000560<br>000564</p></td>
         <td><p align="center">760300</p></td>
       </tr>
       <tr>
         <td><p align="center">DUP11 #2</p></td>
         <td><p align="center">UBA 3</p></td>
         <td><p align="center">5</p></td>
-        <td><p align="center">00600</p></td>
+        <td><p align="center">000600<br>000604</p></td>
         <td><p align="center">760310</p></td>
       </tr>
      </table>
