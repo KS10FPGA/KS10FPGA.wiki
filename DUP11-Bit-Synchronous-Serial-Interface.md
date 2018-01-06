@@ -278,12 +278,12 @@ The RXCSR is read/write and is word- and byte-addressable.
         <td><p align="center">STRSYN</p></td>
         <td><p align="center">R/W</p></td>
         <td>
-          <p>Strip Sync/p>
+          <p>Strip Sync</p>
           <p>Once the receiver is synchronized, any received characters that
             match the Sync Character (PARCSR[SYNADR]) and are contiguous with
             the sync sequence are not presented to the program (i.e., the
             receiver done (RXCSR[RXDONE] will not be set). This strips extra
-            sync characters that may be present in the sync sequence./p>
+            sync characters that may be present in the sync sequence.</p>
           <p>This bit is set by writing a 1.</p>
           <p>This bit is cleared by:</p>
            <ol>
@@ -569,7 +569,7 @@ The RXDBUF is read-only and word-addressable.
              <li>In SDLC/ADCCP mode (PARCSR[DECMD] = 0) and the receiver
                detects a CRC error in the message, or</li>
              <li>In DDCMP/BISYNC mode (PARCSR[DECMD=1) and the internal
-               receiver CRC register is zero, or</li>
+               Receiver CRC Register is zero, or</li>
           </ol>
           <p>This bit is cleared by:</p>
           <ol>
@@ -1185,7 +1185,8 @@ The TXCSR is read/write and is byte addressable.
 ## DUP11 Transmitter Data Buffer (TXDBUF)
 
 The high byte of this register contains the transmitter control and status
-information, plus two status bits from the RX and TXCRC registers.
+information, plus two status bits from the Receiver CRC Register and
+Transmitter CRC Register.
 
 The low byte provides the transmitter data buffer that contains the information
 to be transmitted.
@@ -1232,7 +1233,7 @@ The TXDBUF is read/write and is byte addressable.
         <td><p align="center">R</p></td>
         <td>
           <p>Receiver CRC Register LSB.</p>
-          <p>This bit contains the LSB of the Receiver CRC registers when
+          <p>This bit contains the LSB of the Receiver CRC Register when
             configured Internal Maintenance Mode (TXCSR[MSEL] = 3).  In all
             other modes, this register is zero.</p>
         </td>
@@ -1253,7 +1254,7 @@ The TXDBUF is read/write and is byte addressable.
         <td><p align="center">R</p></td>
         <td>
           <p>Transmitter CRC Register LSB.</p>
-          <p>This bit contains the LSB of the Transmitter CRC registers when
+          <p>This bit contains the LSB of the Transmitter CRC Register when
             configured Internal Maintenance Mode (TXCSR[MSEL] = 3).  In all
             other modes, this register is zero.</p>
         </td>
