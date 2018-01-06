@@ -161,7 +161,7 @@
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#synchronous-serial-protocols">Synchronous Serial Protocols</a></li>
       <ol>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#sdlcadccp-protocol">SDLC/ADCCP Protocol</a></li>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#ddcmpbisync-protocol"DDCMP/BISYNC Protocol></a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#ddcmpbisync-protocol">DDCMP/BISYNC Protocol></a></li>
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#dup11-registers">DUP11 Registers</a></li>
       <ol>
@@ -178,6 +178,7 @@
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#fpga-status">FPGA Status</a></li>
     </ol>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor">KMC11 General Purpose Microprocessor</a></li>
   </ol>
   <li>Software:</li>
   <ol>
