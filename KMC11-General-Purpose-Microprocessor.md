@@ -103,7 +103,7 @@ the Maintenance Register.
         <td>
           <p>RUN</p>
           <p>When asserted, this causes the KMC11 to execute instructions.</p>
-          <p>This bit is set by writing a 1.
+          <p>This bit is set by writing a 1.</p>
           <p>This bit is cleared by:</p>
           <ol>
             <li>Writing a 0, or</li>
@@ -234,3 +234,117 @@ the Maintenance Register.
     </table>
   </div>
 </div>
+
+## KMC11 Maintenance Address Register
+
+The Maintenance Address Register is used to load microcode into the KMC11.
+Specifically, this register provides the address when microcode is written
+into the KMC11 Control RAM (CRAM).
+
+From the IO Bus (Unibus) perspective, rhe Maintenance Address Register shares
+an IO address with CSR4 and CSR5.
+
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>KMC11 Maintenace Address Register – IO Address 760544</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15-12</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Reserved/p>
+          <p>Writes ignored</p>
+          <p>Always read as zero.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">11-0</p></td>
+        <td><p align="center">ADDR</p></td>
+        <td><p align="center">R/wW</p></td>
+        <td>
+          <p>Control RAM Address</p>
+          <p>These bits is set by writing a ones.
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing zeros, or</li>
+            <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear ((UBACSR[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
+
+
+## KMC11 Maintenance Instruction Register
+
+The Maintenance Instruction Register is used to load microcode into the KMC11.
+Also, the KMC11 can execute a single instruction placed into this register.
+From the IO Bus (Unibus) perspective, the Maintenance Instruction Register
+shares an IO address with CSR6 and CSR7.
+
+When CSR1[CRAMOUT] is asserted, reads and writes to SEL6 are performed to the
+Maintenance Address Register.  When CSR1[CRAMOUT] is negated, reads and writes
+to SEL6 are performed to CSR4 and CSR5.
+
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>KMC11 Maintenace Instruction Register – IO Address 760546</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15-0</p></td>
+        <td><p align="center">INST</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Instruction</p>
+          <p>These bits is set by writing a ones.
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing zeros, or</li>
+            <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear ((UBACSR[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
+
