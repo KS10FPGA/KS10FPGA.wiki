@@ -20,7 +20,7 @@ The KMC11 configuration is illustrated below:
         <col width="200">
         <col width="200">
         <tr>
-          <td colspan="5"><p align="center"><strong>DUP11 Configuration</strong></p></td>
+          <td colspan="5"><p align="center"><strong>KMC11 Configuration</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Device</strong></p></td>
