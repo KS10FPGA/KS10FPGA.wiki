@@ -42,3 +42,195 @@ The KMC11 configuration is illustrated below:
 </div>
 
 # KMC11 Registers
+
+## KMC11 Control and Status Registers
+
+The KMC11 Control and Status Registers are general purpose registers used for
+communications between the KS10 and the KMC11.   These registers are
+implemented using multi-port memory so that they can be accessed by the KS10
+and by the KMC11.
+
+These registers have no pre-defined purpose and can be used for anything.
+
+These registers are shadowed by a set of Maintenance Registers: specifically
+the Maintenance Register, the Maintenance Address Register, and the Maintenance
+Instruction Register.   In general, these register are used for loading,
+controlling, and executing KMC11 microcode.
+
+These registers are read/write and are byte addressable.
+
+These registers are illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/kmc11/kmc_ubaregs.png"></p>
+
+## KMC11 Maintenance Register
+
+The Maintenance Register is used for loading and controlling the operation of
+the KMC11.
+
+The Maintenance Register shadows the CSR1 register which exists in multi-port
+memory.  Writes to that Unibus IO address go to both the Maintenance Register
+and to the CSR1 register in multi-port memory.  That implies that the KMC11 can
+observe the state of Maintenance Register.  The KMC11 can even modify the value
+of the value of CSR1 in the multi-port memory, but it cannot alter the state of
+the Maintenance Register.
+
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>KMC11 Maintenace Register (MAINT) – IO Address 760541</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15</p></td>
+        <td><p align="center">RUN</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>RUN</p>
+          <p>When asserted, this causes the KMC11 to execute instructions.</p>
+          <p>This bit is set by writing a 1.
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear ((UBACSR[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">14</p></td>
+        <td><p align="center">MCLR</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>Master Clear</p>
+          <p>Asserting Master Clear has the following effect:</p>
+          <ol>
+            <li>Resets all hardware logic related to the maintenance bits
+              in CSR1, and</li>
+            <li>Resets all flip-flops related to the NPR register with the</li>
+            <li>exception of the flip-flop associated with NPR REQ, and</li>
+            <li>Resets all flip-flops related to the μPMISC register, and</li>
+            <li>Resets the ALU Z-bit, and</li>
+            <li>Resets the ALU C-bit, and</li>
+            <li>Resets the BRG, and</li>
+            <li>Resets the MAR, and</li>
+            <li>Resets the PC, and</li>
+            <li>Resets the Maintenance Address Register, and</li>
+            <li>Resets the Maintenance Instruction Register, and</li>
+            <li>Resets all timing signals.</li>
+          </ol>
+          <p>Asserting Master Clear does not alter the following:</p>
+          <ol>
+            <li>The contents of the Multiport Memory, or</li>
+            <li>The Control RAM (CRAM), or</li>
+            <li>The Data Memory (MEM), or</li>
+            <li>The scratchpad memory (SPR), or</li>
+            <li>The flip-flop associated with NPR REQ,</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">13</p></td>
+        <td><p align="center">CRAMWR</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>CRAM Write</p>
+          <p>This bit is used to write microcode into the Control RAM
+            (CRAM).</p>
+          <p>When CRAM Write CSR1[CRAMW] is asserted and CSR1[ROMOUT] is
+            asserted, the contents of Maintenance Instruction Register is
+            loaded into the CRAM at the address specified by Maintenance
+            Address Register.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">12</p></td>
+        <td><p align="center">LUSTEP</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>Line Unit Step</p>
+          <p>Not implemented.</p>
+          <p>Writes ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">11</p></td>
+        <td><p align="center">LULOOP</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>Line Unit Loopback</p>
+          <p>Not implemented.</p>
+          <p>Writes ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">10</p></td>
+        <td><p align="center">CRAMOUT</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>CRAM Output</p>
+          <p>When CRAM Output is asserted, reads and writes to SEL 4 are
+            directed to the Maintenance Address Register and reads and writes
+            to SEL 6 are directed to the Maintenance Instruction Register.</p>
+          <p>When CRAM Output is negated, reads and writes to SEL 4 are
+            directed to CSR4/CSR5 and reads and writes to SEL 6 are directed
+            to the CSR6/CSR7.</p>
+          <p>This bit is set by writing a 1.
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear ((UBACSR[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">9</p></td>
+        <td><p align="center">CRAMIN</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>CRAM Input</p>
+          <p>When CRAM Input is asserted, directs the contents of Maintenance
+            Instruction Register to be the next microinstruction to be executed
+            by the microprocessor when STEP asserted.</p>
+          <p>This bit is set by writing a 1.
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear ((UBACSR[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">8</p></td>
+        <td><p align="center">STEP</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>Single Step Microprocessor</p>
+          <p>When asserted, this bit steps the microprocessor through one
+            instruction cycle.</p>
+          <p>Note: The RUN bit should be negated before executing this control
+            function.</p>
+        </td>
+      </tr>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
