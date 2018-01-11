@@ -31,7 +31,7 @@ The KMC11 configuration is illustrated below:
         </tr>
       </thead>
       <tr>
-        <td><p align="center">KMC1111 #1</p></td>
+        <td><p align="center">KMC11 #1</p></td>
         <td><p align="center">UBA 3</p></td>
         <td><p align="center">5</p></td>
         <td><p align="center">000540<br>000544</p></td>
