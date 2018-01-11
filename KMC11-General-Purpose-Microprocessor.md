@@ -120,7 +120,7 @@ the Maintenance Register.
           <p>Master Clear</p>
           <p>Asserting Master Clear has the following effect:</p>
           <ol>
-            <li>Effects following bits in the Maintenance Register as follows:
+            <li>Effects the bits in the Maintenance Register as follows:
               <ol>
                 <li>Resets RUN, and</li>
                 <li>Resets MCLR, and</li>
@@ -132,7 +132,7 @@ the Maintenance Register.
                 <li>Resets STEP.</li>
               </ol>
             </li>
-            <li>Effects following bits in the MISC register:
+            <li>Effects the bits in the MISC register as follows:
               <ol>
                 <li>Resets VECTXXX4, and</li>
                 <li>Resets LAT, and</li>
@@ -141,7 +141,7 @@ the Maintenance Register.
                 <li>Resets ACLO, and</li>
                 <li>Resets NXM, and</li>
               </ol>
-            <li>REffects following bits in the NPR register:</li>
+            <li>Effects the bits in the NPR register as follows:</li>
             <ol>
               <li>TBD</li>
               <li>TBD</li>
