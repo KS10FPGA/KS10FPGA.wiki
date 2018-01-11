@@ -139,7 +139,7 @@ the Maintenance Register.
                 <li>Sets PGMCLK, and</li>
                 <li>Resets BAI[17:16], and</li>
                 <li>Resets ACLO, and</li>
-                <li>Resets NMX, and</li>
+                <li>Resets NXM, and</li>
               </ol>
             <li>REffects following bits in the NPR register:</li>
             <ol>
