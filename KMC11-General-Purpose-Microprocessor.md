@@ -120,16 +120,20 @@ the Maintenance Register.
           <p>Master Clear</p>
           <p>Asserting Master Clear has the following effect:</p>
           <ol>
-            <li>Resets all hardware logic related to the maintenance bits
+            <li>Resets the following bits in the Maintenance Register:<li>
+            <ol>
+
+            </ol> 
+ all hardware logic related to the maintenance bits
               in CSR1, and</li>
-            <li>Resets all flip-flops related to the NPR register with the</li>
-            <li>exception of the flip-flop associated with NPR REQ, and</li>
+            <li>Resets all flip-flops related to the NPR register with the
+              exception of the flip-flop associated with NPR REQ, and</li>
             <li>Resets all flip-flops related to the μPMISC register, and</li>
-            <li>Resets the ALU Z-bit, and</li>
-            <li>Resets the ALU C-bit, and</li>
-            <li>Resets the BRG, and</li>
-            <li>Resets the MAR, and</li>
-            <li>Resets the PC, and</li>
+            <li>Resets the ALU Zero-bit (Z), and</li>
+            <li>Resets the ALU Carry-bit (C), and</li>
+            <li>Resets the Branch Register (BRG), and</li>
+            <li>Resets the Memory Address Register (MAR), and</li>
+            <li>Resets the Program Counter (PC), and</li>
             <li>Resets the Maintenance Address Register, and</li>
             <li>Resets the Maintenance Instruction Register, and</li>
             <li>Resets all timing signals.</li>
