@@ -108,7 +108,7 @@ the Maintenance Register.
           <ol>
             <li>Writing a 0, or</li>
             <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
-            <li>Asserting IO Bridge Clear ((UBACSR[INI]).</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
           </ol>
         </td>
       </tr>
@@ -200,7 +200,7 @@ the Maintenance Register.
           <ol>
             <li>Writing a 0, or</li>
             <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
-            <li>Asserting IO Bridge Clear ((UBACSR[INI]).</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
           </ol>
         </td>
       </tr>
@@ -227,7 +227,7 @@ the Maintenance Register.
           <ol>
             <li>Writing a 0, or</li>
             <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
-            <li>Asserting IO Bridge Clear ((UBACSR[INI]).</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
           </ol>
           <p>Once the Maintenance Instruction Register is loaded, it can
             either be stored into the CRAM by asserting CRAM Write or executed
@@ -303,7 +303,7 @@ an IO address with CSR4 and CSR5.
           <ol>
             <li>Writing zeros, or</li>
             <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
-            <li>Asserting IO Bridge Clear ((UBACSR[INI]).</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
           </ol>
         </td>
       </tr>
@@ -356,7 +356,7 @@ to SEL6 are performed to CSR4 and CSR5.
           <ol>
             <li>Writing zeros, or</li>
             <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
-            <li>Asserting IO Bridge Clear ((UBACSR[INI]).</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
           </ol>
         </td>
       </tr>
