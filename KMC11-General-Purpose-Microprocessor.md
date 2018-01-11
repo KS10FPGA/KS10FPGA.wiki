@@ -121,14 +121,34 @@ the Maintenance Register.
           <p>Asserting Master Clear has the following effect:</p>
           <ol>
             <li>Resets the following bits in the Maintenance Register:<li>
+              <ol>
+                <li>RUN</li>
+                <li>MCLR</li>
+                <li>CRAMWR</li>
+                <li>LUSTEP</li>
+                <li>LULOOP</li>
+                <li>CRAMOUT</li>
+                <li>CRAMIN</li>
+                <li>STEP</li>
+              </ol>
+            <li>Resets the following bits in the NPR register: <li>
+              <ol>
+                <li>VECTXXX4</li>
+                <li>LAT</li>
+                <li>Sets PGMCLK</li>
+                <li>BAI[17:16]</li>
+                <li>ACLO</li>
+                <li>NMX</li>
+                <li>It does not reset the IRQO bit.  This bit is reset when
+                the interrupt is acknowledged</li>
+              </ol>
+            <li>Resets the following bits in the MISC register:</li>
             <ol>
-
-            </ol> 
- all hardware logic related to the maintenance bits
-              in CSR1, and</li>
-            <li>Resets all flip-flops related to the NPR register with the
-              exception of the flip-flop associated with NPR REQ, and</li>
-            <li>Resets all flip-flops related to the μPMISC register, and</li>
+              <li>TBD</li>
+              <li>TBD</li>
+              <li>TBD</li>
+              <li>TBD</li>
+            </ol>
             <li>Resets the ALU Zero-bit (Z), and</li>
             <li>Resets the ALU Carry-bit (C), and</li>
             <li>Resets the Branch Register (BRG), and</li>
