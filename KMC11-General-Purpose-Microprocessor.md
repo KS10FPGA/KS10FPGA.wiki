@@ -120,29 +120,28 @@ the Maintenance Register.
           <p>Master Clear</p>
           <p>Asserting Master Clear has the following effect:</p>
           <ol>
-            <li>Resets the following bits in the Maintenance Register:<li>
+            <li>Effects following bits in the Maintenance Register as follows:
               <ol>
-                <li>RUN</li>
-                <li>MCLR</li>
-                <li>CRAMWR</li>
-                <li>LUSTEP</li>
-                <li>LULOOP</li>
-                <li>CRAMOUT</li>
-                <li>CRAMIN</li>
-                <li>STEP</li>
+                <li>Resets RUN, and</li>
+                <li>Resets MCLR, and</li>
+                <li>Resets CRAMWR, and</li>
+                <li>Resets LUSTEP, and</li>
+                <li>Resets LULOOP, and</li>
+                <li>Resets CRAMOUT, and</li>
+                <li>Resets CRAMIN, and</li>
+                <li>Resets STEP.</li>
               </ol>
-            <li>Resets the following bits in the NPR register: <li>
+            </li>
+            <li>Effects following bits in the MISC register:
               <ol>
-                <li>VECTXXX4</li>
-                <li>LAT</li>
-                <li>Sets PGMCLK</li>
-                <li>BAI[17:16]</li>
-                <li>ACLO</li>
-                <li>NMX</li>
-                <li>It does not reset the IRQO bit.  This bit is reset when
-                the interrupt is acknowledged</li>
+                <li>Resets VECTXXX4, and</li>
+                <li>Resets LAT, and</li>
+                <li>Sets PGMCLK, and</li>
+                <li>Resets BAI[17:16], and</li>
+                <li>Resets ACLO, and</li>
+                <li>Resets NMX, and</li>
               </ol>
-            <li>Resets the following bits in the MISC register:</li>
+            <li>REffects following bits in the NPR register:</li>
             <ol>
               <li>TBD</li>
               <li>TBD</li>
@@ -164,7 +163,8 @@ the Maintenance Register.
             <li>The Control RAM (CRAM), or</li>
             <li>The Data Memory (MEM), or</li>
             <li>The scratchpad memory (SPR), or</li>
-            <li>The flip-flop associated with NPR REQ,</li>
+            <li>The state associated with NPR Requests, or</li>
+            <li>The state associated with Interrupt Requests.</li>
           </ol>
         </td>
       </tr>
