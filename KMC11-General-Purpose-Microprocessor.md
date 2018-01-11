@@ -85,7 +85,7 @@ the Maintenance Register.
       <col width="855">
       <tr>
         <td style="border: 1pt solid windowtext;" colspan="4" align="center">
-          <p><strong>KMC11 Maintenace Register (MAINT) – IO Address 760541</strong></p>
+          <p><strong>KMC11 Maintenance Register (MAINT) – IO Address 760541</strong></p>
         </td>
       </tr>
       <tr>
@@ -184,12 +184,17 @@ the Maintenance Register.
         <td><p align="center">W</p></td>
         <td>
           <p>CRAM Output</p>
-          <p>When CRAM Output is asserted, reads and writes to SEL 4 are
-            directed to the Maintenance Address Register and reads and writes
-            to SEL 6 are directed to the Maintenance Instruction Register.</p>
-          <p>When CRAM Output is negated, reads and writes to SEL 4 are
-            directed to CSR4/CSR5 and reads and writes to SEL 6 are directed
-            to the CSR6/CSR7.</p>
+          <p>When CRAM Output is negated:</p>
+          <ul>
+            <li>writes to SEL 4 are to CSR4/5.<li>
+            <li>reads from SEL 4 are from CSR4/5.<li>
+          </ul>
+          <p>When CRAM Output is asserted:</p>
+          <ul>
+            <li>Writes to SEL 4 are to both CSR4/5 and the Maintenance Address
+              Register</li>
+            <li>Reads from SEL 4 are from the Maintenance Address Register</li>
+          </ul>
           <p>This bit is set by writing a 1.
           <p>This bit is cleared by:</p>
           <ol>
@@ -205,9 +210,18 @@ the Maintenance Register.
         <td><p align="center">W</p></td>
         <td>
           <p>CRAM Input</p>
-          <p>When CRAM Input is asserted, directs the contents of Maintenance
-            Instruction Register to be the next microinstruction to be executed
-            by the microprocessor when STEP asserted.</p>
+          <p>When CRAM Input is negated:</p>
+          <ul>
+            <li>writes to SEL 6 are to CSR6/7.<li>
+            <li>reads from SEL 6 are from CSR6/7.<li>
+          </ul>
+          <p>When CRAM Input is asserted:</p>
+          <ul>
+            <li>Writes to SEL 6 are to both CSR6/7 and the Maintenance
+              Instruction Register</li>
+            <li>Reads from SEL 6 are from the Maintenance Instruction
+              Register</li>
+          </ul>
           <p>This bit is set by writing a 1.
           <p>This bit is cleared by:</p>
           <ol>
@@ -215,6 +229,9 @@ the Maintenance Register.
             <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
             <li>Asserting IO Bridge Clear ((UBACSR[INI]).</li>
           </ol>
+          <p>Once the Maintenance Instruction Register is loaded, it can
+            either be stored into the CRAM by asserting CRAM Write or executed
+            by asserting STEP.</p>
         </td>
       </tr>
       <tr>
@@ -241,7 +258,7 @@ The Maintenance Address Register is used to load microcode into the KMC11.
 Specifically, this register provides the address when microcode is written
 into the KMC11 Control RAM (CRAM).
 
-From the IO Bus (Unibus) perspective, rhe Maintenance Address Register shares
+From the IO Bus (Unibus) perspective, the Maintenance Address Register shares
 an IO address with CSR4 and CSR5.
 
 <div>
@@ -254,7 +271,7 @@ an IO address with CSR4 and CSR5.
       <col width="855">
       <tr>
         <td style="border: 1pt solid windowtext;" colspan="4" align="center">
-          <p><strong>KMC11 Maintenace Address Register – IO Address 760544</strong></p>
+          <p><strong>KMC11 Maintenance Address Register – IO Address 760544</strong></p>
         </td>
       </tr>
       <tr>
@@ -317,7 +334,7 @@ to SEL6 are performed to CSR4 and CSR5.
       <col width="855">
       <tr>
         <td style="border: 1pt solid windowtext;" colspan="4" align="center">
-          <p><strong>KMC11 Maintenace Instruction Register – IO Address 760546</strong></p>
+          <p><strong>KMC11 Maintenance Instruction Register – IO Address 760546</strong></p>
         </td>
       </tr>
       <tr>
@@ -348,3 +365,142 @@ to SEL6 are performed to CSR4 and CSR5.
   </div>
 </div>
 
+## KMC11 Microprocessor Registers
+
+The KMC11 provides several 8-bit registers that are read/write.
+
+### KMC11 MISC Register
+
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>KMC11 MISC Register</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">7</p></td>
+        <td><p align="center">IRQO</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Interrupt Request Out</p>
+          <p>Asserting this bit creates an interrupt request to the KS10.</p>
+          <p>This bit is set by writing a 1.</p>
+          <p>This bit is cleared when the interrupt is acknowledged.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">6</p></td>
+        <td><p align="center">VECT</br>XXX4</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>This selects between the two interrupt vectors.  When this bit is
+            asserted, the interrupt vector will be 000544 otherwise the
+            interrupt vector will be 000540.</p>
+          <p>This bit is set by writing a 1.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Asserting KMC11 Master Clear(CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBASTAT[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">5</p></td>
+        <td><p align="center">LAT</br>XXX4</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Latch</p>
+          <p>This is just a bit that has no particular purpose</p>
+          <p>This bit is set by writing a 1.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Asserting KMC11 Master Clear(CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBASTAT[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">4</p></td>
+        <td><p align="center">PGM</br>CLK</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Retriggerable Timer</p>
+          <p>This bit triggers a 50 microsecond re-triggerable timer.  When
+            triggered, the PGMCLK pin negates and remains negated for 50
+            microseconds.  If the PGMCLK pin is triggered while the timer is
+            active, the timer is reset to 50 microseconds again.</p>
+          <p>This bit is set when:</p>
+          <ol>
+            <li>The Timer expires, or</li>
+            <li>Asserting KMC11 Master Clear(CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBASTAT[INI]).</li>
+          </ol>
+          <p>This bit is cleared by asserting this bit when the timer is
+            inactive.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">3-2</p></td>
+        <td><p align="center">BA[17:16]</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>DMA Read Bus Address 17:16</p>
+          <p>These bits provide the upper two bits of the DMA address during
+            DMA read transactions.</p>
+          <p>These bits are set by writing ones.</p>
+          <p>These bits is cleared by:</p>
+          <ol>
+            <li>Writing zeros, or</li>
+            <li>Asserting KMC11 Master Clear(CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBASTAT[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">1</p></td>
+        <td><p align="center">ACLO</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>When asserted this forces a Power Fail condition to the KS10 CPU.
+            This is not implemented.</p>
+          <p>This bit is set by writing a 1.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Asserting KMC11 Master Clear(CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBASTAT[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">0</p></td>
+        <td><p align="center">NXM</br>XXX4</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Non-existent Memory</p>
+          <p>Not implemented.  The KS10 FPGA implements all memory so this can
+            never fail.</p>
+          <p>Always read as zero.</p>
+        </td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
