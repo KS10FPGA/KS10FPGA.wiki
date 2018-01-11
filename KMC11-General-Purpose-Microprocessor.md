@@ -270,7 +270,7 @@ an IO address with CSR4 and CSR5.
         <td><p align="center">-</p></td>
         <td><p align="center">R</p></td>
         <td>
-          <p>Reserved/p>
+          <p>Reserved</p>
           <p>Writes ignored</p>
           <p>Always read as zero.</p>
         </td>
