@@ -405,7 +405,7 @@ The KMC11 provides several 8-bit registers that are read/write.
       </tr>
       <tr>
         <td><p align="center">6</p></td>
-        <td><p align="center">VECT</br>XXX4</p></td>
+        <td><p align="center">VECTXXX4</p></td>
         <td><p align="center">R/W</p></td>
         <td>
           <p>This selects between the two interrupt vectors.  When this bit is
@@ -422,7 +422,7 @@ The KMC11 provides several 8-bit registers that are read/write.
       </tr>
       <tr>
         <td><p align="center">5</p></td>
-        <td><p align="center">LAT</br>XXX4</p></td>
+        <td><p align="center">LAT</p></td>
         <td><p align="center">R/W</p></td>
         <td>
           <p>Latch</p>
@@ -491,7 +491,7 @@ The KMC11 provides several 8-bit registers that are read/write.
       </tr>
       <tr>
         <td><p align="center">0</p></td>
-        <td><p align="center">NXM</br>XXX4</p></td>
+        <td><p align="center">NXM</p></td>
         <td><p align="center">R</p></td>
         <td>
           <p>Non-existent Memory</p>
