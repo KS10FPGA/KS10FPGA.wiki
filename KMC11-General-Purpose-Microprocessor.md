@@ -186,14 +186,14 @@ the Maintenance Register.
           <p>CRAM Output</p>
           <p>When CRAM Output is negated:</p>
           <ul>
-            <li>writes to SEL 4 are to CSR4/5.<li>
-            <li>reads from SEL 4 are from CSR4/5.<li>
+            <li>Writes to SEL 4 are to CSR4/5, and</li>
+            <li>Reads from SEL 4 are from CSR4/5.</li>
           </ul>
           <p>When CRAM Output is asserted:</p>
           <ul>
             <li>Writes to SEL 4 are to both CSR4/5 and the Maintenance Address
-              Register</li>
-            <li>Reads from SEL 4 are from the Maintenance Address Register</li>
+              Register, and</li>
+            <li>Reads from SEL 4 are from the Maintenance Address Register.</li>
           </ul>
           <p>This bit is set by writing a 1.
           <p>This bit is cleared by:</p>
@@ -212,15 +212,15 @@ the Maintenance Register.
           <p>CRAM Input</p>
           <p>When CRAM Input is negated:</p>
           <ul>
-            <li>writes to SEL 6 are to CSR6/7.<li>
-            <li>reads from SEL 6 are from CSR6/7.<li>
+            <li>Writes to SEL 6 are to CSR6/7, and<\li>
+            <li>Reads from SEL 6 are from CSR6/7.<\li>
           </ul>
           <p>When CRAM Input is asserted:</p>
           <ul>
             <li>Writes to SEL 6 are to both CSR6/7 and the Maintenance
-              Instruction Register</li>
+              Instruction Register, and</li>
             <li>Reads from SEL 6 are from the Maintenance Instruction
-              Register</li>
+              Register.</li>
           </ul>
           <p>This bit is set by writing a 1.
           <p>This bit is cleared by:</p>
