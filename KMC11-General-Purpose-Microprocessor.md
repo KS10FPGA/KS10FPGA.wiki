@@ -395,6 +395,12 @@ The KMC11 provides several 8-bit registers that are read/write.
 
 ### KMC11 MISC Register
 
+The MISC Register is an 8-bit register in the KMC11 Microprocessor that performs some basic IO.  It is not addressable by the KS10 in any way.
+
+The MISC Register is as follows:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/kmc11/kmc_misc.png"></p>
+
 <div>
   <div align="center">
     <table border="1">
