@@ -62,6 +62,7 @@ These registers are read/write and are byte addressable.
 These registers are illustrated below.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/kmc11/kmc_ubaregs.png"></p>
+<p align="center">KMC11 Register Set</p>
 
 ## KMC11 Maintenance Register
 
@@ -400,7 +401,7 @@ The MISC Register is an 8-bit register in the KMC11 Microprocessor that performs
 The MISC Register is as follows:
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/kmc11/kmc_misc.png"></p>
-
+<p align="center">KMC11 MISC Register (MISC)</p>
 <div>
   <div align="center">
     <table border="1">
@@ -541,7 +542,8 @@ The NPR Control Register is an 8-bit register in the KMC11 Microprocessor that p
 
 The NPR Control Register is as follows:
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/kmc11/kmc_nprcc.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/kmc11/kmc_nprc.png"></p>
+<p align="center">KMC11 NPR Control Register (NPRC)</p>
 
 <div>
   <div align="center">
