@@ -7,12 +7,15 @@ several DUP11 Synchronous Serial Interfaces.
 The KMC11 Verilog implementation is fully parameterized: the base IO address
 and the interrupt vector are controlled by module parameters.
 
-There are two somewhat incompatible versions of the KMC11: the KMC11A and the
-KMC11B.  There is a programming manual for the KMC11A and a set of Engineering
-prints for the KMC11B.  These are available for download from:
+It should be noted that there are two somewhat incompatible versions of the
+KMC11: the KMC11A and the KMC11B.  There is a programming manual for the
+KMC11A and a set of Engineering prints for the KMC11B. Between the two sets
+of documents, you can guess the details of the implementation.
 
-Programming Manual (AA-%244B-TC)
-Field Maintenace Print Set (KMC11-B-1)
+These documents are available for download from:
+
+[KMC11 Programmers Manual (AA-5244-TC)](http://bitsavers.org/pdf/dec/unibus/KMC11_ProgMan.pdf)<br>
+[KMC11B Field Maintenance Print Set (KMC11-B-1)](http://bitsavers.org/pdf/dec/unibus/MP01118_KMC11B_EngrDrws.pdf)
 
 The KMC11A and the KMC11B are incompatible as follows:
 
@@ -29,7 +32,8 @@ The KMC11A and the KMC11B are incompatible as follows:
     INBUS* addresses.</li>
 </ol>
 
-Note: Only the KMC11A is supported by the KS10 diagnostics and by TOPS-10.
+Note: Only the KMC11A is supported by the KS10 diagnostics and by TOPS-10 and
+that is what is implemented.
 
 The KMC11 configuration is illustrated below:
 
