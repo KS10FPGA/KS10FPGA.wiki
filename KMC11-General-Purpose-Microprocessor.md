@@ -19,7 +19,7 @@ These documents are available for download from:
 
 The KMC11A and the KMC11B are incompatible as follows:
 
-<ol> 
+<ul> 
   <li>The microcode loading procedure is completely different.  On the KMC11A
     you must load the address and the load the instruction for each instruction.
     On the KMC11B the address will auto-increment after you load an instruction.
@@ -30,7 +30,7 @@ The KMC11A and the KMC11B are incompatible as follows:
     bytes of data memory.</li>
   <li>The KMC11B has additional status registers that can be read at upper
     INBUS* addresses.</li>
-</ol>
+</ul>
 
 Note: Only the KMC11A is supported by the KS10 diagnostics and by TOPS-10 and
 that is what is implemented.
@@ -304,6 +304,34 @@ the Maintenance Register.
   </div>
 </div>
 
+The microcode is loaded into the KMC11 using the following procedure:
+<ol> 
+  <li>Assert only the CRAMOUT bit in CSR0, then</li>
+  <li>Load the PC into CSR4 right justified, then</li>
+  <li>Load CRAM data into CSR6, then</li>
+  <li>Additionally assert CRAMWR (as well as CRAMOUT) in CSR0, then</li>
+  <li>Clear CSR0.</li>
+  <li>Repeat for each word of microcode.</li>
+</ol>
+  
+The microcode may be verified using the following procedure:
+<ol> 
+  <li>Assert only the CRAMOUT bit in CSR0, then</li>
+  <li>Load the PC into CSR4 right justified, then</li>
+  <li>Read CRAM data from CSR6.</li>
+  <li>Clear CSR0.</li>
+  <li>Repeat for each word of microcode.</li>
+</ol>
+
+A single microcode instruction may be executed by:
+<ol> 
+  <li>Assert only the CRAMIN bit is CSR0, then</li>
+  <li></li>
+  <li></li>
+  <li></li>
+  <li></li>
+</ol>
+  
 ## KMC11 Maintenance Address Register
 
 The Maintenance Address Register is used to load microcode into the KMC11.
