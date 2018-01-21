@@ -1,4 +1,3 @@
---------------------------------------------------------------------------------
 The KMC11 is a communications co-processor that is used to off-load DUP11 data
 movement tasks from the KS10 to the KMC11.
 
@@ -7,6 +6,30 @@ several DUP11 Synchronous Serial Interfaces.
 
 The KMC11 Verilog implementation is fully parameterized: the base IO address
 and the interrupt vector are controlled by module parameters.
+
+There are two somewhat incompatible versions of the KMC11: the KMC11A and the
+KMC11B.  There is a programming manual for the KMC11A and a set of Engineering
+prints for the KMC11B.  These are available for download from:
+
+Programming Manual (AA-%244B-TC)
+Field Maintenace Print Set (KMC11-B-1)
+
+The KMC11A and the KMC11B are incompatible as follows:
+
+<ol> 
+  <li>The microcode loading procedure is completely different.  On the KMC11A
+    you must load the address and the load the instruction for each instruction.
+    On the KMC11B the address will auto-increment after you load an instruction.
+    This significantly reduces the time to load microcode.</li>
+  <li>The KMC11A supports 1K words of microcode while the KMC11B supports 4K
+    words of microcode.</li>
+  <li>The KMC11A supports 1K bytes of data memory while the KMC11B supports 4K
+    bytes of data memory.</li>
+  <li>The KMC11B has additional status registers that can be read at upper
+    INBUS* addresses.</li>
+</ol>
+
+Note: Only the KMC11A is supported by the KS10 diagnostics and by TOPS-10.
 
 The KMC11 configuration is illustrated below:
 
