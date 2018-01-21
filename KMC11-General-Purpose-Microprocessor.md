@@ -326,10 +326,9 @@ The microcode may be verified using the following procedure:
 A single microcode instruction may be executed by:
 <ol> 
   <li>Assert only the CRAMIN bit is CSR0, then</li>
-  <li></li>
-  <li></li>
-  <li></li>
-  <li></li>
+  <li>Load the instruction into CSR6, then</li>
+  <li>Additionally assert STEP (as well as CRAMIN) in CSR0, then</li>
+  <li>Clear CSR0.</li>
 </ol>
   
 ## KMC11 Maintenance Address Register
