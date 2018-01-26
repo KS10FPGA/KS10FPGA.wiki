@@ -19,7 +19,7 @@ These documents are available for download from:
 
 The KMC11A and the KMC11B are incompatible as follows:
 
-<ul> 
+<ul>
   <li>The microcode loading procedure is completely different.  On the KMC11A
     you must load the address and the load the instruction for each instruction.
     On the KMC11B the address will auto-increment after you load an instruction.
@@ -69,6 +69,54 @@ The KMC11 configuration is illustrated below:
 </div>
 
 # KMC11 Registers
+
+A summary of KMC11 registers is shown below:
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="600">
+        <tr>
+          <td colspan="5"><p align="center"><strong>DUP11 Register Summary</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>IO Addr</strong></p></td>
+          <td><p align="center"><strong>Register<br>Name</strong></p></td>
+          <td><p align="center"><strong>Access</strong></p></td>
+          <td><p align="center"><strong>Register Description</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">760540</p></td>
+        <td><p align="center">CSR1<br>CSR0</p></td>
+        <td><p align="center">Byte (R/W)</p></td>
+        <td><p>CSR1,CSR0</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">760752</p></td>
+        <td><p align="center">CSR3<br>CSR2</td>
+        <td><p align="center">Word (R/O)</td>
+        <td><p>CSR3,CSR2</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">760754</p></td>
+        <td><p align="center">CSR5<br>CSR4</td>
+        <td><p align="center">Word (R/O)</td>
+        <td><p>CSR5,CSR4</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">760756</p></td>
+        <td><p align="center">CSR7<br>CSR6</td>
+        <td><p align="center">Word (R/O)</td>
+        <td><p>CSR7,CSR6</p></td>
+      </tr>
+    </table>
+  </div>
+</div>
 
 ## KMC11 Control and Status Registers
 
@@ -305,7 +353,7 @@ the Maintenance Register.
 </div>
 
 The microcode is loaded into the KMC11 using the following procedure:
-<ol> 
+<ol>
   <li>Assert only the CRAMOUT bit in CSR0, then</li>
   <li>Load the PC into CSR4 right justified, then</li>
   <li>Load CRAM data into CSR6, then</li>
@@ -313,9 +361,9 @@ The microcode is loaded into the KMC11 using the following procedure:
   <li>Clear CSR0.</li>
   <li>Repeat for each word of microcode.</li>
 </ol>
-  
+
 The microcode may be verified using the following procedure:
-<ol> 
+<ol>
   <li>Assert only the CRAMOUT bit in CSR0, then</li>
   <li>Load the PC into CSR4 right justified, then</li>
   <li>Read CRAM data from CSR6.</li>
@@ -324,13 +372,13 @@ The microcode may be verified using the following procedure:
 </ol>
 
 A single microcode instruction may be executed by:
-<ol> 
+<ol>
   <li>Assert only the CRAMIN bit is CSR0, then</li>
   <li>Load the instruction into CSR6, then</li>
   <li>Additionally assert STEP (as well as CRAMIN) in CSR0, then</li>
   <li>Clear CSR0.</li>
 </ol>
-  
+
 ## KMC11 Maintenance Address Register
 
 The Maintenance Address Register is used to load microcode into the KMC11.
@@ -650,7 +698,7 @@ The NPR Control Register is as follows:
           <p>MAR[10]</p>
           <p>This provides access to the Memory Address Register bit 10.</p>
           <p>The KMC11 provides 1K of memory.  This bit is set when the memory
-            address increments (overflows) from the top of memory to the 
+            address increments (overflows) from the top of memory to the
             bottom of memory.</p>
           <p>Writes ignored.</p>
         </td>
