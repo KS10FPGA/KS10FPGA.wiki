@@ -583,7 +583,7 @@ The MISC Register is as follows:
           <p>Although the KS10 FPGA implements all memory, NXM will be asserted
              when a DMA access causes an IO Bus Bridge Paging Failure.</p>
           <p>This bit is asserted when the DMA operation times out waiting for
-             a memory acknowledge<\p>
+             a memory acknowledge.<\p>
           <p>This bit is cleared by:</p>
           <ol>
             <li>Writing a 0, or</li>
