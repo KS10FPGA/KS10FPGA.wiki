@@ -580,8 +580,8 @@ The MISC Register is as follows:
         <td><p align="center">R</p></td>
         <td>
           <p>Non-existent Memory</p>
-          <p>Not implemented.  The KS10 FPGA implements all memory so this can
-            never fail.</p>
+          <p>Although the KS10 FPGA implements all memory, NXM will be asserted
+             when a DMA access causes an IO Bus Bridge Paging Failure.</p>
           <p>Always read as zero.</p>
         </td>
       </tr>
