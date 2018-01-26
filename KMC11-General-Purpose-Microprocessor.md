@@ -582,7 +582,13 @@ The MISC Register is as follows:
           <p>Non-existent Memory</p>
           <p>Although the KS10 FPGA implements all memory, NXM will be asserted
              when a DMA access causes an IO Bus Bridge Paging Failure.</p>
-          <p>Always read as zero.</p>
+          <p>This bit is asserted when the DMA operation times out waiting for
+             a memory acknowledge<\p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Asserting KMC11 Master Clear(CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBASTAT[INI]).</li>
         </td>
       </tr>
     </tbody>
