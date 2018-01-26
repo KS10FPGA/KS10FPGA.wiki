@@ -81,7 +81,7 @@ A summary of KMC11 registers is shown below:
         <col width="100">
         <col width="600">
         <tr>
-          <td colspan="5"><p align="center"><strong>DUP11 Register Summary</strong></p></td>
+          <td colspan="5"><p align="center"><strong>KMC11 Register Summary</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>IO Addr</strong></p></td>
