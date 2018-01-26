@@ -99,19 +99,19 @@ A summary of KMC11 registers is shown below:
       <tr>
         <td><p align="center">760752</p></td>
         <td><p align="center">CSR3<br>CSR2</td>
-        <td><p align="center">Word (R/O)</td>
+        <td><p align="center">Byte (R/W)</td>
         <td><p>Control and Status Register #3 and #2</p></td>
       </tr>
       <tr>
         <td><p align="center">760754</p></td>
         <td><p align="center">CSR5<br>CSR4</td>
-        <td><p align="center">Word (R/O)</td>
+        <td><p align="center">Byte (R/W)</td>
         <td><p>Control and Status Register #5 and #4</p></td>
       </tr>
       <tr>
         <td><p align="center">760756</p></td>
         <td><p align="center">CSR7<br>CSR6</td>
-        <td><p align="center">Word (R/O)</td>
+        <td><p align="center">Byte (R/W)</td>
         <td><p>Control and Status Register #7 and #6</p></td>
       </tr>
     </table>
