@@ -176,7 +176,7 @@ The RXCSR is read/write and is word- and byte-addressable.
            <ol>
              <li>Controller Clear (TXCSR[INIT]), or</li>
              <li>IO Bridge Clear (UBACSR[INI] = 1), or</li>
-             <li>fter this register, RXCSR, is read.</li>
+             <li>After this register, RXCSR, is read.</li>
            </ol>
            <p>If the Data Set Change interrupt is enabled (RXCSR[DSCIE] = 1),
              the assertion of this bit causes an interrupt to the receiver
