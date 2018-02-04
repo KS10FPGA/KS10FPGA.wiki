@@ -1105,7 +1105,7 @@ The TXCSR is read/write and is byte addressable.
         </tr>
         <tr>
           <td><p align="center">6</p></td>
-          <td><p align="center">TXIEI</p></td>
+          <td><p align="center">TXIE</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Transmitter Interrupt Enable</p>
