@@ -1124,7 +1124,6 @@ The TXCSR is read/write and is byte addressable.
           <td><p align="center">R</p></td>
           <td colspan="2">
             <p>Reserved</p>
-            <p>Reserved</p>
             <p>Always read as zero</p>
           </td>
         </tr>
