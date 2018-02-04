@@ -305,17 +305,15 @@ The RXCSR is read/write and is word- and byte-addressable.
           <p>This bit indicates that data is available in the Receiver Buffer
             Register (RXDBUF[RXDBUF]).</p>
           <p>This bit is set when:</p>
-          <p></p>
-           <ol>
-             <li>The receiver is active (RXCSR[RXACT] = 1) and a character is
+          <ol>
+            <li>The receiver is active (RXCSR[RXACT] = 1) and a character is
                transferred from the Receiver Shift Register into the Receiver
                Buffer (RXDBUF[RXDBUF]), or</li>
-             <li>In SDLC/ADCCP mode and an Abort Sequence is received, or</li>
-             <li>In DDCMP/BISYNC mode, and the Strip Sync bit is not set
+            <li>In SDLC/ADCCP mode and an Abort Sequence is received, or</li>
+            <li>In DDCMP/BISYNC mode, and the Strip Sync bit is not set
                (RXCSR[STRSYN] = 0), and a SYN character is received immediately
                following the SYNC character.</li>
-             <li></li>
-           </ol>
+          </ol>
           <p>This bit is cleared by:</p>
           <ol>
             <li>Reading the Receiver Buffer (RXDBUF[RXDBUF]), or</li>
