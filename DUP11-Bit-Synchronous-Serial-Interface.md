@@ -554,7 +554,8 @@ The RXDBUF is read-only and word-addressable.
         <td><p align="center">-</p></td>
         <td><p align="center">R</p></td>
         <td>
-          <p>Reserved.</p>
+          <p>Reserved</p>
+          <p>Writes ignored.</p>
           <p>Always read as zero.</p>
         </td>
       </tr>
@@ -588,6 +589,7 @@ The RXDBUF is read-only and word-addressable.
         <td><p align="center">R</p></td>
         <td>
           <p>Reserved</p>
+          <p>Writes ignored.</p>
           <p>Always read as zero.</p>
         </td>
       </tr>
@@ -751,6 +753,7 @@ The Parameter Control/Status Register is word accessible only and is write-only
         <td>
           <p>Reserved</p>
           <p>Writes ignored.</p>
+          <p>Always read as zero.</p>
         </td>
       </tr>
       <tr>
@@ -779,6 +782,7 @@ The Parameter Control/Status Register is word accessible only and is write-only
         <td>
           <p>Reserved</p>
           <p>Writes ignored.</p>
+          <p>Always read as zero.</p>
         </td>
       </tr>
       <tr>
@@ -806,6 +810,7 @@ The Parameter Control/Status Register is word accessible only and is write-only
         <td>
           <p>Reserved</p>
           <p>Writes ignored.</p>
+          <p>Always read as zero.</p>
         </td>
       </tr>
        <tr>
@@ -1124,7 +1129,8 @@ The TXCSR is read/write and is byte addressable.
           <td><p align="center">R</p></td>
           <td colspan="2">
             <p>Reserved</p>
-            <p>Always read as zero</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -1171,7 +1177,7 @@ The TXCSR is read/write and is byte addressable.
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
-            <p>Reserved.</p>
+            <p>Reserved</p>
             <p>Writes ignored.</p>
             <p>Always read as zero.</p>
           </td>
