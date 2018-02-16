@@ -149,14 +149,212 @@ as flags, interrupts, and maintenance.
 
 The CSR is read/write and can be accessed as bytes or words.
 
-
-
-
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/csr.png"/></p>
 <p align="center">Control and Status Register</p>
 
-<p align="center">Control and Status Register Definition (IO Address 760010)</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/csr_def.png" width="566" height="1089"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>Control/Status Register - IO Address 760010</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15</p></td>
+        <td><p align="center">TRDY</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Transmitter Ready</p>
+          <p>This bit is set when a line with the LINE ENB bit asserted has an
+            empty transmit buffer</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Loading Data into the Transmitter Buffer (TDR), or</li>
+            <li>Negating the line (TCR[LIN]) associated with CSR[TLINE], or</li>
+            <li>Asserting Controller Clear (CSR[CLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+          </ol>
+          <p>When this bit is asserted and transmitter interrupts are enabled
+            (CSR[TIE] = 1), a transmitter interrupt is generated</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">14</p></td>
+        <td><p align="center">TIE</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Transmitter Interrupt Enable</p>
+          <p>Asserting this bit enables transmitter interrupts.</p>
+          <p>This bit is set by writing a one.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a zero, or</li>
+            <li>Asserting Controller Clear (CSR[CLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">13</p></td>
+        <td><p align="center">SA</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Silo Alarm</p>
+          <p>This bit indicates the Receiver SILO status</p>
+          <p>This bit is asserted when the 16th character has been written into
+            the receive FIFO.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Reading the Receiver Buffer Register (RBUF) or</li>
+            <li>Asserting Controller Clear (CSR[CLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+          </ol>
+          <p>When this bit is asserted and the Silo Alarm is enabled
+            (CSR[SAE] = 1) and receiver interrupts are enabled (CSR[RIE] = 1),
+            a receiver interrupt is generated.</p>
+          <p>Note: The Silo Alarm (SA) is unrelated to the FIFO depth.  The SA
+            just independently counts characters. When the SA flag is
+            asserted, the FIFO must be emptied because the SA flag will not be
+            asserted again until another 16 characters are written to the FIFO.
+            IOW, if you don’t empty the FIFO, the SA will be incorrect.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">12</p></td>
+        <td><p align="center">SAE</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>SILO Alarm Enable</p>
+          <p>This bit enables the SILO Alarm (SA) interrupt.</p>
+          <p>This bit is set by writing a one.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a zero, or</li>
+            <li>Asserting Controller Clear (CSR[CLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">11</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+           <p>Reserved</p>
+           <p>Writes ignored.</p>
+           <p>Read as zero.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">10-8</p></td>
+        <td><p align="center">TLINE[2:0]/p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Transmit Line</p>
+          <p>When a transmitter is ready (CSR[TRDY] = 1), these bits indicate
+            which of the transmitters can accept a character to transmit.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">7</p></td>
+        <td><p align="center">RDONE</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Receiver Done</p>
+          <p>This bit is asserted when the Receiver FIFO is not empty.</p>
+          <p>When this bit is asserted and the SILO Alarm is disabled
+            (CSR[SAE] = 0) and receiver interrupts are enabled (CSR[RIE] = 1),
+            a receiver interrupt is generated.</p>
+          <p></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">6/p></td>
+        <td><p align="center">RIE</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Receiver Interrupt Enable</p>
+          <p>This bit enables receiverer interrupts.</p>
+          <p>This bit is set by writing a one.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a zero, or</li>
+            <li>Asserting Controller Clear (CSR[CLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">5</p></td>
+        <td><p align="center">TIE</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Master Scan Enable</p>
+          <p>This bit enables the receiver, transmitter, and FIFO</p>
+          <p>This bit is set by writing a one.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a zero, or</li>
+            <li>Asserting Controller Clear (CSR[CLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">4</p></td>
+        <td><p align="center">TIE</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Controller Clear</p>
+          <p>When asserted, this bit clears the Receiver FIFO, all UARTS, and
+            the CSR. This triggers a 15µS one-shot in the KS10.</p>
+        </td>
+      </tr>
+     <tr>
+        <td><p align="center">3</p></td>
+        <td><p align="center">MAINT</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>When this bit is asserted, the transmitted serial data is looped
+            back to the receiver.</p>
+          <p>This bit is set by writing a one.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a zero, or</li>
+            <li>Asserting Controller Clear (CSR[CLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+          </ol>
+          <p></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">2-0</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Reserved</p>
+          <p>Writes ignored.</p>
+          <p>Read as zero.</p>
+        </td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
 
 ## DZ11 Receiver Buffer Register (RBUF)
 
@@ -208,7 +406,9 @@ This MSR accepts CO and RI inputs for each of the receiver lines.  This register
 
 ## DZ11 Transmit Data Register (TDR)
 
-Data written to the TDR is transmitted by selected transmitter UART.  This register is write-only and the address is shared with the Modem Status Register.  The TDR can be accessed as either bytes or words.
+Data written to the TDR is transmitted by selected transmitter UART.  This
+register is write-only and the address is shared with the Modem Status
+Register.  The TDR can be accessed as either bytes or words.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/tdr.png"/></p>
 <p align="center">Transmit Data Register</p>
@@ -220,7 +420,12 @@ Data written to the TDR is transmitted by selected transmitter UART.  This regis
 
 The DZ11 is fully implemented, stable, and passes all diagnostics.
 
-Note: The DSDZA diagnostic needs patched to in order to work correctly with the KS10 FPGA.  The DSDZA diagnostic uses instruction-based timing loops for timeouts and these timeout need to be modified (increased significantly) to work with the faster FPGA implementation.  Fortunately the delay count is tabularized with one entry for each baud rate.  This table is called "DLYTBL:" and is at location 035650.
+Note: The DSDZA diagnostic needs patched to in order to work correctly with the
+KS10 FPGA.  The DSDZA diagnostic uses instruction-based timing loops for
+timeouts and these timeout need to be modified (increased significantly) to
+work with the faster FPGA implementation.  Fortunately the delay count is
+tabularized with one entry for each baud rate.  This table is called "DLYTBL:"
+and is at location 035650.
 
 The diagnostic status is summarized below:
 
