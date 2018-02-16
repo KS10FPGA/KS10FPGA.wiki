@@ -162,7 +162,7 @@ The CSR is read/write and can be accessed as bytes or words.
       <col width="855">
       <tr>
         <td style="border: 1pt solid windowtext;" colspan="4" align="center">
-          <p><strong>Control/Status Register - IO Address 760010</strong></p>
+          <p><strong>DZ11 Control/Status Register - IO Address 760010</strong></p>
         </td>
       </tr>
       <tr>
@@ -189,7 +189,7 @@ The CSR is read/write and can be accessed as bytes or words.
             <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
           </ol>
           <p>When this bit is asserted and transmitter interrupts are enabled
-            (CSR[TIE] = 1), a transmitter interrupt is generated</p>
+            (CSR[TIE] = 1), a transmitter interrupt is generated.</p>
         </td>
       </tr>
       <tr>
@@ -283,7 +283,7 @@ The CSR is read/write and can be accessed as bytes or words.
         </td>
       </tr>
       <tr>
-        <td><p align="center">6/p></td>
+        <td><p align="center">6</p></td>
         <td><p align="center">RIE</p></td>
         <td><p align="center">R/W</p></td>
         <td>
@@ -391,18 +391,116 @@ The TCR is read/write and can be accessed as bytes or words
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/tcr.png"/></p>
 <p align="center">Transmit Control Register</p>
 
-<p align="center">Transmit Control Register Definition (IO Address 760014)</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/tcr_def.png"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>DZ11 Transmit Control Register - IO Address 760014</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15:8</p></td>
+        <td><p align="center">DTR[7:0]</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Data Terminal Ready.</p>
+          <p>These 8 registers control the state of the Data Terminal Ready
+            (DTR) output signal for each of the 8 terminals.  The CSR[CLR] bit
+            does not clear the DTR signals.</p>
+          <p>Note: the DTR signals are implemented but are terminated (open) at
+            the FPGA top level. The FPGA interface does not include these
+            pins.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">7:0</p></td>
+        <td><p align="center">LIN[7:0]</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Line Enable.</p>
+          <p>These 8 registers control whether or not the an empty transmitter
+            buffer will trigger a transmitter interrupt or set the CSR[TRDY]
+            bit.</p>
+          <p></p>
+        </td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
 
 ## DZ11 Modem Status Register (MSR)
 
-This MSR accepts CO and RI inputs for each of the receiver lines.  This register is read-only and the address is shared with the Transmit Data Register. The MSR can be accessed as either bytes or words.
+This MSR accepts CO and RI inputs for each of the receiver lines.  This
+register is read-only and the address is shared with the Transmit Data
+Register. The MSR can be accessed as either bytes or words.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/msr.png"/></p>
 <p align="center">Modem Status Register</p>
 
-<p align="center">Modem Status Register Definition (IO Address 760016)</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/msr_def.png"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>DZ11 Modem Status Register - IO Address 760016</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15:8</p></td>
+        <td><p align="center">CO[7:0]</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Carrier Detect</p>
+          <p>These bits reflect the state of the 8 Carrier Detect (CO)
+            signals.</p>
+          <p>Note: these signals are controlled by the DZ11 Console Control
+            Register but are otherwise unused.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">7:0</p></td>
+        <td><p align="center">RI[7:0]</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>Ring Indication.</p>
+          <p>These bits reflect the state of the 8 Ring Indication (RI)
+            signals.</p>
+          <p>Note: these signals are controlled by the DZ11 Console Control
+            Register but are otherwise unused.</p>
+        </td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
 
 ## DZ11 Transmit Data Register (TDR)
 
@@ -413,8 +511,51 @@ Register.  The TDR can be accessed as either bytes or words.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/tdr.png"/></p>
 <p align="center">Transmit Data Register</p>
 
-<p align="center">Transmit Data Register Definition (IO Address 760016)</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/tdr_def.png"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>Transmitter Data Register - IO Address 760016</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15:8</p></td>
+        <td><p align="center">BRK[7:0]</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>Break</p>
+          <p>Not implemented.</p>
+          <p>Writes ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">7:0</p></td>
+        <td><p align="center">TBUF[7:0]</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>Transmitter Buffer</p>
+          <p>Data written to the port is written to the UART transmitter buffer
+            that is indicated by CSR[TLINE] register bits.</p>
+        </td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
 
 ## Status
 
