@@ -13,9 +13,6 @@ Interrupt Vector, and supports the four device configuration.  The DZ11
 configuration which is documented in the Appendix B.3 of the KS10 Technical
 Manual is summarized below.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/addr.png"/></p>
-<p align="center">DZ11 Configuration</p>
-
 <div>
   <div align="center">
     <table border="1">
@@ -91,11 +88,69 @@ The KS10 FPGA implementation of the DZ11 attempts to be register compatible
 with the DEC DZ11.  The register interface is summarized in the following
 sections.
 
+A summary of DZ11 registers is shown below:
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="800">
+        <tr>
+          <td colspan="4"><p align="center"><strong>DZ11 Register Summary</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Register<br>Offset)</strong></p></td>
+          <td><p align="center"><strong>Register<br>Name</strong></p></td>
+          <td><p align="center"><strong>Access</strong></p></td>
+          <td><p align="center"><strong>Register Description</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">760010</p></td>
+        <td><p align="center">CSR</p></td>
+        <td><p align="center">Byte (R/W)</p></td>
+        <td><p>Control/Status Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">760012</p></td>
+        <td><p align="center">RBUF</td>
+        <td><p align="center">Word (RO)</td>
+        <td><p>Receiver Buffer Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">760012</p></td>
+        <td><p align="center">LPR</p></td>
+        <td><p align="center">Word (WO)</p></td>
+        <td><p>Line Parameter Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">760014</p></td>
+        <td><p align="center">TCR</p></td>
+        <td><p align="center">Byte (R/W)</p></td>
+        <td><p>Transmit Control Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">760016</p></td>
+        <td><p align="center">MSR</p></td>
+        <td><p align="center">Byte (RO)</p></td>
+        <td><p>Modem Status Register</p></td>
+      </tr>
+    </table>
+  </div>
+</div>
+
 ## DZ11 Control and Status Register (CSR)
 
-The CSR controls the operation of the DZ11 and provides status information such as flags, interrupts, and maintenance.
+The CSR controls the operation of the DZ11 and provides status information such
+as flags, interrupts, and maintenance.
 
 The CSR is read/write and can be accessed as bytes or words.
+
+
+
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/csr.png"/></p>
 <p align="center">Control and Status Register</p>
@@ -107,7 +162,9 @@ The CSR is read/write and can be accessed as bytes or words.
 
 The RBUF contains the received character and receive character status bits.
 
-The RBUF is read/only and should only be accessed as a word.  The RBUF register is essentially the interface to the receiver data FIFO.  All of the bits in this register (except DVAL) are popped from the receiver data FIFO.
+The RBUF is read/only and should only be accessed as a word.  The RBUF register
+is essentially the interface to the receiver data FIFO.  All of the bits in
+this register (except DVAL) are popped from the receiver data FIFO.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/rbuf.png"/></p>
 <p align="center">Receiver Buffer Register</p>
