@@ -367,8 +367,97 @@ this register (except DVAL) are popped from the receiver data FIFO.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/rbuf.png"/></p>
 <p align="center">Receiver Buffer Register</p>
 
-<p align="center">Receiver Buffer Register Definition (IO Address 760012)</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/rbuf_def.png"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>DZ11 Receiver Buffer Register - IO Address 760012</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15</p></td>
+        <td><p align="center">DVAL[7:0]</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Data Valid.</p>
+          <p>This bit is asserted when there is valid data at the FIFO output.
+            I.e., the FIFO is not empty.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">14</p></td>
+        <td><p align="center">OVRE</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Overrun Error.</p>
+          <p>This bit is asserted when a received character has been replaced
+            by this received character because the FIFO was full.</p>
+          <p>The FIFO overwrites the last character when the FIFO is full and a
+            character is written.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">13</p></td>
+        <td><p align="center">FRME</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Framing Error.</p>
+          <p>Asserted when any stop bits are missing.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">12</p></td>
+        <td><p align="center">PARE[7:0]</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Parity Error.</p>
+          <p>Asserted when parity is enabled and the received parity is
+            incorrect.</p>
+          <p></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">11</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Reserved.</p>
+          <p>Always read as zero.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">10-8</p></td>
+        <td><p align="center">RXLINE</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Received line.</p>
+          <p>This field indicates the line number of the received character.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">7-0</p></td>
+        <td><p align="center">RXCHAR</p></td>
+        <td><p align="center">R</p></td>
+        <td><p>Received character.</p></td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
 
 ## DZ11 Line Parameter Register (LPR)
 
@@ -378,6 +467,8 @@ The LPR is write/only and should only be accessed as a word.  This IO address is
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/lpr.png"/></p>
 <p align="center">Line Parameter Register</p>
+
+
 
 <p align="center">Line Parameter Register Definition (IO Address 760012)</p>
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/lpr_def.png"/></p>
