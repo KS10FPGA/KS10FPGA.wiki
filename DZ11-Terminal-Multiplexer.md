@@ -1,24 +1,95 @@
-The DZ11 is an asynchronous multiplexer that provides an interface between the KS10 processor and eight asynchronous serial ports. It provides a means to control baud rate, character length, number of stop bits, parity, and transmitter/receiver interrupts for each of the eight serial ports.  Lastly, the DZ11 provides some FIFO buffering (DEC called it a SILO) so that the KS10 processor did not need to service the DZ11 on every character that was received.
+The DZ11 is an asynchronous multiplexer that provides an interface between the
+KS10 processor and eight asynchronous serial ports. It provides a means to
+control baud rate, character length, number of stop bits, parity, and
+transmitter/receiver interrupts for each of the eight serial ports.  Lastly,
+the DZ11 provides some FIFO buffering (DEC called it a SILO) so that the KS10
+processor did not need to service the DZ11 on every character that was received.
 
 A block diagram of the DZ11 interface is illustrated below.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/DZ11.png"/></p>
 
-The DZ11 module is fully parameterized for IO Base Address, Interrupt Number, Interrupt Vector, and supports the four device configuration.  The DZ11 configuration which is documented in the Appendix B.3 of the KS10 Technical Manual is summarized below.
+The DZ11 module is fully parameterized for IO Base Address, Interrupt Number,
+Interrupt Vector, and supports the four device configuration.  The DZ11
+configuration which is documented in the Appendix B.3 of the KS10 Technical
+Manual is summarized below.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/addr.png"/></p>
 <p align="center">DZ11 Configuration</p>
 
-The KS10 FPGA currently is only configured for the DZ11 at the 3760010 IO Base Address.
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="200">
+        <col width="200">
+        <col width="200">
+        <col width="200">
+        <col width="200">
+        <tr>
+          <td colspan="5"><p align="center"><strong>DZ11 Configuration</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Device</strong></p></td>
+          <td><p align="center"><strong>UBA</strong></p></td>
+          <td><p align="center"><strong>Interrupt</strong></p></td>
+          <td><p align="center"><strong>Interrupt<br>Vector</strong></p></td>
+          <td><p align="center"><strong>Base<br>Address</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">DZ11 #1</p></td>
+        <td><p align="center">UBA 3</p></td>
+        <td><p align="center">5</p></td>
+        <td><p align="center">000340<br>000344</p></td>
+        <td><p align="center">760010</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">DZ11 #2</p></td>
+        <td><p align="center">UBA 3</p></td>
+        <td><p align="center">5</p></td>
+        <td><p align="center">000350<br>000354</p></td>
+        <td><p align="center">760020</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">DZ11 #3</p></td>
+        <td><p align="center">UBA 3</p></td>
+        <td><p align="center">5</p></td>
+        <td><p align="center">000360<br>000364</p></td>
+        <td><p align="center">760030</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">DZ11 #4</p></td>
+        <td><p align="center">UBA 3</p></td>
+        <td><p align="center">5</p></td>
+        <td><p align="center">000370<br>000374</p></td>
+        <td><p align="center">760040</p></td>
+      </tr>
+     </table>
+  </div>
+</div>
 
-Although the DZ11 supports 8 serial interface, the KS10 FPGA evaluation board only provides two TTY interfaces.  The other six TTY interfaces are tied-off internally.
 
-I have been thinking more and more about providing an alternate DZ11 design that routes the 8 TTY ports through an Ethernet interface. The DZ11 has a FIFO for the receive data which would make a clean interface between a telnet-like daemon in the console and the remainder of the DZ11 hardware. Something similar could be implemented for the transmit data.
+The KS10 FPGA currently is only configured for the DZ11 at the 3760010 IO Base
+Address.
 
-The DZ11 Technical Manual is available from <a href="http://bitsavers.org/pdf/dec/unibus/EK-DZ110-TM-002_DZ11_Asynchronous_Multiplexer_Technical_Manual_Oct78.pdf">http://bitsavers.org/pdf/dec/unibus/EK-DZ110-TM-002_DZ11_Asynchronous_Multiplexer_Technical_Manual_Oct78.pdf</a>
+Although the DZ11 supports 8 serial interface, the KS10 FPGA evaluation board
+only provides two TTY interfaces.  The other six TTY interfaces are tied-off
+internally.
+
+I have been thinking more and more about providing an alternate DZ11 design
+that routes the 8 TTY ports through an Ethernet interface. The DZ11 has a FIFO
+for the receive data which would make a clean interface between a telnet-like
+daemon in the console and the remainder of the DZ11 hardware. Something
+similar could be implemented for the transmit data.
+
+The DZ11 Technical Manual is available from
+<a href="http://bitsavers.org/pdf/dec/unibus/EK-DZ110-TM-002_DZ11_Asynchronous_Multiplexer_Technical_Manual_Oct78.pdf">http://bitsavers.org/pdf/dec/unibus/EK-DZ110-TM-002_DZ11_Asynchronous_Multiplexer_Technical_Manual_Oct78.pdf</a>
 
 # DZ11 Register Set
 
-The KS10 FPGA implementation of the DZ11 attempts to be register compatible with the DEC DZ11.  The register interface is summarized in the following sections.
+The KS10 FPGA implementation of the DZ11 attempts to be register compatible
+with the DEC DZ11.  The register interface is summarized in the following
+sections.
 
 ## DZ11 Control and Status Register (CSR)
 
@@ -34,7 +105,7 @@ The CSR is read/write and can be accessed as bytes or words.
 
 ## DZ11 Receiver Buffer Register (RBUF)
 
-The RBUF contains the received character and receive character status bits. 
+The RBUF contains the received character and receive character status bits.
 
 The RBUF is read/only and should only be accessed as a word.  The RBUF register is essentially the interface to the receiver data FIFO.  All of the bits in this register (except DVAL) are popped from the receiver data FIFO.
 

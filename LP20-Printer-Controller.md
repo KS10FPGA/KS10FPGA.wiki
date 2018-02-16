@@ -1,6 +1,14 @@
-The LP20 Line Printer System is a Unibus-based hard-copy line printer system.  In this implementation, the LP20 interfaces the KS10 FPGA IO Bus to a simulated LP26 Line Printer.  This design is fully register compatible with the DEC LP20 and passes all relevant diagnostics.  The interface to an external printer is via a simple full-duplex RS232 connection.  Handshaking uses the XON/XOFF protocol.
+The LP20 Line Printer System is a Unibus-based hard-copy line printer system.
+In this implementation, the LP20 interfaces the KS10 FPGA IO Bus to a simulated
+LP26 Line Printer.  This design is fully register compatible with the DEC LP20
+and passes all relevant diagnostics.  The interface to an external printer is
+via a simple full-duplex RS232 connection.  Handshaking uses the XON/XOFF
+protocol.
 
-The LP20 Verilog implementation is fully parameterized: the base IO address and the interrupt vector are controlled by module parameters.  Several LP20s could be instantiated and attached to the IO Bus Bridge (UBA) adapters - however only on LP20 is currently instantiated in the code.
+The LP20 Verilog implementation is fully parameterized: the base IO address and
+the interrupt vector are controlled by module parameters.  Several LP20s could
+be instantiated and attached to the IO Bus Bridge (UBA) adapters - however only
+on LP20 is currently instantiated in the code.
 
 A summary of LP20 registers is shown below:
 
@@ -223,7 +231,7 @@ The Control/Status A Register provide general printer control and status and is 
               Format Unit (DAVFU) is controlled by the OVFU Field in the LP20 Console Control Register
               (LPCCR) (LPCCR{OVFU]).  Therefor the console microcontroller can select between the two
               types of printers.  The DAVFU is physically located in the printer; therefore, resetting
-              the LP20 does not reset the DAVFU.</p>        
+              the LP20 does not reset the DAVFU.</p>
             <p>Writes ignored.</p>
           </td>
         </tr>
@@ -403,21 +411,21 @@ The Control/Status A Register provide general printer control and status and is 
           <td>
             <p>Test Mode</p>
             <p>This mode allows data to be printed via DMA.  Except it is never printed.</p>
-          </td>            
+          </td>
         </tr>
         <tr>
           <td><p align="center">2</p></td>
           <td>
             <p>Load DAVFU Mode</p>
             <p>This mode allows the DAVFU to be loaded via DMA.</p>
-          </td>            
+          </td>
         </tr>
         <tr>
           <td><p align="center">3</p></td>
           <td>
             <p>Load RAM Mode</p>
             <p>This mode allows the translation RAM to be loaded via DMA.</p>
-          </td>            
+          </td>
         </tr>
         <tr>
           <td><p align="center">1</p></td>
