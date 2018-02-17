@@ -468,10 +468,210 @@ The LPR is write/only and should only be accessed as a word.  This IO address is
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/lpr.png"/></p>
 <p align="center">Line Parameter Register</p>
 
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="51">
+        <col width="79">
+        <col width="41">
+        <col width="41">
+        <col width="814">
+        <tr>
+          <td colspan="5"><p align="center"><strong>
+                DZ11 Line Parameter Register (LPR) - IO Address 760012
+          </strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td colspan="2"><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-13</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>Reserved</p>
+            <p>Writes ignored.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">RXEN</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>Receiver clock enable.</p>
+            <p>This enables the UART receiver clock selected by LPR[LINE].</p>
+            <p>This bit is set by writing a one.</p>
+            <p>This bit is cleared by:</p>
+            <ol>
+              <li>Writing a zero, or</li>
+              <li>Asserting Controller Clear (CSR[CLR]), or</li>
+              <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+            </ol>
+          </td>
+        </tr>
+        <tr>
+          <td rowspan="18"><p align="center">11-8</p></td>
+          <td rowspan="18"><p align="center">BAUD[3:0]</p></td>
+          <td rowspan="18"><p align="center">W</p></td>
+          <td colspan="2" ><p>Baud rate selection.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">BAUD[3:0]</p></td>
+          <td><p align="center">Baud Rate</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0000</p></td>
+          <td><p align="center">50</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0001</p></td>
+          <td><p align="center">75</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0010</p></td>
+          <td><p align="center">110</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0011</p></td>
+          <td><p align="center">134.5</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0100</p></td>
+          <td><p align="center">150</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0101</p></td>
+          <td><p align="center">300</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0110</p></td>
+          <td><p align="center">600</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0111</p></td>
+          <td><p align="center">1200</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1000</p></td>
+          <td><p align="center">1800</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1001</p></td>
+          <td><p align="center">2000</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1010</p></td>
+          <td><p align="center">2400</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1011</p></td>
+          <td><p align="center">3600</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1100</p></td>
+          <td><p align="center">4800</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1101</p></td>
+          <td><p align="center">7200</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1110</p></td>
+          <td><p align="center">9600</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1111</p></td>
+          <td><p align="center">19200</p></td>
+        </tr>
+        <tr>
+          <td rowspan="6"><p align="center">7-6</p></td>
+          <td rowspan="6"><p align="center">PAR[1:0]</p></td>
+          <td rowspan="6"><p align="center">W</p></td>
+          <td colspan="2"><p>Parity selection.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">PAR[1:0]</p></td>
+          <td><p align="center">Parity</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">00</p></td>
+          <td><p align="center">No parity</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">01</p></td>
+          <td><p align="center">Odd parity</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">No parity</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">Even parity</p></td>
+        </tr>
+        <tr>
+          <td rowspan="4"><p align="center">5</p></td>
+          <td rowspan="4"><p align="center">STOP</p></td>
+          <td rowspan="4"><p align="center">W</p></td>
+          <td colspan="2"><p>Number of Stop Bits.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">Stop</p></td>
+          <td><p align="center">Number of Stop Bits.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">1 Stop Bit</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">2 Stop Bits</p></td>
+        </tr>
+        <tr>
+          <td rowspan="6"><p align="center">4-3</p></td>
+          <td rowspan="6"><p align="center">LEN[1:0]</p></td>
+          <td rowspan="6"><p align="center">W</p></td>
+          <td colspan="2"><p>Character Length.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">LEN[1:0]</p></td>
+          <td><p align="center">Character Length.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">00</p></td>
+          <td><p align="center">5 bits (Baudot)</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">01</p></td>
+          <td><p align="center">6 bits</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">7 bits</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">8 bits</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2-0</p></td>
+          <td><p align="center">LINE[2:0]</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Line Number</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
-
-<p align="center">Line Parameter Register Definition (IO Address 760012)</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/lpr_def.png"/></p>
 
 ## DZ11 Transmit Control Register (TCR)
 
