@@ -105,13 +105,13 @@ between 1 and 12 otherwise an error condition exists.
         <col width="60">
         <col width="100">
         <tr>
-          <td colspan="11"><p align="center"><b>Channel Commands</b></p></td>
+          <td colspan="11"><p align="center"><b>Slew Commands</b></p></td>
         </tr>
         <tr>
-          <td rowspan="2"><p align="center"><b>Octal</b></p></td>
+          <td rowspan="2"><p align="center"><b>Code<br>Octal</b></p></td>
           <td rowspan="2"><p align="center"><b>PI</b></p></td>
           <td colspan="8"><p align="center"><b>Data Bits</b></p></td>
-          <td rowspan="2"><p align="center"><b>Channel</b></p></td>
+          <td rowspan="2"><p align="center"><b>Lines<br>Slewed</b></p></td>
         </tr>
         <tr>
           <td><p align="center"><b>8</b></p></td>
@@ -336,7 +336,6 @@ between 1 and 12 otherwise an error condition exists.
   </div>
 </div>
 
-
 *Note: This setting is invalid.  Using this setting will result in the Printer
 going OFFLINE and indicating DAVFU not ready (CSRA[VFURDY] = 0)
 
@@ -354,6 +353,253 @@ Under these conditions, the four least significant bits of the data specify the
 number of lines to slew relative to the current line on the paper.  This
 relative motion will occur even the DAVFU is un-programmed.   The channel
 numbers are decoded as follows:
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="60">
+        <col width="60">
+        <col width="60">
+        <col width="60">
+        <col width="60">
+        <col width="60">
+        <col width="60">
+        <col width="60">
+        <col width="60">
+        <col width="100">
+        <tr>
+          <td colspan="11"><p align="center"><b>Channel Commands</b></p></td>
+        </tr>
+        <tr>
+          <td rowspan="2"><p align="center"><b>Octal</b></p></td>
+          <td rowspan="2"><p align="center"><b>PI</b></p></td>
+          <td colspan="8"><p align="center"><b>Data Bits</b></p></td>
+          <td rowspan="2"><p align="center"><b>Channel</b></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><b>8</b></p></td>
+          <td><p align="center"><b>7</b></p></td>
+          <td><p align="center"><b>6</b></p></td>
+          <td><p align="center"><b>5</b></p></td>
+          <td><p align="center"><b>4</b></p></td>
+          <td><p align="center"><b>3</b></p></td>
+          <td><p align="center"><b>2</b></p></td>
+          <td><p align="center"><b>1</b></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">000</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0 (CR)*</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">001</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">002</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">2</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">003</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">3</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">004</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">4</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">005</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">5</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">006</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">6</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">007</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">7</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">010</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">8</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">011</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">9</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">012</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">10</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">013</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">11</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">014</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">12</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">015</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">13</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">016</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">14</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">017</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">x</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">15</p></td>
+      </tr>
+    </table>
+  </div>
+</div>
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp26/davfu_slew.png"></p>
 <p align="center">DAVFU Slew Commands</p>
