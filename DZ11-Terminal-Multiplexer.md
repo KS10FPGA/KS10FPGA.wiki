@@ -261,7 +261,7 @@ The CSR is read/write and can be accessed as bytes or words.
       </tr>
       <tr>
         <td><p align="center">10-8</p></td>
-        <td><p align="center">TLINE[2:0]/p></td>
+        <td><p align="center">TLINE[2:0]</p></td>
         <td><p align="center">R</p></td>
         <td>
           <p>Transmit Line</p>
