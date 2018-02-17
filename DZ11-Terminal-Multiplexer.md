@@ -868,7 +868,7 @@ A receiver interrupt occurs under one of two mutually exclusive conditions:
   <li>The SILO Alarm Interrupt is enabled (CSR[SAE] = 1) and the SILO alarm signal
     (CSR[SA]) transitions to asserted.</li>
 </ol>
-1
+
 # DZ11 Status
 
 The DZ11 is fully implemented, stable, and passes all diagnostics.
