@@ -864,10 +864,16 @@ A receiver interrupt occurs under one of two mutually exclusive conditions:
 
 <ol>
   <li>The SILO Alarm Interrupt is disabled (CSR[SAE] = 0) and the receiver done signal
-    (CSR[RDONE]) transitions to asserted, or</li>
+    (CSR[RDONE]) is asserted, or</li>
   <li>The SILO Alarm Interrupt is enabled (CSR[SAE] = 1) and the SILO alarm signal
-    (CSR[SA]) transitions to asserted.</li>
+    (CSR[SA]) is asserted.</li>
 </ol>
+
+If the program then dismisses the receiver interrupt, the DZ11 will interrupt
+when another character is available (which may be immediately if additional
+characters were placed in the silo while the interrupt was being serviced).
+Alternatively, the interrupt service routine may respond to the interrupt by
+emptying the silo before dismissing the interrupt.
 
 # DZ11 Status
 
