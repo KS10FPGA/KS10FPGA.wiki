@@ -105,7 +105,7 @@ between 1 and 12 otherwise an error condition exists.
         <col width="60">
         <col width="100">
         <tr>
-          <td colspan="11"><p align="center"><b>Slew Commands</b></p></td>
+          <td colspan="11"><p align="center"><b>Channel Commands</b></p></td>
         </tr>
         <tr>
           <td rowspan="2"><p align="center"><b>Code<br>Octal</b></p></td>
@@ -370,10 +370,10 @@ numbers are decoded as follows:
         <col width="60">
         <col width="100">
         <tr>
-          <td colspan="11"><p align="center"><b>Channel Commands</b></p></td>
+          <td colspan="11"><p align="center"><b>Slew Commands</b></p></td>
         </tr>
         <tr>
-          <td rowspan="2"><p align="center"><b>Octal</b></p></td>
+          <td rowspan="2"><p align="center"><b>Code<br>Octal</b></p></td>
           <td rowspan="2"><p align="center"><b>PI</b></p></td>
           <td colspan="8"><p align="center"><b>Data Bits</b></p></td>
           <td rowspan="2"><p align="center"><b>Channel</b></p></td>
