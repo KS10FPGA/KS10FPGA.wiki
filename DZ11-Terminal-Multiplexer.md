@@ -111,32 +111,38 @@ A summary of DZ11 registers is shown below:
       <tr>
         <td><p align="center">760010</p></td>
         <td><p align="center">CSR</p></td>
-        <td><p align="center">Byte (R/W)</p></td>
+        <td><p align="center">Byte<br>(R/W)</p></td>
         <td><p>Control/Status Register</p></td>
       </tr>
       <tr>
         <td><p align="center">760012</p></td>
         <td><p align="center">RBUF</td>
-        <td><p align="center">Word (RO)</td>
+        <td><p align="center">Word<br>(RO)</td>
         <td><p>Receiver Buffer Register</p></td>
       </tr>
       <tr>
         <td><p align="center">760012</p></td>
         <td><p align="center">LPR</p></td>
-        <td><p align="center">Word (WO)</p></td>
+        <td><p align="center">Word<br>(WO)</p></td>
         <td><p>Line Parameter Register</p></td>
       </tr>
       <tr>
         <td><p align="center">760014</p></td>
         <td><p align="center">TCR</p></td>
-        <td><p align="center">Byte (R/W)</p></td>
+        <td><p align="center">Byte<br>(R/W)</p></td>
         <td><p>Transmit Control Register</p></td>
       </tr>
       <tr>
         <td><p align="center">760016</p></td>
         <td><p align="center">MSR</p></td>
-        <td><p align="center">Byte (RO)</p></td>
+        <td><p align="center">Byte<br>(RO)</p></td>
         <td><p>Modem Status Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">760016</p></td>
+        <td><p align="center">TDR</p></td>
+        <td><p align="center">Byte<br>(WO)</p></td>
+        <td><p>Transmitter Data Register</p></td>
       </tr>
     </table>
   </div>
