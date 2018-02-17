@@ -276,7 +276,7 @@ The CSR is read/write and can be accessed as bytes or words.
         <td>
           <p>Receiver Done</p>
           <p>This bit is asserted when the Receiver FIFO is not empty.</p>
-          <p>When this bit is asserted and the SILO Alarm is disabled
+          <p>When this bit is asserted and the SILO Alarm Interrupt is disabled
             (CSR[SAE] = 0) and receiver interrupts are enabled (CSR[RIE] = 1),
             a receiver interrupt is generated.</p>
           <p></p>
@@ -850,10 +850,25 @@ Register.  The TDR can be accessed as either bytes or words.
 
 # DZ11 Interrupts
 
+This section describes the DZ11 Interrupts.
+
 ## DZ11 Transmitter Interrupt
+
+A transmitter interrupt occurs when the transmitter interrupt is enabled
+(CSR[TIE] = 1) and the transmitter ready signal (CSR[TRDY]) transitions to
+asserted.
 
 ## DZ11 Receiver Interrupt
 
+A receiver interrupt occurs under one of two mutually exclusive conditions:
+
+<ol>
+  <li>The SILO Alarm Interrupt is disabled (CSR[SAE] = 0) and the receiver done signal
+    (CSR[RDONE]) transitions to asserted, or</li>
+  <li>The SILO Alarm Interrupt is enabled (CSR[SAE] = 1) and the SILO alarm signal
+    (CSR[SA]) transitions to asserted.</li>
+</ol>
+1
 # DZ11 Status
 
 The DZ11 is fully implemented, stable, and passes all diagnostics.

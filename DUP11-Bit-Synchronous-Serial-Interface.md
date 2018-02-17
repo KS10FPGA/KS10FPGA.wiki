@@ -940,9 +940,6 @@ The TXCSR is read/write and is byte addressable.
           <td colspan="2">
             <p>Maintenance Mode Select.</p>
             <p>These bits are set by writing ones.</p>
-            <p></p>
-            <p></p>
-            <p></p>
             <p>This bit is cleared by:</p>
             <ol>
               <li>Writing zeros, or</li>
@@ -956,7 +953,7 @@ The TXCSR is read/write and is byte addressable.
           <td><p align="center">0</p></td>
           <td>
             <p>User Mode (USER)<p>
-            <p>ThThis is the normal operating mode.  In this mode, there is no
+            <p>This is the normal operating mode.  In this mode, there is no
               loopback, internal or external, and the modem provides the clock
               signal for the DUP11 serial interface.</p>
           </td>
