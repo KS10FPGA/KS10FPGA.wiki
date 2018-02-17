@@ -35,7 +35,7 @@ Note: When the DVFU is being loaded, the data bits transferred to the printer ar
 
 Note: Not only are the bits munged, the bits are renumbered from [7:0] to [8:1] at the printer interface.
 
-Because the MSB of the data is used to set the PI bit, the apparent start codes as seen by the KS10 software are 354, 355, and 356 and these are the values you will see in the Diagnostics and in the Monitor software.  
+Because the MSB of the data is used to set the PI bit, the apparent start codes as seen by the KS10 software are 354, 355, and 356 and these are the values you will see in the Diagnostics and in the Monitor software.
 
 ##### DAVFU Stop Load Codes
 
@@ -53,8 +53,241 @@ In this mode, the DAVFU moves directly to the next line in the form having the s
 This occurs when the RAMD[PI] bit is asserted, and data bit-5 of the data (SLEW) is not asserted.
 Under these conditions, the four least significant bits of the data specify the DVFU channel number.  The DVFU moves the paper downward, on line at a time, until the associated channel is found.  The channel number must be between 1 and 12 otherwise an error condition exists.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp26/davfu_chan.png"></p>
-<p align="center">DAVFU Channel Commands</p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <tr>
+          <td width="577" colspan="11"><p align="center"><b>Channel Commands</b></p></td>
+        </tr>
+        <tr>
+          <td width="69" rowspan="2"><p align="center"><b>Octal</b></p></td>
+          <td width="46" rowspan="2"><p align="center"><b>PI</b></p></td>
+          <td colspan="8">           <p align="center"><b>Data Bits</b></p></td>
+          <td width="92" rowspan="2"><p align="center"><b>Channel</b></p></td>
+        </tr>
+        <tr>
+          <td width="46"><p align="center"><b>8</b></p></td>
+          <td width="46"><p align="center"><b>7</b></p></td>
+          <td width="46"><p align="center"><b>6</b></p></td>
+          <td width="46"><p align="center"><b>5</b></p></td>
+          <td width="46"><p align="center"><b>4</b></p></td>
+          <td width="46"><p align="center"><b>3</b></p></td>
+          <td width="46"><p align="center"><b>2</b></p></td>
+          <td width="46"><p align="center"><b>1</b></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td width="69"><p align="center">000</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="92"><p align="center">1</p></td>
+      </tr>
+      <tr>
+        <td width="69"><p align="center">001</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="92"><p align="center">2</p></td>
+      </tr>
+      <tr>
+        <td width="69"><p align="center">002</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="92"><p align="center">3</p></td>
+      </tr>
+      <tr>
+        <td width="69"><p align="center">003</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="92"><p align="center">4</p></td>
+      </tr>
+      <tr>
+        <td width="69"><p align="center">004</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="92"><p align="center">5</p></td>
+      </tr>
+      <tr>
+        <td width="69"><p align="center">005</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="92"><p align="center">6</p></td>
+      </tr>
+      <tr>
+        <td width="69"><p align="center">006</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="92"><p align="center">7</p></td>
+      </tr>
+      <tr>
+        <td width="69"><p align="center">007</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="92"><p align="center">8</p></td>
+      </tr>
+      <tr>
+        <td width="69"><p align="center">010</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="92"><p align="center">9</p></td>
+      </tr>
+      <tr>
+        <td width="69"><p align="center">011</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="92"><p align="center">10</p></td>
+      </tr>
+      <tr>
+        <td width="69"><p align="center">012</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="92"><p align="center">11</p></td>
+      </tr>
+      <tr>
+        <td width="69"><p align="center">013</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="92"><p align="center">12</p></td>
+      </tr>
+      <tr>
+        <td width="69"><p align="center">014</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="92"><p align="center">13*</p></td>
+      </tr>
+      <tr>
+        <td width="69"><p align="center">015</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="92"><p align="center">14*</p></td>
+      </tr>
+      <tr>
+        <td width="69"><p align="center">016</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="92"><p align="center">15*</p></td>
+      </tr>
+      <tr>
+        <td width="69"><p align="center">017</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">x</p></td>
+        <td width="46"><p align="center">0</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="46"><p align="center">1</p></td>
+        <td width="92"><p align="center">16*</p></td>
+      </tr>
+    </table>
+  </div>
+</div>
 
 *Note: This setting is invalid.  Using this setting will result in the Printer going OFFLINE and indicating DAVFU not ready (CSRA[VFURDY] = 0)
 
