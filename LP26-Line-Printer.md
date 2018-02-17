@@ -601,9 +601,6 @@ numbers are decoded as follows:
   </div>
 </div>
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp26/davfu_slew.png"></p>
-<p align="center">DAVFU Slew Commands</p>
-
 *Note: Treated as a Carriage Return.
 
 ### Error Conditions
