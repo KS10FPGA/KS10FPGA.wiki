@@ -522,8 +522,8 @@ The LPR is write/only and should only be accessed as a word.  This IO address is
           <td colspan="2" ><p>Baud rate selection.</p></td>
         </tr>
         <tr>
-          <td><p align="center">BAUD[3:0]</p></td>
-          <td><p align="center">Baud Rate</p></td>
+          <td><p align="center"><strong>BAUD[3:0]</strong></p></td>
+          <td><p align="center"><strong>Baud Rate</strong></p></td>
         </tr>
         <tr>
           <td><p align="center">0000</p></td>
@@ -596,8 +596,8 @@ The LPR is write/only and should only be accessed as a word.  This IO address is
           <td colspan="2"><p>Parity selection.</p></td>
         </tr>
         <tr>
-          <td><p align="center">PAR[1:0]</p></td>
-          <td><p align="center">Parity</p></td>
+          <td><p align="center"><strong>PAR[1:0]</strong></p></td>
+          <td><p align="center"><strong>Parity</strong></p></td>
         </tr>
         <tr>
           <td><p align="center">00</p></td>
@@ -622,8 +622,8 @@ The LPR is write/only and should only be accessed as a word.  This IO address is
           <td colspan="2"><p>Number of Stop Bits.</p></td>
         </tr>
         <tr>
-          <td><p align="center">Stop</p></td>
-          <td><p align="center">Number of Stop Bits.</p></td>
+          <td><p align="center"><strong>Stop</strong></p></td>
+          <td><p align="center"><strong>Number of Stop Bits.</strong></p></td>
         </tr>
         <tr>
           <td><p align="center">0</p></td>
@@ -640,8 +640,8 @@ The LPR is write/only and should only be accessed as a word.  This IO address is
           <td colspan="2"><p>Character Length.</p></td>
         </tr>
         <tr>
-          <td><p align="center">LEN[1:0]</p></td>
-          <td><p align="center">Character Length.</p></td>
+          <td><p align="center"><strong>LEN[1:0]</strong></p></td>
+          <td><p align="center"><strong>Character Length.</strong></p></td>
         </tr>
         <tr>
           <td><p align="center">00</p></td>
