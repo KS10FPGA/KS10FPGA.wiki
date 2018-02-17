@@ -848,7 +848,13 @@ Register.  The TDR can be accessed as either bytes or words.
   </div>
 </div>
 
-## Status
+# DZ11 Interrupts
+
+## DZ11 Transmitter Interrupt
+
+## DZ11 Receiver Interrupt
+
+# DZ11 Status
 
 The DZ11 is fully implemented, stable, and passes all diagnostics.
 
