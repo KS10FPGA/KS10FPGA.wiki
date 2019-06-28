@@ -730,10 +730,6 @@ The RAM Address Register is modified under the following conditions:
         <td>
           <p>RAM Data</p>
           <p>The RAM Data Register is written under the following conditions:</p>
-          <ol>
-            <li>Program write to the RAMD register, or</li>
-            <li>DMA read in Load RAM Mode (CSRA[MODE] = 3)</li>
-          </ol>
         </td>
       </tr>
     </tbody>
@@ -793,16 +789,6 @@ The Column Counter Register and Character Buffer Register are byte addressable.
           <p>Character Buffer</p>
           <p>This register is modified by a program write.</p>
           <p>This register is modified by DMA as follows:</p>
-          <ol>
-            <li>DMA write in Print Mode (CSRA[MODE] = 0), or</li>
-            <li>DMA write in Test Mode (CSRA[MODE] = 1), or</li>
-            <li>DMA write in Load DVFU Mode (CSRA[MODE] = 2).</li>
-          </ol>
-          <p>This register is cleared by:</p>
-          <ol>
-            <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
-            <li>Issuing an <em>IO </em>Bridge<em> Clear </em>(UBACSR[INI] = 1).</li>
-          </ol>
         </td>
       </tr>
     </tbody>
