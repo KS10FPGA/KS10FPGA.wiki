@@ -536,7 +536,9 @@ The Bus Address Register is word addressable only.
 
 ## Byte Count Register (BCTR)
 
-The Byte Count Register controls the length of a DMA operation.  The twos-complement of the number of bytes to load is written into the BCTR.  Each DMA cycle increments the BCTR.  When the BCTR increments to zero, the DMA operation is complete.
+The Byte Count Register controls the length of a DMA operation.  The twos-complement of the
+number of bytes to load is written into the BCTR.  Each DMA cycle increments the BCTR.  When
+the BCTR increments to zero, the DMA operation is complete.
 
 The Byte Count Register is word addressable only.
 
@@ -630,20 +632,20 @@ The Page Count Register is word addressable only.
 
 ## RAM Data Register (RAMD)
 
-The RAM Data Register is written under the following conditions:
-1.  Program write to the RAMD register, or
-2.  DMA read in Load RAM Mode (CSRA[MODE] = 3)
-
-The RAM Address Register is modified under the following conditions:
-1.  Cleared by issuing a Go Command (CSRA[GO] = 1) in Load RAM Mode (CSRA[MODE] = 3)
-2.  Cleared by issuing a Controller Clear (CSRA[INIT] = 1), or
-3.  Cleared by issuing an IO Bridge Clear (UBACSR[INI] = 1), or
-4.  Modified by a write to the CBUF register, or
-5.  Modified by a DMA write in Print Mode (CSRA[MODE] = 0), or
-6.  Modified by a DMA write in Test Mode (CSRA[MODE] = 1), or
-7.  Incremented in Load RAM Mode (CSRA[MODE] = 3) after each DMA transaction.
+Data characters for the Translation RAM are written to the RAM Data Register.
 
 The RAM Data Register is word addressable only.
+
+The RAM Address Register is modified under the following conditions:
+<ol>
+  <li>Cleared by issuing a Go Command (CSRA[GO] = 1) in Load RAM Mode (CSRA[MODE] = 3)</li>
+  <li>Cleared by issuing a Controller Clear (CSRA[INIT] = 1), or</li>
+  <li>Cleared by issuing an IO Bridge Clear (UBACSR[INI] = 1), or</li>
+  <li>Modified by a write to the CBUF register, or</li>
+  <li>Modified by a DMA write in Print Mode (CSRA[MODE] = 0), or</li>
+  <li>Modified by a DMA write in Test Mode (CSRA[MODE] = 1), or</li>
+  <li>Incremented in Load RAM Mode (CSRA[MODE] = 3) after each DMA transaction.</li>
+</ol>
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/ramd_reg_def.png"></p>
 <p align="center">RAM Data Register (RAMD)</p>
@@ -687,7 +689,8 @@ The RAM Data Register is word addressable only.
         <td><p align="center">R/W</p></td>
         <td>
            <p>Interrupt Bit</p>
-           <p>When asserted, causes the controller to generate an interrupt to the processor instead of generating a data strobe to the line printer.</p>
+           <p>When asserted, causes the controller to generate an interrupt to the
+             processor instead of generating a data strobe to the line printer.</p>
         </td>
       </tr>
       <tr>
@@ -696,7 +699,8 @@ The RAM Data Register is word addressable only.
         <td><p align="center">R/W</p></td>
         <td>
           <p>Delimiter Bit</p>
-          <p>When asserted causes the current and next printer data characters to be taken from the Translation RAM (RAMD) instead of the character buffer (CBUF).</p>
+          <p>When asserted causes the current and next printer data characters to be taken
+            from the Translation RAM (RAMD) instead of the character buffer (CBUF).</p>
          </td>
       </tr>
       <tr>
@@ -705,7 +709,8 @@ The RAM Data Register is word addressable only.
         <td><p align="center">R/W</p></td>
         <td>
           <p>Translate Bit</p>
-          <p>When asserted causes the character in RAM be sent to the printer otherwise the character in the character buffer is sent to the printer. </p>
+          <p>When asserted causes the character in RAM be sent to the printer otherwise
+            the character in the character buffer is sent to the printer. </p>
         </td>
       </tr>
       <tr>
@@ -714,14 +719,22 @@ The RAM Data Register is word addressable only.
         <td><p align="center">R/W</p></td>
         <td>
           <p>Paper Instruction Bit</p>
-          <p>When asserted causes the printer to interpret the character as a carriage control character rather than data to be printed.</p>
+          <p>When asserted causes the printer to interpret the character as a carriage
+            control character rather than data to be printed.</p>
         </td>
       </tr>
       <tr>
         <td><p align="center">7:0</p></td>
         <td><p align="center">DATA</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p>RAM Data</p></td>
+        <td>
+          <p>RAM Data</p>
+          <p>The RAM Data Register is written under the following conditions:</p>
+          <ol>
+            <li>Program write to the RAMD register, or</li>
+            <li><DMA read in Load RAM Mode (CSRA[MODE] = 3)</li>
+          </ol>
+        </td>
       </tr>
     </tbody>
     </table>
@@ -730,17 +743,10 @@ The RAM Data Register is word addressable only.
 
 ## Column Counter Register (CCTR) / Character Buffer Register (CBUF)
 
-The column counter is normally used by the DEC LP20 to implement tab characters.  When a tab character is found, the LP20 replaces the tab character with a sequence of 1 to 8 spaces.  Similarly, the LP20 also causes the printer to wrap text to the next line after column 132.
-
-The Character Buffer Register is written under the following conditions:
-1.  Cleared by issuing a Controller Clear (CSRA[INIT] = 1), or
-2.  Cleared by issuing an IO Bridge Clear (UBACSR[INI] = 1), or
-3.  Modified by a program write to the CBUF register, or
-4.  Modified by a DMA write in Print Mode (CSRA[MODE] = 0), or
-5.  Modified by a DMA write in Test Mode (CSRA[MODE] = 1), or
-6.  Modified by a DMA write in Load DVFU Mode (CSRA[MODE] = 2).
-
-The Column Counter Register altered when loading Translation RAM via DMA.
+The column counter is normally used by the DEC LP20 to implement tab characters.
+When a tab character is found, the LP20 replaces the tab character with a sequence
+of 1 to 8 spaces.  Similarly, the LP20 also causes the printer to wrap text to
+the next line after column 132.
 
 The Column Counter Register and Character Buffer Register are byte addressable.
 
@@ -774,13 +780,29 @@ The Column Counter Register and Character Buffer Register are byte addressable.
         <td><p align="center">15:8</p></td>
         <td><p align="center">CCTR</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p>Column Counter</p></td>
+        <td>
+          <p>Column Counter</p>
+          <p>This register is altered when loading Translation RAM via DMA.<p>
+        </td>
       </tr>
       <tr>
         <td><p align="center">7:0</p></td>
         <td><p align="center">CBUF</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p>Character Buffer</p></td>
+          <p>Character Buffer</p>
+          <p>This register is modified by a program write.</p>
+          <p>This register is modified by DMA as follows:</p>
+          <ol>
+            <li>DMA write in Print Mode (CSRA[MODE] = 0), or</li>
+            <li>DMA write in Test Mode (CSRA[MODE] = 1), or</li>
+            <li>DMA write in Load DVFU Mode (CSRA[MODE] = 2).</li>
+          </ol>
+          <p>This register is cleared by:</p>
+          <ol>
+            <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
+            <li>Issuing an <em>IO </em>Bridge<em> Clear </em>(UBACSR[INI] = 1).</li>
+          </ol>
+        </td>
       </tr>
     </tbody>
     </table>
@@ -789,7 +811,9 @@ The Column Counter Register and Character Buffer Register are byte addressable.
 
 ## Checksum Register (CKSM) / Printer Data Register (PDAT)
 
-The Checksum Register is used to verify the integrity of DMA transfers.  The Checksum Register is set to zero when the DMA operation starts and the register accumulates the data bytes during the DMA operation. When the DMA operation has completed, the checksum is reported in this register.
+The Checksum Register is used to verify the integrity of DMA transfers.  The Checksum Register
+is set to zero when the DMA operation starts and the register accumulates the data bytes
+during the DMA operation. When the DMA operation has completed, the checksum is reported in this register.
 
 The Checksum Register and Printer Data Register are byte addressable.
 
