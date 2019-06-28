@@ -485,15 +485,10 @@ The Control/Status A Register provide general printer control and status and is 
 
 ## Bus Address Register (BAR)
 
-The Bus Address Register provides the virtual address of the DMA data.  This virtual address is translated to a physical address by the IO Bus Bridge (UBA).
+The Bus Address Register provides the virtual address of the DMA data.  This virtual
+address is translated to a physical address by the IO Bus Bridge (UBA).
 
-The Bus Address Register is written under the following conditions:
-1.  Cleared by issuing a Controller Clear (CSRA[INIT] = 1), or
-2.  Cleared by issuing an IO Bridge Clear (UBACSR[INI] = 1), or
-3.  Modified by a program write to the BAR register, or
-4.  Incremented in every DMA mode after each DMA transaction.
-
-The Bus Address Register is only word addressable.
+The Bus Address Register is word addressable only.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/bar_reg_def.png"></p>
 <p align="center">Bus Address Register (BAR)</p>
@@ -525,7 +520,7 @@ The Bus Address Register is only word addressable.
         <td><p align="center">R/W</p></td>
         <td colspan="2">
           <p>Bus Address</p>
-          <p>This register is modified by a program write to this it register.</p>
+          <p>This register is modified by a program write.</p>
           <p>This register is incremented in DMA mode after DMA transaction.<\p>
           <p>This register is cleared by:</p>
           <ol>
@@ -543,7 +538,7 @@ The Bus Address Register is only word addressable.
 
 The Byte Count Register controls the length of a DMA operation.  The twos-complement of the number of bytes to load is written into the BCTR.  Each DMA cycle increments the BCTR.  When the BCTR increments to zero, the DMA operation is complete.
 
-The Byte Count Register is word addressable.
+The Byte Count Register is word addressable only.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/bctr_reg_def.png"></p>
 <p align="center">Byte Count Register (BCTR)</p>
@@ -593,7 +588,7 @@ The Page Count is loaded with a prescribed number of pages – presumably the nu
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/pctr_reg_def.png"></p>
 <p align="center">Page Count Register (PCTR)</p>
 
-The Page Count Register is word addressable.
+The Page Count Register is word addressable only.
 
 <div>
   <div align="center">
@@ -648,7 +643,7 @@ The RAM Address Register is modified under the following conditions:
 6.  Modified by a DMA write in Test Mode (CSRA[MODE] = 1), or
 7.  Incremented in Load RAM Mode (CSRA[MODE] = 3) after each DMA transaction.
 
-The RAM Data Register is word addressable.
+The RAM Data Register is word addressable only.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/ramd_reg_def.png"></p>
 <p align="center">RAM Data Register (RAMD)</p>
