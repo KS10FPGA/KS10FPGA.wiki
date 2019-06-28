@@ -732,7 +732,7 @@ The RAM Address Register is modified under the following conditions:
           <p>The RAM Data Register is written under the following conditions:</p>
           <ol>
             <li>Program write to the RAMD register, or</li>
-            <li><DMA read in Load RAM Mode (CSRA[MODE] = 3)</li>
+            <li>DMA read in Load RAM Mode (CSRA[MODE] = 3)</li>
           </ol>
         </td>
       </tr>
