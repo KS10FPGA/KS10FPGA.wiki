@@ -789,6 +789,11 @@ The Column Counter Register and Character Buffer Register are byte addressable.
           <p>Character Buffer</p>
           <p>This register is modified by a program write.</p>
           <p>This register is modified by DMA as follows:</p>
+          <p>This register is cleared by:</p>
+          <ol>
+            <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
+            <li>Issuing an <em>IO </em>Bridge<em> Clear </em>(UBACSR[INI] = 1).</li>
+          </ol>
         </td>
       </tr>
     </tbody>
