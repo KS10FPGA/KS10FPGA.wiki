@@ -200,7 +200,7 @@ The RXCSR is read/write and is word- and byte-addressable.
         <td>
            <p>Ring Indication</p>
            <p>This bit reflects the state of the modem Ring Indication modem
-             signal</p>
+             signal.</p>
            <p>Writes ignored.</p>
         </td>
       </tr>
@@ -693,7 +693,7 @@ The RXDBUF is read-only and word-addressable.
 ## DUP11 Parameter Control/Status Register (PARCSR)
 
 The high byte of this register contains the bits that control the DEC Mode,
-secondary address mode, and the enabling of the CRC logic.
+secondary address mode, and enable or disable the CRC logic.
 
 The low byte (bits 0-7) contains the 8-bit secondary station address that is
 used only when the secondary mode is enabled in the SDLC protocol. In DEC Mode
@@ -1098,7 +1098,6 @@ The TXCSR is read/write and is byte addressable.
                 or</li>
               <li>TXACT transitions to inactive.  This occurs at the end of the
                 data transmission.</li>
-              <li></li>
             </ol>
             <p>Writes ignored.</p>
           </td>

@@ -523,7 +523,16 @@ The Bus Address Register is only word addressable.
         <td><p align="center">15:0</p></td>
         <td><p align="center">ADDR</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p>Bus Address</p></td>
+        <td colspan="2">
+          <p>Bus Address</p>
+          <p>This register is modified by a program write to this it register.</p>
+          <p>This register is incremented in DMA mode after DMA transaction.<\p>
+          <p>This register is cleared by:</p>
+          <ol>
+            <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1), or</li>
+            <li>Issuing an <em>IO </em>Bridge<em> Clear </em>(UBACSR[INI] = 1).</li>
+          </ol>
+        </td>
       </tr>
     </tbody>
     </table>
