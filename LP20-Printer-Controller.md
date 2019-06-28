@@ -8,7 +8,7 @@ protocol.
 The LP20 Verilog implementation is fully parameterized: the base IO address and
 the interrupt vector are controlled by module parameters.  Several LP20s could
 be instantiated and attached to the IO Bus Bridge (UBA) adapters - however only
-on LP20 is currently instantiated in the code.
+a single LP20 is currently instantiated in the code.
 
 A summary of LP20 registers is shown below:
 
@@ -865,7 +865,8 @@ The Checksum Register and Printer Data Register are byte addressable.
 
 # LP20 Modes
 
-The LP20 has four major modes: Print Mode, Test Mode, Load DAVFU Mode, and Load RAM Mode.  These modes are described in the following sections.
+The LP20 has four major modes: Print Mode, Test Mode, Load DAVFU Mode, and Load RAM Mode.
+These modes are described in the following sections.
 
 ## Print Mode
 
@@ -873,43 +874,55 @@ The Print Mode is the normal mode of operation.
 
 ## Test Mode
 
-In Test Mode, the print characters are not printed and the printer handshake lines are looped back to the LP20.  This mode behaves as-if the printer output was routed to the bit-bucket – even if a printer is not present.  Optionally other hardware tests are enabled for hardware testing.
+In Test Mode, the print characters are not printed and the printer handshake lines are
+looped back to the LP20.  This mode behaves as-if the printer output was routed to the
+bit-bucket – even if a printer is not present.  Optionally other hardware tests are
+enabled for hardware testing.
 
 These optional tests are described in the following sections.
 
 ### Normal Test Mode
 
-In Normal Test Mode, no additional test modes are enabled.  As stated above, nothing is output to the printer.
+In Normal Test Mode, no additional test modes are enabled.  As stated above, nothing
+is output to the printer.
 
 ### Demand Timeout Test Mode
 
-The Demand Timeout Test Mode disables the handshake acknowledge from the printer.  This causes the printer interface to timeout and assert a Demand Timeout Error (CSRB[DTE]).
+The Demand Timeout Test Mode disables the handshake acknowledge from the printer.
+This causes the printer interface to timeout and assert a Demand Timeout Error (CSRB[DTE]).
 
 In the KS10 FPGA, the Demand Timeout Error is asserted while the unit is in Demand Timeout Test Mode.
 
 ### SSYN Timeout Test Mode
 
-The SSYN Timeout Test Mode disables the DMA acknowledge from the memory subsystem.  This will cause the DMA controller to timeout and assert a IO Bus Time-out Error (CSRB[MSYN]).
+The SSYN Timeout Test Mode disables the DMA acknowledge from the memory subsystem.
+This will cause the DMA controller to timeout and assert a IO Bus Time-out Error (CSRB[MSYN]).
 
 ### RAM Parity Test Mode
 
 In RAM Parity Test Mode, the parity written to the RAM and the parity read from RAM are inverted.
 
-A RAM parity error will occur if the RAM is written with the RAM Parity Test Mode in one state and the RAM is read with the RAM Parity Test Mode in other state.
+A RAM parity error will occur if the RAM is written with the RAM Parity Test Mode in one
+state and the RAM is read with the RAM Parity Test Mode in other state.
 
 ### Memory Parity Test Mode
 
-Memory parity is not implemented.  In Memory Parity Test Mode, every DMA access of memory will generate a Memory Parity Error (CSRB[MPE]).
+Memory parity is not implemented.  In Memory Parity Test Mode, every DMA access of memory
+will generate a Memory Parity Error (CSRB[MPE]).
 
 ### Line Printer Parity Test Mode
 
-Line printer parity is not implemented.   In Line Printer Parity Test Mode, every printed character will generate a Line Printer Parity Error (CSRB[LPE]).
+Line printer parity is not implemented.   In Line Printer Parity Test Mode, every printed
+character will generate a Line Printer Parity Error (CSRB[LPE]).
 
 ### Page Counter Test Mode
 
-The Page Counter Test Mode allows the Page Counter hardware to be tested and is enabled by setting the controller into Test Mode (set CSRA[MODE[2:0]] = 2) and selecting the Page Counter Test Mode (CSRB[TEST[2:0]]) = 6).
+The Page Counter Test Mode allows the Page Counter hardware to be tested and is enabled
+by setting the controller into Test Mode (set CSRA[MODE[2:0]] = 2) and selecting the
+Page Counter Test Mode (CSRB[TEST[2:0]]) = 6).
 
-In this mode, Page Counter is incremented every time a ‘1’ written to the Go Error bit in the CSRB (CRSB[GOE] = 1).
+In this mode, Page Counter is incremented every time a ‘1’ written to the Go Error bit in
+the CSRB (CRSB[GOE] = 1).
 
 ## Load DAVFU Mode
 
@@ -921,7 +934,10 @@ The Load RAM Mode allows the Translation RAM to be updated via DMA.
 
 # FPGA Status
 
-The LP20 Printer Controller and the LP26 printer emulation is stable with no known deficiencies.  While the KS10 system supported printers other than the LP26, only the LP26 printer emulation is provided.  The DSLPA diagnostics has provisions for testing an LP07 printer which will fail as expected because the LP07 and LP26 behave differently in some cases.
+The LP20 Printer Controller and the LP26 printer emulation is stable with no known deficiencies.
+While the KS10 system supported printers other than the LP26, only the LP26 printer emulation is
+provided.  The DSLPA diagnostics has provisions for testing an LP07 printer which will fail as
+expected because the LP07 and LP26 behave differently in some cases.
 
 A transcript of the Line Printer Diagnostic Tests is included below:
 
