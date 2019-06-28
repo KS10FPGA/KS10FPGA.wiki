@@ -148,7 +148,7 @@
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#fpga-status">FPGA Status</a></li>
     </ol>
-    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#lp20-registers">LP26 Line Printer</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer">LP26 Line Printer</a></li>
     <ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer#vertical-format-units">Vertical Format Units</a></li>
       <ol>
