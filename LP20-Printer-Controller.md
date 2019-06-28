@@ -789,6 +789,7 @@ The Column Counter Register and Character Buffer Register are byte addressable.
         <td><p align="center">7:0</p></td>
         <td><p align="center">CBUF</p></td>
         <td><p align="center">R/W</p></td>
+        <td>
           <p>Character Buffer</p>
           <p>This register is modified by a program write.</p>
           <p>This register is modified by DMA as follows:</p>
