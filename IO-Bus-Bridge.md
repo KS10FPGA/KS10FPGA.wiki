@@ -257,7 +257,6 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
           <p>Writes are ignored.</p>
         </td>
       </tr>
-
       <tr>
         <td><p align="center">21</p></td>
         <td><p align="center">NXD</p></td>
