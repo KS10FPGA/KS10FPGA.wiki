@@ -26,8 +26,145 @@ The KS10 FPGA does not require or support memory Error Detection and Correction 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/msr_write.png"/></p>
 <p align="center">Memory Status Register (Write)</p>
 
-<p align="center">Memory Status Register Definitions</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/msr_def.png"/></p>
+
+
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>Memory Status Register Definitions</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+     <tr>
+        <td><p align="center">0</p></td>
+        <td><p align="center">EH</p></td>
+        <td><p align="center">R/p></td>
+        <td>
+          <p>Error Hold</p>
+          <p>Not implemented.</p>
+          <p>Always read as zero.</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">1</p></td>
+        <td><p align="center">UE</p></td>
+        <td><p align="center">R/p></td>
+        <td>
+          <p>Uncorrectable Read Error (aka BAD DATA)</p>
+          <p>Not implemented.</p>
+          <p>Always read as zero.</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">2</p></td>
+        <td><p align="center">RE</p></td>
+        <td><p align="center">R/p></td>
+        <td>
+          <p>Refresh Error</p>
+          <p>Not implemented.</p>
+          <p>Always read as zero.</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">3</p></td>
+        <td><p align="center">PE</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Parity Error</p>
+          <p>Not implemented.</p>
+          <p>Modified by program write.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">4</p></td>
+        <td><p align="center">EE</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>ECC Enable</p>
+          <p>Not implemented.</p>
+          <p>Reads back inverse value set by write to bit ECC Disable bit. See ECC Disable bit (bit 35).</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">5:11</p></td>
+        <td><p align="center">ECC</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>ECC Syndrome</p>
+          <p>Not implemented.</p>
+          <p>Always read as zero.</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">12</p></td>
+        <td><p align="center">PF</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Power Fail</p>
+          <p>Not implemented.</p>
+          <p>Initialized to 1 at power-up.</p>
+          <p>Modified by program write.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">14:35</p></td>
+        <td><p align="center">ERA</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Error Read Address</p>
+          <p>Provides the address of the last ECC error.</p>
+          <p>Not implemented.</p>
+          <p>Always read as zero.</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">28:34</p></td>
+        <td><p align="center">FCB</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>Force Check Bits</p>
+          <p>Provides the address of the last ECC error.</p>
+          <p>Not implemented.</p>
+          <p>Read as part of Error Read Address.</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">35</p></td>
+        <td><p align="center">ED</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>ECC Disable</p>
+          <p>Writing a zero sets the ECC Enable bit (bit 4).</p>
+          <p>Writing a one clears the ECC Enable bit (bit 4).</p>
+          <p>Read as part of Error Read Address.</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
 
 ## SSRAM Memory Interface
 
