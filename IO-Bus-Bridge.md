@@ -345,7 +345,7 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         </td>
       </tr>
       <tr>
-        <td><p align="center">30-32</p></td>
+        <td><p align="center">30:32</p></td>
         <td><p align="center">PIH</p></td>
         <td><p align="center">R/W</p></td>
         <td>
@@ -354,7 +354,7 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         </td>
       </tr>
       <tr>
-        <td><p align="center">33-35</p></td>
+        <td><p align="center">33:35</p></td>
         <td><p align="center">PIL</p></td>
         <td><p align="center">R/W</p></td>
         <td>
