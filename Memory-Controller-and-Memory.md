@@ -52,7 +52,7 @@ The KS10 FPGA does not require or support memory Error Detection and Correction 
      <tr>
         <td><p align="center">0</p></td>
         <td><p align="center">EH</p></td>
-        <td><p align="center">R/p></td>
+        <td><p align="center">R</p></td>
         <td>
           <p>Error Hold</p>
           <p>Not implemented.</p>
@@ -63,7 +63,7 @@ The KS10 FPGA does not require or support memory Error Detection and Correction 
       <tr>
         <td><p align="center">1</p></td>
         <td><p align="center">UE</p></td>
-        <td><p align="center">R/p></td>
+        <td><p align="center">R</p></td>
         <td>
           <p>Uncorrectable Read Error (aka BAD DATA)</p>
           <p>Not implemented.</p>
@@ -74,7 +74,7 @@ The KS10 FPGA does not require or support memory Error Detection and Correction 
       <tr>
         <td><p align="center">2</p></td>
         <td><p align="center">RE</p></td>
-        <td><p align="center">R/p></td>
+        <td><p align="center">R</p></td>
         <td>
           <p>Refresh Error</p>
           <p>Not implemented.</p>
@@ -158,7 +158,6 @@ The KS10 FPGA does not require or support memory Error Detection and Correction 
           <p>Writing a zero sets the ECC Enable bit (bit 4).</p>
           <p>Writing a one clears the ECC Enable bit (bit 4).</p>
           <p>Read as part of Error Read Address.</p>
-          <p>Writes are ignored.</p>
         </td>
       </tr>
     </tbody>
