@@ -402,7 +402,7 @@ of the DSUBA diagnostics.
       <tr>
         <td><p align="center">0:34</p></td>
         <td><p align="center">-</p></td>
-        <td><p align="center">R/W</p></td>
+        <td><p align="center">-</p></td>
         <td>
           <p>Reserved.</p>
           <p>Always read as zero.</p>
