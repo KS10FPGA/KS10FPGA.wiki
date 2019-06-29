@@ -232,7 +232,7 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
             <li>Device creates an NPR access with A0 asserted, or</li>
             <li>Device creates an NPR access with the Page Valid Flag negated.</li>
           </ol>
-          <p>This bit is cleared by issuing a <em>Controller Clear </em>(CSRA[INIT] = 1)</p>
+          <p>This bit is cleared by issuing a <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
         </td>
       </tr>
       <tr>
@@ -267,7 +267,7 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
           <p>Cleared by:</p>
           <ol>
             <li>Writing a one to NXD, or</li>
-            <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1)</li>
+            <li>Issuing a <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</li>
           </ol>
         </td>
       </tr>
@@ -329,12 +329,8 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <td>
           <p>Disable Transfer.</p>
           <p>Not implemented</p>
-          <p>Set by writing a 1.</p>
-          <p>Cleared by:</p>
-          <ol>
-            <li>Writing a 0, or</li>
-            <li>Issuing a <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</li>
-          </ol>
+          <p>This register is modified by a program write.</p>
+          <p>This bit is cleared by issuing a <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
         </td>
       </tr>
       <tr>
@@ -382,8 +378,51 @@ of the DSUBA diagnostics.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/mr.png"/></p>
 <p align="center">UBA Maintenance Register</p>
 
-<p align="center">UBA Maintenance Register Definitions</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/mr_def.png"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="51">
+      <col width="79">
+      <col width="41">
+      <col width="855">
+      <tr>
+        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+          <p><strong>IO Bridge Maintenance Register (UBAMR) Definitions</strong></p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">0:34</p></td>
+        <td><p align="center">Reserved</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>Reserved.</p>
+          <p>Always read as zero.</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">35</p></td>
+        <td><p align="center">MAINT</p></td>
+        <td><p align="center">W</p></td>
+        <td>
+          <p>Maintenance Mode</p>
+          <p>This register is modified by a program write.</p>
+          <p>This bit is cleared by issuing a <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+        </td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
 
 ## Status
 
