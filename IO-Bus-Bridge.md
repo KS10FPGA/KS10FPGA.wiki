@@ -62,37 +62,37 @@ Byte and Word translation is based on the two LSBs of the IO address and is illu
         <td><p align="center">0</p></td>
         <td><p align="center">0</p></td>
         <td><p align="center">Byte</p></td>
-        <td><p align="center">Even word, low byte</p></td>
+        <td><p>Even word, low byte</p></td>
       </tr>
       <tr>
         <td><p align="center">0</p></td>
         <td><p align="center">1</p></td>
         <td><p align="center">Byte</td>
-        <td><p align="center">Even word, high byte</td>
+        <td><p>Even word, high byte</td>
       </tr>
       <tr>
         <td><p align="center">1</p></td>
         <td><p align="center">0</p></td>
         <td><p align="center">Byte</p></td>
-        <td><p align="center">Odd word, low byte</p></td>
+        <td><p>Odd word, low byte</p></td>
       </tr>
       <tr>
         <td><p align="center">1</p></td>
         <td><p align="center">1</p></td>
         <td><p align="center">Byte</p></td>
-        <td><p align="center">Odd word, high byte</p></td>
+        <td><p>Odd word, high byte</p></td>
       </tr>
       <tr>
         <td><p align="center">0</p></td>
         <td><p align="center">0</p></td>
         <td><p align="center">Word</p></td>
-        <td><p align="center">Even word</p></td>
+        <td><p>Even word</p></td>
       </tr>
       <tr>
         <td><p align="center">1</p></td>
         <td><p align="center">0</p></td>
         <td><p align="center">Word</p></td>
-        <td><p align="center">Odd word</p></td>
+        <td><p>Odd word</p></td>
       </tr>
     </table>
   </div>
