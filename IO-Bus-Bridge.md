@@ -183,7 +183,7 @@ The bit definitions of the Paging RAM are defined below.
         </td>
       </tr>
       <tr>
-        <td><p align="center">16-26<br>25-36</p></td>
+        <td><p align="center">16:26<br>25:36</p></td>
         <td><p align="center">PPM</p></td>
         <td><p align="center">R/W</p></td>
         <td><p>Physical Page Number.</p></td>
