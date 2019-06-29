@@ -401,8 +401,8 @@ of the DSUBA diagnostics.
     <tbody>
       <tr>
         <td><p align="center">0:34</p></td>
-        <td><p align="center">Reserved</p></td>
-        <td><p align="center">W</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">R/W</p></td>
         <td>
           <p>Reserved.</p>
           <p>Always read as zero.</p>
@@ -417,6 +417,7 @@ of the DSUBA diagnostics.
           <p>Maintenance Mode</p>
           <p>This register is modified by a program write.</p>
           <p>This bit is cleared by issuing a <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          <p>Always read as zero.</p>
         </td>
       </tr>
     </tbody>
