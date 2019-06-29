@@ -60,7 +60,7 @@ Byte and Word translation is based on the two LSBs of the IO address and is illu
       </thead>
       <tr>
         <td><p align="center">0</p></td>
-        <td><p align="center">0/p></td>
+        <td><p align="center">0</p></td>
         <td><p align="center">Byte</p></td>
         <td><p align="center">Even word, low byte</p></td>
       </tr>
@@ -98,7 +98,6 @@ Byte and Word translation is based on the two LSBs of the IO address and is illu
   </div>
 </div>
 
-
 ## UBA Register Set
 
 ### Paging Memory
@@ -123,8 +122,75 @@ The format of the IO Bridge Paging Memory when read is summarized below.
 
 The bit definitions of the Paging RAM are defined below.
 
-<p align="center">IO Bridge Paging RAM Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging_def.png"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="80">
+        <col width="80">
+        <col width="80">
+        <col width="800">
+        <tr>
+          <td colspan="4"><p align="center"><strong>IO Bridge Paging RAM Definitions</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">5/18</p></td>
+        <td><p align="center">RPW</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Read-Pause-Write</p>
+          <p>This is also known as “Read Reverse” in some of the documents. This is implemented
+            as required for the maintenance loopback diagnostics.  This bit is ignored. IO Bus
+            transactions are never RPW.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">6/19</p></td>
+        <td><p align="center">E16</p></td>
+        <td><p align="center">R/W</td>
+        <td>
+          <p>Enable 16-bit IO Bus Transfers and disable 18-bit IO Bus Transfers.</p>
+          <p>Not implemented.</p>
+          <p>IO Bus transactions are always 36-bit.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">7/20</p></td>
+        <td><p align="center">FTM</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Fast Transfer Mode.</p>
+          <p>In this mode, both odd and even words of Unibus data were transferred during a single
+            KS10 memory operation. This is implemented as required for the maintenance loopback
+            diagnostics.</p>
+          <p>This bit is ignored for IO Bus transactions which are always 36-bit.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">8/21</p></td>
+        <td><p align="center">VLD</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Page valid.</p>
+          <p>This bit is set when the page data is loaded.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">16-26<br>25-36</p></td>
+        <td><p align="center">PPM</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p>Physical Page Number.</p></td>
+      </tr>
+    </table>
+  </div>
+</div>
 
 ### Control Status Register (UBACSR)
 
@@ -134,8 +200,177 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/csr.png"/></p>
 <p align="center">UBA Control/Status Register</p>
 
-<p align="center">UBA Control/Status Register Definitions</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/csr_def.png"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="80">
+        <col width="80">
+        <col width="80">
+        <col width="800">
+        <tr>
+          <td colspan="4"><p align="center"><strong>IO Bridge Control Status Register (UBACSR) Definitions</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">18</p></td>
+        <td><p align="center">TMO</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Adapter Timeout</p>
+          <p>This bit is set under the following conditions:</p>
+          <ol>
+            <li>Adapter accesses memory that does not exist, or</li>
+            <li>Device creates an NPR access with A17 asserted, or</li>
+            <li>Device creates an NPR access with A1 asserted, or</li>
+            <li>Device creates an NPR access with A0 asserted, or</li>
+            <li>Device creates an NPR access with the Page Valid Flag negated.</li>
+          </ol>
+          <p>This bit is cleared by issuing a <em>Controller Clear </em>(CSRA[INIT] = 1)</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">19</p></td>
+        <td><p align="center">BMD</p></td>
+        <td><p align="center">R</td>
+        <td>
+          <p>Bad Memory Data.</p>
+          <p>Not implemented.</p>
+          <p>Always read as zero.</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">20</p></td>
+        <td><p align="center">BPE</p></td>
+        <td><p align="center">R</td>
+        <td>
+          <p>Bus Parity Error.</p>
+          <p>Not implemented.</p>
+          <p>Always read as zero.</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+
+      <tr>
+        <td><p align="center">21</p></td>
+        <td><p align="center">NXD</p></td>
+        <td><p align="center">R/W</td>
+        <td>
+          <p>Bus Parity Error.</p>
+          <p>Set when accessing an IO device attached to this IO Bridge that does not exist.</p>
+          <p>Cleared by:</p>
+          <ol>
+            <li>Writing a one to NXD, or</li>
+            <li>Issuing a <em>Controller Clear </em>(CSRA[INIT] = 1)</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">22</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">-</p></td>
+        <td>
+          <p>Reserved</p>
+          <p>Always read as zero.</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">23</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">-</p></td>
+        <td>
+          <p>Reserved</p>
+          <p>Always read as zero.</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">24</p></td>
+        <td><p align="center">HI</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Hi Interrupt</p>
+          <p>Asserted when there is an IRQ on BR7 or BR6.</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">25</p></td>
+        <td><p align="center">LO</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Lo Interrupt</p>
+          <p>Asserted when there is an IRQ on BR5 or BR4.</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">26</p></td>
+        <td><p align="center">PWR</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>Power Fail.</p>
+          <p>Not implemented</p>
+          <p>Always read as zero.</p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">28</p></td>
+        <td><p align="center">DXF</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Disable Transfer.</p>
+          <p>Not implemented</p>
+          <p>Set by writing a 1.</p>
+          <p>Cleared by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Issuing a <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">29</p></td>
+        <td><p align="center">INI</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Initialize. AKA <em>IO Bridge Clear</em></p>
+          <p>Writing 1 resets all devices on this IO Bridge.</p>
+          <p>The KS10 has a one-shot that asserts this signal for 1 μS. This bit
+            remains asserted only for that period.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">30-32</p></td>
+        <td><p align="center">PIH</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Hi priority PIA.</p>
+          <p>Cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1).</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">33-35</p></td>
+        <td><p align="center">PIL</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Lo priority PIA.</p>
+          <p>Cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1).</p>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
 
 ### Maintenance Register
 
