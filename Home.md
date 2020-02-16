@@ -36,16 +36,12 @@ interconnected by the KS10 backplane bus.
 
 # The KS10 FPGA
 
-The entire KS10 Central Processing Unit (CPU) is implemented in a single Field
-Programmable Gate Array (FPGA) instead using of boards of discrete logic. The
-FPGA is firmware is written in Verilog and currently consists of about 38,000
-lines of code plus comments. Similarly, the Console Processor is implemented in
-a single-chip ARM Cortex M3 microcontroller whereas the DEC KS10 used an Intel
-8080 microprocessor and a board full of logic. All of the software is hosted on
-top of the SafeRTOS real time operating system (RTOS) which is embedded in the
-microcontroller ROM by the manufacturer. The console software is written in a
-mixture of C and C++ and is about 23,000 lines of code plus comments (excluding
-the lwIP TCP/IP stack and SafeRTOS).
+The Console Processor and the entire KS10 Central Processing Unit (CPU) is
+implemented in a single Intel Cyclone 5 System on a Chip (SoC) Field
+Programmable Gate Array (FPGA). In addtion to the FPGA, this SoC includes a
+dual core ARM processor which provides the platform for the Console Processor
+and provides capabilities for modern networking. The FPGA is firmware is
+written in Verilog and currently consists of about 33,000 lines of code plus comments.
 
 The KS10 FPGA peripherals are significantly different than the legacy DEC KS10
 peripherals. Modern peripherals like Secure Digital High-Capacity (SDHC)
