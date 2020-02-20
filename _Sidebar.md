@@ -6,7 +6,7 @@
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki#the-ks10-fpga">The KS10 FPGA</a></li>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki#ks10-documentation">DEC KS10 Documentation</a></li>
   </ol>
-  <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Microcontroller">Console Microcontroller</a></li>
+  <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Processor">Console Processor</a></li>
   <ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware">Console Hardware</a></li>
     <ol>
