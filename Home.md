@@ -42,6 +42,7 @@ Programmable Gate Array (FPGA). In addtion to the FPGA, this SoC includes a
 dual core ARM processor which provides the platform for the Console Processor
 and provides capabilities for modern networking. The FPGA is firmware is
 written in Verilog and currently consists of about 33,000 lines of code plus comments.
+The Console Software is multi-threaded Linux application that is written in C++.
 
 The KS10 FPGA peripherals are significantly different than the legacy DEC KS10
 peripherals. Modern peripherals like Secure Digital High-Capacity (SDHC)
