@@ -18,7 +18,7 @@
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Software">Console Software</a></li>
     <ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Software#console-commands">Console Commands</a></li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Software#safertos-threading">SafeRTOS Threading</a></li>
+</li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Software#status">Software Status</a></li>
     </ol>
   </ol>
