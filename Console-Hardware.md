@@ -10,14 +10,8 @@ The KS10 FPGA Daughter Board contains memory and IO interfaces that are not pres
 
 Additionally, I've chosen to add a [MiSTer USB HUB Daughter Board](https://github.com/MiSTer-devel/Main_MiSTer/wiki/USB-Hub-daughter-board) to the board stack.
 
-I'll post pictures after the Daughter Boards have been built.
-
 ## Hardware Status
-
-The KS10 FPGA hardware platform is being converted from a custom platform to an off-the-shelf DE10-nano based system.
-
-There still is a custom IO board plugs into the DE10-nano.
 
 A prototype circuit board for the IO board has been ordered.  
 
-This section will be updated shortly.
+I'll post pictures after the Daughter Boards have been built.
