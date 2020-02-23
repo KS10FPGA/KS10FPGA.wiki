@@ -14,12 +14,12 @@
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Hardware#ks10-fpga-daughter-board">KS10 FPGA Daughter Board</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Hardware#hardware-status">Hardware Status</a></li>
     </ol>
-    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Software">Software</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Software">Software</a></li>
     <ol>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Software#software-operation">Software Operation</a></li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Software#console-commands">Console Commands</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Software#software-operation">Software Operation</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Software#console-commands">Console Commands</a></li>
 </li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Software#status">Software Status</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Software#status">Software Status</a></li>
     </ol>
   </ol>
   <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA">KS10 FPGA</a></li>
