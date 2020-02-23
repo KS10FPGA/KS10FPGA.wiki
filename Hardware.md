@@ -34,9 +34,9 @@ While the DE10-Nano provides a lot of useful IO for the Console Processor, it do
 The KS10 FPGA Daughter Board contains KS10 memory and IO interfaces that are not present on the DE10-Nano board.  These include:
 
 <ol>
-  <li>1 MW of KS10 Memory using a <a href="https://www.cypress.com/file/157951/download">Cypress Semiconductor CY7C1463KV33 2M x 18-bit Pipelined Synchronous Static RAM</a>.  The FPGA performs all memory accesses using a two 18-bit word burst. </li>
-  <li>SDHC (Secure Digital) card slot for the RP06 Controller.</li>
-  <li>Slots for two FTDI FT4232 Mini-Modules which provide a total of 8x RS-232 interfaces over USB.</li>
+  <li>1 MW of KS10 Memory using a <a href="https://www.cypress.com/file/157951/download">Cypress Semiconductor CY7C1463KV33 2M x 18-bit Pipelined Synchronous Static RAM</a>.  The KS10 FPGA performs all memory accesses using a two 18-bit word burst.  The two word burst saves a lot of pins and does not affect performance.</li>
+  <li>SDHC (Secure Digital) card slot (used by the RP06 Disks).</li>
+  <li>8x RS-232 interfaces over USB (used by the DZ11 and LP20).</li>
   <li>Connections for the KS10 front panel switches and status LEDs.</li>
 </ol>
 
