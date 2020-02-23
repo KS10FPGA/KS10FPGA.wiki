@@ -12,9 +12,9 @@ mutex to ensure atomic operations on the KS10 FPGA AXI4-Lite IO interface.
 
 ## Software Operation
 
-The console software checks and displays the contents of the KS10 FPGA Firmware Revision Register and performs some self-tests on the KS10 Console Interface Registers.  Once the KS10 FPGA firmware version has been verified to be compatible with the KS10 console software, the console software starts the KS10 FPGA which begins executing microcode. The KS10 microcode initializes the Arithmetic Logic Unit (ALU) registers, initializes variables stored in the RAMFILE, and performs a basic built-in test of the ALU. After this is completed, the KS10 FPGA processor halts and reports selftest status. 
+At startup, the console software checks and displays the contents of the KS10 FPGA Firmware Revision Register and performs some self-tests on the KS10 Console Interface Registers.  Once the KS10 FPGA firmware version has been verified to be compatible with the KS10 console software, the console software starts the KS10 FPGA which begins executing microcode. The KS10 microcode initializes the Arithmetic Logic Unit (ALU) registers, initializes variables stored in the RAMFILE, and performs a basic built-in test of the ALU. After this is completed, the KS10 FPGA processor halts and reports selftest status back to the Console Processor.
 
-When the console processor detects that the KS10 has halted, the console checks the KS10 status to ensure that the KS10 internal selftests have completed successfully, and waits for the operator to select a boot device, read the boot code into KS10 memory, and begin execution at the proper entry point.
+When the Console Processor detects that the KS10 has halted, the console checks the KS10 status to ensure that the KS10 internal selftests have completed successfully, and waits for the operator to select a boot device, read the boot code into KS10 memory, and begin execution at the proper entry point.
 
 The console boot sequence to the Diagnostic Monitor is as follows:
 
