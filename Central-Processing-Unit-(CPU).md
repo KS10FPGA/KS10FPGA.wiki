@@ -1,7 +1,11 @@
+# CPU Module
+
+The CPU module is a big module that glues all of the CPU subsections together.  The subsections are illustrated below in the block diagram.
+
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/CPU.png"></p>
 <p align="center">CPU Block Diagram</p>
 
-# CPU Module
+The CPU Code is located in the repository at: <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/cpu.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/cpu.v</a>
 
 ## Arithmetic Logic Unit (ALU)
 
