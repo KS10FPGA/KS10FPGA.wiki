@@ -23,7 +23,7 @@
   </ol>
   <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-FPGA">KS10 FPGA</a></li>
   <ol>
-    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface">Console Microcontroller Interface</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface">Console Interface</a></li>
     <ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#console-interface-bus-design">Console Interface Bus Design</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#console-interface-memory-map">Console Interface Memory Map</a></li>
