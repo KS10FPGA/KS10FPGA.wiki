@@ -8,6 +8,12 @@ The KS10 FPGA Daughter Board contains memory and IO interfaces that are not pres
   <li>Connections for the KS10 front panel switches and status LEDs.</li>
 </ol>
 
+Some photographs of the KS10 FPGA Daughter Board are presented below:
+
+<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hw/board_top.jpg">KS10 FPGA Daughter Board (bare) top view</a>
+
+<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hw/board_bot.jpg">KS10 FPGA Daughter Board (bare) bottom view</a>
+
 Additionally, I've chosen to add a [MiSTer USB HUB Daughter Board](https://github.com/MiSTer-devel/Main_MiSTer/wiki/USB-Hub-daughter-board) to the board stack.
 
 ## Hardware Status
