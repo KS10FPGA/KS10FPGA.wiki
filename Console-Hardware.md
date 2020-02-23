@@ -1,5 +1,35 @@
+The KS10 Hardware is a system comprised of an off-the-shelf Terasic DE10-Nano Development Kit with a custom KS10 Daughter Board.
+
+## DE10-NANO Development Kit 
+The <a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1046">DE10-Nano Development Kit</a> provides the bulk of the functionality for the Console Processor.
+
+<ol>
+   <li>HPS (Hard Processor System)</li>
+   <ol>
+      <li>800MHz Dual-core ARM Cortex-A9 processor.</li>
+      <li>1GB DDR3 32-bit SDRAM (Linux memory).</li>
+      <li>1 Gigabit Ethernet PHY with RJ45 connector (Linux device).</li>
+      <li>USB OTG Port, USB Micro-AB connector (Linux device).</li>
+      <li>Micro SD card socket (Linux filesystem).</li>
+      <li>UART to USB, USB Mini-B connector (Linux console).
+   </ol>
+   <li>FPGA Device</li>
+   <ol>
+      <li>50 MHz clock sources for the HPS and FPGA.</li>
+      <li>Intel Cyclone® V SE 5CSEBA6U23 device (110K LEs).</li>
+      <li>Serial Flash Memory for FPGA and Software Storage.<.li>
+      <li>USB-Blaster II for onboard JTAG programming.</li>
+      <li>HDMI video output compatible with DVI 1.0 and HDCP v1.4 (implemented in FPGA).</li>
+      <li>Status LEDs, switches, buttons, ADCs, Accelerometer, and other toys.</li>
+      <li>Two 40-pin expansion headers.</li>
+      <li>One Arduino expansion header.</li>
+   </ol>
+</ol>
+
+The DE10-Nano was chosen for this application mostly because it has two 40-pin expansion headers plus Arduino-compatible expansion headers.  This provides enough FPGA IO to add external memory to the FPGA.
+
 ## KS10 FPGA Daughter Board 
-The KS10 FPGA Daughter Board contains memory and IO interfaces that are not present on the DE10-Nano board.  These include:
+The KS10 FPGA Daughter Board contains KS10 memory and IO interfaces that are not present on the DE10-Nano board.  These include:
 
 <ol>
   <li>1 MW of KS10 Memory using a <a href="https://www.cypress.com/file/157951/download">Cypress Semiconductor CY7C1463KV33 2M x 18-bit Pipelined Synchronous Static RAM</a>.  The FPGA performs all memory accesses using a two 18-bit word burst. </li>
