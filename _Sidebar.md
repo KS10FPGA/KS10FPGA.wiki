@@ -8,11 +8,11 @@
   </ol>
   <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Processor">Console Processor</a></li>
   <ol>
-    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware">Hardware</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Hardware">Hardware</a></li>
     <ol>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware#de10-nano-development-kit">DE10-Nano Development Kit</a></li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware#ks10-fpga-daughter-board">KS10 FPGA Daughter Board</a></li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware#hardware-status">Hardware Status</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Hardware#de10-nano-development-kit">DE10-Nano Development Kit</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Hardware#ks10-fpga-daughter-board">KS10 FPGA Daughter Board</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Hardware#hardware-status">Hardware Status</a></li>
     </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Software">Software</a></li>
     <ol>
