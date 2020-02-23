@@ -10,6 +10,7 @@
   <ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware">Console Hardware</a></li>
     <ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware#de10-nano-development-kit">DE10-Nano Development Kit</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware#ks10-fpga-daughter-board">KS10 FPGA Daughter Board</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Hardware#hardware-status">Hardware Status</a></li>
     </ol>
