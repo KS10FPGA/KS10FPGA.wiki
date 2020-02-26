@@ -20,9 +20,9 @@ The <a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English
       <li>Serial Flash Memory for FPGA and Software Storage.<.li>
       <li>USB-Blaster II for onboard JTAG programming.</li>
       <li>HDMI video output compatible with DVI 1.0 and HDCP v1.4 (Linux device implemented in FPGA).</li>
-      <li>Status LEDs, switches, buttons, ADCs, Accelerometer, and other toys (not used).</li>
       <li>Two 40-pin expansion headers (used by KS10 FPGA daughter board).</li>
       <li>One Arduino expansion header (used by KS10 FPGA daughter board).</li>
+      <li>Status LEDs, switches, buttons, ADCs, Accelerometer, and other toys (not used).</li>
    </ol>
 </ol>
 
@@ -36,7 +36,7 @@ The KS10 FPGA Daughter Board contains KS10 memory and IO interfaces that are not
 <ol>
   <li>1 MW of KS10 Memory using a <a href="https://www.cypress.com/file/157951/download">Cypress Semiconductor CY7C1463KV33 2M x 18-bit Pipelined Synchronous Static RAM</a>.  The KS10 FPGA performs all memory accesses using a two 18-bit word burst.  The two word burst saves a lot of pins and does not affect performance.</li>
   <li>SDHC (Secure Digital) card slot (used by the RP06 Disks).</li>
-  <li>8x RS-232 interfaces over USB (used by the DZ11 and LP20).</li>
+  <li>8x RS-232 to 2x USB (used by the DZ11 and LP20).</li>
   <li>Connector for external KS10 front panel switches and status LEDs.</li>
   <li>Connector for 8x external RP06 disk drives.</li>
 </ol>
