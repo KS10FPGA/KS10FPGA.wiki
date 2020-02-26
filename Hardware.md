@@ -42,6 +42,14 @@ The KS10 FPGA Daughter Board contains KS10 memory and IO interfaces that are not
 
 Some photographs of the KS10 FPGA Daughter Board are presented below:
 
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/KS10_bd_front.jpg"></p>
+<p align="center">KS10 FPGA Hardware (Front View)</p>
+
+<br><br>
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/KS10_bd_side.jpg"></p>
+<p align="center">KS10 FPGA Hardware (Side View)</p>
+
 <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hw/board_top.jpg">KS10 FPGA Daughter Board (bare) top view</a>
 
 <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hw/board_bot.jpg">KS10 FPGA Daughter Board (bare) bottom view</a>
