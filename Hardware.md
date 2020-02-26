@@ -1,7 +1,7 @@
 The KS10 Hardware is a system comprised of an off-the-shelf Terasic DE10-Nano Development Kit with a custom KS10 Daughter Board.
 
 ## DE10-NANO Development Kit 
-The <a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1046">DE10-Nano Development Kit</a> provides the bulk of the functionality for the Console Processor.
+The <a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1046">DE10-Nano Development Kit</a> provides the bulk of the functionality for the Console Processor.  The hardware provides:
 
 <ol>
    <li>HPS (Hard Processor System)</li>
@@ -19,10 +19,10 @@ The <a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English
       <li>Intel Cyclone® V SE 5CSEBA6U23 device (110K LEs).</li>
       <li>Serial Flash Memory for FPGA and Software Storage.<.li>
       <li>USB-Blaster II for onboard JTAG programming.</li>
-      <li>HDMI video output compatible with DVI 1.0 and HDCP v1.4 (implemented in FPGA).</li>
-      <li>Status LEDs, switches, buttons, ADCs, Accelerometer, and other toys.</li>
-      <li>Two 40-pin expansion headers.</li>
-      <li>One Arduino expansion header.</li>
+      <li>HDMI video output compatible with DVI 1.0 and HDCP v1.4 (Linux device implemented in FPGA).</li>
+      <li>Status LEDs, switches, buttons, ADCs, Accelerometer, and other toys (not used).</li>
+      <li>Two 40-pin expansion headers (used by KS10 FPGA daughter board).</li>
+      <li>One Arduino expansion header (used by KS10 FPGA daughter board).</li>
    </ol>
 </ol>
 
