@@ -1,12 +1,12 @@
-The KS10 Hardware is a system comprised of an off-the-shelf Terasic DE10-Nano Development Kit with a custom KS10 Daughter Board.
+The KS10 Hardware is a system comprised of an off-the-shelf Terasic DE10-Nano Development Kit attached to a custom KS10 Daughter Board.
 
 ## DE10-NANO Development Kit 
-The <a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1046">DE10-Nano Development Kit</a> provides the bulk of the functionality for the Console Processor.  The hardware provides:
+The <a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1046">DE10-Nano Development Kit</a> provides the bulk of the functionality for the KS10 system.  The DE10-Nano provides:
 
 <ol>
    <li>HPS (Hard Processor System)</li>
    <ol>
-      <li>800MHz Dual-core ARM Cortex-A9 processor.</li>
+      <li>800MHz Dual-core ARM Cortex-A9 processor (Linux CPU).</li>
       <li>1GB DDR3 32-bit SDRAM (Linux memory).</li>
       <li>1 Gigabit Ethernet PHY with RJ45 connector (Linux device).</li>
       <li>USB OTG Port, USB Micro-AB connector (Linux device).</li>
@@ -54,10 +54,8 @@ Some photographs of the KS10 FPGA Daughter Board are presented below:
 
 <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hw/board_bot.jpg">KS10 FPGA Daughter Board (bare) bottom view</a>
 
-Additionally, I've chosen to add a [MiSTer USB HUB Daughter Board](https://github.com/MiSTer-devel/Main_MiSTer/wiki/USB-Hub-daughter-board) to the board stack.
+Additionally, I've chosen to add a [MiSTer USB HUB Daughter Board](https://github.com/MiSTer-devel/Main_MiSTer/wiki/USB-Hub-daughter-board) to the board stack underneath the DE10-Nano board (not shown).  The KS10 has 5 USB connections and the USB Hub simplifies wiring greatly.
 
 ## Hardware Status
 
-A prototype circuit board for the IO board has been ordered.  
-
-I'll post pictures after the Daughter Boards have been built.
+I'm just starting to debug the KS10 Daughter Board.
