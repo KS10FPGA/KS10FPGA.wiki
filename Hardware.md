@@ -28,6 +28,8 @@ The <a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English
 
 The DE10-Nano was chosen for this application mostly because it has two 40-pin expansion headers plus Arduino-compatible expansion headers.  This provides enough FPGA IO to add external memory to the FPGA.
 
+Whereas the DEC KS10 Console Processor was implemented in an Intel 8080 microprocessor, this device implements the KS10 Console Processing as a Linux application.
+
 ## KS10 FPGA Daughter Board 
 While the DE10-Nano provides a lot of useful IO for the Console Processor, it does not provide the functionality that is unique to the KS10.  
 
