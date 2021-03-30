@@ -786,3 +786,17 @@ The NPR Control Register is as follows:
     </table>
   </div>
 </div>
+
+# KMC11 Status
+
+The KMC11 is under development and is not stable.  There are issues with the
+way that interrupts work.
+
+The diagnostic status is summarized below:
+
+<pre>
+                           DIAGNOSTIC                            SIM   TARGET
+---------------------------------------------------------------- ----   ----
+DSKMA DECSYSTEM 2020 KMC11 DIAGNOSTICS                           Fail   Fail
+
+</pre>
