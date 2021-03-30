@@ -180,6 +180,21 @@
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DUP11-Bit-Synchronous-Serial-Interface#fpga-status">FPGA Status</a></li>
     </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor">KMC11 General Purpose Microprocessor</a></li>
+    <ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor#kmc11-registers">KMC11 Registers</a></li>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor#kmc11-control-and-status-registers">KMC11 Control and Status Registers</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor#kmc11-maintenance-register">KMC11 Maintenance Register</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor#kmc11-maintenance-address-register">KMC11 Maintenance Address Register</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor#kmc11-maintenance-instruction-register">KMC11 Maintenance Instruction Register</a></li>
+      </ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor#kmc11-microprocessor-registers">KMC11 Microprocessor Registers</a></li>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor#kmc11-misc-register">KMC11 MISC Register</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor#kmc11-npr-control-register">KMC11 NPR Control Register</a></li>
+      </ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor#kmc11-status">KMC11 Status</a></li>
+    </ol>
   </ol>
   <li>Software:</li>
   <ol>
