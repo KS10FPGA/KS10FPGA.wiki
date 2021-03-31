@@ -1032,7 +1032,7 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>Table 67 – RP Attention Summary (RPAS) – IO Address 776716</strong></p></td>
+          <td colspan="4"><p align="center"><strong>RP Attention Summary (RPAS) – IO Address 776716</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -1054,7 +1054,7 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">
-              Attention Active.<br>
+              Attention Active on Disk 7<br>
               ATA7 reflects value of Disk 7's RPDS[ATA].<br>
               ATA7 is negated by writing 1 to Disk 7's RPDS[ATA].
            </p>
@@ -1066,7 +1066,7 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">
-              Attention Active.<br>
+              Attention Active on Disk 6<br>
               ATA6 reflects value of Disk 6's RPDS[ATA].<br>
               ATA6 is negated by writing 1 to Disk 6's RPDS[ATA].
            </p>
@@ -1078,7 +1078,7 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">
-              Attention Active.<br>
+              Attention Active on Disk 5<br>
               ATA5 reflects value of Disk 5's RPDS[ATA].<br>
               ATA5 is negated by writing 1 to Disk 5's RPDS[ATA].
            </p>
@@ -1090,7 +1090,7 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">
-              Attention Active.<br>
+              Attention Active on Disk 4<br>
               ATA4 reflects value of Disk 4's RPDS[ATA].<br>
               ATA4 is negated by writing 1 to Disk 4's RPDS[ATA].
            </p>
@@ -1102,7 +1102,7 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">
-              Attention Active.<br>
+              Attention Active on Disk 3<br>
               ATA3 reflects value of Disk 3's RPDS[ATA].<br>
               ATA3 is negated by writing 1 to Disk 3's RPDS[ATA].
            </p>
@@ -1114,7 +1114,7 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">
-              Attention Active.<br>
+              Attention Active on Disk 2<br>
               ATA2 reflects value of Disk 2's RPDS[ATA].<br>
               ATA2 is negated by writing 1 to Disk 2's RPDS[ATA].
            </p>
@@ -1126,7 +1126,7 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">
-              Attention Active.<br>
+              Attention Active on Disk 1<br>
               ATA1 reflects value of Disk 1's RPDS[ATA].<br>
               ATA1 is negated by writing 1 to Disk 1's RPDS[ATA].
            </p>
@@ -1138,7 +1138,7 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">
-              Attention Active.<br>
+              Attention Active on Disk 0<br>
               ATA0 reflects value of Disk 0's RPDS[ATA].<br>
               ATA0 is negated by writing 1 to Disk 0's RPDS[ATA].
            </p>
@@ -1147,7 +1147,7 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
       </tbody>
     </table>
   </div>
-
+</div>
 
 ### RPxx Look Ahead Register (RPLA)
 
@@ -1180,8 +1180,168 @@ The maintenance register is implemented as much as is required to pass diagnosti
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/mr.png"></p>
 <p align="center">RPxx Maintenance Register (RPMR)</p>
 
-<p align="center">RPxx Maintenance Register (RPMR) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/mr_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RP Maintenance Register (RPMR) – IO Address 776724</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-11</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Writes ignored. <br> Always read as zero.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">NCD</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Writes ignored. <br> Always read as zero.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="center">ZD</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Zero detect<br>
+              Read only. Writes ignored.<br>
+              ZD is implemented in Diagnostic Mode only and is asserted if the ECC is zero after reading the ECC field..
+              This implementation is only required to pass certain diagnostics.
+           </p>
+         </td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">DFE</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Data Field Envelope<br>
+              Read only. Writes ignored.<br>
+              DFE is implemented in Diagnostic Mode only and is asserted when the Data Field of the sector is under the disk head.
+              This field of the disk stores 256 words of data. This corresponds to 4608 bits in 16-bit mode or 4096 bits in 16-bit mode.<br>
+              DFE is asserted on the bits (set by RPMR[DCLK]) of the sector as follows:
+              <ol>
+                <li>496th to 4591st bits (16-bit mode) </li>
+                <li>496th to 5103rd bits (18-bit mode) </li>
+              </ol>
+              Note: The EK-RP056-MM-01 (Dec 1975) Maintenance Manual documents this bit in the wrong position of the RPMR.
+              See MP-00086 Schematics (M7774/RG2) and DSRPA diagnostic
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">ECE</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Error Correction Envelope<br>
+              Read only. Writes ignored.<br>
+              ECE is asserted when the ECC Field or the sector is under the disk head.
+              This field of the disk stores 2x 16-bit words of data or a 32 bits.<br>
+              DFE is asserted on the bits (set by RPMR[DCLK]) of the sector as follows:
+              <ol>
+                <li>4592nd to 4623nd bits (16-bit mode)</li>
+                <li>5104th to 5135th bits (18-bit mode)</li>
+              </ol>
+              Note: The EK-RP056-MM-01 (Dec 1975) Maintenance Manual documents this bit in the wrong position of the RPMR.
+              See MP-00086 Schematics (M7774/RG2) and DSRPA diagnostic
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="center">DWRD</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Diagnostic Write Data<br>
+              Read only. Writes ignored.<br>
+              In Diagnostic Mode (RPMR[DMD] asserted) and during a Write Data Command or Write Header Command the bits that would
+              have been written to the disk can be read serially from this bit.   This includes the sector
+              header (if applicable), data fields, ECC fields, and data gap. These bits are clocked by the
+              falling edge of the Diagnostic Data Clock (RPMR[DCLK]).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">DRDD</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Diagnostic Read Data<br>
+              In Diagnostic Mode (RPMR[DMD] asserted) and during a Read Command, Read Header Command, Write Check Command,
+              or Write Check Header Command, the bits that are read by this port are handled by the
+              controller as if they had been read by the disk drive.  This includes the sector header
+              (if applicable), data fields, ECC fields, and data gap. These bits are clocked by the falling
+              edge of the Diagnostic Data Clock (RPMR[DCLK]). <br>
+              Reading this bit returns the last value that was written.<br>
+              When RPMR[DMD] is negated, this signal is held in reset. Read as zero. Writes ignored.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="center">DSCK</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Diagnostic Sector Clock<br>
+              In Diagnostic Mode (RPMR[DMD] asserted), DSCK is used to 'bit-bang' a Diagnostic Sector
+              Clock which simulates the Sector Clock. The Sector Counter (and Sector Extension Counter)
+              is incremented once per byte of data and may be observed by reading the RPLA register contents.<br>
+              See the RPLA register description.<br>
+              When RPMR[DMD] is negated,  this signal is held in reset. Read as zero. Writes ignored.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="center">DIND</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Diagnostic Index Pulse<br>
+              In Diagnostic Mode (RPMR[DMD] asserted), DIND generates a Diagnostic Index Pulse which simulates the Sector Pulse.
+              This resets the Sector Counter – see RPLA register.<br>
+              When RPMR[DMD] is negated,  this signal is held in reset. Read as zero. Writes ignored.
+           </p>
+         </td>
+       </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">DCLK</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+             Diagnostic Data Clock<br>
+             In Diagnostic Mode (RPMR[DMD] asserted) which simulates the disk drives Data Clock.
+             Each rising edge of the DCLK clocks one bit of data as if the data was read from the disk drive.<br>
+             When RPMR[DMD] is negated,  this signal is held in reset. Read as zero. Writes ignored.
+           </p>
+         </td>
+       </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 
 ### RPxx Drive Type Register (RPDT)
 
@@ -1644,12 +1804,6 @@ The RPER3 Register would normally report error status.   This register is read/w
     </table>
   </div>
 </div>
-
-
-
-
-
-
 
 ### RPxx Error Position Register (RPEC1)
 
