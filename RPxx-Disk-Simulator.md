@@ -1023,8 +1023,131 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/as.png"></p>
 <p align="center">RPxx Attention Summary Register (RPAS</p>
 
-<p align="center">RPxx Attention Summary Register (RPAS Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/as_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>Table 67 – RP Attention Summary (RPAS) – IO Address 776716</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-8</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Writes ignored. <br> Always read as zero.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">ATA7</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Attention Active.<br>
+              ATA7 reflects value of Disk 7's RPDS[ATA].<br>
+              ATA7 is negated by writing 1 to Disk 7's RPDS[ATA].
+           </p>
+         </td>
+       </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">ATA6</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Attention Active.<br>
+              ATA6 reflects value of Disk 6's RPDS[ATA].<br>
+              ATA6 is negated by writing 1 to Disk 6's RPDS[ATA].
+           </p>
+         </td>
+       </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="center">ATA5</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Attention Active.<br>
+              ATA5 reflects value of Disk 5's RPDS[ATA].<br>
+              ATA5 is negated by writing 1 to Disk 5's RPDS[ATA].
+           </p>
+         </td>
+       </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">ATA4</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Attention Active.<br>
+              ATA4 reflects value of Disk 4's RPDS[ATA].<br>
+              ATA4 is negated by writing 1 to Disk 4's RPDS[ATA].
+           </p>
+         </td>
+       </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="center">ATA3</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Attention Active.<br>
+              ATA3 reflects value of Disk 3's RPDS[ATA].<br>
+              ATA3 is negated by writing 1 to Disk 3's RPDS[ATA].
+           </p>
+         </td>
+       </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="center">ATA2</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Attention Active.<br>
+              ATA2 reflects value of Disk 2's RPDS[ATA].<br>
+              ATA2 is negated by writing 1 to Disk 2's RPDS[ATA].
+           </p>
+         </td>
+       </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">ATA1</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Attention Active.<br>
+              ATA1 reflects value of Disk 1's RPDS[ATA].<br>
+              ATA1 is negated by writing 1 to Disk 1's RPDS[ATA].
+           </p>
+         </td>
+       </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">ATA0</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Attention Active.<br>
+              ATA0 reflects value of Disk 0's RPDS[ATA].<br>
+              ATA0 is negated by writing 1 to Disk 0's RPDS[ATA].
+           </p>
+         </td>
+       </tr>
+      </tbody>
+    </table>
+  </div>
+
 
 ### RPxx Look Ahead Register (RPLA)
 
