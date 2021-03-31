@@ -516,9 +516,11 @@ Some of the bits in the RPCS1 Register are implemented in the RH11 Controller an
           <td rowspan="24"><p align="center">FUN</p></td>
           <td rowspan="24"><p align="center">R/W</p></td>
           <td colspan="2">
-            <p>Controller Function</p>
-            <p>FUN is only modified by writing to this field.</p>
-            <p><strong>FUN is not cleared by IO Bridge Clear or Controller Clear.</strong></p>
+            <p align="left"
+              Controller Function<br>
+              FUN is only modified by writing to this field.<br>
+              <em>FUN is NOT reset by either the IO Bridge Clear or Controller Clear.</em>
+            </p>
           </td>
         </tr>
         <tr>
@@ -618,14 +620,14 @@ Some of the bits in the RPCS1 Register are implemented in the RH11 Controller an
           <td><p align="center">GO</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
-            <p>Go.</p>
-            <p>Execute function specified in FUN field.</p>
-            <p>Set by writing a 1 with Parity Test (RHCS2[PAT]) negated.</p>
-            <p>Cleared by writing a zero and at command completion.</p>
-            <p>This field is NOT reset by Controller Clear.</p>
-            <p>What about IO Bridge Clear???</p>
-            <p>Note: The unit will not execute a command with incorrect parity.</p>
-           </td>
+            <p align="left">
+              Execute function specified in FUN field.<br>
+              Set by writing a 1 with Parity Test (RHCS2[PAT]) negated.<br>
+              Cleared when the command completes.<br>
+              <em>This register is NOT reset by either the IO Bridge Clear or Controller Clear.</em><br>
+              Note: The unit will not execute a command with incorrect parity.
+            </p>
+          </td>
         </tr>
       </tbody>
     </table>
@@ -662,8 +664,58 @@ end
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/da.png"></p>
 <p align="center">RPxx Disk Address Register (RPDA)</p>
 
-<p align="center">RPxx Disk Address Register (RPDA) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/da_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RP Disk Address Register (RPDA) – IO Address 776706</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-8</p></td>
+          <td><p align="center">TA[7:0]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">Track address.<br>
+              Altered by writing.<br>
+              Cleared by Read-in Preset command.<br>  
+              <em>This register is NOT reset by either the IO Bridge Clear or Controller Clear.</em><br>
+              Note: The track address must be valid for the type of disk.  The number bits in this register
+              field that are actually implemented will depend on the disk drive parameters.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">7-0</p></td>
+          <td><p align="center">SA[7:0]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">Sector address.<br>
+              Altered by writing.<br>
+              Cleared by Read-in Preset command.<br>  
+              <em>This register is NOT reset by either the IO Bridge Clear or Controller Clear.</em><br>
+              Note: The sector address must be valid for the type of disk.  The number bits in this register
+              field that are actually implemented will depend on the disk drive parameters.
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 
 ### RPxx Drive Status Register (RPDS) 
 
