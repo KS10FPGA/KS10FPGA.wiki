@@ -120,8 +120,158 @@ The RP06 has 815 cylinders, 19 tracks per cylinder, and 20 sectors per track.   
 
 Each of the individual disk drives maintains its own state.  In this context, that device state includes everything that would normally be associated with the physical disk drive.  That device state includes the following registers: 
 
-<p align="center">RPxx Device Registers</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/rpxx_regs.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="300">
+        <tr>
+          <td colspan="5"><p align="center"><strong>RPxx Device Registers</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Unibus Address</strong></p></td>
+          <td><p align="center"><strong>RP Register Name</strong></p></td>
+          <td><p align="center"><strong>RM Register Name</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Register Description</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">776700</p></td>
+        <td><p align="center">RPCS1</p></td>
+        <td><p align="center">RMCS1</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p align="left">Control and Status Register #1</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">776706</p></td>
+        <td><p align="center">RPDA</p></td>
+        <td><p align="center">RMDA</td>
+        <td><p align="center">R/W</td>
+        <td><p align="left">Disk Address Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">776712</p></td>
+        <td><p align="center">RPDS</p></td>
+        <td><p align="center">RMDS</p></td>
+        <td><p align="center">R</p></td>
+        <td><p align="left">Drive Status Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">776714</p></td>
+        <td><p align="center">RPER1</p></td>
+        <td><p align="center">RMER1</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p align="left">Error Register #1 Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">776716</p></td>
+        <td><p align="center">RPAS</p></td>
+        <td><p align="center">RMAS</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p align="left">Attention Summary Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">776720</p></td>
+        <td><p align="center">RPLA</p></td>
+        <td><p align="center">RMLA</p></td>
+        <td><p align="center">R</p></td>
+        <td><p align="left">Look Ahead Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">776724</p></td>
+        <td><p align="center">RPMR</p></td>
+        <td><p align="center">RMMR</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p align="left">Maintenance Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">776726</p></td>
+        <td><p align="center">RPDT</p></td>
+        <td><p align="center">RMDT</p></td>
+        <td><p align="center">R</p></td>
+        <td><p align="left">Drive Type Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">776730</p></td>
+        <td><p align="center">RPSN</p></td>
+        <td><p align="center">RMSN</p></td>
+        <td><p align="center">R</p></td>
+        <td><p align="left">Serial Number Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">776732</p></td>
+        <td><p align="center">RPOF</p></td>
+        <td><p align="center">RMOF</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p align="left">Offset Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">776734</p></td>
+        <td><p align="center">RPDC</p></td>
+        <td><p align="center">RMDC</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p align="left">Desired Cylinder Register</p></td>
+      </tr>
+      <tr>
+        <td rowspan="2"><p align="center">776736</p></td>
+        <td><p align="center">RPCC</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">R</p></td>
+        <td><p align="left">Current Cylinder</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">-</p></td>
+        <td><p align="center">RMHR</p></td>
+        <td><p align="center">R</p></td>
+        <td><p align="left">Holding Register</p></td>
+      </tr>
+      <tr>
+        <td rowspan="2"><p align="center">776740</p></td>
+        <td><p align="center">RPER2</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p align="left">Error Register #2</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">-</p></td>
+        <td><p align="center">RMMR2</p></td>
+        <td><p align="center">R</p></td>
+        <td><p align="left">Maintenance Register #2</p></td>
+      </tr>
+      <tr>
+        <td rowspan="2"><p align="center">776742</p></td>
+        <td><p align="center">RPER3</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p align="left">Error Register #3</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">-</p></td>
+        <td><p align="center">RMER2</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p align="left">Error Register #2</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">776744</p></td>
+        <td><p align="center">RPEC1</p></td>
+        <td><p align="center">RMEC1</p></td>
+        <td><p align="center">R</p></td>
+        <td><p align="left">ECC Position Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">776746</p></td>
+        <td><p align="center">RPEC2</p></td>
+        <td><p align="center">RMEC2</p></td>
+        <td><p align="center">R</p></td>
+        <td><p align="left">ECC Pattern Register</p></td>
+      </tr>
+    </table>
+  </div>
 
 The disk simulator does not actually read or write data.  The disk simulator strictly simulates the physical operation (timing) of a disk drive.  The disk simulator can simulate rotational latency, and seek timing.  The simulator maintains a notion of the current ‘head position’ and will simulate a delay that would appropriate for a disk drive as the heads are moved to different tracks or sectors based on the command inputs.  This can be accomplished with varying degrees of precision: it goes without saying that the Secure Digital (SD) disk chip has zero seek delay and zero rotational latency. This is done strictly for compatibility with the original disk systems.  Some experimentation will be required to determine if this simulation fidelity is required, or not.
 
@@ -133,8 +283,6 @@ Lastly, the disk simulator calculates a 32-bit Secure Digital (SD) Linear Sector
 There are some minor differences between RMxx and RPxx style disks. If at some time in the future, both types of disks need to be implemented, this is a relatively minor issue.
 
 The MASSBUS Register addresses are summarized below. This is provided for reference only. In this implementation, the MASSBUS registers are decoded directly from the IO Bus address.
-
-<p align="center">Massbus Register Address Cross Reference</p>
 
 <div>
   <div align="center">
