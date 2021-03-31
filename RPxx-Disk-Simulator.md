@@ -724,8 +724,287 @@ This register reports the status of the disk drive
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ds.png"></p>
 <p align="center">RPxx Drive Status Register (RPDS)</p>
 
-<p align="center">RPxx Drive Status Register (RPDS) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ds_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RP Drive Status Register (RPDS) – IO Address 776712</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p align="center">ATA</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Attention Active<br>
+             ATA is asserted under the following conditions:
+             <ol>
+               <li>The disk transitions to “on-line” or “off-line” (i.e., RPDS[MOL]  changes state), or</li>
+               <li>Go with Composite Error (RPDS[ERR]) asserted, or</li>
+               <li>One of the following “Positioning Commands” completes:</li>
+               <ol>
+                 <li>Unload, or</li>
+                 <li>Recalibrate, or</li>
+                 <li>Search, or</li>
+                 <li>Seek, or</li>
+                 <li>Offset, or</li>
+                 <li>Return-to-centerline.</li>
+               </ol>
+             </ol>
+             ATA is negated under the following conditions:
+             <ol>
+               <li>IO Bridge Clear, or</li>
+               <li>Controller Clear, or</li>
+               <li>Drive Clear command, or</li>
+               <li>Writing a ‘1’ to the bit associated with this drive in the Attention Summary (RPAS) pseudo register, or</li>
+               <li>Writing to RPCS1 under the following conditions:</li>
+               <ol>
+                 <li>Go-bit (RPCS1[GO]) asserted, and
+                 <li>No Parity Error (RPCS2[PAT] negated), and
+                 <li>No Composite Error (RPDS[ERR] negated)
+               </ol>
+             </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p align="center">ERR</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Composite Error<br>
+             ERR is asserted if any bits in RPER1, RPER2, or RPER3 are set.  This bit is combinationally
+             derived from those registers – clearing that bit in that register will negate ERR.<br>
+             When ERR is asserted , the only command that is accepted is the “Drive Clear” command.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="center">PIP</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Positioning in progress<br>
+             PIP is asserted when of the following “Positioning Commands” is active:
+             <ol>
+                <li>Unload, or </li>
+                <li>Recalibrate or </li> 
+                <li>Seek or </li> 
+                <li>Offset or </li> 
+                <li>Return-to-Center operation.
+             </ol>
+             PIP is negated when the positioning command completes.<br>
+             PIP is not set during an implied seek or a mid-transfer seek.<br>
+             Note: The RP05/RP06 Control Logic Maintenance Manual (EK-RP056-MM-01) Table 2-1 says that PIP
+             is asserted during a search operation. This is incorrect. The RP06 will fail the DSRPA diagnostics
+             TEST-276 if PIP is set during a search operation
+            </p>
+          </td>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">MOL</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Media On-line<br>
+             MOL is asserted when an SD Card is inserted in the SD socket and has been initialized successfully.<br>
+             MOL is negated when the SD Card is removed from the SD Socket.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">WRL</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Write Lock<br>
+             On a 'real' disk drive, this would be controlled by a switch on the disk drive.
+             In the KS10 FPGA, this is controlled by the RH11 Console Control Register which allows
+             the operator to write protect the disk drive. 
+            </p>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">LST</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Last Sector Transferred<br>
+             LST is asserted when the last addressable sector has been read or written.<br>
+             LST is negated when RPDA is written
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">9</p></td>
+          <td><p align="center">PGM</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Programmable<br>
+             PGM is always read as zero
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="center">DPR</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Drive Present<br>
+             On a 'real' disk drive, this would be controlled by the disk drive.
+             In the KS10 FPGA, this is controlled by the RH11 Console Control Register which allows
+             the operator to take disk drive offline. 
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">DRY</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Drive Ready<br>
+             DRY is asserted at the completion of every command.<br>
+             DRY is negated at the start of every command.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">VV</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Volume Valid<br>
+             VV is asserted under the following conditions:
+             <ol>
+               <li>A Pack Acknowledge command is issued with no Composite Error (RPDS[ERR] = 0), or</li>
+               <li>A Read-in Preset command is issued with no Composite Error (RPDS[ERR] = 0).</li>
+             </ol>
+             VV is negated when the device transitions from off-line (RPDS[MOL]=0) to online (RPDS[MOL]=1).
+             This normally occurs when the SD card is inserted  into the SD slot.<br>
+             <em>VV is NOT cleared by Cleared by IO Bridge Clear, Controller Clear, or Drive Clear command.</em><br>
+             Notes:
+             <ol>
+               <li>Simply removing the SD Card from the SD Reader does not clear VV.
+                   Removing then reinstalling the SD Card clears VV.   See DSRPA TEST-167.
+               </li>
+               <li>Executing a Pack Acknowledge command or a Read-in Preset Command with a Composite Error
+                   (RPDS[ERR]) asserted does not set VV.  See DSRPA TEST-170.  Test 170 requires that the OPERATOR
+                   INTERVENTION tests are enabled.
+               </li>
+             </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="center">DE1</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Difference Equals 1<br>
+             Always read as zero.<br>
+             DE1 is a signal from RP04 disk which indicates head load sequence status.<br>
+             DE1 is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.<br>
+             See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">DL64</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Difference less than 64<br>
+             Always read as zero.<br>
+             DL64 is a signal from RP04 disk which indicates head load sequence status.<br>
+             DL64 is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.<br>
+             See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="center">GRV</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Go Reverse<br>
+             Always read as zero.<br>
+             GRV is a signal from RP04 disk which indicates head load sequence status.<br>
+             GRV is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.<br>
+             See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="center">DIGB</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Drive to Inner Guard Buffer<br>
+             Always read as zero.<br>
+             DIGB is a signal from RP04 disk which indicates head load sequence status.<br>
+             DIGB is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.<br>
+             See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">DF20</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Drive Forward 20 inches/sec<br>
+             Always read as zero.<br>
+             DF20 is a signal from RP04 disk which indicates head load sequence status.<br>
+             DF20 is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.<br>
+             See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">DF5</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Drive Forward 5 inches/sec<br>
+             Always read as zero.<br>
+             DF5 is a signal from RP04 disk which indicates head load sequence status.<br>
+             DF5 is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.<br>
+             See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
 
 ### RPxx Error #1 Register (RPER1)
 
