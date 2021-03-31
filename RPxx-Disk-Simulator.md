@@ -796,8 +796,216 @@ The RPER3 Register would normally report error status.   This register is read/w
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er3.png"></p>
 <p align="center">RPxx Error Status #3 (RPER3)</p>
 
-<p align="center">RPxx Error Status #3 (RPER3) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er3_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RP Error Status Register #3 (RPER3) – IO Address 776742</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p align="center">OCE<br>(OCYL)</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">Off Cylinder Error.<br>
+              Not implemented. <br>
+              Set by writing a '1'<br>
+              Cleared by:
+              <ol>
+                <li>Writing a '0'</li>
+                <li>IO Bridge Clear</li>
+                <li>Controller Clear</li>
+                <li>Drive Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p align="center">SKI</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">Seek Incomplete.<br>
+              Not implemented.<br>
+              Set by: 
+              <ol>
+                <li>Writing a '1' <\li>
+                <li>Set in Maintenace Mode if you attempt to seek off the edge of the disk.<\li>
+              </ol>
+              Cleared by: 
+              <ol>
+                <li>Writing a '0'</li>
+                <li>IO Bridge Clear</li>
+                <li>Controller Clear</li>
+                <li>Drive Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="center">OPE</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">Unused.<br>
+              Set by writing a '1'.<br>
+              Cleared by:
+              <ol>
+                <li>Writing a '0'</li>
+                <li>IO Bridge Clear</li>
+                <li>Controller Clear</li>
+                <li>Drive Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+     <tr>
+          <td><p align="center">12-7</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">Unused.<br>
+              Set by writing a '1'.<br>
+              Cleared by: 
+              <ol>
+                <li>Writing a '0'</li>
+                <li>IO Bridge Clear</li>
+                <li>Controller Clear</li>
+                <li>Drive Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">ACL</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">AC Low.<br>
+              Not implemented.<br>
+              Set by writing a '1'.<br>
+              Cleared by: 
+              <ol>
+                <li>Writing a '0'</li>
+                <li>IO Bridge Clear</li>
+                <li>Controller Clear</li>
+                <li>Drive Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+       <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="center">DCL</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">DC Low.<br>
+              Not implemented.<br>
+              Set by writing a '1'.<br>
+              Cleared by:
+              <ol>
+                <li>Writing a '0'</li>
+                <li>IO Bridge Clear</li>
+                <li>Controller Clear</li>
+                <li>Drive Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">F35</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">35V Regulator Failure.<br>
+              Not implemented.<br>
+              Set by writing a '1'.<br>
+              Cleared by:
+              <ol>
+                <li>Writing a '0'</li>
+                <li>IO Bridge Clear</li>
+                <li>Controller Clear</li>
+                <li>Drive Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">3-2</p></td>
+          <td><p align="center">F35</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">Unused.<br>
+              Set by writing a '1'.<br>
+              Cleared by: 
+              <ol>
+                <li>Writing a '0'</li>
+                <li>IO Bridge Clear</li>
+                <li>Controller Clear</li>
+                <li>Drive Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">VLU<br>(WA0)</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">Velocity Unsafe.<br>
+              Not implemented. <br>
+              Set by writing a '1'.<br>
+              Cleared by:
+              <ol>
+                <li>Writing a '0'</li>
+                <li>IO Bridge Clear</li>
+                <li>Controller Clear</li>
+                <li>Drive Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">DCU</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">DC Unsafe.<br>
+              Not implemented. <br>
+              Set by writing a '1'.<br>
+              Cleared by: 
+              <ol>
+                <li>Writing a '0'</li>
+                <li>IO Bridge Clear</li>
+                <li>Controller Clear</li>
+                <li>Drive Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+
 
 ### RPxx Error Position Register (RPEC1)
 
@@ -810,8 +1018,41 @@ The RPEC1 Register reports the error position.  The ECC (Fire Code) in the RP06 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ec1.png"></p>
 <p align="center">RPxx Error Position Register (RPEC1)</p>
 
-<p align="center">RPxx Error Position Register (RPEC1) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ec1_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RP Error Position Register (RPEC1) – IO Address 776744</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-13</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Writes ignored. <br> Always read as zero.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">12-0</p></td>
+          <td><p align="center">EC1</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left"> Not implemented. <br> Wites ignored. <br> Always read as zero.</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ### RPxx Error Pattern Register (RPEC2)
 
@@ -820,8 +1061,40 @@ The RPEC2 Register reports error correction data. The ECC (Fire Code) in the RP0
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ec2.png"></p>
 <p align="center">RPxx Error Pattern Register (RPEC2)</p>
 
-<p align="center">RPxx Error Pattern Register (RPEC2) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ec2_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RP Error Pattern Register (RPEC2) – IO Address 776746</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-12</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Writes ignored. <br> Always read as zero.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">11-0</p></td>
+          <td><p align="center">EC2</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left"> Not implemented. <br> Wites ignored. <br> Always read as zero.</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
 ## Status
 
