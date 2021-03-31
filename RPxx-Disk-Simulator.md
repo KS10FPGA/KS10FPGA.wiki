@@ -736,8 +736,97 @@ This register indicates the type of disk drive or tape drive that is connected t
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/dt.png"></p>
 <p align="center">RPxx Drive Type Register (RPDT)</p>
 
-<p align="center">RPxx Drive Type Register (RPDT) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/dt_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="350">
+        <tr>
+          <td colspan="5"><p align="center"><strong>RP Drive Type Register (RPDT) – IO Address 776726</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Drive</strong></p></td>
+          <td><p align="center"><strong>Register Contents</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-14</td>
+          <td><p align="center">-</td>
+          <td><p align="center">R</td>
+          <td><p align="center">All</td>
+          <td><p align="left">Always zero.</td>
+        </tr>
+        <tr>
+          <td><p align="center">13</td>
+          <td><p align="center">MOH</td>
+          <td><p align="center">R</td>
+          <td><p align="center">All</td>
+          <td><p align="left">Always one. <br>Indicates a 'moving head' disk drive.</td>
+        </tr>
+        <tr>
+          <td><p align="center">12</td>
+          <td><p align="center">-</td>
+          <td><p align="center">R</td>
+          <td><p align="center">All</td>
+          <td><p align="left">Always zero.</td>
+        </tr>
+        <tr>
+          <td><p align="center">11</td>
+          <td><p align="center">DRQ</td>
+          <td><p align="center">R</td>
+          <td><p align="center">All</td>
+          <td><p align="left">Always one. <br>This is not a 'dual port' disk drive.</td><
+        </tr>
+        <tr>
+          <td><p align="center">10-8</td>
+          <td><p align="center">-</td>
+          <td><p align="center">R</td>
+          <td><p align="center">All</td>
+          <td><p align="left">Always zero.</td>
+        </tr>
+        <tr>
+          <td rowspan="8"><p align="center">7-0</p></td>
+          <td rowspan="8"><p align="center">DT</p></td>
+          <td rowspan="8"><p align="center">R</p></td>
+          <td><p align="center">RP04</td>
+          <td><p align="left">020. RPDT reports 020020</td>
+        </tr>
+        <tr>
+          <td><p align="center">RP05</td>
+          <td><p align="left">021. RPDT reports 020021</td>
+        </tr>
+        <tr>
+          <td><p align="center">RP06</td>
+          <td><p align="left">022. RPDT reports 020022</td>
+        </tr>
+        <tr>
+          <td><p align="center">RM03</td>
+          <td><p align="left">024. RPDT reports 020024</td>
+        </tr>
+        <tr>
+          <td><p align="center">RM80</td>
+          <td><p align="left">026. RPDT reports 020026</td>
+        </tr>
+        <tr>
+          <td><p align="center">RM05</td>
+          <td><p align="left">027. RPDT reports 020027</td>
+        </tr>
+        <tr>
+          <td><p align="center">RP07</td>
+          <td><p align="left">042. RPDT reports 020042</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ### RPxx Serial Number Register (RPSN)
 
@@ -746,8 +835,66 @@ The RPSN register reports the Serial Number of the disk drive.  The Serial Numbe
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/sn.png"></p>
 <p align="center">RPxx Serial Number Register (RPSN)</p>
 
-<p align="center">RPxx Serial Number Register (RPSN) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/sn_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="350">
+        <tr>
+          <td colspan="5"><p align="center"><strong>RP Serial Number Register (RPSN) – IO Address 776730</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Drive</strong></p></td>
+          <td><p align="center"><strong>Register Contents</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="8"><p align="center">15-0</p></td>
+          <td rowspan="8"><p align="center">SN</p></td>
+          <td rowspan="8"><p align="center">R</p></td>
+          <td><p align="center">0</td>
+          <td><p align="left">000021</td>
+        </tr>
+        <tr>
+          <td><p align="center">1</td>
+          <td><p align="left">000022</td>
+        </tr>
+        <tr>
+          <td><p align="center">2</td>
+          <td><p align="left">000023</td>
+        </tr>
+        <tr>
+          <td><p align="center">3</td>
+          <td><p align="left">000024</td>
+        </tr>
+        <tr>
+          <td><p align="center">4</td>
+          <td><p align="left">000025</td>
+        </tr>
+        <tr>
+          <td><p align="center">5</td>
+          <td><p align="left">000026</td>
+        </tr>
+        <tr>
+          <td><p align="center">6</td>
+          <td><p align="left">000027</td>
+        </tr>
+        <tr>
+          <td><p align="center">7</td>
+          <td><p align="left">000030</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ### RPxx Offset Register (RPOF)
 
@@ -766,8 +913,51 @@ A seek operation, implied or otherwise, seeks to the cylinder that is specified 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/dc.png"></p>
 <p align="center">RPxx Desired Cylinder Register (RPDC)</p>
 
-<p align="center">RPxx Desired Cylinder Register (RPDC) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/dc_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RP Desired Cylinder (RPDC) – IO Address 776734</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-10</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Always read as zero.<br>
+        </tr>
+        <tr>
+          <td><p align="center">9-0</p></td>
+          <td><p align="center">DCA</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Desired Cylinder <br>
+            Set by writing a '1' <br>
+            Incremented following a read/write of the last sector of the last track of the cylinder. <br>
+            Cleared by: 
+            <ol>
+              <li>Read-in Preset command</li>
+              <li>Recalibrate command</li>
+            </ol>
+            This register is NOT reset by either the IO Bridge Clear, or Controller Clear.
+           </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ### RPxx Current Cylinder Register (RPCC)
 
