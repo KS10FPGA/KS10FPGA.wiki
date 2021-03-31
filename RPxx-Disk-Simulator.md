@@ -135,7 +135,141 @@ There are some minor differences between RMxx and RPxx style disks. If at some t
 The MASSBUS Register addresses are summarized below. This is provided for reference only. In this implementation, the MASSBUS registers are decoded directly from the IO Bus address.
 
 <p align="center">Massbus Register Address Cross Reference</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/massbus.png"></p>
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="300">
+        <tr>
+          <td colspan="5"><p align="center"><strong>Massbus Register Address Cross Reference</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Reg # (decimal)</strong></p></td>
+          <td><p align="center"><strong>Reg # (octal)</strong></p></td>
+          <td><p align="center"><strong>RP Register Name</strong></p></td>
+          <td><p align="center"><strong>RM Register Name</strong></p></td>
+          <td><p align="center"><strong>Compatibility Comment<br>Name</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">RPCS1</p></td>
+        <td><p align="center">RMCS1</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">RPDS</td>
+        <td><p align="center">RMDS</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">2</p></td>
+        <td><p align="center">2</p></td>
+        <td><p align="center">RPER1</p></td>
+        <td><p align="center">RMER1</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">3</p></td>
+        <td><p align="center">3</p></td>
+        <td><p align="center">RPMR</p></td>
+        <td><p align="center">RMMR1</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">4</p></td>
+        <td><p align="center">4</p></td>
+        <td><p align="center">RPAS</p></td>
+        <td><p align="center">RMAS</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">5</p></td>
+        <td><p align="center">5</p></td>
+        <td><p align="center">RPDA</p></td>
+        <td><p align="center">RMDA</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">6</p></td>
+        <td><p align="center">6</p></td>
+        <td><p align="center">RPDT</p></td>
+        <td><p align="center">RMDT</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">7</p></td>
+        <td><p align="center">7</p></td>
+        <td><p align="center">RPLA</p></td>
+        <td><p align="center">RMLA</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">8</p></td>
+        <td><p align="center">10</p></td>
+        <td><p align="center">RPSN</p></td>
+        <td><p align="center">RMSN</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">9</p></td>
+        <td><p align="center">11</p></td>
+        <td><p align="center">RPOF</p></td>
+        <td><p align="center">RMOF</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">10</p></td>
+        <td><p align="center">12</p></td>
+        <td><p align="center">RPDC</p></td>
+        <td><p align="center">RMDC</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">11</p></td>
+        <td><p align="center">13</p></td>
+        <td><p align="center">RPCC</p></td>
+        <td><p align="center">RMHR</p></td>
+        <td>RMHR is read-write whereas RPCC is read-only.</td>
+      </tr>
+      <tr>
+        <td><p align="center">12</p></td>
+        <td><p align="center">14</p></td>
+        <td><p align="center">RPER2</p></td>
+        <td><p align="center">RMMR2</p></td>
+        <td>RPER2 and RMER2 are compatible since neither is implemented.</td>
+      </tr>
+      <tr>
+        <td><p align="center">13</p></td>
+        <td><p align="center">15</p></td>
+        <td><p align="center">RPER3</p></td>
+        <td><p align="center">RMER2</p></td>
+        <td>RPER3 and RMER2 are compatible since neither is implemented.  The RMER2 is read-only but maybe nobody will notice.</td>
+      </tr>
+      <tr>
+        <td><p align="center">14</p></td>
+        <td><p align="center">16</p></td>
+        <td><p align="center">RPEC1</p></td>
+        <td><p align="center">RMEC1</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">15</p></td>
+        <td><p align="center">17</p></td>
+        <td><p align="center">RPEC2</p></td>
+        <td><p align="center">RMEC2</p></td>
+        <td></td>
+      </tr>
+    </table>
+  </div>
 
 ## Register Set
 
