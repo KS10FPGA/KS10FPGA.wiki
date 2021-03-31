@@ -15,8 +15,91 @@ The disk simulator can simulate most types of massbus disk drives.  This include
 
 These disk geometries are summarized as follows:
 
-<p align="center">Massbus Disk Parameters</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/disk_param.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="200">
+        <col width="80">
+        <col width="80">
+        <col width="80">
+        <col width="80">
+        <col width="80">
+        <col width="80">
+        <tr>
+          <td colspan="7"><p align="center"><strong>Common PDP-10 Disk Parameters</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Parameter</strong></p></td>
+          <td><p align="center"><strong>RM02/RM03</strong></p></td>
+          <td><p align="center"><strong>RM05</strong></p></td>
+          <td><p align="center"><strong>RM80</strong></p></td>
+          <td><p align="center"><strong>RP04/RP05</strong></p></td>
+          <td><p align="center"><strong>RP06</strong></p></td>
+          <td><p align="center"><strong>RP07</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">36-bit Words per Sector</p></td>
+        <td><p align="center">128</td>
+        <td><p align="center">128</td>
+        <td><p align="center">128</td>
+        <td><p align="center">128</td>
+        <td><p align="center">128</td>
+        <td><p align="center">128</td>
+      </tr>
+      <tr>
+        <td><p align="center">Sector per Track</p></td>
+        <td><p align="center">30</p></td>
+        <td><p align="center">30</p></td>
+        <td><p align="center">30</p></td>
+        <td><p align="center">20</p></td>
+        <td><p align="center">20</p></td>
+        <td><p align="center">43</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">Tracks per Cylinder</p></td>
+        <td><p align="center">5</p></td>
+        <td><p align="center">19</p></td>
+        <td><p align="center">14</p></td>
+        <td><p align="center">19</p></td>
+        <td><p align="center">19</p></td>
+        <td><p align="center">32</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">Cylinders per Pack *</p></td>
+        <td><p align="center">823</p></td>
+        <td><p align="center">823</p></td>
+        <td><p align="center">559</p></td>
+        <td><p align="center">411</p></td>
+        <td><p align="center">815</p></td>
+        <td><p align="center">630</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">PDP10 Disk Size (words)</p></td>
+        <td><p align="center">15,801,600</p></td>
+        <td><p align="center">60,046,080</p></td>
+        <td><p align="center">30,051,840</p></td>
+        <td><p align="center">19,991,040</p></td>
+        <td><p align="center">39,641,600</p></td>
+        <td><p align="center">110,960,640</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">SIMH Disk Size (bytes)</p></td>
+        <td><p align="center">126,412,800</p></td>
+        <td><p align="center">480,368,640</p></td>
+        <td><p align="center">240,414,720</p></td>
+        <td><p align="center">159,928,320</p></td>
+        <td><p align="center">317,132,800</p></td>
+        <td><p align="center">887,685,120</p></td>
+      </tr>
+     </table>
+  </div>
+</div>
+
+* Including FE cylinders.
+
+See <a href="https://groups.google.com/forum/#!msg/alt.sys.pdp10/PmbYHKCUqmY/TRIFBkROulsJ">this discussion</a> regarding TOPS-10 and Tops-20 support of the RP07.
 
 The disk type is altered by modifying the 'condition compiles' in the Verilog code.  Right now, only the RP06 has received any testing at all.  The other disk types will be tested at a later time.
 
