@@ -428,8 +428,209 @@ Some of the bits in the RPCS1 Register are implemented in the RH11 Controller an
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/cs1.png"></p>
 <p align="center">RPxx Control and Status Register #1 (RPCS1)</p>
 
-<p align="center">RPxx Control and Status Register #1 (RPCS1) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/cs1_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="50">
+        <col width="400">
+        <tr>
+          <td colspan="5"><p align="center"><strong>RP Control and Status Register #1 (RPCS1) – IO Address 776700</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td colspan="2"><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p align="center">SC</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2" align="left"><p>See RH controller</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p align="center">TRE</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2" align="left"><p>See RH controller</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="center">CPE</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2" align="left"><p>See RH controller</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">0</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2" align="left"><p>See RH controller</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">DVA</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2" align="left">
+            <p>Drive available</p>
+            <p>Always read as 1</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">PSEL</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2" align="left"><p>See RH controller</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">9</p></td>
+          <td><p align="center">A17</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2" align="left"><p>See RH controller</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="center">A16</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2" align="left"><p>See RH controller</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">RDY</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2" align="left"><p>See RH controller</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">IE</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2" align="left"><p>See RH controller</p></td>
+        </tr>
+        <tr>
+          <td rowspan="24"><p align="center">5-1</p></td>
+          <td rowspan="24"><p align="center">FUN</p></td>
+          <td rowspan="24"><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Controller Function</p>
+            <p>FUN is only modified by writing to this field.</p>
+            <p><strong>FUN is not cleared by IO Bridge Clear or Controller Clear.</strong></p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Code<br>(octal)</strong></p></td>
+          <td><p align="center"><strong>Description</strong></b></p></td>  
+        </tr>
+        <tr>
+          <td><p align="center">00</p></td>
+          <td><p>No operation</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">01</p></td>
+          <td><p>Seek</p></td>
+        </tr>
+         <tr>
+          <td><p align="center">02</p></td>
+          <td><p>Seek</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">03</p></td>
+          <td><p>Recalibrate</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">04</p></td>
+          <td><p>Drive Clear</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">05</p></td>
+          <td><p>Release</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">06</p></td>
+          <td><p>Offset</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">07</p></td>
+          <td><p>Return to center</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p>Read-in preset</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p>Pack acknowledge</p></td>
+        ​</tr>  
+        <tr>
+          <td><p align="center">12-13</p></td>
+          <td><p>Illegal function(s)</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p>Search</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">15-23</p></td>
+          <td><p>Illegal function(s)</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">24</p></td>
+          <td><p>Write check data</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">25</p></td>
+          <td><p>Write check header and data</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">26-27</p></td>
+          <td><p>Illegal function(s)</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">30</p></td>
+          <td><p>Write data</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">31</p></td>
+          <td><p>Write header and data</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">32-33</p></td>
+          <td><p>Illegal function(s)</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">34</p></td>
+          <td><p>Read data</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">35</p></td>
+          <td><p>Read header and data</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">36-37</p></td>
+          <td><p>Illegal function(s)</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">GO</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Go.</p>
+            <p>Execute function specified in FUN field.</p>
+            <p>Set by writing a 1 with Parity Test (RHCS2[PAT]) negated.</p>
+            <p>Cleared by writing a zero and at command completion.</p>
+            <p>This field is NOT reset by Controller Clear.</p>
+            <p>What about IO Bridge Clear???</p>
+            <p>Note: The unit will not execute a command with incorrect parity.</p>
+           </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ### RPxx Disk Address Register (RPDA)
 
