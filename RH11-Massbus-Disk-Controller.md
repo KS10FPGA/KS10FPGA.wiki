@@ -34,8 +34,59 @@ In a real KS10, the Controller Registers were part of the RH11 Controller, and t
 The RH11 Compatible Disk Controller maintains state and reports status that is applicable to the entire disk system.  For example the Controller RPCS2 register has 3 bits which select which of the 8 disks is addressed to receive commands or report status. 
 That controller state includes the following registers: 
 
-<p align="center">RH11 Controller Register Summary</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/rh11.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RH11 Controller Register Summary</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Unibus<br>Address</strong></p></td>
+          <td><p align="center"><strong>Register<br>Name</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Register Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">776700</p></td>
+          <td><p align="center">RHCS1</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Control and Status Register #1</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">776702</p></td>
+          <td><p align="center">RHWC</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Word Count Register</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">776704</p></td>
+          <td><p align="center">RHBA</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Bus Address Register</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">776710</p></td>
+          <td><p align="center">RHCS2</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Control and Status Register #2</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">776722</p></td>
+          <td><p align="center">RHDB</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Data Buffer Register</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ### RH11 Control and Status #1 (RHCS1) Register 
 
@@ -60,8 +111,41 @@ This register may be accessed as a byte or a word.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/wc.png"></p>
 <p align="center">RH11 Word Count Register (RHWC)</p>
 
-<p align="center">RH11 Word Count Register (RHWC) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/wc_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RH11 Word Count Register (RHWC) – IO Address 776702</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-0</p></td>
+          <td><p align="center">WC</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">Word Count<br>
+              WC is altered by writing and increments by two each time a 36-bit word is read from or written to the disk drive.<br>
+              When the disk drive has completed reading or writing data, the register contents should be zero.  There is no reset mechanism.
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 
 ### RH11 Bus Address (RHBA) Register
 
@@ -74,8 +158,57 @@ This register may be accessed as a byte or a word.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/ba.png"></p>
 <p align="center">RH11 Bus Address Register (RPBA)</p>
 
-<p align="center">RH11 Bus Address Register (RPBA) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/ba_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RH11 Bus Address Register (RHBA) – IO Address 776704</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-1</p></td>
+          <td><p align="center">BA[15:1]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">Bus Address. See also RHCS1[A17:A16].<br>
+              BA is altered by writing and increments by two each time a 36-bit word is read from or written to the disk drive.<br>
+              BA is cleared by:
+              <ol>
+                <li>Writing the register to zero, or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear.</li>
+              </ol>
+             </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">BA[0]</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">Bus Address (Bit 0).<br>
+              WC is altered by writing and increments by two each time a 36-bit word is read from or written to the disk drive.<br>
+              Writes ignored.  Always read as zero.
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 
 ### RH11 Control and Status #2 (RHCS2) Register
 
@@ -101,8 +234,51 @@ RHDB is a SILO input/output so I don’t see how it could be byte addressable.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/db.png"></p>
 <p align="center">RH11 Data Buffer Register (RPDB)</p>
 
-<p align="center">RH11 Data Buffer Register (RPDB) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/db_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RH11 Data Buffer Register (RHDB) – IO Address 776722</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-0</p></td>
+          <td><p align="center">DB[15:1]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">Data Buffer<br>
+              The DB register is only implemented as required to pass certain diagnostic tests.
+              Normally disk data would pass through the DB SILO, but in this implementation, the DB SILO is only for diagnostics.<br>
+              DB is a read/write register that interfaces to the data SILO.<br>
+              Data written to the DB register is pushed into the SILO.<br>
+              Data read from the DB register is popped from the SILO.<br>
+              The SILO is cleared by:
+              <ol>
+                <li>Writing a '1' to the Transfer Error bit (RKCS1[TRE] asserted), or</li>
+                <li>Issuing a GO command (RHCS1[GO] asserted) with a valid Function selected</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear.</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 
 ## RH11 Interrupts
 
