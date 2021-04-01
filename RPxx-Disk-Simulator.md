@@ -685,7 +685,7 @@ end
       <tbody>
         <tr>
           <td><p align="center">15-8</p></td>
-          <td><p align="center">TA[7:0]</p></td>
+          <td><p align="center">TA</p></td>
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">Track address.<br>
@@ -699,7 +699,7 @@ end
         </tr>
         <tr>
           <td><p align="center">7-0</p></td>
-          <td><p align="center">SA[7:0]</p></td>
+          <td><p align="center">SA</p></td>
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">Sector address.<br>
