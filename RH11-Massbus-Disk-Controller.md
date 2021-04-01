@@ -97,8 +97,206 @@ This register may be accessed as a byte or a word.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs1.png"></p>
 <p align="center">Control and Status #1 Register (RHCS1)</p>
 
-<p align="center">Control and Status #1 Register (RHCS1) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs1_def.png" width="561" height="971"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RH11 Control and Status Register #1 (RHCS1) – IO Address 776700</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p align="center">SC</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Special Conditions<br>
+              SC is asserted under the following conditions:
+              <ol>
+                <li>A Transfer Error (RHCS1[TRE]) occurs, or</li>
+                <li>A Massbus Control Parity Error (RHCS1[CPE]) occurs, or</li>
+                <li>An Attention signal from the drive (RPDS[ATA]) occurs.</li>
+              </ol>
+              SC is combinationally derived from those registers – clearing that register will clear SC.<br>
+              This causes an interrupt if Ready (RHCS1[RDY]) is also asserted.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p align="center">TRE</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Transfer Error<br>
+              TRE is asserted when any of the following bits transition to asserted:
+              <ol>
+                <li>Data Late Error (RHCS2[DLT]), or</li>
+                <li>Write Check Error (RHCS2[WCE]), or</li>
+                <li>Unibus Parity Error (RHCS2[UPE]), or</li>
+                <li>Non-Existent Drive (RHCS2[NED]), or</li>
+                <li>Non-Existent Memory (RHCS2[NEM]), or</li>
+                <li>Program Error (RHCS2[PGE]), or</li>
+                <li>Missed Transfer Error (RHCS2[MXF]), or</li>
+                <li>Massbus Data Parity Error (RHCS2[DPE]), or</li>
+                <li>The addressed Composite Error (RPDS[ERR]).</li>
+              </ol>
+              TRE is negated by:
+              <ol>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or </li>
+                <li>Controller Clear, or</li>
+                <li>Error Clear.</li>
+              </ol>
+              Note: These transitions are not detected independently.  The big “OR” comes before the edge detection – not after.<br>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="center">CPE</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Controller Bus Parity Error<br>
+              Not implemented.<br>
+              Writes ignored. Always read as zero.<br>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Writes ignored.<br>
+              Always read as zero.<br>
+            </p>
+          </td
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">DVA</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Drive Available.<br>
+              See device.<br>
+            </p>
+          </td
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">PSEL</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Port Select<br>
+              Not implemented.<br>
+              PSEL is asserted when written to '1' when ready (RHCS1[RDY] asserted).<br>
+              PSEL is negated when:
+              <ol>
+                <li>Written to '0' when ready (RHCS1[RDY] asserted), or</li>
+                <li>IO Bridge Clear, or </li>
+                <li>Controller Clear.</li>
+              </ol>
+            </p>
+          </td
+        </tr>
+        <tr>
+          <td><p align="center">9-8</p></td>
+          <td><p align="center">A[17:16]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Address Extension Bits. See RHBA Register.<br>
+              A[17:16] is asserted when written to '1' when ready (RHCS1[RDY] asserted).<br>
+              A[17:16] is incremented as part of the RHBA register.<br>
+              A[17:16] is negated when:
+              <ol>
+                <li>Written to '0' when ready (RHCS1[RDY] asserted), or</li>
+                <li>IO Bridge Clear, or </li>
+                <li>Controller Clear.</li>
+              </ol>
+            </p>
+          </td
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">RDY<br>(DONE)</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Ready<br>
+              RDY is negated when a command is starts execution.<br>
+              RDY is asserted:
+              <ol>
+                <li>When the command has completed, or </li>
+                <li>By an IO Bridge Clear, or </li>
+                <li>By a Controller Clear.</li>
+              </ol>
+            </p>
+          </td
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">IE<br>(DONE)</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Interrupt Enable<br>
+              IE is asserted by writing a '1' to IE.<br>
+              IE is negated by:
+              <ol>
+                <li>Writing a '0' to IE, or </li>
+                <li>An IO Bridge Clear, or </li>
+                <li>A Controller Clear, or</li>
+                <li>An Interrupt Acknowledge bus cycle.</li>
+              </ol>
+              Note: Writing to RHCS1[RDY] and IE simultaneously causes an immediate interrupt.
+            </p>
+          </td
+        </tr>
+        <tr>
+          <td><p align="center">5-1</p></td>
+          <td><p align="center">FUN</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Function.<br>
+              See device.<br>
+            </p>
+          </td
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">GO</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              GO.<br>
+              See device.<br>
+            </p>
+          </td
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 
 ### RH11 Word Count (RHWC) Register
 
@@ -145,7 +343,6 @@ This register may be accessed as a byte or a word.
     </table>
   </div>
 </div>
-
 
 ### RH11 Bus Address (RHBA) Register
 
