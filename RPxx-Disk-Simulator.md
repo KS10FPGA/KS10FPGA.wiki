@@ -1507,8 +1507,90 @@ The Look Ahead Extension (RPLA[LAE]) field is incremented to 1 on the 127th cloc
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/la.png"></p>
 <p align="center">RPxx Look Ahead Register (RPLA)</p>
 
-<p align="center">RPxx Look Ahead Register (RPLA) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/la_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="50">
+        <col width="50">
+        <col width="350">
+        <tr>
+          <td colspan="6"><p align="center"><strong>RP Look Ahead (RPLA) – IO Address 776720</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-12</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="3"><p align="left">Writes ignored. <br> Always read as zero.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">11-6</p></td>
+          <td><p align="center">LAS</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="3">
+            <p align="left">
+              Look Ahead Sector<br>
+              LAS is implemented only as necessary to pass certain diagnostic tests.<br>
+              In Diagnostic Mode (RPMR[DMD] asserted), LAS indicates the Sector ‘under the head’.<br>
+              Writes ignored.
+            </p>
+          </td>
+        </tr> 
+       <tr>
+          <td rowspan="6"><p align="center">5-4</p></td>
+          <td rowspan="6"><p align="center">LAE</p></td>
+          <td rowspan="6"><p align="center">R</p></td>
+          <td colspan="3">
+            <p align="left">Look Ahead Extention</p>
+          </td>
+        </tr>
+       <tr>
+          <td><p align="center"><strong>BIT<br>5</strong></p></td>
+          <td><p align="center"><strong>BIT<br>4</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+       <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">0</p></td>
+          <td><p align="left">First quarter</p></td>
+        </tr>
+       <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">1</p></td>
+          <td><p align="left">Second quarter</p></td>
+        </tr>
+       <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">0</p></td>
+          <td><p align="left">Third quarter</p></td>
+        </tr>
+       <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">1</p></td>
+          <td><p align="left">Fourth quarter</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">3-0</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="3"><p align="left">Writes ignored. <br> Always read as zero.</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 
 ### RPxx Maintenance Register (RPMR)
 
