@@ -1936,8 +1936,165 @@ An RPxx drive has the ability to offset its heads off of the track centerline in
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/of.png"></p>
 <p align="center">RPxx Offset Register (RPOF)</p>
 
-<p align="center">RPxx Offset Register (RPOF) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/of_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RP Offset Register (RPOF) – IO Address 776732</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p align="center">SCG</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Sign Change<br>
+              Not implemented. A real disk would use this to verify head alignment.<br>
+              Writes ignored. Always read as zero.<br>
+              SCG is masked/ignored by diagnostics.<br>
+              Note: The document “RP04 Moving Head Disk Subsystem Maintenance Manual” (DEC-11-HRJPA-B-D) says
+              that SCG is read/write while the schematic shows it as read-only.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">14-13</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Writes ignored. Always read as zero.<br></p></td>
+        </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">FMT22</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Format<br>
+              FMT22 is implemented only as necessary to pass certain diagnostic tests.<br>
+              In Diagnostic Mode (RPMR[DMD] asserted), FMT22 controls whether the disk is configured for 16-bit or 18-bit operation.<br>
+              When FMT22 is negated, the disk drive and controller is configured for 18-bit operation.
+              When FMT22 is asserted, the disk drive and controller is configured for 16-bit operation.<br>
+              Regardless of the settings when not in Diagnostic Mode, the disk drive always operates in 18-bit mode.<br>
+              FMT22 is asserted by writing a '1 to FMT22.<br>
+              FMT22 is negated by:
+              <ol>
+                 <li>Writing a '0' to FMT22, or</li>
+                 <li>Executing a Read-in Preset command.</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">ECI</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Error Correction Inhibit<br>
+              ECI is implemented only as necessary to pass certain diagnostic tests.<br>
+              In Diagnostic Mode (RPMR[DMD] asserted), ECI inhibits the Error Correction when a ECC error is detected.<br>
+              ECI is asserted by writing a '1 to ECI.<br>
+              ECI is negated by:
+              <ol>
+                 <li>Writing a '0' to ECI, or</li>
+                 <li>Executing a Read-in Preset command.</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">HCI</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Header Compare Inhibit<br>
+              HCI is implemented only as necessary to pass certain diagnostic tests.<br>
+              In Diagnostic Mode (RPMR[DMD] asserted), HCI prevents reporting the header CRC errors. See RPER1[HCRC].<br>
+              HCI is asserted by writing a '1 to HCI.<br>
+              HCI is negated by:
+              <ol>
+                 <li>Writing a '0' to HCI, or</li>
+                 <li>Executing a Read-in Preset command.</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">9-8</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Writes ignored. Always read as zero.<br></p></td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">OFD</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Head offset Direction<br>
+              HCI is implemented only as necessary to pass certain diagnostic tests.  HCI does nothing.
+              Normally this would control the direction that the head is offset from the center of the track.<br>
+              OFD is asserted by writing a '1 to OFD.<br>
+              OFD is negated by:
+              <ol>
+                 <li>Writing a '0' to OFD , or</li>
+                 <li>IO Bridge Clear, or</li>
+                 <li>Controller Clear, or</li>
+                 <li>Executing a Return to Center command, or</li>
+                 <li>Executing a Seek command, or</li>
+                 <li>Executing a command that has an associated implied Return to Center command such as:</li> 
+                 <ol>
+                   <li>Write Command</li>
+                   <li>Write Header Command</li>
+                 </ol>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">6-0</p></td>
+          <td><p align="center">OFS</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Head offset in 25 micro-inch increments<br>
+              HCI is implemented only as necessary to pass certain diagnostic tests.  HCI does nothing.
+              Normally this would control the distance that the head is offset from the center of the track.<br>
+              OFD is asserted by writing a '1 to OFS.<br>
+              OFD is negated by:
+              <ol>
+                 <li>Writing a '0' to OFS , or</li>
+                 <li>IO Bridge Clear, or</li>
+                 <li>Controller Clear, or</li>
+                 <li>Executing a Return to Center command, or</li>
+                 <li>Executing a Seek command, or</li>
+                 <li>Executing a command that has an associated implied Return to Center command such as:</li> 
+                 <ol>
+                   <li>Write Command</li>
+                   <li>Write Header Command</li>
+                 </ol>
+              </ol>
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ### RPxx Desired Cylinder Register (RPDC)
 
