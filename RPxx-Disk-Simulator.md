@@ -1013,8 +1013,345 @@ This register contains the error status of the addressed drive.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er1.png"></p>
 <p align="center">RPxx Error Register #1 (RPER1)</p>
 
-<p align="center">RPxx Error Register #1 (RPER1) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er1_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RP Error Register #1 (RPER1) – IO Address 776714</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p align="center">DCK</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Data Check<br>
+              DCK is implemented only as necessary to pass certain diagnostic tests.<br>
+              DCK is asserted under the following conditions:
+              <ol>
+                <li>Writing a '1' to DCK, or </li>
+                <li>DCK is asserted in Diagnostic Mode (RPMR[DMD] asserted) when the data ECC check fails.<\li>
+              </ol>
+              DCK is negated under the following conditions:
+              <ol>
+                <li>Asserting IO Bridge Clear, or </li>
+                <li>Asserting Controller Clear, or <\li>
+                <li>Asserting Drive Clear.<\li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p align="center">UNS</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Unsafe<br>
+              Not implemented.<br>
+              UNS is asserted by writing a '1' to DCK.<br>
+              UNS is negated under the following conditions:
+              <ol>
+                <li>Asserting IO Bridge Clear, or </li>
+                <li>Asserting Controller Clear, or <\li>
+                <li>Asserting Drive Clear.<\li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="center">OPI</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Operation Incomplete<br>
+              OPI is implemented only as necessary to pass certain diagnostic tests.<br>
+              OPI is asserted under the following conditions:
+              <ol>
+                <li>Writing a '1' to OPI, or </li>
+                <li>OPI is asserted in Diagnostic Mode (RPMR[DMD] asserted) when a search operation
+                or an search associated with a read or write operation is performed and three Diagnostic
+                Index Pulses have been created (RPMR[DIND] asserted).  On a disk drive this would indicate
+                that the Sector Pulse was missing.
+              </ol>
+              OPI is negated under the following conditions:
+              <ol>
+                <li>Asserting IO Bridge Clear, or </li>
+                <li>Asserting Controller Clear, or <\li>
+                <li>Asserting Drive Clear.<\li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">DTE</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Drive Timing Error<br>
+              DTE is implemented only as necessary to pass certain diagnostic tests.<br>
+              DTE is asserted under the following conditions:
+              <ol>
+                <li>Writing a '1' to DTE, or </li>
+                <li>OPI is asserted in Diagnostic Mode (RPMR[DMD] asserted) when a sector
+                    pulse is created (RPMR[DIND] asserted) during a data transfer.
+              </ol>
+              DTEis negated under the following conditions:
+              <ol>
+                <li>Asserting IO Bridge Clear, or </li>
+                <li>Asserting Controller Clear, or <\li>
+                <li>Asserting Drive Clear.<\li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">WLE</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Write Lock Error<br>
+              WLE is assserted by executing a Write Command on a write protected drive.
+              OPI is asserted under the following conditions:
+              OPI is negated under the following conditions:
+              <ol>
+                <li>Asserting IO Bridge Clear, or </li>
+                <li>Asserting Controller Clear, or <\li>
+                <li>Asserting Drive Clear.<\li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">IAE</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Invalid Address Error<br>
+              IAE is asserted when an invalid cylinder, sector, or track is selected and any of the following commands is executed:
+              <ol>
+                <li>Read, or</li>
+                <li>Read Header, or</li>
+                <li>Write, or</li>
+                <li>Write Header, </li>
+                <li>Write Check, or</li>
+                <li>Write Check Header, or</li>
+                <li>Search, or</li>
+                <li>Seek</li>
+              </ol>
+              OPI is negated under the following conditions:
+              <ol>
+                <li>Asserting IO Bridge Clear, or </li>
+                <li>Asserting Controller Clear, or <\li>
+                <li>Asserting Drive Clear.<\li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">9</p></td>
+          <td><p align="center">AOE</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Address Overflow Error<br>
+              AOE is implemented only as necessary to pass certain diagnostic tests.<br>
+              AOE is asserted under the following conditions:
+              <ol>
+                <li>Writing a '1' to AOE, or </li>
+                <li>AOE is asserted when the controller requests a data transfer beyond last sector of
+                    the last cylinder of the last track on the pack.</li>
+              </ol>
+              AOE is negated under the following conditions:
+              <ol>
+                <li>Asserting IO Bridge Clear, or </li>
+                <li>Asserting Controller Clear, or <\li>
+                <li>Asserting Drive Clear.<\li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+       <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="center">HCRC</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Address Overflow Error<br>
+              HCRC is implemented only as necessary to pass certain diagnostic tests.<br>
+              HCRC is asserted under the following conditions:
+              <ol>
+                <li>Writing a '1' to AOE, or </li>
+                <li>AOE is asserted a header CRC error is detected and Header Compare Inhibit is not enabled (rpOF[HCI] negated).</li>
+              </ol>
+              AOE is negated under the following conditions:
+              <ol>
+                <li>Asserting IO Bridge Clear, or </li>
+                <li>Asserting Controller Clear, or <\li>
+                <li>Asserting Drive Clear.<\li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">HCE</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Operation Incomplete<br>
+              HCE is not implemented.<br>
+              HCE is asserted by writing a '1' to HCE.<br>
+              HCE is negated under the following conditions:
+              <ol>
+                <li>Asserting IO Bridge Clear, or </li>
+                <li>Asserting Controller Clear, or <\li>
+                <li>Asserting Drive Clear.<\li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="center">WCF</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Write Clock Failure<br>
+              WCF is not implemented.<br>
+              WCF is asserted by writing a '1' to WCF.<br>
+              WCF is negated under the following conditions:
+              <ol>
+                <li>Asserting IO Bridge Clear, or </li>
+                <li>Asserting Controller Clear, or <\li>
+                <li>Asserting Drive Clear.<\li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">FER</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Format Error<br>
+              FER is not implemented.<br>
+              FER is asserted by writing a '1' to FER.<br>
+              FER is negated under the following conditions:
+              <ol>
+                <li>Asserting IO Bridge Clear, or </li>
+                <li>Asserting Controller Clear, or <\li>
+                <li>Asserting Drive Clear.<\li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="center">PAR</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Parity Error<br>
+              PAR is implemented only as necessary to pass certain diagnostic tests.<br>
+              PAR is asserted under the following conditions:
+              <ol>
+                 <li>Writing a '1' to PAR, or.</li>
+                 <li>Set if any write is received with Parity Test (RPCS2[PAT]) asserted.
+                     No other conditions can create a parity error as parity is not implemented.</li>
+              </ol>
+              PAR is negated under the following conditions:
+              <ol>
+                <li>Asserting IO Bridge Clear, or </li>
+                <li>Asserting Controller Clear, or <\li>
+                <li>Asserting Drive Clear.<\li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="center">RMR</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Register Modification Refused<br>
+              RMR is asserted under the following conditions:
+              <ol>
+                 <li>Writing a '1' to RMR, or.</li>
+                 <li>Modifying any register (except RPAS or RPMR) when the unit is not ready; i.e., RPDS[DRY] is negated.</li>
+              </ol>
+              RMR is negated under the following conditions:
+              <ol>
+                <li>Asserting IO Bridge Clear, or </li>
+                <li>Asserting Controller Clear, or <\li>
+                <li>Asserting Drive Clear.<\li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">ILR</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Illegal Register<br>
+              ILR is not implemented.<br>
+              ILR is asserted by writing a '1' to ILR.<br>
+              ILR is negated under the following conditions:
+              <ol>
+                <li>Asserting IO Bridge Clear, or </li>
+                <li>Asserting Controller Clear, or <\li>
+                <li>Asserting Drive Clear.<\li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">ILF</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Illegal Function<br>
+              ILF is asserted under the following conditions:
+              <ol>
+                 <li>Writing a '1' to ILF, or</li>
+                 <li>Executing an illegal function, or</li>
+                 <li>Executing any function other than “Drive Clear” with Composite Error (RPDS[ERR]) asserted.</li>
+              </ol>
+              ILF is negated under the following conditions:
+              <ol>
+                <li>Asserting IO Bridge Clear, or </li>
+                <li>Asserting Controller Clear, or <\li>
+                <li>Asserting Drive Clear.<\li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ### RPxx Attention Summary Register (RPAS)
 
@@ -1624,7 +1961,7 @@ The RPER3 Register would normally report error status.   This register is read/w
           <td><p align="center">OCE<br>(OCYL)</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">Off Cylinder Error.<br>
+            <p align="left">Off Cylinder Error<br>
               Not implemented. <br>
               Set by writing a '1'<br>
               Cleared by:
@@ -1642,7 +1979,8 @@ The RPER3 Register would normally report error status.   This register is read/w
           <td><p align="center">SKI</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">Seek Incomplete.<br>
+            <p align="left">
+              Seek Incomplete<br>
               Not implemented.<br>
               Set by: 
               <ol>
@@ -1664,7 +2002,8 @@ The RPER3 Register would normally report error status.   This register is read/w
           <td><p align="center">OPE</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">Unused.<br>
+            <p align="left">
+              Unused.<br>
               Set by writing a '1'.<br>
               Cleared by:
               <ol>
@@ -1676,12 +2015,13 @@ The RPER3 Register would normally report error status.   This register is read/w
             </p>
           </td>
         </tr>
-     <tr>
+        <tr>
           <td><p align="center">12-7</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">Unused.<br>
+            <p align="left">
+              Unused.<br>
               Set by writing a '1'.<br>
               Cleared by: 
               <ol>
@@ -1698,7 +2038,8 @@ The RPER3 Register would normally report error status.   This register is read/w
           <td><p align="center">ACL</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">AC Low.<br>
+            <p align="left">
+              AC Low<br>
               Not implemented.<br>
               Set by writing a '1'.<br>
               Cleared by: 
@@ -1716,7 +2057,8 @@ The RPER3 Register would normally report error status.   This register is read/w
           <td><p align="center">DCL</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">DC Low.<br>
+            <p align="left">
+              DC Low.<br>
               Not implemented.<br>
               Set by writing a '1'.<br>
               Cleared by:
@@ -1734,7 +2076,8 @@ The RPER3 Register would normally report error status.   This register is read/w
           <td><p align="center">F35</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">35V Regulator Failure.<br>
+            <p align="left">
+              35V Regulator Failure<br>
               Not implemented.<br>
               Set by writing a '1'.<br>
               Cleared by:
@@ -1752,7 +2095,8 @@ The RPER3 Register would normally report error status.   This register is read/w
           <td><p align="center">F35</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">Unused.<br>
+            <p align="left">
+              Unused.<br>
               Set by writing a '1'.<br>
               Cleared by: 
               <ol>
@@ -1769,7 +2113,8 @@ The RPER3 Register would normally report error status.   This register is read/w
           <td><p align="center">VLU<br>(WA0)</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">Velocity Unsafe.<br>
+            <p align="left">
+              Velocity Unsafe.<br>
               Not implemented. <br>
               Set by writing a '1'.<br>
               Cleared by:
@@ -1787,7 +2132,8 @@ The RPER3 Register would normally report error status.   This register is read/w
           <td><p align="center">DCU</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">DC Unsafe.<br>
+            <p align="left">
+              DC Unsafe<br>
               Not implemented. <br>
               Set by writing a '1'.<br>
               Cleared by: 
@@ -1839,13 +2185,24 @@ The RPEC1 Register reports the error position.  The ECC (Fire Code) in the RP06 
           <td><p align="center">15-13</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left">Writes ignored. <br> Always read as zero.</p></td>
+          <td>
+            <p align="left">
+              Writes ignored. <br>
+              Always read as zero.
+            </p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">12-0</p></td>
           <td><p align="center">EC1</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left"> Not implemented. <br> Wites ignored. <br> Always read as zero.</p></td>
+          <td>
+            <p align="left">
+              Not implemented. <br>
+              Writes ignored. <br>
+              Always read as zero.
+            </p>
+          </td>
         </tr>
       </tbody>
     </table>
@@ -1882,13 +2239,24 @@ The RPEC2 Register reports error correction data. The ECC (Fire Code) in the RP0
           <td><p align="center">15-12</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left">Writes ignored. <br> Always read as zero.</p></td>
+          <td>
+            <p align="left">
+              Writes ignored. <br>
+              Always read as zero.
+            </p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">11-0</p></td>
           <td><p align="center">EC2</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left"> Not implemented. <br> Wites ignored. <br> Always read as zero.</p></td>
+          <td>
+            <p align="left">
+              Not implemented. <br>
+              Writes ignored. <br>
+              Always read as zero.
+            </p>
+          </td>
         </tr>
       </tbody>
     </table>
