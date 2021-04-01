@@ -272,6 +272,7 @@ Each of the individual disk drives maintains its own state.  In this context, th
       </tr>
     </table>
   </div>
+<div>
 
 The disk simulator does not actually read or write data.  The disk simulator strictly simulates the physical operation (timing) of a disk drive.  The disk simulator can simulate rotational latency, and seek timing.  The simulator maintains a notion of the current ‘head position’ and will simulate a delay that would appropriate for a disk drive as the heads are moved to different tracks or sectors based on the command inputs.  This can be accomplished with varying degrees of precision: it goes without saying that the Secure Digital (SD) disk chip has zero seek delay and zero rotational latency. This is done strictly for compatibility with the original disk systems.  Some experimentation will be required to determine if this simulation fidelity is required, or not.
 
