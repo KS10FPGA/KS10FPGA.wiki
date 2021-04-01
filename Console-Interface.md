@@ -640,7 +640,7 @@ The DZ11 Modem Control lines are not available external to the KS10 FPGA Board. 
       </thead>
       <tbody>
         <tr>
-          <td><p align="center">0-15</p></td>
+          <td><p align="center">0-46</p></td>
           <td><p align="center">Reserved</p></td>
           <td><p align="center">R/W</p></td>
           <td>
@@ -650,8 +650,20 @@ The DZ11 Modem Control lines are not available external to the KS10 FPGA Board. 
             </p>
           </td>
         </tr>
+      <tbody>
         <tr>
-          <td><p align="center">16-23</p></td>
+          <td><p align="center">47</p></td>
+          <td><p align="center">L</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Loopback<br>
+              This loops TXD and RXD outside of the DZ11 device.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">48-55</p></td>
           <td><p align="center">CO[7:0]</p></td>
           <td><p align="center">R/W</p></td>
           <td>
@@ -661,7 +673,7 @@ The DZ11 Modem Control lines are not available external to the KS10 FPGA Board. 
           </td>
         </tr>
         <tr>
-          <td><p align="center">24-31</p></td>
+          <td><p align="center">56-63</p></td>
           <td><p align="center">RI[7:0]</p></td>
           <td><p align="center">R/W</p></td>
           <td>
