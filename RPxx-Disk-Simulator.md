@@ -2156,8 +2156,67 @@ This register contains the current head position.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/cc.png"></p>
 <p align="center">RPxx Current Cylinder Register (RPCC)</p>
 
-<p align="center">RPxx Current Cylinder Register (RPCC) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/cc_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RP Desired Cylinder (RPDC) – IO Address 776734</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-10</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Writes ignored.  Always read as zero.<br></p></td>
+        </tr>
+        <tr>
+          <td><p align="center">9-0</p></td>
+          <td><p align="center">CCA</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">Current Cylinder Address<br>
+              The Current Cylinder Address (CCA) is updated with the contents of the Desired Cylinder Address (DCA) under the following conditions:
+              <ol>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>After the following commands that cause head motion:</li>
+                <ol>
+                  <li>Unload Command</li>
+                  <li>Seek Command </li>
+                  <li>Implied seek, which includes the following commands:<\li>
+                  <ol>
+                    <li>Read Command, or<\li>
+                    <li>Write Command, or<\li>
+                    <li>Write Check Command, or<\li>
+                    <li>Search Command<\li>
+                   </ol>
+                 </ol>
+              </ol>
+              CCA is cleared by a Recalibrate Command. <br>
+              Note: In Diagnostic Mode (RPMR[DMD]  asserted), everything described above still occurs;
+              however, the actual RP06 head does not move.  This causes the controller and disk to become
+              “unsynchronized”. This behavior is tested by DSRPA TEST-270. Exiting Diagnostic Mode and
+              executing a Recalibrate function restores synchronization.
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 
 ### RPxx Error Status #2 Register (RPER2)
 
