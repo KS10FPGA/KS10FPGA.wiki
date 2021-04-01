@@ -620,8 +620,60 @@ The DZ11 Modem Control lines are not available external to the KS10 FPGA Board. 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dz11ccr.png"/></p>
 <p align="center">DZ11 Console Control Register</p>
 
-<p align="center">DZ11 Console Control Register Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dz11ccr_def.png"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>DZ11 Console Control Register (DZCCR) Definition</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-15</p></td>
+          <td><p align="center">Reserved</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Reserved<br>
+              Unused bits are read/write
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">16-23</p></td>
+          <td><p align="center">CO[7:0]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">Carrier Sense<br>
+              These bits are reflected in the DZ11 Modem Status Register bits 15 through 8.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">24-31</p></td>
+          <td><p align="center">RI[7:0]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">Ring Indication<br>
+              These bits are reflected in the DZ11 Modem Status Register bits 7 through 0.
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ### RH11 Console Control Register
 
@@ -644,8 +696,134 @@ The RH11 Debug Register is a register that is not present on a DEC KS10.  It is 
 
 The bit definitions of the RH11 Debug Register is defined below.
 
-<p align="center">RH11 Debug Register Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/rh11debug_def.png"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RH11 Debug Register Definitions/strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-7</p></td>
+          <td><p align="center">STATE</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              SDHC Card State Machine State<br>
+              STATE contains the current state of the State Machine that manages the interface to the SD Card.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">8-15</p></td>
+          <td><p align="center">ERRNUM</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Error Number<br>
+             When the State Machine detects an issue with the SD Card interface, the State Machine records
+             ERRNUM which uniquely describes the circumstances of the failure.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">16-23</p></td>
+          <td><p align="center">ERRVAL</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Error Value<br>
+              When the State Machine detects an unexpected or incorrect response from the
+              SD Card, the State Machine records response of the SD Card in ERRVAL.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">24</p></td>
+          <td><p align="center">DISK0</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 0 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">25</p></td>
+          <td><p align="center">DISK1</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 1 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">26</p></td>
+          <td><p align="center">DISK2</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 2 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">27</p></td>
+          <td><p align="center">DISK3</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 3 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">28</p></td>
+          <td><p align="center">DISK4</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 4 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">29</p></td>
+          <td><p align="center">DISK5</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 5 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">30</p></td>
+          <td><p align="center">DISK6</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 6 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">31</p></td>
+          <td><p align="center">DISK7</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 7 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">32-47</p></td>
+          <td><p align="center">WRCNT</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Number of Disk Writes<br>
+              This is a 16-bit counter that is incremented on each write operation.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">48-63</p></td>
+          <td><p align="center">RDCNT</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Number of Disk Reads<br>
+              This is a 16-bit counter that is incremented on each read operation.
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ### Firmware Version Register (FVR)
 
