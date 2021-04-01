@@ -41,10 +41,538 @@ A 64-bit aligned address space is reserved for each of the 36-bit register and e
 
 The Console Interface Memory Map is summarized below:
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/memmap1.png"/></p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/memmap2.png"/></p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/memmap3.png"/></p>
-<p align="center">Console Interface Memory Map</p>
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="500">
+        <tr>
+          <td colspan="5"><p align="center"><strong>Console Interface Register Memory Map</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Address</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0x00</td>
+          <td><p align="left">Console Address Register bits 28-35</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x01</td>
+          <td><p align="left">Console Address Register bits 20-27</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x02</td>
+          <td><p align="left">Console Address Register bits 12-19</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x03</td>
+          <td><p align="left">Console Address Register bits 4-11</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x04</td>
+          <td><p align="left">Console Address Register bits 0-3</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x05</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x06</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x07</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x08</td>
+          <td><p align="left">Console Data Register bits 28-35</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x09</td>
+          <td><p align="left">Console Data Register bits 20-27</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x0a</td>
+          <td><p align="left">Console Data Register bits 12-19</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x0b</td>
+          <td><p align="left">Console Data Register bits 4-11</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x0c</td>
+          <td><p align="left">Console Data Register bits 0-3</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x0d</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x0e</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x0f</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x10</td>
+          <td><p align="left">Console Instruction Register bits 28-35</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x11</td>
+          <td><p align="left">Console Instruction Register bits 20-27</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x12</td>
+          <td><p align="left">Console Instruction Register bits 12-19</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x13</td>
+          <td><p align="left">Console Instruction Register bits 4-11</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x14</td>
+          <td><p align="left">Console Instruction Register bits 0-3</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x15</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x16</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x17</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x18</td>
+          <td><p align="left">Console Control/Status Register bits 24-31</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x19</td>
+          <td><p align="left">Console Control/Status Register bits 16-23</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x1a</td>
+          <td><p align="left">Console Control/Status Register bits 8-15</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x1b</td>
+          <td><p align="left">Console Control/Status Register bits 0-7</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x1c</td>
+          <td><p align="left">DZ11 Control Register bits 24-31</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x1d</td>
+          <td><p align="left">DZ11 Control Register bits 16-23</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x1e</td>
+          <td><p align="left">DZ11 Control Register bits 8-15</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x1f</td>
+          <td><p align="left">DZ11 Control Register bits 0-7</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x20</td>
+          <td><p align="left">LP20 Control Register bits 24-31</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x21</td>
+          <td><p align="left">LP20 Control Register bits 16-23</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x22</td>
+          <td><p align="left">LP20 Control Register bits 8-15</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x23</td>
+          <td><p align="left">LP20 Control Register bits 0-7</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x24</td>
+          <td><p align="left">RPXX Control Register bits 24-31</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x25</td>
+          <td><p align="left">RPXX Control Register bits 16-23</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x26</td>
+          <td><p align="left">RPXX Control Register bits 8-15</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x27</td>
+          <td><p align="left">RPXX Control Register bits 0-7</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x28</td>
+          <td><p align="left">DUP11 Control Register bits 24-31</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x29</td>
+          <td><p align="left">DUP11 Control Register bits 16-23</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x2a</td>
+          <td><p align="left">DUP11 Control Register bits 8-15</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x2b</td>
+          <td><p align="left">DUP11 Control Register bits 0-7</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x2c</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x2d</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x2e</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x2f</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x30</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x31</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x32</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x33</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x34</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x35</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x36</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x37</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x38</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x39</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x3a</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x3b</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x3c</td>
+          <td><p align="left">Debug Control/Status Register bits 24-31</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x3d</td>
+          <td><p align="left">Debug Control/Status Register bits 16-23</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x3e</td>
+          <td><p align="left">Debug Control/Status Register bits 8-15</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x3f</td>
+          <td><p align="left">Debug Control/Status Register bits 0-7</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x40</td>
+          <td><p align="left">Debug Breakpoint Address Register bits 28-35</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x41</td>
+          <td><p align="left">Debug Breakpoint Address Register bits 20-27</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x42</td>
+          <td><p align="left">Debug Breakpoint Address Register bits 12-19</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x43</td>
+          <td><p align="left">Debug Breakpoint Address Register bits 4-11</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x44</td>
+          <td><p align="left">Debug Breakpoint Address Register bits 0-3</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x45</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x46</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x47</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x48</td>
+          <td><p align="left">Debug Breakpoint Mask Register bits 28-35</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x49</td>
+          <td><p align="left">Debug Breakpoint  Mask Register bits 20-27</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x4a</td>
+          <td><p align="left">Debug Breakpoint  Mask Register bits 12-19</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x4b</td>
+          <td><p align="left">Debug Breakpoint  Mask Register bits 4-11</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x4c</td>
+          <td><p align="left">Debug Breakpoint  Mask Register bits 0-3</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x4d</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x4e</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x4f</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x50</td>
+          <td><p align="left">Debug Instruction Trace Register bits 56-63</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x51</td>
+          <td><p align="left">Debug Instruction Trace Register bits 48-55</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x52</td>
+          <td><p align="left">Debug Instruction Trace Register bits 40-47</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x53</td>
+          <td><p align="left">Debug Instruction Trace Register bits 32-39</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x54</td>
+          <td><p align="left">Debug Instruction Trace Register bits 24-31</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x55</td>
+          <td><p align="left">Debug Instruction Trace Register bits 16-23</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x56</td>
+          <td><p align="left">Debug Instruction Trace Register bits 8-15</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x57</td>
+          <td><p align="left">Debug Instruction Trace Register bits 0-7</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x58</td>
+          <td><p align="left">Debug PC and IR bits 56-63</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x59</td>
+          <td><p align="left">Debug PC and IR bits 48-55</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x5a</td>
+          <td><p align="left">Debug PC and IR bits 40-47</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x5b</td>
+          <td><p align="left">Debug PC and IR bits 32-39</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x5c</td>
+          <td><p align="left">Debug PC and IR bits 24-31</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x5d</td>
+          <td><p align="left">Debug PC and IR bits 16-23</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x5e</td>
+          <td><p align="left">Debug PC and IR bits 8-15</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x5f</td>
+          <td><p align="left">Debug PC and IR bits 0-7</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x60</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x61</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x62</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x63</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x64</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x65</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x66</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x67</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x68</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x69</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x6a</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x6b</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x6c</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x6d</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x6e</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x6f</td>
+          <td><p align="left">Reserved</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x70</td>
+          <td><p align="left">RH11 Debug Register bits 56-63</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x71</td>
+          <td><p align="left">RH11 Debug Register bits 48-55</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x72</td>
+          <td><p align="left">RH11 Debug Register bits 40-47</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x73</td>
+          <td><p align="left">RH11 Debug Register bits 32-39</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x74</td>
+          <td><p align="left">RH11 Debug Register bits 24-31</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x75</td>
+          <td><p align="left">RH11 Debug Register bits 16-23</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x76</td>
+          <td><p align="left">RH11 Debug Register bits 8-15</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x77</td>
+          <td><p align="left">RH11 Debug Register bits 0-7</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x78</td>
+          <td><p align="left">Firmware Version Byte 0</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x79</td>
+          <td><p align="left">Firmware Version Byte 1</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x7a</td>
+          <td><p align="left">Firmware Version Byte 2</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x7b</td>
+          <td><p align="left">Firmware Version Byte 3</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x7c</td>
+          <td><p align="left">Firmware Version Byte 4</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x7d</td>
+          <td><p align="left">Firmware Version Byte 5</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x7e</td>
+          <td><p align="left">Firmware Version Byte 6</td>
+        </tr>
+        <tr>
+          <td><p align="center">0x7f</td>
+          <td><p align="left">Firmware Version Byte 7</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ## Console Interface Register Set
 
