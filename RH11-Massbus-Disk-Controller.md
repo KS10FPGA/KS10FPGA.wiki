@@ -416,8 +416,281 @@ This register may be written as a byte or a word.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs2.png"></p>
 <p align="center">RH11 Control and Status Register #2 (RHCS2)</p>
 
-<p align="center">RH11 Control and Status Register #2 (RHCS2) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs2_def.png" width="561" height="1145"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RH11 Control and Status Register #2 (RHCS2) – IO Address 776710</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p align="center">DLT</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Device Late<br>
+              DLT is asserted under the following conditions:
+              <ol>
+                <li>Issuing a Read Command or Write Check Command with a full SILO. This can be simulated by
+                    storing 66 words into the FIFO via writes to the rhDB register.</li>
+                <li>Issuing a Write Command with an empty SILO or by reading rhDB with an empty FIFO.</li>
+              </ol>
+              Otherwise the DLT is not implemented as far as disk operation is concerned.  Disk data bypasses the SILO.<br>
+              DLT is negated by:
+              <ol>
+                 <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Error Clear</li>
+              </ol>
+             </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p align="center">WCE</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Write Check Error<br>
+              WCE is asserted by the Write Check Command when the data read from disk does not match the data read from memory.<br>
+              WCE is negated by:
+              <ol>
+                 <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Error Clear</li>
+              </ol>
+              Note: The manual states that “The RMBA will contain the address plus two of the failing ''word in memory
+              and the RMDB will contain the failing word from the disk.”. The RMDB operation is not implemented.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="center">UPE</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Unibus Parity Error<br>
+              UPE is asserted by writing a '1' to UPE.<br>
+              UPE is negated by:
+              <ol>
+                <li>Writing a '0' to UPE, or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Error Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">NED</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Non-existent Drive<br>
+              NED is asserted by reading or writing to a drive that is not present.<br>
+              NED is negated by:
+              <ol>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Error Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">NEM</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Non-existent Memory<br>
+              NEM is asserted by reading or writing to memory that is not present.<br>
+              NEM is negated by:
+              <ol>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Error Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">PGE</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Program Error<br>
+              PGE is asserted by attempting to execute a command when when the drive is not ready.
+              I.e., asserting RHCS1[GO] with RHCS1[RDY] negated.<br>
+              PGE is negated by:
+              <ol>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Error Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">9</p></td>
+          <td><p align="center">MXF</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Missed Transfer<br>
+              Does nothing.<br>
+              MXF asserting by writing a '1' to PGE.<br>
+              MXF is negated by:
+              <ol>
+                <li>Writing a '0' to MXF, or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Error Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="center">DPE</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Data Parity Error<br>
+              Write ignored.<br>
+              Always read as zero.<br>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">OR</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Output Ready<br>
+              Writes ignored.<br>
+              OR is asserted when the data SILO is not empty.<br>
+              OR is negated by:
+              <ol>
+                <li>Data SILO is empty, or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Error Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">IR</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Input Ready<br>
+              Writes ignored.<br>
+              IR is asserted when the data SILO is not full.<br>
+              IR is negated by:
+              <ol>
+                <li>Data SILO is full, or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Error Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="center">CLK</p></td>
+          <td><p align="center">W</p></td>
+          <td>
+            <p align="left">
+              Controller Clear<br>
+              Always read as zero.<br>
+              Writing to CLR resets many of the controller registers.<br>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">PAT</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Parity Test<br>
+              PAT is only implemented as required to pass certain diagnostic tests.<br>
+              PAT is asserted by writing a '1' to PAT.<br>
+              PAT is negated by:
+              <ol>
+                <li>Writing a '0' to PAT, or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Error Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="center">BAI</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Bus Address Increment Inhibit<br>
+              When BAI is asserted, the Bus Address is not incremented when words are transferred to/from the disk.<br>
+              BAI is asserted by writing a '1' to BAI  when the drive is ready (RHCS1[RDY] is asserted).<br>
+              BAI is negated by:
+              <ol>
+                <li>Writing a '0' to BAI when the drive is ready (RHCS1[RDY] is asserted), or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Error Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">2-0</p></td>
+          <td><p align="center">UNIT</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Unit Select<br>
+              UNIT selects the active disk drive.<br>
+              UNIT is asserted by writing a '1' to UNIT.<br>
+              UNIT is negated by:
+              <ol>
+                <li>Writing a '0' to UNIT, or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Error Clear</li>
+              </ol>
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
 
 ### RH11 Data Buffer (RHDB) Register
 
