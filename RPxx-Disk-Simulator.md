@@ -2225,8 +2225,313 @@ The RPER2 Register would normally report disk hardware status.   This register i
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er2.png"></p>
 <p align="center">RPxx Error Status #2 (RPER2)</p>
 
-<p align="center">RPxx Error Status #2 (RPER2) Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er2_def.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RP Error Status Register #2 (RPER2) – IO Address 776740</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Not used<br>
+              Asserted by writing a '1'.<br>
+              Negated by one of the following:
+              <ol>
+                <li>Writing a '0', or<\li>
+                <li>IO Bridge Clear, or<\li>
+                <li>Controller Clear, or<\li>
+                <li>Drive Clear.<\li>
+              </ol>
+            </p>
+          <br>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Not used<br>
+              Asserted by writing a '1'.<br>
+              Negated by one of the following:
+              <ol>
+                <li>Writing a '0', or<\li>
+                <li>IO Bridge Clear, or<\li>
+                <li>Controller Clear, or<\li>
+                <li>Drive Clear.<\li>
+              </ol>
+            </p>
+          <br>
+        </tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="center">PLO<br>(PLU)</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              PLO unsafe<br>
+              Not implemented.<br>
+              Asserted by writing a '1'.<br>
+              Cleared by one of the following:
+              <ol>
+                <li>Writing a '0', or<\li>
+                <li>IO Bridge Clear, or<\li>
+                <li>Controller Clear, or<\li>
+                <li>Drive Clear.<\li>
+              </ol>
+            </p>
+          <br>
+        </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">IXE</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Index Error<br>
+              Not implemented.<br>
+              Asserted by writing a '1'.<br>
+              Negated by one of the following:
+              <ol>
+                <li>Writing a '0', or<\li>
+                <li>IO Bridge Clear, or<\li>
+                <li>Controller Clear, or<\li>
+                <li>Drive Clear.<\li>
+              </ol>
+            </p>
+          <br>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">NHS</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              No Head Select<br>
+              Not implemented.<br>
+              Asserted by writing a '1'.<br>
+              Negated by one of the following:
+              <ol>
+                <li>Writing a '0', or<\li>
+                <li>IO Bridge Clear, or<\li>
+                <li>Controller Clear, or<\li>
+                <li>Drive Clear.<\li>
+              </ol>
+            </p>
+          <br>
+        </tr>
+        <tr>
+          <td><p align="center">9</p></td>
+          <td><p align="center">MHS</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Multiple Head Select<br>
+              Not implemented.<br>
+              Asserted by writing a '1'.<br>
+              Negated by one of the following:
+              <ol>
+                <li>Writing a '0', or<\li>
+                <li>IO Bridge Clear, or<\li>
+                <li>Controller Clear, or<\li>
+                <li>Drive Clear.<\li>
+              </ol>
+            </p>
+          <br>
+        </tr>
+        <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="center">WRU</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Write Ready Unsafe<br>
+              Not implemented.<br>
+              Asserted by writing a '1'.<br>
+              Negated by one of the following:
+              <ol>
+                <li>Writing a '0', or<\li>
+                <li>IO Bridge Clear, or<\li>
+                <li>Controller Clear, or<\li>
+                <li>Drive Clear.<\li>
+              </ol>
+            </p>
+          <br>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">ABS</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Abnormal Stop<br>
+              Not implemented.<br>
+              Asserted by writing a '1'.<br>
+              Negated by one of the following:
+              <ol>
+                <li>Writing a '0', or<\li>
+                <li>IO Bridge Clear, or<\li>
+                <li>Controller Clear, or<\li>
+                <li>Drive Clear.<\li>
+              </ol>
+            </p>
+          <br>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">TUF</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Transitions Unsafe<br>
+              Not implemented.<br>
+              Asserted by writing a '1'.<br>
+              Negated by one of the following:
+              <ol>
+                <li>Writing a '0', or<\li>
+                <li>IO Bridge Clear, or<\li>
+                <li>Controller Clear, or<\li>
+                <li>Drive Clear.<\li>
+              </ol>
+            </p>
+          <br>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="center">TDF</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Transitions Detected Failure<br>
+              Not implemented.<br>
+              Asserted by writing a '1'.<br>
+              Negated by one of the following:
+              <ol>
+                <li>Writing a '0', or<\li>
+                <li>IO Bridge Clear, or<\li>
+                <li>Controller Clear, or<\li>
+                <li>Drive Clear.<\li>
+              </ol>
+            </p>
+          <br>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">RAW</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Read And Write<br>
+              Not implemented.<br>
+              Asserted by writing a '1'.<br>
+              Negated by one of the following:
+              <ol>
+                <li>Writing a '0', or<\li>
+                <li>IO Bridge Clear, or<\li>
+                <li>Controller Clear, or<\li>
+                <li>Drive Clear.<\li>
+              </ol>
+            </p>
+          <br>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="center">CSU</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Current Switch Unsafe<br>
+              Not implemented.<br>
+              Asserted by writing a '1'.<br>
+              Negated by one of the following:
+              <ol>
+                <li>Writing a '0', or<\li>
+                <li>IO Bridge Clear, or<\li>
+                <li>Controller Clear, or<\li>
+                <li>Drive Clear.<\li>
+              </ol>
+            </p>
+          <br>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="center">WSU</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Write Select Unsafe<br>
+              Not implemented.<br>
+              Asserted by writing a '1'.<br>
+              Negated by one of the following:
+              <ol>
+                <li>Writing a '0', or<\li>
+                <li>IO Bridge Clear, or<\li>
+                <li>Controller Clear, or<\li>
+                <li>Drive Clear.<\li>
+              </ol>
+            </p>
+          <br>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">CSF</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Current Sink Failure<br>
+              Not implemented.<br>
+              Asserted by writing a '1'.<br>
+              Negated by one of the following:
+              <ol>
+                <li>Writing a '0', or<\li>
+                <li>IO Bridge Clear, or<\li>
+                <li>Controller Clear, or<\li>
+                <li>Drive Clear.<\li>
+              </ol>
+            </p>
+          <br>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">WCU</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p align="left">
+              Write Current Unsafe<br>
+              Not implemented.<br>
+              Asserted by writing a '1'.<br>
+              Negated by one of the following:
+              <ol>
+                <li>Writing a '0', or<\li>
+                <li>IO Bridge Clear, or<\li>
+                <li>Controller Clear, or<\li>
+                <li>Drive Clear.<\li>
+              </ol>
+            </p>
+          <br>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 
 ### RPxx Error Status #3 Register (RPER3)
 
