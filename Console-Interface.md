@@ -640,7 +640,7 @@ The DZ11 Modem Control lines are not available external to the KS10 FPGA Board. 
       </thead>
       <tbody>
         <tr>
-          <td><p align="center">0-46</p></td>
+          <td><p align="center">0-15</p></td>
           <td><p align="center">Reserved</p></td>
           <td><p align="center">R/W</p></td>
           <td>
@@ -652,18 +652,7 @@ The DZ11 Modem Control lines are not available external to the KS10 FPGA Board. 
         </tr>
       <tbody>
         <tr>
-          <td><p align="center">47</p></td>
-          <td><p align="center">L</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Loopback<br>
-              This loops TXD and RXD outside of the DZ11 device.
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">48-55</p></td>
+          <td><p align="center">16-23</p></td>
           <td><p align="center">CO[7:0]</p></td>
           <td><p align="center">R/W</p></td>
           <td>
@@ -673,7 +662,7 @@ The DZ11 Modem Control lines are not available external to the KS10 FPGA Board. 
           </td>
         </tr>
         <tr>
-          <td><p align="center">56-63</p></td>
+          <td><p align="center">24-31</p></td>
           <td><p align="center">RI[7:0]</p></td>
           <td><p align="center">R/W</p></td>
           <td>
@@ -717,7 +706,7 @@ The bit definitions of the RH11 Debug Register is defined below.
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>RH11 Debug Register Definitions/strong></p></td>
+          <td colspan="4"><p align="center"><strong>RH11 Debug Register Definitions</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -852,8 +841,95 @@ The format of the Firmware Version Register is summarized below.
 
 The bit definitions of the Firmware Version Register is defined below.
 
-<p align="center">Firmware Version Register Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/fvr_def.png"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="75">
+        <col width="75">
+        <col width="75">
+        <col width="75">
+        <col width="450">
+        <tr>
+          <td colspan="5"><p align="center"><strong>Console Firmware Version Register Definitions</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Byte</strong></p></td>
+          <td><p align="center"><strong>Value</strong></p></td>
+          <td><p align="center"><strong>ASCII</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">0x52</p></td>
+          <td><p align="center">'R'</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Always 'R'</p></td>
+        </tr>
+        <tr>
+          <td><p align="center"1</p></td>
+          <td><p align="center">0x45</p></td>
+          <td><p align="center">'E'</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Always 'R'</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="center">0x56</p></td>
+          <td><p align="center">'E'</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Always 'E'</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Major Revision MS Byte</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Major Revision LS Byte</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="center">0x2e</p></td>
+          <td><p align="center">'.'</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Always '.'</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Minor Revision MS Byte</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Minor Revision LS Byte</p></td>
+        </tr>
+        <tr>
+          <td colspan="5">
+           <p align="left">
+             * Contents depend of firmware revision which is built into the firmware.<br>
+             When printed, the firmware version register looks something like "REV23.45"
+           </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ### KS10 Debug Registers
 
@@ -870,8 +946,191 @@ The Debug Control/Status Register controls the operation of the Debug Interface.
 
 The bit definitions of the Debug Control/Status Register is defined below.
 
-<p align="center">Debug Control/Status Register Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dcsr_def.png"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="75">
+        <col width="100">
+        <col width="75">
+        <col width="75">
+        <col width="75">
+        <col width="350">
+        <tr>
+          <td colspan="6"><p align="center"><strong>Debug Control/Status Register (DCSR) Definitions</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Init</strong></p></td>
+          <td colspan="2"><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-8</p></td>
+          <td><p align="center">Reserved</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="center">-</p></td>
+          <td colspan="2"><p align="left">Reserved<br> Unused bits are read/write</p></td>
+        </tr>
+        <tr>
+          <td rowspan="6"><p align="center">9-11</p></td>
+          <td rowspan="6"><p align="center">BRCMD</p></td>
+          <td rowspan="6"><p align="center">R/W</p></td>
+          <td rowspan="6"><p align="center">0</p></td>
+          <td colspan="2">><p align="left">Breakpoint Command</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="left">Trigger Disable</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="left">Trigger on Address Match</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="left">Trigger on Trace Buffer Full</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="left">Trigger on Address Match  or Trace Buffer Full</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">4-7</p></td>
+          <td><p align="left">Reserved</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">Reserved</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="center">-</p></td>
+          <td colspan="2"><p align="left">Reserved<br> Unused bits are read/write</p></td>
+        </tr>
+        <tr>
+          <td rowspan="4"><p align="center">13-15</p></td>
+          <td rowspan="4"><p align="center">BRSTATE</p></td>
+          <td rowspan="4"><p align="center">R</p></td>
+          <td rowspan="4"><p align="center">0</p></td>
+          <td colspan="2"><p align="left">Breakpoint State<br>Writes ignored.
+        </tr>
+       <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="left">Breakpoint Idle</p></td>
+        </tr>
+       <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="left">Breakpoint Waiting for Trigger</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2-7</p></td>
+          <td><p align="left">Reserved</p></td>
+        </tr>
+       <tr>
+          <td><p align="center">16-23</p></td>
+          <td><p align="center">Reserved</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="center">-</p></td>
+          <td colspan="2"><p align="left">Reserved<br> Unused bits are read/write</p></td>
+        </tr>
+        <tr>
+          <td rowspan="6"><p align="center">24-26</p></td>
+          <td rowspan="6"><p align="center">TRCMD</p></td>
+          <td rowspan="6"><p align="center">R/W</p></td>
+          <td rowspan="6"><p align="center">0</p></td>
+          <td colspan="2"><p align="left">Trace Command
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td>
+            <p align="left">
+              Reset Command<br>
+              This command will cause the Trace System to:
+              <ol>
+                <li>Immediately stop trace acquisition (if it is acquiring trace data), and</li>
+                <li>Disarm the address match, and</li>
+                <li>Flush the trace buffer.</li>
+              </ol>
+              (This sets the Trace State back to Idle)
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td>
+            <p align="left">Trigger Command<br>This command will cause the Trace System to trigger immediately and begin acquiring trace data.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="left">Trigger on Address Match Command<br>This command arms the trace match logic.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="left">Stop Command<br>This command will stop Trace acquisition.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">4-7</p></td>
+          <td><p align="left">Reserved</p></td>
+        </tr>
+        <tr>
+          <td rowspan="6"><p align="center">27-29</p></td>
+          <td rowspan="6"><p align="center">TRSTATE</p></td>
+          <td rowspan="6"><p align="center">R</p></td>
+          <td rowspan="6"><p align="center">0</p></td>
+          <td colspan="2"><p align="left">Trace State<br>Writes Ignored.
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="left">Trace Idle</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="left">Trace Armed<br>In this state, the Debug Unit is waiting for and Address Match</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="left">Trace Active<br>In this state, the Debug Unit is acquiring instruction trace data.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="left">Trace Done<br>In this state, the Debug Unit  has acquired instruction trace data.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">4-7</p></td>
+          <td><p align="left">Reserved</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">30</p></td>
+          <td><p align="center">TRFULL</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="center">-</p></td>
+          <td colspan="2"><p align="left">Trace Buffer Full<br>Writes ignored.<br>This signal is asserted when the Trace Buffer is full.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">31</p></td>
+          <td><p align="center">TREMPTY</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="center">-</p></td>
+          <td colspan="2"><p align="left">Trace Buffer Empty<br>Writes ignored.<br>This signal is asserted when the Trace Buffer is full.</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+### RH11 Console Control Register
+
+The RH11 Console Control Register controls the status of the various RP06 disk drives. Real RP06 disk drives provided controls are not emulated in the FPGA because of the SDHC media.  These are:
+
+<ol>
+  <li>Disk unit present or absent</li>
+  <li>Disk unit online or offline</li>
+  <li>Disk unit write protected or write enabled</li>
+</ol>
+
 
 #### KS10 Debug Breakpoint Address Register (DBAR)
 
