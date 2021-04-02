@@ -1,584 +1,165 @@
-The KS10 FPGA implements four 36-bit registers and two 64-bit registers that are used to exchange information between the Console Microcontroller and the KS10 FPGA.
+At startup, the <a href="https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/hb/cyclone-v/cv_54001.pdf">Intel Cyclone 5 Arm Cortex-A9 Hard Processor System (HPS)</a> boots 
+<a href="https://en.wikipedia.org/wiki/%C3%85ngstr%C3%B6m_distribution">Ångström Linux</a> as would any small system. The HPS hardware provides a 32-bit wide memory-mapped <a href="https://en.wikipedia.org/wiki/Advanced_eXtensible_Interface">AXI4-Lite</a> interface to the FPGA.  The KS10 FPGA implements a similarly configured AXI4-Lite slave device which can receive AXI4 communications from the HPS.
 
-The Console Address register and the Console Data register are a pair of 36-bit registers that is used by the console to read and write to KS10 memory across the KS10 bus.   The KS10 bus transaction is controlled by a state machine.  When the transaction is completed, the state machine will update the Status Register with the results of the transaction.
-The Console Instruction register is used by the console to execute a single instruction.
+Therefore, architecturally, the KS10 is a slave peripheral of the HPS system and all aspects of the KS10 are controlled by the HPS. This design echoes the design of the DEC KS10 where the Console Processor was a much less capable Intel 8080.
 
-The FPGA Version register is a read-only register that contains a version identifier set by the FPGA firmware.
-The RH11 Debug Register is a read-only register that contains status information from the RH11.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/CSL.png"/></p>
-
-The Console Microcontroller and KS10 are interconnected by a simple non-multiplexed 16-bit bi-directional data bus.
-
-The TI/Stellaris microcontroller address mapping is perhaps a little confusing: the External Peripheral Interface (EPI) <code>A0</code> pin is really the microcontroller <code>A1</code> signal. The <code>A0</code> signal from the microcontroller is not available for use. Instead, the microcontroller provides two “byte lane” signals: Bus Low Enable (<code>conBLE_N</code>) and Bus High Enable (<code>conBHE_N</code>). The <code>conBLE_N</code> signal is asserted (low) when data should be written to the FPGA from the low 8-bits of the 16-bit data bus and <code>conBHE_N</code> is asserted (low) when data should be written to the FPGA from the high 8-bits of the 16-bit data bus.  In this configuration, it can be assumed that the microcontroller <code>A0</code> signal is always zero and therefore it is not necessary for the microcontroller to supply the signal.   The byte lanes are not decoded for read access to the FPGA: the microcontroller simply ignores any bus signals that are not relevant to the access being performed.
-
-The read (<code>conRD_N</code>) and write (<code>conWR_N</code>) signals control FPGA access.
-
-Although the processor status can be obtained by polling the Console Status Register, the (<code>haltLED</code>) signal is provided to indicate when the processor is halted.  This is mostly useful in the simulation environment.
-Lastly, an interrupt signal (<code>conINTR_N</code>) is required to implement the KS10 FPGA/Console CTY Interface protocol.
-
-This interface is illustrated below:
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cslregs.png"/></p>
-
-## Console Interface Bus Design
-
-The console microcontroller bus interface is asynchronous and must be synchronized to the KS10 clock where necessary.
-The console read operation is kept asynchronous. The read hardware consists of an address decoder, a data bus multiplexer, and a bidirectional bus interface.
-
-The console write operation is synchronized to the KS10 bus clock – this includes the <code>conWR_N</code>, the <code>conBLE_N</code>, and the <code>conBHE_N</code> signals.
-
-A timing diagram of a console bus read/write operation is illustrated below:
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/bus_timing.png"/></p>
-<p align="center">Console Microcontroller Interface Read/Write Cycle Timing Diagram</p>
-
-## Console Interface Memory Map
-
-The Console Interface Registers are memory mapped from the point-of-view of the Console Microcontroller and are otherwise not visible to the KS10. These registers are little-endian.
-
-A 64-bit aligned address space is reserved for each of the 36-bit register and each 36-bit register is right justified in that 64-bit address space.
-
-The Console Interface Memory Map is summarized below:
-
+As noted previously, the KS10 implements a mix of 32-bit, 36-bit, and 64-bit AXI4-Lite slave memory-mapped registers that that the HPS can access.  These are:
 
 <div>
   <div align="center">
     <table border="1">
       <thead>
         <col width="100">
+        <col width="100">
+        <col width="100">
         <col width="500">
         <tr>
-          <td colspan="5"><p align="center"><strong>Console Interface Register Memory Map</strong></p></td>
+          <td colspan="5"><p align="center"><strong>Console Interface Register Inventory</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Address</strong></p></td>
+          <td><p align="center"><strong>Width<br>(Bits)</strong></p></td>
+          <td><p align="center"><strong>Name</strong></p></td>
           <td><p align="center"><strong>Description</strong></p></td>
         </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><p align="center">0x00</td>
-          <td><p align="left">Console Address Register bits 28-35</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x01</td>
-          <td><p align="left">Console Address Register bits 20-27</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x02</td>
-          <td><p align="left">Console Address Register bits 12-19</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x03</td>
-          <td><p align="left">Console Address Register bits 4-11</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x04</td>
-          <td><p align="left">Console Address Register bits 0-3</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x05</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x06</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x07</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x08</td>
-          <td><p align="left">Console Data Register bits 28-35</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x09</td>
-          <td><p align="left">Console Data Register bits 20-27</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x0a</td>
-          <td><p align="left">Console Data Register bits 12-19</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x0b</td>
-          <td><p align="left">Console Data Register bits 4-11</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x0c</td>
-          <td><p align="left">Console Data Register bits 0-3</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x0d</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x0e</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x0f</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x10</td>
-          <td><p align="left">Console Instruction Register bits 28-35</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x11</td>
-          <td><p align="left">Console Instruction Register bits 20-27</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x12</td>
-          <td><p align="left">Console Instruction Register bits 12-19</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x13</td>
-          <td><p align="left">Console Instruction Register bits 4-11</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x14</td>
-          <td><p align="left">Console Instruction Register bits 0-3</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x15</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x16</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x17</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x18</td>
-          <td><p align="left">Console Control/Status Register bits 24-31</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x19</td>
-          <td><p align="left">Console Control/Status Register bits 16-23</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x1a</td>
-          <td><p align="left">Console Control/Status Register bits 8-15</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x1b</td>
-          <td><p align="left">Console Control/Status Register bits 0-7</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x1c</td>
-          <td><p align="left">DZ11 Control Register bits 24-31</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x1d</td>
-          <td><p align="left">DZ11 Control Register bits 16-23</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x1e</td>
-          <td><p align="left">DZ11 Control Register bits 8-15</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x1f</td>
-          <td><p align="left">DZ11 Control Register bits 0-7</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x20</td>
-          <td><p align="left">LP20 Control Register bits 24-31</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x21</td>
-          <td><p align="left">LP20 Control Register bits 16-23</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x22</td>
-          <td><p align="left">LP20 Control Register bits 8-15</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x23</td>
-          <td><p align="left">LP20 Control Register bits 0-7</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x24</td>
-          <td><p align="left">RPXX Control Register bits 24-31</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x25</td>
-          <td><p align="left">RPXX Control Register bits 16-23</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x26</td>
-          <td><p align="left">RPXX Control Register bits 8-15</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x27</td>
-          <td><p align="left">RPXX Control Register bits 0-7</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x28</td>
-          <td><p align="left">DUP11 Control Register bits 24-31</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x29</td>
-          <td><p align="left">DUP11 Control Register bits 16-23</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x2a</td>
-          <td><p align="left">DUP11 Control Register bits 8-15</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x2b</td>
-          <td><p align="left">DUP11 Control Register bits 0-7</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x2c</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x2d</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x2e</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x2f</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x30</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x31</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x32</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x33</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x34</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x35</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x36</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x37</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x38</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x39</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x3a</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x3b</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x3c</td>
-          <td><p align="left">Debug Control/Status Register bits 24-31</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x3d</td>
-          <td><p align="left">Debug Control/Status Register bits 16-23</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x3e</td>
-          <td><p align="left">Debug Control/Status Register bits 8-15</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x3f</td>
-          <td><p align="left">Debug Control/Status Register bits 0-7</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x40</td>
-          <td><p align="left">Debug Breakpoint Address Register bits 28-35</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x41</td>
-          <td><p align="left">Debug Breakpoint Address Register bits 20-27</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x42</td>
-          <td><p align="left">Debug Breakpoint Address Register bits 12-19</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x43</td>
-          <td><p align="left">Debug Breakpoint Address Register bits 4-11</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x44</td>
-          <td><p align="left">Debug Breakpoint Address Register bits 0-3</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x45</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x46</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x47</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x48</td>
-          <td><p align="left">Debug Breakpoint Mask Register bits 28-35</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x49</td>
-          <td><p align="left">Debug Breakpoint  Mask Register bits 20-27</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x4a</td>
-          <td><p align="left">Debug Breakpoint  Mask Register bits 12-19</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x4b</td>
-          <td><p align="left">Debug Breakpoint  Mask Register bits 4-11</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x4c</td>
-          <td><p align="left">Debug Breakpoint  Mask Register bits 0-3</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x4d</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x4e</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x4f</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x50</td>
-          <td><p align="left">Debug Instruction Trace Register bits 56-63</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x51</td>
-          <td><p align="left">Debug Instruction Trace Register bits 48-55</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x52</td>
-          <td><p align="left">Debug Instruction Trace Register bits 40-47</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x53</td>
-          <td><p align="left">Debug Instruction Trace Register bits 32-39</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x54</td>
-          <td><p align="left">Debug Instruction Trace Register bits 24-31</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x55</td>
-          <td><p align="left">Debug Instruction Trace Register bits 16-23</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x56</td>
-          <td><p align="left">Debug Instruction Trace Register bits 8-15</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x57</td>
-          <td><p align="left">Debug Instruction Trace Register bits 0-7</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x58</td>
-          <td><p align="left">Debug PC and IR bits 56-63</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x59</td>
-          <td><p align="left">Debug PC and IR bits 48-55</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x5a</td>
-          <td><p align="left">Debug PC and IR bits 40-47</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x5b</td>
-          <td><p align="left">Debug PC and IR bits 32-39</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x5c</td>
-          <td><p align="left">Debug PC and IR bits 24-31</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x5d</td>
-          <td><p align="left">Debug PC and IR bits 16-23</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x5e</td>
-          <td><p align="left">Debug PC and IR bits 8-15</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x5f</td>
-          <td><p align="left">Debug PC and IR bits 0-7</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x60</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x61</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x62</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x63</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x64</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x65</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x66</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x67</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x68</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x69</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x6a</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x6b</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x6c</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x6d</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x6e</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x6f</td>
-          <td><p align="left">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x70</td>
-          <td><p align="left">RH11 Debug Register bits 56-63</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x71</td>
-          <td><p align="left">RH11 Debug Register bits 48-55</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x72</td>
-          <td><p align="left">RH11 Debug Register bits 40-47</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x73</td>
-          <td><p align="left">RH11 Debug Register bits 32-39</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x74</td>
-          <td><p align="left">RH11 Debug Register bits 24-31</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x75</td>
-          <td><p align="left">RH11 Debug Register bits 16-23</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x76</td>
-          <td><p align="left">RH11 Debug Register bits 8-15</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x77</td>
-          <td><p align="left">RH11 Debug Register bits 0-7</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x78</td>
-          <td><p align="left">Firmware Version Byte 0</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x79</td>
-          <td><p align="left">Firmware Version Byte 1</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x7a</td>
-          <td><p align="left">Firmware Version Byte 2</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x7b</td>
-          <td><p align="left">Firmware Version Byte 3</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x7c</td>
-          <td><p align="left">Firmware Version Byte 4</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x7d</td>
-          <td><p align="left">Firmware Version Byte 5</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x7e</td>
-          <td><p align="left">Firmware Version Byte 6</td>
-        </tr>
-        <tr>
-          <td><p align="center">0x7f</td>
-          <td><p align="left">Firmware Version Byte 7</td>
-        </tr>
       </tbody>
+        <tr>
+          <td><p align="center">0x00</p></td>
+          <td><p align="center">36</p></td>
+          <td><p align="center">CONAR</p></td>
+          <td><p align="left">Console Address Register </p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x08</p></td>
+          <td><p align="center">36</p></td>
+          <td><p align="center">CONDR</p></td>
+          <td><p align="left">Console Data Register </p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x10</p></td>
+          <td><p align="center">36</p></td>
+          <td><p align="center">CONIR</p></td>
+          <td><p align="left">Console Instruction Register</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x18</p></td>
+          <td><p align="center">32</p></td>
+          <td><p align="center">CONCSR</p></td>
+          <td><p align="left">Console Control/Status Register</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x1c</p></td>
+          <td><p align="center">32</p></td>
+          <td><p align="center">DZCCR</p></td>
+          <td><p align="left">DZ11 Console Control Register </p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x20</p></td>
+          <td><p align="center">32</p></td>
+          <td><p align="center">LPCCR</p></td>
+          <td><p align="left">LP20 Console Control Register </p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x24</p></td>
+          <td><p align="center">32</p></td>
+          <td><p align="center">RPCCR</p></td>
+          <td><p align="left">RPxx Console Control Register </p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x28</p></td>
+          <td><p align="center">32</p></td>
+          <td><p align="center">DUPCCR</p></td>
+          <td><p align="left">DUP11 Console Control Register </p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x2c</p></td>
+          <td><p align="center">32</p></td>
+          <td><p align="center">KMCCR</p></td>
+          <td><p align="left">KMC11 Console Control Register (not implemented yet)</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x3c</p></td>
+          <td><p align="center">32</p></td>
+          <td><p align="center">DCSR</p></td>
+          <td><p align="left">Debug Control/Status Register</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x40</p></td>
+          <td><p align="center">36</p></td>
+          <td><p align="center">DBAR</p></td>
+          <td><p align="left">Debug Breakpoint Address Register</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x48</p></td>
+          <td><p align="center">36</p></td>
+          <td><p align="center">DBAR</p></td>
+          <td><p align="left">Debug Breakpoint Mask Register</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x50</p></td>
+          <td><p align="center">64</p></td>
+          <td><p align="center">DITR</p></td>
+          <td><p align="left">Debug Instruction Trace Register</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x58</p></td>
+          <td><p align="center">64</p></td>
+          <td><p align="center">DPCIR</p></td>
+          <td><p align="left">Debug PC and IR Registers</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x70</p></td>
+          <td><p align="center">64</p></td>
+          <td><p align="center">RHDEBUG</p></td>
+          <td><p align="left">RH11 Debug Register</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x78</p></td>
+          <td><p align="center">64</p></td>
+          <td><p align="center">FVER</p></td>
+          <td><p align="left">Firmware Version Register</p></td>
+        </tr>
     </table>
   </div>
 </div>
 
-## Console Interface Register Set
+A few of these registers are recognizable to someone familiar with the DEC KS10.  Most of them are modern additions that I've found useful enough to implement.  These registers will be described in the following sections.
+
+Note: A 64-bit aligned address space is reserved for each of the 36-bit register and each 36-bit register is right justified in that 64-bit address space.
+
+
+
+# Console Interface Register Set
 
 The following sections detail the Console Interface register set.
 
-### Console Control/Status Register
+## Console Address Register
+
+The address that is used by the KS10 FPGA backplane bus is supplied by the Console Address Register.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car.png"/></p>
+<p align="center">Console Address Register</p>
+
+The address register definition is identical to the backplane bus definition that is described in Section 3.1, i.e., the bits of the Console Address Register are directly applied, 1:1, to the address bus of the backplane.
+
+## Console Data Register
+
+The Console Data Register is a 36-bit register that provides the data during a console-initiated memory or IO write transaction. The Console Data Register also receives the data that that is read during a console-initiated memory or IO read transaction.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cdr.png"/></p>
+<p align="center">Console Data Register</p>
+
+
+## Console Instruction Register
+
+The Console Instruction Register is a 36-bit IO register located at IO Address o200000.  After the KS10 Microcode initializes the KS10 micro-machine it fetches the contents of the Console Instruction Register and executes that instruction.
+
+Normally this is a JRST instruction that jumps to the starting address of the boot loader or diagnostic code although the implementation places no constraints on the instruction that placed in this register.  A JRST Instruction is opcode o254.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cir.png"/></p>
+<p align="center">Console Instruction Register</p>
+
+## Console Control/Status Register
 
 The Console Control/Status Register is used to control the KS10 FPGA and to obtain status from the KS10 FPGA.
 
@@ -588,32 +169,7 @@ The Console Control/Status Register is used to control the KS10 FPGA and to obta
 <p align="center">Console Control/Status Register Definition</p>
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ccsr_def.png"/></p>
 
-### Console Data Register
-
-The Console Data Register is a 36-bit register that provides the data during a console-initiated memory or IO write transaction. The Console Data Register also receives the data that that is read during a console-initiated memory or IO read transaction.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cdr.png"/></p>
-<p align="center">Console Data Register</p>
-
-### Console Address Register
-
-The address that is used by the KS10 FPGA backplane bus is supplied by the Console Address Register.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car.png"/></p>
-<p align="center">Console Address Register</p>
-
-The address register definition is identical to the backplane bus definition that is described in Section 3.1, i.e., the bits of the Console Address Register are directly applied, 1:1, to the address bus of the backplane.
-
-### Console Instruction Register
-
-The Console Instruction Register is a 36-bit IO register located at IO Address o200000.  After the KS10 Microcode initializes the KS10 micro-machine it fetches the contents of the Console Instruction Register and executes that instruction.
-
-Normally this is a JRST instruction that jumps to the starting address of the boot loader or diagnostic code although the implementation places no constraints on the instruction that placed in this register.  A JRST Instruction is opcode o254.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cir.png"/></p>
-<p align="center">Console Instruction Register</p>
-
-### DZ11 Console Control Register
+## DZ11 Console Control Register
 
 The DZ11 Modem Control lines are not available external to the KS10 FPGA Board.  The DZ11 Console Control Register is used to configure the DZ11 Modem Status register.  It also controls the DZ11 loopback.
 
@@ -676,7 +232,11 @@ The DZ11 Modem Control lines are not available external to the KS10 FPGA Board. 
   </div>
 </div>
 
-### RH11 Console Control Register
+## LP20 Console Control Register
+
+
+
+## RPXX Console Control Register
 
 The RH11 Console Control Register controls the status of the various RP06 disk drives. Real RP06 disk drives provided controls are not emulated in the FPGA because of the SDHC media.  These are:
 
@@ -688,256 +248,13 @@ The RH11 Console Control Register controls the status of the various RP06 disk d
 
 The RH11 Console Control Register provides equivalent functionality.   Console commands have been added to control the disk operation.
 
-### RH11 Debug Register
+## DUP11 Console Control Register
 
-The RH11 Debug Register is a register that is not present on a DEC KS10.  It is present only to facilitate debugging the KS10 FPGA RH11 Disk Controller.  The FPGA design makes it difficult to probe inside the RH11 and RP06 controllers to get status.  This register also provides Disk Drive blinking lights.
+## KMC11 Console Control Register
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/rh11debug.png"/></p>
-<p align="center">RH11 Debug Register</p>
-
-The bit definitions of the RH11 Debug Register is defined below.
-
-<div>
-  <div align="center">
-    <table border="1">
-      <thead>
-        <col width="100">
-        <col width="100">
-        <col width="100">
-        <col width="450">
-        <tr>
-          <td colspan="4"><p align="center"><strong>RH11 Debug Register Definitions</strong></p></td>
-        </tr>
-        <tr>
-          <td><p align="center"><strong>Bit(s)</strong></p></td>
-          <td><p align="center"><strong>Mnemonic</strong></p></td>
-          <td><p align="center"><strong>R/W</strong></p></td>
-          <td><p align="center"><strong>Description</strong></p></td>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><p align="center">0-7</p></td>
-          <td><p align="center">STATE</p></td>
-          <td><p align="center">R</p></td>
-          <td>
-            <p align="left">
-              SDHC Card State Machine State<br>
-              STATE contains the current state of the State Machine that manages the interface to the SD Card.
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">8-15</p></td>
-          <td><p align="center">ERRNUM</p></td>
-          <td><p align="center">R</p></td>
-          <td>
-            <p align="left">
-             Error Number<br>
-             When the State Machine detects an issue with the SD Card interface, the State Machine records
-             ERRNUM which uniquely describes the circumstances of the failure.
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">16-23</p></td>
-          <td><p align="center">ERRVAL</p></td>
-          <td><p align="center">R</p></td>
-          <td>
-            <p align="left">
-              Error Value<br>
-              When the State Machine detects an unexpected or incorrect response from the
-              SD Card, the State Machine records response of the SD Card in ERRVAL.
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">24</p></td>
-          <td><p align="center">DISK0</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Disk 0 Activity LED</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">25</p></td>
-          <td><p align="center">DISK1</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Disk 1 Activity LED</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">26</p></td>
-          <td><p align="center">DISK2</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Disk 2 Activity LED</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">27</p></td>
-          <td><p align="center">DISK3</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Disk 3 Activity LED</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">28</p></td>
-          <td><p align="center">DISK4</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Disk 4 Activity LED</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">29</p></td>
-          <td><p align="center">DISK5</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Disk 5 Activity LED</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">30</p></td>
-          <td><p align="center">DISK6</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Disk 6 Activity LED</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">31</p></td>
-          <td><p align="center">DISK7</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Disk 7 Activity LED</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">32-47</p></td>
-          <td><p align="center">WRCNT</p></td>
-          <td><p align="center">R</p></td>
-          <td>
-            <p align="left">
-              Number of Disk Writes<br>
-              This is a 16-bit counter that is incremented on each write operation.
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">48-63</p></td>
-          <td><p align="center">RDCNT</p></td>
-          <td><p align="center">R</p></td>
-          <td>
-            <p align="left">
-              Number of Disk Reads<br>
-              This is a 16-bit counter that is incremented on each read operation.
-            </p>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-### Firmware Version Register (FVR)
-
-The Firmware Version Register is used for basic diagnostics and to allow the console to print the firmware revision of the FPGA.
-
-One of the first tests that the console will perform is to attempt to read the contents of the Firmware Version Register from the FPGA.  If the result is not consistent with the expected results, the console will print an error message and not attempt to boot the KS10 processor.
-
-This test verifies that the FPGA is programmed and that there is a working bus connection between the console microcontroller and the FPGA.
-
-The format of the Firmware Version Register is summarized below.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/fvr.png"/></p>
-<p align="center">Firmware Version Register</p>
-
-The bit definitions of the Firmware Version Register is defined below.
-
-<div>
-  <div align="center">
-    <table border="1">
-      <thead>
-        <col width="75">
-        <col width="75">
-        <col width="75">
-        <col width="75">
-        <col width="450">
-        <tr>
-          <td colspan="5"><p align="center"><strong>Console Firmware Version Register Definitions</strong></p></td>
-        </tr>
-        <tr>
-          <td><p align="center"><strong>Byte</strong></p></td>
-          <td><p align="center"><strong>Value</strong></p></td>
-          <td><p align="center"><strong>ASCII</strong></p></td>
-          <td><p align="center"><strong>R/W</strong></p></td>
-          <td><p align="center"><strong>Description</strong></p></td>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><p align="center">0</p></td>
-          <td><p align="center">0x52</p></td>
-          <td><p align="center">'R'</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Always 'R'</p></td>
-        </tr>
-        <tr>
-          <td><p align="center"1</p></td>
-          <td><p align="center">0x45</p></td>
-          <td><p align="center">'E'</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Always 'R'</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">2</p></td>
-          <td><p align="center">0x56</p></td>
-          <td><p align="center">'E'</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Always 'E'</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">3</p></td>
-          <td><p align="center">*</p></td>
-          <td><p align="center">*</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Major Revision MS Byte</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">4</p></td>
-          <td><p align="center">*</p></td>
-          <td><p align="center">*</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Major Revision LS Byte</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">5</p></td>
-          <td><p align="center">0x2e</p></td>
-          <td><p align="center">'.'</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Always '.'</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">6</p></td>
-          <td><p align="center">*</p></td>
-          <td><p align="center">*</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Minor Revision MS Byte</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">7</p></td>
-          <td><p align="center">*</p></td>
-          <td><p align="center">*</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Minor Revision LS Byte</p></td>
-        </tr>
-        <tr>
-          <td colspan="5">
-           <p align="left">
-             * Contents depend of firmware revision which is built into the firmware.<br>
-             When printed, the firmware version register looks something like "REV23.45"
-           </p>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-### KS10 Debug Registers
+## KS10 Debug Control/Status Register (DCSR)
 
 The KS10 FPGA has a number of new control registers that are not present on a DEC KS10. These exist to work around oddities in the modern peripheral devices and to add debug/trace capabilities to the KS10 CPU.
-
-These registers are enumerated in the following sections.
-
-#### KS10 Debug Control/Status Register (DCSR)
 
 The Debug Control/Status Register controls the operation of the Debug Interface.
 
@@ -1121,18 +438,7 @@ The bit definitions of the Debug Control/Status Register is defined below.
   </div>
 </div>
 
-### RH11 Console Control Register
-
-The RH11 Console Control Register controls the status of the various RP06 disk drives. Real RP06 disk drives provided controls are not emulated in the FPGA because of the SDHC media.  These are:
-
-<ol>
-  <li>Disk unit present or absent</li>
-  <li>Disk unit online or offline</li>
-  <li>Disk unit write protected or write enabled</li>
-</ol>
-
-
-#### KS10 Debug Breakpoint Address Register (DBAR)
+## KS10 Debug Breakpoint Address Register (DBAR)
 
 The Breakpoint Facility monitors the address on the KS10 Backplane Bus and halts the KS10 CPU when the “Address Match” conditions are met.
   
@@ -1152,7 +458,7 @@ The bit definitions of the Breakpoint Address Register Definition is illustrated
 <p align="center">Debug Breakpoint Address Register Definition</p>
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbar_def.png"/></p>
 
-#### KS10 Debug Breakpoint Mask Register (DBMR)
+## KS10 Debug Breakpoint Mask Register (DBMR)
 
 The Debug Breakpoint Mask Register (DBMR) provides a mechanism to include or ignore the various address and flag bits that are associated with the Backplane.   When a bit is asserted in the DBMR, the associated bit in the Debug Breakpoint Address Register (DBAR) will be included in the breakpoint comparison.  When the bit is negated in the DBMR, the bit will be ignored in the breakpoint comparison.
 
@@ -1166,7 +472,7 @@ The bit definitions of the Breakpoint Mask Register Definition is illustrated be
 <p align="center">Debug Breakpoint Mask Register Definition</p>
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbmr_def.png"/></p>
 
-#### KS10 Debug Instruction Trace Register (DITR)
+## KS10 Debug Instruction Trace Register (DITR)
 
 The Instruction Trace Register allows certain CPU registers to be stored as program execution occurs.  When the trace facility is triggered, the Program Counter (PC) and the Instruction Register (IR) is stored in the Trace Buffer when an instruction is executed.
 
@@ -1182,7 +488,250 @@ The bit definitions of the Debug Instruction Trace Register is defined below:
 <p align="center">Debug Instruction Trace Register Definition</p>
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ditr_def.png"/></p>
 
-## Controlling the KS10
+## RH11 Debug Register
+
+The RH11 Debug Register is a register that is not present on a DEC KS10.  It is present only to facilitate debugging the KS10 FPGA RH11 Disk Controller.  The FPGA design makes it difficult to probe inside the RH11 and RP06 controllers to get status.  This register also provides Disk Drive blinking lights.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/rh11debug.png"/></p>
+<p align="center">RH11 Debug Register</p>
+
+The bit definitions of the RH11 Debug Register is defined below.
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RH11 Debug Register Definitions</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-7</p></td>
+          <td><p align="center">STATE</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              SDHC Card State Machine State<br>
+              STATE contains the current state of the State Machine that manages the interface to the SD Card.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">8-15</p></td>
+          <td><p align="center">ERRNUM</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+             Error Number<br>
+             When the State Machine detects an issue with the SD Card interface, the State Machine records
+             ERRNUM which uniquely describes the circumstances of the failure.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">16-23</p></td>
+          <td><p align="center">ERRVAL</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Error Value<br>
+              When the State Machine detects an unexpected or incorrect response from the
+              SD Card, the State Machine records response of the SD Card in ERRVAL.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">24</p></td>
+          <td><p align="center">DISK0</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 0 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">25</p></td>
+          <td><p align="center">DISK1</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 1 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">26</p></td>
+          <td><p align="center">DISK2</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 2 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">27</p></td>
+          <td><p align="center">DISK3</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 3 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">28</p></td>
+          <td><p align="center">DISK4</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 4 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">29</p></td>
+          <td><p align="center">DISK5</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 5 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">30</p></td>
+          <td><p align="center">DISK6</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 6 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">31</p></td>
+          <td><p align="center">DISK7</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Disk 7 Activity LED</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">32-47</p></td>
+          <td><p align="center">WRCNT</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Number of Disk Writes<br>
+              This is a 16-bit counter that is incremented on each write operation.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">48-63</p></td>
+          <td><p align="center">RDCNT</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">
+              Number of Disk Reads<br>
+              This is a 16-bit counter that is incremented on each read operation.
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+## Firmware Version Register (FVR)
+
+The Firmware Version Register is used for basic diagnostics and to allow the console to print the firmware revision of the FPGA.
+
+One of the first tests that the console will perform is to attempt to read the contents of the Firmware Version Register from the FPGA.  If the result is not consistent with the expected results, the console will print an error message and not attempt to boot the KS10 processor.
+
+This test verifies that the FPGA is programmed and that there is a working bus connection between the console microcontroller and the FPGA.
+
+The format of the Firmware Version Register is summarized below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/fvr.png"/></p>
+<p align="center">Firmware Version Register</p>
+
+The bit definitions of the Firmware Version Register is defined below.
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="75">
+        <col width="75">
+        <col width="75">
+        <col width="75">
+        <col width="450">
+        <tr>
+          <td colspan="5"><p align="center"><strong>Console Firmware Version Register Definitions</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Byte</strong></p></td>
+          <td><p align="center"><strong>Value</strong></p></td>
+          <td><p align="center"><strong>ASCII</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">0x52</p></td>
+          <td><p align="center">'R'</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Always 'R'</p></td>
+        </tr>
+        <tr>
+          <td><p align="center"1</p></td>
+          <td><p align="center">0x45</p></td>
+          <td><p align="center">'E'</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Always 'R'</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="center">0x56</p></td>
+          <td><p align="center">'E'</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Always 'E'</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Major Revision MS Byte</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Major Revision LS Byte</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="center">0x2e</p></td>
+          <td><p align="center">'.'</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Always '.'</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Minor Revision MS Byte</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">*</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Minor Revision LS Byte</p></td>
+        </tr>
+        <tr>
+          <td colspan="5">
+           <p align="left">
+             * Contents depend of firmware revision which is built into the firmware.<br>
+             When printed, the firmware version register looks something like "REV23.45"
+           </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+# Controlling the KS10
 
 This section describes the signals that are generated by the Console Microcontroller that control the operation of the KS10.
 
@@ -1198,7 +747,7 @@ When in the <code>HALT State</code>, the table below enumerates the types of ope
 
 The operation of these bits is also detailed in the following sections.
 
-### The RUN bit
+## The RUN bit
 
 The <code>RUN</code> bit controls whether the KS10 is in the <code>RUN State</code> or <code>HALT State</code>.
 
@@ -1208,7 +757,7 @@ When the <code>RUN</code> bit is asserted, the KS10 will execute the next instru
 
 When the <code>RUN</code> bit is cleared, the KS10 will finish the current instruction and enter the <code>Halt State</code>.
 
-### The CONT bit
+## The CONT bit
 
 When the KS10 is in the <code>HALT State</code>, setting the <code>CONT</code> bit will cause the KS10 to exit the <code>HALT State</code> and execute at least one instruction.  At the end of that instruction, the <code>RUN</code> bit is examined.
 
@@ -1216,7 +765,7 @@ If the <code>RUN</code> bit is asserted, the KS10 will continue to execute instr
  
 If the <code>RUN</code> bit is negated, the KS10 will re-enter the <code>HALT State</code> - essentially single-stepping the processor.
 
-### The EXEC bit
+## The EXEC bit
 
 When the KS10 is in the <code>HALT State</code>, setting the <code>CONT</code> bit and <code>EXEC</code> bit will cause the KS10 to exit the <code>HALT State</code> and execute the instruction in the Console Instruction Register (CIR).  At the end of that instruction, the <code>RUN</code> bit is examined.
  
@@ -1224,7 +773,7 @@ If the <code>RUN</code> bit is asserted, the KS10 will continue to execute instr
 
 If the <code>RUN</code> bit is negated, the KS10 will re-enter the <code>HALT State</code> - essentially executing the single instruction in the Console Instruction Register (CIR).  
 
-## Status
+# Status
 
 The Console Interface is stable with no known deficiencies.
 
@@ -1235,3 +784,6 @@ The diagnostic status of the KS10 Console Interface is summarized below:
 ---------------------------------------------------------------- ----   ----
 DSLTA   DECSYSTEM 2020 TELETYPE TEST . . . . . . . . . . . . . . <span style="color: #ff0000">????</span>   <span style="color: #00b050">Pass</span>
 </pre>
+***
+
+***
