@@ -262,7 +262,7 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <td><p align="center">NXD</p></td>
         <td><p align="center">R/W</td>
         <td>
-          <p>Bus Parity Error.</p>
+          <p>Non Existent Device</p>
           <p>Set when accessing an IO device attached to this IO Bridge that does not exist.</p>
           <p>Cleared by:</p>
           <ol>
