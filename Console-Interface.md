@@ -825,6 +825,128 @@ The RH11 Console Control Register controls the status of the various RP06 disk d
 
 ## DUP11 Console Control Register (DUPCCR)
 
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>DUP11 Console Control Register (DUPCCR) Definition</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">Reserved</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Reserved<br>Unused bits are read/write</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">TXE</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Transmitter FIFO empty</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2-3</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Reserved<br>Unused bits are read/write.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">RI</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Ring indication</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="center">CTS</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Clear to Send</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">DSR</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Data Set Ready</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">DCD</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Data Carrier Detect</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">8-15</p></td>
+          <td><p align="center">TXFIFO</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Transmitter FIFO</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">16</p></td>
+          <td><p align="center">RXF</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Receiver FIFO Full</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">17</p></td>
+          <td><p align="center">DTR</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Data terminal ready</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">18</p></td>
+          <td><p align="center">RTS</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="left">Request to send</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">20</p></td>
+          <td><p align="center">H325</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Install H325 Loopback Plug</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">21</p></td>
+          <td><p align="center">W3</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Install W3 Jumper Plug</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">22</p></td>
+          <td><p align="center">W5</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Install W5 Jumper Plug</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">23</p></td>
+          <td><p align="center">W6</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Install W6 Jumper Plug</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">24-32</p></td>
+          <td><p align="center">RXFIFO</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">RXFIFO Interface</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
 ## KMC11 Console Control Register (KMCCCR)
 
 ## Debug Control/Status Register (DCSR)
