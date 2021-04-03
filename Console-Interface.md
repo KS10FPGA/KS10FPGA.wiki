@@ -53,20 +53,20 @@ As noted previously, the KS10 implements a mix of 32-bit, 36-bit, and 64-bit AXI
         <tr>
           <td><p align="center">0x18</p></td>
           <td><p align="center">32</p></td>
-          <td><p align="center">CONCSR</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#console-controlstatus-register-concsr">CONCSR</a></p></td>
           <td><p align="left">Console Control/Status Register</p></td>
         </tr>
         <tr>
           <td><p align="center">0x1c</p></td>
           <td><p align="center">32</p></td>
-          <td><p align="center">DZCCR</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#dz11-console-control-register">DZCCR</a></p></td>
           <td><p align="left">DZ11 Console Control Register </p></td>
         </tr>
         <tr>
           <td><p align="center">0x20</p></td>
           <td><p align="center">32</p></td>
-          <td><p align="center">LPCCR</p></td>
-          <td><p align="left">LP20 Console Control Register </p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#lp20-console-control-register">LPCCR</a></p></td>
+          <td><p align="left">LP20 Console Control Register</p></td>
         </tr>
         <tr>
           <td><p align="center">0x24</p></td>
@@ -95,19 +95,19 @@ As noted previously, the KS10 implements a mix of 32-bit, 36-bit, and 64-bit AXI
         <tr>
           <td><p align="center">0x40</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#ks10-debug-breakpoint-address-register-dbar">DBAR</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#debug-breakpoint-address-register-dbar">DBAR</a></p></td>
           <td><p align="left">Debug Breakpoint Address Register</p></td>
         </tr>
         <tr>
           <td><p align="center">0x48</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#ks10-debug-breakpoint-mask-register-dbmr">DBMR</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#debug-breakpoint-mask-register-dbmr">DBMR</a></p></td>
           <td><p align="left">Debug Breakpoint Mask Register</p></td>
         </tr>
         <tr>
           <td><p align="center">0x50</p></td>
           <td><p align="center">64</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#ks10-debug-instruction-trace-register-ditr">DITR</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#debug-instruction-trace-register-ditr">DITR</a></p></td>
           <td><p align="left">Debug Instruction Trace Register</p></td>
         </tr>
         <tr>
@@ -615,7 +615,7 @@ The bit definitions of the Debug Control/Status Register is defined below.
   </div>
 </div>
 
-## KS10 Debug Breakpoint Address Register (DBAR)
+## Debug Breakpoint Address Register (DBAR)
 
 The Breakpoint Facility monitors the address on the KS10 Backplane Bus and halts the KS10 CPU when the “Address Match” conditions are met.
   
@@ -725,7 +725,7 @@ The bit definitions of the Breakpoint Address Register Definition is illustrated
   </div>
 </div>
 
-## KS10 Debug Breakpoint Mask Register (DBMR)
+## Debug Breakpoint Mask Register (DBMR)
 
 The Debug Breakpoint Mask Register (DBMR) provides a mechanism to include or ignore the various address and flag bits that are associated with the Backplane.   When a bit is asserted in the DBMR, the associated bit in the Debug Breakpoint Address Register (DBAR) will be included in the breakpoint comparison.  When the bit is negated in the DBMR, the bit will be ignored in the breakpoint comparison.
 
@@ -829,7 +829,7 @@ The bit definitions of the Breakpoint Mask Register (DBMR) Definition is illustr
   </div>
 </div>
 
-## KS10 Debug Instruction Trace Register (DITR)
+## Debug Instruction Trace Register (DITR)
 
 The Instruction Trace Register allows certain CPU registers to be stored as program execution occurs.  When the trace facility is triggered, the Program Counter (PC) and the Instruction Register (IR) is stored in the Trace Buffer when an instruction is executed.
 
