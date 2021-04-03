@@ -36,18 +36,18 @@ As noted previously, the KS10 implements a mix of 32-bit, 36-bit, and 64-bit AXI
           <td><p align="center">0x00</p></td>
           <td><p align="center">36</p></td>
           <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#console-address-register-conar">CONAR</a></p></td>
-          <td><p align="left">Console Address Register </p></td>
+          <td><p align="left">Console Address Register</p></td>
         </tr>
         <tr>
           <td><p align="center">0x08</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center">CONDR</p></td>
-          <td><p align="left">Console Data Register </p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#console-data-register-condr">CONDR</a></p></td>
+          <td><p align="left">Console Data Register</p></td>
         </tr>
         <tr>
           <td><p align="center">0x10</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center">CONIR</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#console-instruction-register-conir">CONIR</a></p></td>
           <td><p align="left">Console Instruction Register</p></td>
         </tr>
         <tr>
@@ -137,8 +137,6 @@ A few of these registers are recognizable to someone familiar with the DEC KS10.
 
 Note: A 64-bit aligned address space is reserved for each of the 36-bit register and each 36-bit register is right justified in that 64-bit address space.
 
-
-
 # Console Interface Register Set
 
 The following sections detail the Console Interface register set.
@@ -152,29 +150,28 @@ The address that is used by the KS10 FPGA backplane bus is supplied by the Conso
 
 The address register definition is identical to the backplane bus definition that is described in Section 3.1, i.e., the bits of the Console Address Register are directly applied, 1:1, to the address bus of the backplane.
 
-## Console Data Register
+## Console Data Register (CONDR)
 
 The Console Data Register is a 36-bit register that provides the data during a console-initiated memory or IO write transaction. The Console Data Register also receives the data that that is read during a console-initiated memory or IO read transaction.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cdr.png"/></p>
-<p align="center">Console Data Register</p>
+<p align="center">Console Data Register (CONDR)</p>
 
-
-## Console Instruction Register
+## Console Instruction Register (CONIR)
 
 The Console Instruction Register is a 36-bit IO register located at IO Address o200000.  After the KS10 Microcode initializes the KS10 micro-machine it fetches the contents of the Console Instruction Register and executes that instruction.
 
 Normally this is a JRST instruction that jumps to the starting address of the boot loader or diagnostic code although the implementation places no constraints on the instruction that placed in this register.  A JRST Instruction is opcode o254.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cir.png"/></p>
-<p align="center">Console Instruction Register</p>
+<p align="center">Console Instruction Register (CONIR)</p>
 
-## Console Control/Status Register
+## Console Control/Status Register (CONCSR)
 
 The Console Control/Status Register is used to control the KS10 FPGA and to obtain status from the KS10 FPGA.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ccsr.png"/></p>
-<p align="center">Console Control/Status Register</p>
+<p align="center">Console Control/Status Register (CONCSR)</p>
 
 <div>
   <div align="center">
