@@ -59,31 +59,31 @@ As noted previously, the KS10 implements a mix of 32-bit, 36-bit, and 64-bit AXI
         <tr>
           <td><p align="center">0x1c</p></td>
           <td><p align="center">32</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#dz11-console-control-register">DZCCR</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#dz11-console-control-register-dzccr">DZCCR</a></p></td>
           <td><p align="left">DZ11 Console Control Register </p></td>
         </tr>
         <tr>
           <td><p align="center">0x20</p></td>
           <td><p align="center">32</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#lp20-console-control-register">LPCCR</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#lp20-console-control-register-lpccr">LPCCR</a></p></td>
           <td><p align="left">LP20 Console Control Register</p></td>
         </tr>
         <tr>
           <td><p align="center">0x24</p></td>
           <td><p align="center">32</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rpxx-console-control-register">RPCCR</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rpxx-console-control-register-rpccr">RPCCR</a></p></td>
           <td><p align="left">RPxx Console Control Register </p></td>
         </tr>
         <tr>
           <td><p align="center">0x28</p></td>
           <td><p align="center">32</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#dup11-console-control-register">DUPCCR</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#dup11-console-control-register-dupccr">DUPCCR</a></p></td>
           <td><p align="left">DUP11 Console Control Register </p></td>
         </tr>
         <tr>
           <td><p align="center">0x2c</p></td>
           <td><p align="center">32</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#kmc11-console-control-register">KMCCR</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#kmc11-console-control-register-kmccr">KMCCCR</a></p></td>
           <td><p align="left">KMC11 Console Control Register (not implemented yet)</p></td>
         </tr>
         <tr>
@@ -347,12 +347,12 @@ The Console Control/Status Register is used to control the KS10 FPGA and to obta
 </div>
 
 
-## DZ11 Console Control Register
+## DZ11 Console Control Register (DZCCR)
 
 The DZ11 Modem Control lines are not available external to the KS10 FPGA Board.  The DZ11 Console Control Register is used to configure the DZ11 Modem Status register.  It also controls the DZ11 loopback.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dz11ccr.png"/></p>
-<p align="center">DZ11 Console Control Register</p>
+<p align="center">DZ11 Console Control Register (DZCCR)</p>
 
 <div>
   <div align="center">
@@ -409,25 +409,191 @@ The DZ11 Modem Control lines are not available external to the KS10 FPGA Board. 
   </div>
 </div>
 
-## LP20 Console Control Register
+## LP20 Console Control Register (LPCCR)
 
 
-
-## RPXX Console Control Register
+ 
+## RPXX Console Control Register (RPCCR)
 
 The RH11 Console Control Register controls the status of the various RP06 disk drives. Real RP06 disk drives provided controls are not emulated in the FPGA because of the SDHC media.  These are:
 
-<ol>
-  <li>Disk unit present or absent</li>
-  <li>Disk unit online or offline</li>
-  <li>Disk unit write protected or write enabled</li>
-</ol>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RPXX Console Control Register (RPCCR)</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-7</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Reserved<br>Unused.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="center">DPR[7]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 7 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">9</p></td>
+          <td><p align="center">DPR[6]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 6 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">DPR[5]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 5 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">DPR[4]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 4 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">DPR[3]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 3 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="center">DPR[2]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 2 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p align="center">DPR[1]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 1 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p align="center">DPR[0]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 0 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">16</p></td>
+          <td><p align="center">MOL[7]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 7 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">17</p></td>
+          <td><p align="center">MOL[6]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 6 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">18</p></td>
+          <td><p align="center">MOL[5]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 5 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">19</p></td>
+          <td><p align="center">MOL[4]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 4 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">20</p></td>
+          <td><p align="center">MOL[3]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 3 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">21</p></td>
+          <td><p align="center">MOL[2]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 2 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">22</p></td>
+          <td><p align="center">MOL[1]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 1 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">23</p></td>
+          <td><p align="center">MOL[0]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 0 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">24</p></td>
+          <td><p align="center">WRL[7]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 7 Write Locked</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">25</p></td>
+          <td><p align="center">WRL[6]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 6 Write Locked</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">26</p></td>
+          <td><p align="center">WRL[5]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 5 Write Locked</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">27</p></td>
+          <td><p align="center">WRL[4]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 4 Write Locked</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">28</p></td>
+          <td><p align="center">WRL[3]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 3 Write Locked</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">29</p></td>
+          <td><p align="center">WRL[2]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 2 Write Locked</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">30</p></td>
+          <td><p align="center">WRL[1]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 1 Write Locked</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">31</p></td>
+          <td><p align="center">WRL[0]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 0 Write Locked</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
-The RH11 Console Control Register provides equivalent functionality.   Console commands have been added to control the disk operation.
+## DUP11 Console Control Register (DUPCCR)
 
-## DUP11 Console Control Register
-
-## KMC11 Console Control Register
+## KMC11 Console Control Register (KMCCCR)
 
 ## Debug Control/Status Register (DCSR)
 
