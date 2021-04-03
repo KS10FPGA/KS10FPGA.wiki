@@ -148,7 +148,10 @@ The address that is used by the KS10 FPGA backplane bus is supplied by the Conso
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car.png"/></p>
 <p align="center">Console Address Register (CONAR)</p>
 
-The address register definition is identical to the backplane bus definition that is described in Section 3.1, i.e., the bits of the Console Address Register are directly applied, 1:1, to the address bus of the backplane.
+The address register definition is identical to the backplane bus definition that is described in Section 3.1, i.e., the bits of the Console Address Register are directly applied, 1:1, to the address bus of the backplane.  This is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car_def.png"/></p>
+<p align="center">Console Address Register (CONAR) Bit Definitions</p>
 
 ## Console Data Register (CONDR)
 
