@@ -186,7 +186,7 @@ The Console Control/Status Register is used to control the KS10 FPGA and to obta
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>Console Control/Status Register Definitions</strong></p></td>
+          <td colspan="5"><p align="center"><strong>Console Control/Status Register Definitions</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -343,7 +343,6 @@ The Console Control/Status Register is used to control the KS10 FPGA and to obta
               Note also: This does not reset any of the peripherals.
              </p>
           </td>
-        </tr>d>
         </tr>
       </tbody>
     </table>
@@ -632,26 +631,206 @@ It goes without saying that there are a lot of bus-cycles that could be detected
 The Debug Breakpoint Address Register is illustrated below:
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbar.png"/></p>
-<p align="center">Debug Breakpoint Address Register</p>
+<p align="center">Debug Breakpoint Address Register (DBAR)</p>
 
 The bit definitions of the Breakpoint Address Register Definition is illustrated below:
 
-<p align="center">Debug Breakpoint Address Register Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbar_def.png"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="75">
+        <col width="75">
+        <col width="75">
+        <col width="75">
+        <col width="450">
+        <tr>
+          <td colspan="5"><p align="center"><strong>Debug Breakpoint Address Register (DBAR) Definitions</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td colspan="2"><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="15"><p align="center">0-13</p></td>
+          <td rowspan="15"><p align="center">FLAGS</p></td>
+          <td rowspan="15"><p align="center">R/W</p></td>
+          <td colspan="2"><p align="left">FLAGS<br></p><td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="Left">User Mode</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="Left">Not used</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="Left">Fetch Cycle</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="Left">Read Cycle</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="Left">Write Test Cycle</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="Left">Write Cycle</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="Left">Extended Cycle</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="Left">Cache Enabled</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="Left">Physical Address</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">9</p></td>
+          <td><p align="Left">PCXT</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="Left">IO Cycle</p></td>
+        </tr>    
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="Left">IO Who Are You Cycle</p></td>
+        </tr>    
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="Left">IO Interrupt Cycle</p></td>
+        </tr>    
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="Left">IO Byte Cycle</p></td>
+        </tr>  
+        <tr>
+          <td rowspan="16"><p align="center">14-35</p></td>
+          <td rowspan="16"><p align="center">ADDRESS</p></td>
+          <td rowspan="16"><p align="center">R/W</p></td>
+          <td colspan="2"><p align="left">ADDRESS<br></p><td>
+        </tr>  
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ## KS10 Debug Breakpoint Mask Register (DBMR)
 
 The Debug Breakpoint Mask Register (DBMR) provides a mechanism to include or ignore the various address and flag bits that are associated with the Backplane.   When a bit is asserted in the DBMR, the associated bit in the Debug Breakpoint Address Register (DBAR) will be included in the breakpoint comparison.  When the bit is negated in the DBMR, the bit will be ignored in the breakpoint comparison.
 
-The Debug Breakpoint Mask Register is illustrated below:
+The Debug Breakpoint Mask Register (DBMR)is illustrated below:
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbmr.png"/></p>
 <p align="center">Debug Breakpoint Mask Register</p>
 
-The bit definitions of the Breakpoint Mask Register Definition is illustrated below:
+The bit definitions of the Breakpoint Mask Register (DBMR) Definition is illustrated below:
 
-<p align="center">Debug Breakpoint Mask Register Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbmr_def.png"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="75">
+        <col width="75">
+        <col width="75">
+        <col width="75">
+        <col width="450">
+        <tr>
+          <td colspan="5"><p align="center"><strong>Debug Breakpoint Mask Register (DBMR) Definitions</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td colspan="2"><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="15"><p align="center">0-13</p></td>
+          <td rowspan="15"><p align="center">FLAGS</p></td>
+          <td rowspan="15"><p align="center">R/W</p></td>
+          <td colspan="2"><p align="left">FLAGS<br></p><td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="Left">User Mode</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="Left">Not used</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="Left">Fetch Cycle</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="Left">Read Cycle</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="Left">Write Test Cycle</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="Left">Write Cycle</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="Left">Extended Cycle</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="Left">Cache Enabled</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="Left">Physical Address</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">9</p></td>
+          <td><p align="Left">PCXT</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="Left">IO Cycle</p></td>
+        </tr>    
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="Left">IO Who Are You Cycle</p></td>
+        </tr>    
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="Left">IO Interrupt Cycle</p></td>
+        </tr>    
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="Left">IO Byte Cycle</p></td>
+        </tr>  
+        <tr>
+          <td rowspan="16"><p align="center">14-35</p></td>
+          <td rowspan="16"><p align="center">ADDRESS</p></td>
+          <td rowspan="16"><p align="center">R/W</p></td>
+          <td colspan="2"><p align="left">ADDRESS<br></p><td>
+        </tr>  
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ## KS10 Debug Instruction Trace Register (DITR)
 
@@ -664,10 +843,6 @@ The Debug Instruction Trace Register is defined below:
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ditr.png"/></p>
 <p align="center">Debug Instruction Trace Register</p>
 
-
-## KS10 Debug Instruction Trace Register (D)
-
-
 <div>
   <div align="center">
     <table border="1">
@@ -677,7 +852,7 @@ The Debug Instruction Trace Register is defined below:
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>Debug Instruction Trace Register Definitions</strong></p></td>
+          <td colspan="4"><p align="center"><strong>Debug Instruction Trace Register (DITR) Definitions</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -694,22 +869,19 @@ The Debug Instruction Trace Register is defined below:
           <td><p align="left">Reserved<br>Writes ignored.<br>Always read as zero.</p></td>
         </tr>
         <tr>
-          <td><p align="center">10-27/p></td>
+          <td><p align="center">10-27</p></td>
           <td><p align="center">PC[18:35]</p></td>
           <td><p align="center">R</p></td>
-          <td>
-            <p align="left">Program Counter<br>Writes ignored.<br>
-            The PC field is loaded with the last value of the program counter.<br>
-            </p>
-          </td>
+          <td><p align="left">Program Counter<br>Writes ignored.<br>The PC register contains the captured value Program Counter</p>/td>
         </tr>
         <tr>
           <td><p align="center">28-63</p></td>
           <td><p align="center">IR[0:35]</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">Ring Indication<br>
-              These bits are reflected in the DZ11 Modem Status Register bits 7 through 0.
+            <p align="left">
+              Instruction Register<br>Writes ignored.<br>
+              The IR register contains the captured value of the Instruction Register.
             </p>
           </td>
         </tr>
@@ -718,6 +890,59 @@ The Debug Instruction Trace Register is defined below:
   </div>
 </div>
 
+## Debug PC and IR (DPCIR) Registers
+
+Sometimes it's nice just to know what is happening and what code is executing.  Typing a ^T on the CTY when the KS10 is executing will capture the DPCIR register and print the captured, disassembled instruction on the CTY.
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>Debug Program Counter and Instruction Register (DPCIR) Definitions</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-19</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Reserved<br>Writes ignored.<br>Always read as zero.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">10-27</p></td>
+          <td><p align="center">PC[18:35]</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">Program Counter<br>Writes ignored.<br>
+            The PC register is loaded with the last value of the Program Counter.<br>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">28-63</p></td>
+          <td><p align="center">IR[0:35]</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">Instruction Register<br>
+            The IR register is loaded with the last value of the Instruction Register.<br>
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ## RH11 Debug Register
 
@@ -973,8 +1198,60 @@ The <code>RUN</code> bit, the <code>CONT</code> bit, and the <code>EXEC</code> b
 
 When in the <code>HALT State</code>, the table below enumerates the types of operations that the KS10 will perform when the control bits are set in the various states.
 
-<p align="center">Control Operation from Halt State</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ks10_ctrl_tab.png"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>KS10 Control Operation</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>CONT</strong></p></td>
+          <td><p align="center"><strong>EXEC</strong></p></td>
+          <td><p align="center"><strong>RUN</strong></p></td>
+          <td><p align="center"><strong>Operation</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">X</p></td>
+          <td><p align="center">X</p></td>
+          <td><p align="left">Remain in HALT State</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">0</p></td>
+          <td><p align="center">0</p></td>
+          <td><p align="left">Execute the single instruction at current PC (i.e., single step)</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">0</p></td>
+          <td><p align="center">1</p></td>
+          <td><p align="left">Continue execution at current PC</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">1</p></td>
+          <td><p align="center">0</p></td>
+          <td><p align="left">Execute the single instruction in the Console Instruction Register</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">1</p></td>
+          <td><p align="center">1</p></td>
+          <td><p align="left">Begin execution with the instruction in the Console Instruction Register</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 
 The operation of these bits is also detailed in the following sections.
 
