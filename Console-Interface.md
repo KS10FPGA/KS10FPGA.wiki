@@ -71,25 +71,25 @@ As noted previously, the KS10 implements a mix of 32-bit, 36-bit, and 64-bit AXI
         <tr>
           <td><p align="center">0x24</p></td>
           <td><p align="center">32</p></td>
-          <td><p align="center">RPCCR</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rpxx-console-control-register">RPCCR</a></p></td>
           <td><p align="left">RPxx Console Control Register </p></td>
         </tr>
         <tr>
           <td><p align="center">0x28</p></td>
           <td><p align="center">32</p></td>
-          <td><p align="center">DUPCCR</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#dup11-console-control-register">DUPCCR</a></p></td>
           <td><p align="left">DUP11 Console Control Register </p></td>
         </tr>
         <tr>
           <td><p align="center">0x2c</p></td>
           <td><p align="center">32</p></td>
-          <td><p align="center">KMCCR</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#kmc11-console-control-register">KMCCR</a></p></td>
           <td><p align="left">KMC11 Console Control Register (not implemented yet)</p></td>
         </tr>
         <tr>
           <td><p align="center">0x3c</p></td>
           <td><p align="center">32</p></td>
-          <td><p align="center">DCSR</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#debug-controlstatus-register-dcsr">DCSR</a></p></td>
           <td><p align="left">Debug Control/Status Register</p></td>
         </tr>
         <tr>
