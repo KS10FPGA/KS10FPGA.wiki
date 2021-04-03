@@ -3,6 +3,14 @@ At startup, the <a href="https://www.intel.com/content/dam/www/programmable/us/e
 
 Therefore, architecturally, the KS10 is a slave peripheral of the HPS system and all aspects of the KS10 are controlled by the HPS. This design echoes the design of the DEC KS10 where the Console Processor was a much less capable Intel 8080.
 
+Beyond the obvious register interface, the interface should provide two interrupts from the KS10 to the console processor in order to handle asynchronous events.
+
+In this system, The CTY either communicates with the console processor if the KS10 is halted or communicates with the KS10 if the KS10 is running.  The best implementation of this has an interrupt that triggers any time that the KS10 run/halt status changes.  
+
+Also the characters from the KS10 to the CTY occur asynchronously.  A second interrupt that indicates that a character is available would be nice but not mandatory.
+
+For now, neither of these interrupts are present.  The console processor creates a thread that polls the RUN/HALT state and polls for a character to be received.  It is not the best implementation but it is acceptable.
+
 As noted previously, the KS10 implements a mix of 32-bit, 36-bit, and 64-bit AXI4-Lite slave memory-mapped registers that that the HPS can access.  These are:
 
 <div>
@@ -22,7 +30,8 @@ As noted previously, the KS10 implements a mix of 32-bit, 36-bit, and 64-bit AXI
           <td><p align="center"><strong>Name</strong></p></td>
           <td><p align="center"><strong>Description</strong></p></td>
         </tr>
-      </tbody>
+      </thead>
+      <tbody>
         <tr>
           <td><p align="center">0x00</p></td>
           <td><p align="center">36</p></td>
@@ -119,6 +128,7 @@ As noted previously, the KS10 implements a mix of 32-bit, 36-bit, and 64-bit AXI
           <td><p align="center">FVER</p></td>
           <td><p align="left">Firmware Version Register</p></td>
         </tr>
+      </tbody>
     </table>
   </div>
 </div>
@@ -166,8 +176,180 @@ The Console Control/Status Register is used to control the KS10 FPGA and to obta
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ccsr.png"/></p>
 <p align="center">Console Control/Status Register</p>
 
-<p align="center">Console Control/Status Register Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ccsr_def.png"/></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>Console Control/Status Register Definitions</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Init</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-14</p></td>
+          <td><p align="center">Reserved</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="left">Reserved<br>Writes ignored. Always read as zero.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p align="center">GO/BUSY</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="center">0</p></td>
+          <td>
+            <p align="left">
+              GO/Busy<br>
+              When GO is asserted, this bit starts a state-machine that performs a memory or IO transaction.<br>
+              BUSY (read) remains asserted until the memory or IO transaction is completed.<br>
+              When the bus transaction has completed, this bit will be negated automatically.<br>
+              Note: The Console Address Register and Console Data Register should not be modified when this bit is asserted.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">16-21</p></td>
+          <td><p align="center">Reserved</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="left">Reserved<br>Writes ignored. Always read as zero.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">22</p></td>
+          <td><p align="center">NXM/NXD</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="center">0</p></td>
+          <td>
+            <p align="left">
+              Non-existent Memory or Non-existent Device<br>
+              NXM/NXD is asserted if the last console-initiated bus transaction is not acknowledged by a memory or IO device.<br>
+              This bit is reset by writing a zero.<br>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">23</p></td>
+          <td><p align="center">HALT</p></td>
+          <td><p align="center">R</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="left">KS10 HALT Status<br>Writes ignored.  Halt is not RUN.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">24</p></td>
+          <td><p align="center">RUN</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="center">0</p></td>
+          <td>
+            <p align="left">
+              KS10 Run Status<br>
+              When RUN is asserted, the KS10 will begin execution.
+              When the RUN bit is negated, the KS10 will stop execution.
+              The RUN bit is negated automatically by the KS10 microcode when a HALT condition occurs.
+              See the section entitled
+              <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface/_edit#controlling-the-ks10">"Controlling the KS10"</a>
+              for additional information about the RUN bit.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">25</p></td>
+          <td><p align="center">CONT</p></td>
+          <td><p align="center">W</p></td>
+          <td><p align="center">0</p></td>
+          <td>
+            <p align="left">
+              KS10 KS10 Continue<br>
+              When CONT is asserted, the KS10 will exit the HALT state execute at least one instruction. 
+              The CONT bit is automatically cleared by the KS10 microcode once it is sampled and is always read as zero.
+              See the section entitled
+              <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface/_edit#controlling-the-ks10">"Controlling the KS10"</a>
+              for additional information about the CONT bit.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">26</p></td>
+          <td><p align="center">EXEC</p></td>
+          <td><p align="center">W</p></td>
+          <td><p align="center">0</p></td>
+          <td>
+            <p align="left">
+              KS10 KS10 Execute<br>
+              When EXEC is asserted, the KS10 will exit the HALT State and execute the instruction in the Console Instruction Register (CONIR).  At 
+              The EXEC bit is automatically cleared by the KS10 microcode once it is sampled and is always read as zero.
+              See the section entitled
+              <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface/_edit#controlling-the-ks10">"Controlling the KS10"</a>
+              for additional information about the EXEC bit.
+            </p>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">27</p></td>
+          <td><p align="center">TIMER EN</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="center">0</p></td>
+          <td><p align="left">Timer Enable<br>This bit enables the KS10 one millisecond interval timer.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">28</p></td>
+          <td><p align="center">TRAP EN</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="center">0</p></td>
+          <td><p align="left">Trap Enable<br>This bit enables KS10 traps.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">29</p></td>
+          <td><p align="center">CACHE EN</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="center">0</p></td>
+          <td><p align="left">Cache Enable<br>This bit enables the KS10 cache.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">30</p></td>
+          <td><p align="center">KS10_INTR</p></td>
+          <td><p align="center">W</p></td>
+          <td><p align="center">0</p></td>
+          <td>
+            <p align="left">
+              This bit generates an interrupt from the Console to the KS10.<br>
+              Writing a ‘1’ will generate the interrupt; writing a '0' does nothing.
+              This bit is always read as zero.
+             </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">31</p></td>
+          <td><p align="center">KS10_RESET</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="center">1</p></td>
+          <td>
+            <p align="left">
+              When KS10_RESET is asserted, the KS10 is held in reset.<br>
+              KS10_RESET asserted (and the KS10 is held in reset) at power-up, otherwise KS10_RESET reflects the last value written.<br>
+              Note: The console microcontroller should initialize the most of the interface registers before negating the KS10_RESET signal.<br>
+              Note also: This does not reset any of the peripherals.
+             </p>
+          </td>
+        </tr>d>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 
 ## DZ11 Console Control Register
 
@@ -206,7 +388,6 @@ The DZ11 Modem Control lines are not available external to the KS10 FPGA Board. 
             </p>
           </td>
         </tr>
-      <tbody>
         <tr>
           <td><p align="center">16-23</p></td>
           <td><p align="center">CO[7:0]</p></td>
