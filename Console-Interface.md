@@ -411,6 +411,238 @@ The DZ11 Modem Control lines are not available external to the KS10 FPGA Board. 
 
 ## LP20 Console Control Register (LPCCR)
 
+The LP20 Console Control Register controls the interface between the KS10 and the serial printer.  It also provides feedback on the number
+of line per inch and whether the printer is on-line.  Lastly the operator can control whether the simulated printer has a optical vertical
+format unit or a digital (programmable) vertical format unit.
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="75">
+        <col width="75">
+        <col width="75">
+        <col width="75">
+        <col width="450">
+        <tr>
+          <td colspan="5"><p align="center"><strong>LP20 Console Control Register (LPCCR) Definitions</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td colspan=2><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-5</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan=2><p align="left">Unused.</p></td>
+        </tr>
+        <tr>
+          <td rowspan=24><p align="center">6-10</p></td>
+          <td rowspan=24><p align="center">SPEED</p></td>
+          <td rowspan=24><p align="center">R/W</p></td>
+          <td colspan=2><p align="left">Baud Rate</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="left">50 Baud</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="left">75 Baud</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="left">110 Baud</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="left">134.5 Baud</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="left">150 Baud</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="left">300 Baud</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="left">600 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="left">1200 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="left">1800 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">9</p></td>
+          <td><p align="left">2000 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="left">2400 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="left">3600 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="left">4800 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="left">7200 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p align="left">9600 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p align="left">19200 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">16</p></td>
+          <td><p align="left">38400 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">17</p></td>
+          <td><p align="left">57600 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">18</p></td>
+          <td><p align="left">115200 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">19</p></td>
+          <td><p align="left">230400 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">20</p></td>
+          <td><p align="left">460800 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">21</p></td>
+          <td><p align="left">921600 Baud</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">22-31</p></td>
+          <td><p align="left">Reserved</p></td>
+        ​</tr>
+        <tr>
+          <td rowspan=5><p align="center">11-12</p></td>
+          <td rowspan=5><p align="center">BITS</p></td>
+          <td rowspan=5><p align="center">R/W</p></td>
+          <td colspan=2><p align="left">Number of Bits</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="left">5 Bits</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="left">6 Bits</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="left">7 Bits</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="left">8 Bits</p></td>
+        </tr>
+        <tr>
+          <td rowspan=5><p align="center">13-14</p></td>
+          <td rowspan=5><p align="center">PARITY</p></td>
+          <td rowspan=5><p align="center">R/W</p></td>
+          <td colspan=5><p align="left">Parity Type</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="left">No Parity</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="left">Odd Parity</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="left">Even Parity</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="left">Mark Parity</p></td>
+        </tr>
+        <tr>
+          <td rowspan=3><p align="center">15</p></td>
+          <td rowspan=3><p align="center">STOP</p></td>
+          <td rowspan=3><p align="center">R/W</p></td>
+          <td colspan=2><p align="left">Stop Bits</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="left">1 Stop Bit</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="left">2 Stop Bits</p></td>
+        </tr>
+        <tr>
+          <td rowspan=3><p align="center">29</p></td>
+          <td rowspan=3><p align="center">SIXLPI</p></td>
+          <td rowspan=3><p align="center">R</p></td>
+          <td colspan=2><p align="left">LPI</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="left">8 LPI</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="left">6 LPI</p></td>
+        </tr>
+        <tr>
+          <td rowspan=3><p align="center">30</p></td>
+          <td rowspan=3><p align="center">OVFU</p></td>
+          <td rowspan=3><p align="center">R/W</p></td>
+          <td colspan=2><p align="left">Vertical Formatting Unit</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="left">Digital Vertical Format Unit</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="left">Optical Vertical Format Unit/p></td>
+        </tr>
+        <tr>
+          <td rowspan=3><p align="center">31</p></td>
+          <td rowspan=3><p align="center">ONLINE</p></td>
+          <td rowspan=3><p align="center">R/W</p></td>
+          <td colspan=2><p align="left">Printer State</p></td>
+        </tr>
+       <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="left">Printer Of-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="left">Printer On-line</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
  
 ## RPXX Console Control Register (RPCCR)
