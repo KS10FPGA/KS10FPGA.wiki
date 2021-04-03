@@ -664,10 +664,60 @@ The Debug Instruction Trace Register is defined below:
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ditr.png"/></p>
 <p align="center">Debug Instruction Trace Register</p>
 
-The bit definitions of the Debug Instruction Trace Register is defined below:
 
-<p align="center">Debug Instruction Trace Register Definition</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ditr_def.png"/></p>
+## KS10 Debug Instruction Trace Register (D)
+
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>Debug Instruction Trace Register Definitions</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-19</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Reserved<br>Writes ignored.<br>Always read as zero.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">10-27/p></td>
+          <td><p align="center">PC[18:35]</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">Program Counter<br>Writes ignored.<br>
+            The PC field is loaded with the last value of the program counter.<br>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">28-63</p></td>
+          <td><p align="center">IR[0:35]</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p align="left">Ring Indication<br>
+              These bits are reflected in the DZ11 Modem Status Register bits 7 through 0.
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 
 ## RH11 Debug Register
 
