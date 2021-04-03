@@ -95,37 +95,37 @@ As noted previously, the KS10 implements a mix of 32-bit, 36-bit, and 64-bit AXI
         <tr>
           <td><p align="center">0x40</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center">DBAR</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#ks10-debug-breakpoint-address-register-dbar">DBAR</a></p></td>
           <td><p align="left">Debug Breakpoint Address Register</p></td>
         </tr>
         <tr>
           <td><p align="center">0x48</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center">DBAR</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#ks10-debug-breakpoint-mask-register-dbmr">DBMR</a></p></td>
           <td><p align="left">Debug Breakpoint Mask Register</p></td>
         </tr>
         <tr>
           <td><p align="center">0x50</p></td>
           <td><p align="center">64</p></td>
-          <td><p align="center">DITR</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#ks10-debug-instruction-trace-register-ditr">DITR</a></p></td>
           <td><p align="left">Debug Instruction Trace Register</p></td>
         </tr>
         <tr>
           <td><p align="center">0x58</p></td>
           <td><p align="center">64</p></td>
-          <td><p align="center">DPCIR</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#debug-pc-and-ir-dpcir-registers">DPCIR</a></p></td>
           <td><p align="left">Debug PC and IR Registers</p></td>
         </tr>
         <tr>
           <td><p align="center">0x70</p></td>
           <td><p align="center">64</p></td>
-          <td><p align="center">RHDEBUG</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rh11-debug-register">RHDEBUG</a></p></td>
           <td><p align="left">RH11 Debug Register</p></td>
         </tr>
         <tr>
           <td><p align="center">0x78</p></td>
           <td><p align="center">64</p></td>
-          <td><p align="center">FVER</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#firmware-version-register-fvr">FVER</a></p></td>
           <td><p align="left">Firmware Version Register</p></td>
         </tr>
       </tbody>
@@ -429,7 +429,7 @@ The RH11 Console Control Register provides equivalent functionality.   Console c
 
 ## KMC11 Console Control Register
 
-## KS10 Debug Control/Status Register (DCSR)
+## Debug Control/Status Register (DCSR)
 
 The KS10 FPGA has a number of new control registers that are not present on a DEC KS10. These exist to work around oddities in the modern peripheral devices and to add debug/trace capabilities to the KS10 CPU.
 
