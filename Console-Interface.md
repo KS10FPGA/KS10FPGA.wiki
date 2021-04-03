@@ -825,6 +825,9 @@ The RH11 Console Control Register controls the status of the various RP06 disk d
 
 ## DUP11 Console Control Register (DUPCCR)
 
+The DUP11 device is still in-work even though it passes many of its diagnostic tests.
+
+The idea here is that the DUP11 will expose a Transmitter FIFO and a Receiver FIFO to the HPS that will forward data packets via Ethernet.
 
 <div>
   <div align="center">
