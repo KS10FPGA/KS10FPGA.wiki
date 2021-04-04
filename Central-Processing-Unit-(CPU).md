@@ -210,8 +210,41 @@ In the KS10 FPGA, the Control RAM is replaced by a synchronous ROM which is not 
 
 The DEC KS10 microsequencer had a 12-bit address which could have supported 4096 words of microcode; however, only half of the memory was actually implemented in the production hardware. Unfortunately the microcode grew to be larger 2048 words. Therefore DEC shipped three version of the microcode – each matching a specific application. The various types of microcode are detailed below.
 
-<p align="center">KS10 Microcode Variations</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/microcode.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="200">
+        <col width="550">
+        <tr>
+          <td colspan="2"><p align="center">KS10 Microcode Variations</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Filename</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">KS10.MCR</p></td>
+          <td><p align="left">Diagnostic microcode.<br>Includes TOPS10 paging and TOPS20 paging but does not include the UBABLT instructions.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">T10KI.MCR</p></td>
+          <td><p align="left">TOPS10 microcode.<br>Includes TOPS10 paging and UBABLT instructions but does not include TOPS20 paging.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">T10KL.MCR</p></td>
+          <td><p align="left">TOPS20 microcode.<br>Includes TOPS20 paging and UBABLT instructions but does not include TOPS10 paging.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">CRAM4K.MCR</p></td>
+          <td><p align="left"><strong>*NEW* </strong>Unified microcode.<br>Includes TOPS10 paging, TOPS20 paging, and UBABLT instructions.</p></td>
+        </tr>
+       </tbody>
+    </table>
+  </div>
+</div>
 
 Fortunately all three versions of microcode were derived from a single codebase using conditional compiles to remove microcode as required.
 
@@ -339,8 +372,65 @@ The RAMFILE contains storage for microcode.  This is essentially everything that
 
 The RAMFILE is a dedicated chunk of memory which is organized as 1Kx36.  The RAMFILE is address as follows:
 
-<p align="center">RAMFILE Addressing</p>
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/ramfile_addr.png"></p>
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="200">
+        <col width="350">
+        <tr>
+          <td colspan="2"><p align="center">RAMFILE Addressing</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Address (octal)</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0000-0017</p></td>
+          <td><p align="left">AC Block 0</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0020-0037</p></td>
+          <td><p align="left">AC Block 1</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0040-0057</p></td>
+          <td><p align="left">AC Block 2</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0060-0077</p></td>
+          <td><p align="left">AC Block 3</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0100-0117</p></td>
+          <td><p align="left">AC Block 4</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0120-0137</p></td>
+          <td><p align="left">AC Block 5</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0140-0157</p></td>
+          <td><p align="left">AC Block 6</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0160-0177</p></td>
+          <td><p align="left">AC Block 7</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0200-0777</p></td>
+          <td><p align="left">Workspace</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1000-1777</p></td>
+          <td><p align="left">Cache (Not implemented)</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 Access to the RAMFILE ACs are selected using the AC field of the instruction as follows:
 
