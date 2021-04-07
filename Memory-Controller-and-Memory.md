@@ -199,7 +199,7 @@ Both devices are very high speed memories.
 
 ### 18-bit SSRAM Interface
 
-he DE10-nano prototype elected to use a slightly more complex memory architecture in order to save FPGA pins.
+The DE10-nano prototype elected to use a slightly more complex memory architecture in order to save FPGA pins.
 This interface includes a Cypress CY7C1463KV33 18-bit SSRAM that operates with a 2-word burst 
 
 The SSRAM interface operates at four times the CPU clock rate in order to perform these burst memory reads and memory writes in a single CPU clock cycle.
