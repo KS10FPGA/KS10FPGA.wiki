@@ -189,11 +189,89 @@ compatible with a real KS10 but none of the underlying functionality is implemen
 
 ## SSRAM Memory Interface
 
-For now, the KS10 Memory Interface is design to accommodate a Cypress CY7C1460AV33
-- 1M x 36 NoBL Pipelined Synchronous Static RAM (SSRAM).  This memory has a 2 stage
-pipeline between the address signals and the memory array.   
+The KS10 FPGA prototypes have supported two different memory interfaces.
+The Xilinx Spartan 6 prototype implemented a 1M x 36-bit NoBL Pipelined Synchronous Static RAM (SSRAM)
+while the DE10-nano prototype implemented a 2M × 18 NoBL Flow-Through Synchronous Static RAM (SSRAM).
 
-The device is capable of operating at a 166 MHz clock rate.
+These implementations will be described in the following sections.
+
+Both devices are very high speed memories.
+
+### 18-bit SSRAM Interface
+
+he DE10-nano prototype elected to use a slightly more complex memory architecture in order to save FPGA pins.
+This interface includes a Cypress CY7C1463KV33 18-bit SSRAM that operates with a 2-word burst 
+
+The SSRAM interface operates at four times the CPU clock rate in order to perform these burst memory reads and memory writes in a single CPU clock cycle.
+
+The burst operation is designed such that the high word of memory (DATA[0:17]) is written with the LSB of the SSRAM Address (A0) negated.  The low word of memory (DATA[18:35]) is always written with the LSB of the SSRAM Address (A0) asserted.  Although the SSRAM burst control pin (ADV/LD#) is wired to the FPGA, it is not used and is always negated.
+
+The diagram below illustrates the SSRAM bus cycles that have been implemented.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/ssram_x18_bus_cycle.png"/></p>
+<p align="center">SSRAM Read and Write Cycle</p>
+
+#### SSRAM Read Cycle
+
+In read cycles, the SSRAM Write Enable (SSRAM_WE_N) is always negated.
+
+In T1, the FPGA asserts the address of the high-word of memory (DATA[0:17]) on the SSRAM Address Bus (A0 is negated).
+
+In T2:
+<ol>
+  <li> the FPGA asserts the address of the low-word of memory (DATA[18:35]) on the SSRAM Address Bus (A0 is asserted).</li>
+  <li> the SSRAM drives the high-word of data onto the SSRAM Data bus.</li>
+  <li> the FPGA captures the high-word of data is captured in the middle of T2.</li>
+</ol>
+
+In T3, 
+<ol>
+  <li> the SSRAM drives the low-word of data onto the SSRAM Data bus.</li>
+  <li> the FPGA captures the high-word of data is captured in the middle of T3.</li>
+</ol>
+
+#### SSRAM Write Cycle
+
+In T1:
+<ol>
+  <li> the FPGA speculatively starts a read cycle as described above in the read cycle description. </li>
+  <li> the FPGA determines that this is a write cycle and sets up T2 as a write operation</li>
+</ol>
+
+In T2:
+<ol>
+  <li> the FPGA asserts the address of the low-word of memory (DATA[18:35]) on the SSRAM Address Bus (A0 is asserted).
+       This is the same as the read cycle.</li>
+  <li> the FPGA asserts SSRAM Write Enable (SSRAM_WE_N) for the low-word of memory.</li>
+</ol>
+
+In T3:
+<ol>
+  <li> the FPGA asserts the address of the high-word of memory (DATA[0:17]) on the SSRAM Address Bus (A0 is negated).
+       This is the same as the read cycle - but the read cycle doesn't care about address during this cycle.</li>
+  <li> the FPGA asserts SSRAM Write Enable (SSRAM_WE_N) for the high-word of memory.</li>
+  <li> the FPGA drives the low-word of memory (DATA[18:35]) on the SSRAM Data Bus</li>
+</ol>
+
+In T4:
+<ol>
+  <li> the FPGA asserts the address of the low-word of memory (DATA[18:35]) on the SSRAM Address Bus (A0 is asserted).
+       At this point, neither the read cycle or write cycle care about address.</li>
+  <li> the FPGA negates SSRAM Write Enable (SSRAM_WE_N)</li>
+  <li> the FPGA drives the low-word of memory (DATA[0:17]) on the SSRAM Data Bus</li>
+</ol>
+
+From the description, you can observe that A0 is negated in T1, is asserted in T2, is negated in T3, and is asserted in T4.  In other words, A0 just alternates.
+
+It is also worth noting that the SSRAM is read high-word first while the SSRAM is written low-word first because of the way the burst addressing works out.
+
+### 36-bit SSRAM Interface
+
+<strong>This interface supports the older prototype board.  It is not actively maintained.</strong>
+
+The Xilinx Spartan 6 KS10 Memory Interface is design to accommodate a Cypress CY7C1460AV33 1M x 36-bit NoBL Pipelined Synchronous Static RAM (SSRAM).
+
+his memory has a 2 stage pipeline between the address signals and the memory array. The device is capable of operating at a 166 MHz clock rate.
 
 Because the memory device has a 2 stage pipeline, portions of the memory controller
 operate at four times the CPU clock rate. This creates the illusion that memory reads
@@ -214,7 +292,7 @@ The design currently supports 36-bit wide memory but could accommodate an 18-bit
 memory with a two word burst.  Using 18-bit wide memory would save pins and not impact
 performance.
 
-### SSRAM Read Cycle
+#### SSRAM Read Cycle
 
 For read operations the output enable signal (ssramOE_N) is always asserted.   In this mode,
 the SSRAM device will configure the direction of the SSRAM data bus based on the operation
@@ -229,7 +307,7 @@ For reads, the address is sampled continuously but the memory device is enabled 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/ssram_read_timing.png"/></p>
 <p align="center">SSRAM Read Cycle Timing Parameters</p>
 
-### SSRAM Write Cycle
+#### SSRAM Write Cycle
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/ssram_write.png"/></p>
 <p align="center">SSRAM Write Cycle</p>
