@@ -63,6 +63,7 @@
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory">Memory Controller and Memory</a></li>
     <ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory#memory-status-register">Memory Status Register</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory#ssram-memory-interface">SSRAM Memory Interface</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory#status">FPGA Status</a></li>
     </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge">IO Bus Bridge</a></li>
