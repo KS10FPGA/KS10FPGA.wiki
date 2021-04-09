@@ -229,7 +229,7 @@ The Control/Status A Register provide general printer control and status and is 
               </ol>
             <p>The selection between an Optical Vertical Format Unit (OVFU) and Direct Access Vertical
               Format Unit (DAVFU) is controlled by the OVFU Field in the LP20 Console Control Register
-              (LPCCR) (LPCCR{OVFU]).  Therefor the console microcontroller can select between the two
+              (LPCCR) (LPCCR{OVFU]).  Therefore the Console Processor can select between the two
               types of printers.  The DAVFU is physically located in the printer; therefore, resetting
               the LP20 does not reset the DAVFU.</p>
             <p>Writes ignored.</p>
@@ -242,12 +242,12 @@ The Control/Status A Register provide general printer control and status and is 
           <td colspan="2">
             <p>Online</p>
             <p>This bit indicates the printer online/offline status.</p>
-            <p>This bit is set when the Console Microcontroller manually commands the printer to be
-              online by asserting the LPCCR[SETONLN] bit in the LP20 Console Control Register.</p>
+            <p>This bit is set when the Console Processor manually commands the printer to be
+              online by writing a '1' to the LPCCR[ONLINE] bit in the LP20 Console Control Register.</p>
             <p>This bit is cleared when:</p>
             <ol>
-              <li>The Console Microcontroller manually commands the printer to be offline by asserting
-                the LPCCR[SETOFFLN] bit in the LP20 Console Control Register, or</li>
+              <li>The Console Processor manually commands the printer to be offline by writing a '0'
+                to the LPCCR[ONLINE] bit in the LP20 Console Control Register, or</li>
               <li>Any error programming the DAVFU.  Specifically:</li>
               <ol>
                 <li>Writing more than 144 words (288 bytes) to the DAVFU, or</li>
