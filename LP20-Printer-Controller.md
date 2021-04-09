@@ -194,9 +194,9 @@ The Control/Status A Register provide general printer control and status and is 
                   and Translate negated (RAMD[TRANS]  = 0), or</li>
                 <li>The output of the Translation RAM indicates Interrupt asserted (RAMD[INT] = 1)
                   and Delimiter Hold asserted (CSRA[DHLD] = 1) and Translate asserted (RAMD[TRANS] = 1).</li>
-                <li>This bit is cleared by issuing a Go Command (CSRA[GO] = 1).</li>
               </ol>
             </ol>
+            <p>This bit is cleared by issuing a Go Command (CSRA[GO] = 1).</p>
             <p>Writes ignored.</p>
           </td>
         </tr>
