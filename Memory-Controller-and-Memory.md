@@ -42,7 +42,7 @@ The Memory Controller Registers are defined below.
       <tr>
         <td><p align="center">0</p></td>
         <td><p align="center">100000</p></td>
-        <td><p align="center"><a hfref="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory#memory-status-register-msr">MSR</a>           </p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory#memory-status-register-msr">MSR</a>           </p></td>
         <td><p align="center">36-bit word<br>(R/W)</p></td>
         <td><p>Memory Status Register</p></td>
       </tr>
