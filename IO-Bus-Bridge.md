@@ -173,7 +173,7 @@ The bit definitions of the Paging RAM are defined below.
         <col width="80">
         <col width="800">
         <tr>
-          <td colspan="4"><p align="center"><strong>UBA Paging RAM Definitions</strong></p></td>
+          <td colspan="4"><p align="center"><strong>UBA Paging RAM Definitions - IO Addresses 763000-763077</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -251,7 +251,7 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <col width="80">
         <col width="800">
         <tr>
-          <td colspan="4"><p align="center"><strong>IO Bridge Control Status Register (UBACSR) Definitions</strong></p></td>
+          <td colspan="4"><p align="center"><strong>IO Bridge Control Status Register (UBACSR) Definitions - IO Address 763100</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -430,7 +430,7 @@ of the DSUBA diagnostics.
       <col width="855">
       <tr>
         <td style="border: 1pt solid windowtext;" colspan="4" align="center">
-          <p><strong>IO Bridge Maintenance Register (UBAMR) Definitions</strong></p>
+          <p><strong>IO Bridge Maintenance Register (UBAMR) Definitions - IO Address 763101</strong></p>
         </td>
       </tr>
       <tr>
