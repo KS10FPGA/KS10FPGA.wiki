@@ -33,7 +33,7 @@ The Memory Controller Registers are defined below.
         </tr>
         <tr>
           <td><p align="center"><strong>UBA</strong></p></td>
-          <td><p align="center"><strong>Register<br>Offset)</strong></p></td>
+          <td><p align="center"><strong>Register<br>Offset</strong></p></td>
           <td><p align="center"><strong>Register<br>Name</strong></p></td>
           <td><p align="center"><strong>Access</strong></p></td>
           <td><p align="center"><strong>Register Description</strong></p></td>
