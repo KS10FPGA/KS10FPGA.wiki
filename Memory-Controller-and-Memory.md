@@ -15,6 +15,8 @@ Memory Controller.  Whereas the DEC KS10 Memory Controller interfaces to multipl
 boards utilizing dynamic MOS memory, the KS10 FPGA Memory Controller interfaces
 to a single Pipelined SSRAM device.
 
+The Memory Controller occupies the UBA0 address area and the system only supports one memory controller.
+
 The Memory Controller Registers are defined below.
 
 <div>
@@ -47,9 +49,6 @@ The Memory Controller Registers are defined below.
     </table>
   </div>
 </div>
-
-
-
 
 ## Memory Status Register
 
