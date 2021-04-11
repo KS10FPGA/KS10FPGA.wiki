@@ -133,7 +133,7 @@ Byte and Word translation is based on the two LSBs of the IO address and is illu
       </tr>
       <tr>
         <td><p align="center">763101</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge/_edit#uba-maintenance-register-ubamr">UBAMR</a>           </p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-maintenance-register-ubamr">UBAMR</a>           </p></td>
         <td><p align="center">36-bit word<br>(R/W)</p></td>
         <td><p>IO Bridge Maintenace Register</p></td>
       </tr>
