@@ -42,7 +42,7 @@ The Memory Controller Registers are defined below.
       <tr>
         <td><p align="center">0</p></td>
         <td><p align="center">100000</p></td>
-        <td><p align="center">MSR</p></td>
+        <td><p align="center"><a hfref="https://github.com/KS10FPGA/KS10FPGA/wiki/Memory-Controller-and-Memory#memory-status-register-msr">MSR</a>           </p></td>
         <td><p align="center">36-bit word<br>(R/W)</p></td>
         <td><p>Memory Status Register</p></td>
       </tr>
@@ -50,7 +50,7 @@ The Memory Controller Registers are defined below.
   </div>
 </div>
 
-## Memory Status Register
+## Memory Status Register (MSR)
 
 The Memory Status Register is a 36-bit IO register located at IO Address o100000.
 The Memory Status Register in the DEC KS10 provides status information about KS10
