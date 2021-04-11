@@ -8,31 +8,48 @@ The DEC part number for the Memory Controller was M8618 and is designated as MMC
 on the schematics.  The DEC part number for the MOS Memory Array was M8629 and
 is designated as MMA on the schematics.
 
-# The KS10 FPGA Implementation
-The evaluation board includes a single Cypress Semiconductor CY7C1460AV33
-1 MW x 36 Synchronous Static RAM (SSRAM) memory device. SSRAM was chosen for the
-first implementation because it is a single chip, is very fast (166 MHz) which
-eliminates the need for the cache, and provides a simple interface to the FPGA.
-Cypress Semiconductor also provides a very accurate simulation model which has
-been incorporated into the testbench.
-
-Why provide 1 MW of memory when the KS10 was limited to 512 KW of memory? It is
-common folklore that the KS10 was architecturally limited to 512 KW of memory.
-This is not true. This was either a memory technology limitation or a marketing
-limitation but was not an architectural limitation.  The KS10 internal memory
-address paths have always supported 20-bit addressing.
-
-Because the SSRAM memory has a 2 stage pipeline, the memory controller and SSRAM
-operates at four times the CPU clock rate. This hides the memory pipeline from
-the CPU and creates the illusion that memory reads and memory writes complete
-in a single CPU clock cycle.
-
-# Memory Controller
+# Memory Controller Register Set
 
 The KS10 FPGA Memory Controller attempts to be fully compatible with the DEC KS10
 Memory Controller.  Whereas the DEC KS10 Memory Controller interfaces to multiple
 boards utilizing dynamic MOS memory, the KS10 FPGA Memory Controller interfaces
 to a single Pipelined SSRAM device.
+
+The Memory Controller Registers are defined below.
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="700">
+        <tr>
+          <td colspan="5"><p align="center"><strong>Memory Controller Register Summary</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>UBA</strong></p></td>
+          <td><p align="center"><strong>Register<br>Offset)</strong></p></td>
+          <td><p align="center"><strong>Register<br>Name</strong></p></td>
+          <td><p align="center"><strong>Access</strong></p></td>
+          <td><p align="center"><strong>Register Description</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">0</p></td>
+        <td><p align="center">100000</p></td>
+        <td><p align="center">MSR</p></td>
+        <td><p align="center">36-bit word<br>(R/W)</p></td>
+        <td><p>Memory Status Register</p></td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+
+
 
 ## Memory Status Register
 
@@ -192,6 +209,11 @@ compatible with a real KS10 but none of the underlying functionality is implemen
 The KS10 FPGA prototypes have supported two different memory interfaces.
 The Xilinx Spartan 6 prototype implemented a 1M x 36-bit NoBL Pipelined Synchronous Static RAM (SSRAM)
 while the DE10-nano prototype implemented a 2M × 18 NoBL Flow-Through Synchronous Static RAM (SSRAM).
+
+Why provide 1 MW of memory when the KS10 was limited to 512 KW of memory? It is common folklore that
+the KS10 was architecturally limited to 512 KW of memory.  This is not true. This was either a memory
+technology limitation or a marketing limitation but was not an architectural limitation. The KS10
+internal memory address paths have always supported 20-bit addressing.
 
 These implementations will be described in the following sections.
 
