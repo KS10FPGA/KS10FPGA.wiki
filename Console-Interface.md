@@ -1811,9 +1811,9 @@ The Console Interface is stable with no known deficiencies.
 The diagnostic status of the KS10 Console Interface is summarized below:
 
 <pre>
-                           DIAGNOSTIC                            SIM   TARGET
----------------------------------------------------------------- ----   ----
-DSLTA   DECSYSTEM 2020 TELETYPE TEST . . . . . . . . . . . . . . <span style="color: #ff0000">????</span>   <span style="color: #00b050">Pass</span>
+                           DIAGNOSTIC                            Result
+---------------------------------------------------------------- ------
+DSLTA   DECSYSTEM 2020 TELETYPE TEST . . . . . . . . . . . . . . <span style="color: #ff0000">Pass</span>
 </pre>
 ***
 
