@@ -322,10 +322,10 @@ The Memory Controller and Memory is stable with no known deficiencies.
 The diagnostic status of the KS10 memory controller (and memory) is summarized below:
 
 <pre>
-                           DIAGNOSTIC                            SIM   TARGET
----------------------------------------------------------------- ----   ----
-DSMMAB0 DECSYSTEM 2020 KS10 1024K MEM DIAG . . . . . . . . . . . <span style="color: #ff0000">Pass</span>   <span style="color: #00b050">Pass</span>
-DSMMBA0 DECSYSTEM 2020 BLT/FLOATING 1-0 MEMORY EXERCISER TEST  . <span style="color: #ff0000">Pass</span>   <span style="color: #00b050">Pass</span>
-DSMMCB0 DECSYSTEM 2020 FAST AC DIAGNOSTIC  . . . . . . . . . . . <span style="color: #ff0000">Pass</span>   <span style="color: #00b050">Pass</span>
-DSMMDC0 DECSYSTEM 2020 MEM DIAG  . . . . . . . . . . . . . . . . <span style="color: #ff0000">Pass</span>   <span style="color: #00b050">Pass</span>
+                           DIAGNOSTIC                             RESULT
+----------------------------------------------------------------  ------
+DSMMAB0 DECSYSTEM 2020 KS10 1024K MEM DIAG . . . . . . . . . . .  <span style="color: #ff0000">Pass</span>
+DSMMBA0 DECSYSTEM 2020 BLT/FLOATING 1-0 MEMORY EXERCISER TEST  .  <span style="color: #ff0000">Pass</span>
+DSMMCB0 DECSYSTEM 2020 FAST AC DIAGNOSTIC  . . . . . . . . . . .  <span style="color: #ff0000">Pass</span>
+DSMMDC0 DECSYSTEM 2020 MEM DIAG  . . . . . . . . . . . . . . . .  <span style="color: #ff0000">Pass</span>
 </pre>
