@@ -120,7 +120,7 @@ Byte and Word translation is based on the two LSBs of the IO address and is illu
         </tr>
       </thead>
      <tr>
-        <td><p align="center">763000-<br>76377</p></td>
+        <td><p align="center">763000-<br>763077</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-paging-memory">UBAPAG</a></p></td>
         <td><p align="center">36-bit word<br>(R/W)</p></td>
         <td><p>IO Bridge Paging RAM</p></td>
