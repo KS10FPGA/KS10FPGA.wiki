@@ -1,7 +1,75 @@
 # KS10 Backplane Bus Cycles
 
-<strong>Under construction</strong>
+The original DEC KS10 used a tri-state bus for the KS10 backplane.   The KS10 FPGA uses a variant of this bus
+which is suitable for an FPGA implementation.  It turns out that the operation this bus is wired into the KS10
+microcode and significant design changes to this bus would require changes to the KS10 microcode.
 
+The DEC KS10 backplane bus was implemented using a multiplexed address and data protocol. The address and
+control information was asserted onto the first of the bus cycles and the data was asserted onto the bus on
+a later bus cycle. This has been replaced by design with an independent address bus and data bus. This design
+change increases memory bandwidth with a slight increase in the amount of routing resources that the FPGA requires.
+
+Because most FPGAs don’t support tri-state buses, the backplane is more of a logical notion. In actual implementation,
+the backplane is more of a big multiplexer than a bus structure.
+
+The KS10 FGPA backplane supports multiple initiators and multiple targets.
+The bus is arbitrated on a cycle-by-cycle basis. This simplifies the bus implementation.
+
+The Bus Arbiter Operations are summarized below:
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="200">
+        <col width="200">
+        <col width="200">
+        <col width="200">
+        <tr>
+          <td colspan="5"><p align="center"><strong>Bus Arbiter Operations</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Device</strong></p></td>
+          <td><p align="center"><strong>Initiator</strong></p></td>
+          <td><p align="center"><strong>Target</strong></p></td>
+          <td><p align="center"><strong>Priority</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">CPU</p></td>
+        <td><p align="center">Yes</p></td>
+        <td><p align="center">No</p></td>
+        <td><p align="center">Lowest</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">Console</p></td>
+        <td><p align="center">YES</p></td>
+        <td><p align="center">Yes</p></td>
+        <td><p align="center">Middle</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">Memory Controller</p></td>
+        <td><p align="center">No</p></td>
+        <td><p align="center">Memory Only</p></td>
+        <td><p align="center">N/A</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">IO Bridge #1</p></td>
+        <td><p align="center">Memory Only</p></td>
+        <td><p align="center">Yes</p></td>
+        <td><p align="center">Highest</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">IO Bridge #3</p></td>
+        <td><p align="center">Memory Only</p></td>
+        <td><p align="center">Yes</p></td>
+        <td><p align="center">Highest</p></td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+ 
 ## Memory Read Bus Cycle
 
 Under Construction.
