@@ -4,7 +4,11 @@
 
 ## Memory Read Bus Cycle
 
+Under Construction.
+
 ## Memory Write Bus Cycle
+
+Under Construction.
 
 ## IO Read Bus Cycle
 
