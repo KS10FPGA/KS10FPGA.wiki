@@ -74,6 +74,19 @@ A block diagram of the KS10 FPGA illustrating the KS10 Backplane Bus with periph
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/KS10blk.png"></p>
 <p align="center">KS10 FPGA Block Diagram</p>
 
+## KS10 Address Bus
+
+The KS10 FPGA address bus contains control flags in the upper bits and address in the lower bits.
+Although the control flags aren’t technically part of the address, they are often decoded with the
+address and this paradigm nicely simplifies the bus design.
+
+The DEC KS10 uses a slightly different format for the bus control signals than the DEC KS10.  The KS10 FPGA uses
+the standard VMA layout for the bus control signals and relies on the Verilog optimizer to remove the unused signals.
+
+The address and control ‘flags’ are defined as follows
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/addrbus.png"></p>
+<p align="center">Address Bus Definition</p>
 
 <div>
   <div align="center">
@@ -167,25 +180,66 @@ A block diagram of the KS10 FPGA illustrating the KS10 Backplane Bus with periph
         </td>
       </tr>
       <tr>
+        <td><p align="center">9</p></td>
+        <td><p align="center">PREVIOUS</p></td>
+        <td><p align="left">VMA Previous Context<br>This signal probably isn’t useful for anything outside of the CPU.</p></td>
+      </tr>
+      <tr>
         <td><p align="center">10</p></td>
         <td><p align="center">IO CYCLE</p></td>
         <td>
           <p align="left">
             IO Cycle<br>
             When IO CYCLE asserted, this indicates an IO Cycle; otherwise it is a Memory Cycle.<br>
-
+            IO Cycles can be wither WORD operations or BYTE operations.br>
+            See the IOBYTE CYCLE below.
           </p>
         </td>
       </tr>
+      <tr>
+        <td><p align="center">11</p></td>
+        <td><p align="center">WRU CYCLE</p></td>
         <td>
           <p align="left">
-            Physical Address<br>
-            PHYSICAL distinguishes between physical and virtual addresses.<br>
-            IO addresses are always PHYSICAL.
+            Who Are You<br>
+            When an interrupt is detected by the CPU, the CPU asserts the WRU CYCLE bit and asserts the current interrupt
+            priority onto the Address Bus bits 15-17. When this occurs, the UBA that is asserting the interrupt request
+            should respond with its identifier listed below on the Data Bus:
+            <ul>
+              <li>UBA1 should assert bit 19.  All other bits on the Data Bus should be negated.</li>
+              <li>UBA2 should assert bit 20.  All other bits on the Data Bus should be negated.</li>
+              <li>UBA3 should assert bit 21.  All other bits on the Data Bus should be negated.</li>
+              <li>UBA4 should assert bit 22.  All other bits on the Data Bus should be negated.</li>
+            </ul>
+            If no device responds to this request, the microcode assumes that the CPU's APR has requested the interrupt.<br>
+            <strong>Note: The WRU Bus Cycle Interrupt Identifier shown on Figure 5-15 (top) of the KS10-Based DECSYSTEM-2020
+            Technical Manual (EK-OKS10-TM-002) is incorrect.<strong>
           </p>
         </td>
       </tr>
-    </table>
+      <tr>
+        <td><p align="center">12</p></td>
+        <td><p align="center">VECTOR CYCLE</p></td>
+        <td>
+          <p align="left">
+            Read Interrupt Vector from UBA<br>
+            When the CPU is ready to handle and interrupt, the CPU asserts VECTOR CYCLE and asserts the a UBA device number onto Address Bus bits 14-17.
+            The addressed UBA should respond with the 36-bit interrupt vector associated with the device that requested the interrupt on the Data Bus.
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">13</p></td>
+        <td><p align="center">IOBYTE CYCLE</p></td>
+        <td>
+          <p align="left">
+            IO BYTE Cycle<br>
+            When IOBYTE CYCLE is asserted, this indicates that the byte is being addressed from one of the UBA devices.<br>
+            The LSB of the address is used to determine if the upper or lower byte is to be accessed.
+          </p>
+        </td>
+      </tr>
+     </table>
   </div>
 </div>
 
