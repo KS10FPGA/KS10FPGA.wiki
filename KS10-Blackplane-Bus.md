@@ -243,6 +243,9 @@ The address and control ‘flags’ are defined as follows
   </div>
 </div>
 
+## KS10 Data Bus
+
+The KS10 FPGA data bus always provides 36-bit data between the source and destination.
 
 ## Memory Read Bus Cycle
 
