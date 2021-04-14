@@ -26,7 +26,7 @@ The Bus Arbiter Operations are summarized below:
         <col width="200">
         <col width="200">
         <tr>
-          <td colspan="5"><p align="center"><strong>Bus Arbiter Operations</strong></p></td>
+          <td colspan="4"><p align="center"><strong>Bus Arbiter Operations</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Device</strong></p></td>
@@ -69,7 +69,127 @@ The Bus Arbiter Operations are summarized below:
   </div>
 </div>
 
+A block diagram of the KS10 FPGA illustrating the KS10 Backplane Bus with peripherals installed is shown below:
  
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/KS10blk.png"></p>
+<p align="center">KS10 FPGA Block Diagram</p>
+
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="150">
+        <col width="550">
+        <tr>
+          <td colspan="3"><p align="center"><strong>Address Flag Definitions</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">0</p></td>
+        <td><p align="center">USER</p></td>
+        <td><p align="left">User Mode<br>This signal probably isn’t useful for anything outside of the CPU.</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">1</p></td>
+        <td><p align="center">EXEC</p></td>
+        <td><p align="left">Exec Mode<br>Not used. Always zero.</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">2</p></td>
+        <td><p align="center">FETCH</p></td>
+        <td>
+          <p align="left">
+            Instruction Fetch<br>
+            This bit is asserted during an instruction fetch.<br>
+            The hardware breakpoint function uses this to trigger events on code execution.
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">3</p></td>
+        <td><p align="center">READ CYCLE</p></td>
+        <td>
+          <p align="left">
+            Read Cycle<br>When READ CYCLE is asserted, this indicates that a read cycle is in progress.
+            This may be either a memory read or an IO read.
+            See the IO CYCLE bit below.
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">4</p></td>
+        <td><p align="center">WRTEST</p></td>
+        <td>
+          <p align="left">
+            When WRTEST is asserted, this will create a page fault on a virtual memory page that is not writeable.<br>
+            This signal will never be asserted independently of WRITE CYCLE.
+            This signal probably isn’t useful for anything outside of the CPU.
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">5</p></td>
+        <td><p align="center">WRITE CYCLE</p></td>
+        <td>
+          <p align="left">
+            Write Cycle<br>When asserted, this indicates that a write cycle is in progress.
+            This may be either a memory write or an IO write.
+            See the IO CYCLE bit below.
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">6</p></td>
+        <td><p align="center">EXTENDED</p></td>
+        <td><p align="left">Extended Address Cycle<br>This signal probably isn’t useful for anything outside of the CPU.</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">7</p></td>
+        <td><p align="center">CACHEINH</p></td>
+        <td><p align="left">Cache Inhibit<br>This signal probably isn’t useful for anything outside of the CPU or Cache Controller.</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">8</p></td>
+        <td><p align="center">PHYSICAL</p></td>
+        <td>
+          <p align="left">
+            Physical Address<br>
+            PHYSICAL distinguishes between physical and virtual addresses.<br>
+            IO addresses are always PHYSICAL.
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">10</p></td>
+        <td><p align="center">IO CYCLE</p></td>
+        <td>
+          <p align="left">
+            IO Cycle<br>
+            When IO CYCLE asserted, this indicates an IO Cycle; otherwise it is a Memory Cycle.<br>
+
+          </p>
+        </td>
+      </tr>
+        <td>
+          <p align="left">
+            Physical Address<br>
+            PHYSICAL distinguishes between physical and virtual addresses.<br>
+            IO addresses are always PHYSICAL.
+          </p>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+
 ## Memory Read Bus Cycle
 
 Under Construction.
