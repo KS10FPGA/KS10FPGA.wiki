@@ -94,32 +94,31 @@ The address and control ‘flags’ are defined as follows
       <thead>
         <col width="100">
         <col width="150">
-        <col width="100">
-        <col width="200">
-        <col width="250">
+        <col width="150">
+        <col width="400">
         <tr>
-          <td colspan="5"><p align="center"><strong>Address Flag Definitions</strong></p></td>
+          <td colspan="4"><p align="center"><strong>Address Flag Definitions</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit</strong></p></td>
           <td><p align="center"><strong>Mnemonic</strong></p></td>
-          <td colspan="3"><p align="center"><strong>Description</strong></p></td>
+          <td colspan="2"><p align="center"><strong>Description</strong></p></td>
         </tr>
       </thead>
       <tr>
         <td><p align="center">0</p></td>
         <td><p align="center">USER</p></td>
-        <td colspan="3"><p align="left">User Mode<br>This signal probably isn’t useful for anything outside of the CPU.</p></td>
+        <td colspan="2"><p align="left">User Mode<br>This signal probably isn’t useful for anything outside of the CPU.</p></td>
       </tr>
       <tr>
         <td><p align="center">1</p></td>
         <td><p align="center">EXEC</p></td>
-        <td colspan="3"><p align="left">Exec Mode<br>Not used. Always zero.</p></td>
+        <td colspan="2"><p align="left">Exec Mode<br>Not used. Always zero.</p></td>
       </tr>
       <tr>
         <td><p align="center">2</p></td>
         <td><p align="center">FETCH</p></td>
-        <td colspan="3">
+        <td colspan="2">
           <p align="left">
             Instruction Fetch<br>
             When FETCH is asserted, the CPU is fetching an instruction for potential execution.
@@ -129,7 +128,7 @@ The address and control ‘flags’ are defined as follows
       <tr>
         <td><p align="center">3</p></td>
         <td><p align="center">READ CYCLE</p></td>
-        <td colspan="3">
+        <td colspan="2">
           <p align="left">
             Read Cycle<br>
             When READ CYCLE is asserted, this indicates that a read cycle is in progress.
@@ -141,7 +140,7 @@ The address and control ‘flags’ are defined as follows
       <tr>
         <td><p align="center">4</p></td>
         <td><p align="center">WRTEST</p></td>
-        <td colspan="3">
+        <td colspan="2">
           <p align="left">
             When WRTEST is asserted, this will create a page fault on a virtual memory page that is not writeable.<br>
             This signal will never be asserted independently of WRITE CYCLE.
@@ -152,7 +151,7 @@ The address and control ‘flags’ are defined as follows
       <tr>
         <td><p align="center">5</p></td>
         <td><p align="center">WRITE CYCLE</p></td>
-        <td colspan="3">
+        <td colspan="2">
           <p align="left">
             Write Cycle<br>When asserted, this indicates that a write cycle is in progress.
             This may be either a memory write or an IO write.
@@ -163,17 +162,17 @@ The address and control ‘flags’ are defined as follows
       <tr>
         <td><p align="center">6</p></td>
         <td><p align="center">EXTENDED</p></td>
-        <td colspan="3"><p align="left">Extended Address Cycle<br>This signal probably isn’t useful for anything outside of the CPU.</p></td>
+        <td colspan="2"><p align="left">Extended Address Cycle<br>This signal probably isn’t useful for anything outside of the CPU.</p></td>
       </tr>
       <tr>
         <td><p align="center">7</p></td>
         <td><p align="center">CACHEINH</p></td>
-        <td colspan="3"><p align="left">Cache Inhibit<br>This signal probably isn’t useful for anything outside of the CPU or Cache Controller.</p></td>
+        <td colspan="2"><p align="left">Cache Inhibit<br>This signal probably isn’t useful for anything outside of the CPU or Cache Controller.</p></td>
       </tr>
       <tr>
         <td><p align="center">8</p></td>
         <td><p align="center">PHYSICAL</p></td>
-        <td colspan="3">
+        <td colspan="2">
           <p align="left">
             Physical Address<br>
             PHYSICAL distinguishes between physical and virtual addresses.<br>
@@ -184,12 +183,12 @@ The address and control ‘flags’ are defined as follows
       <tr>
         <td><p align="center">9</p></td>
         <td><p align="center">PREVIOUS</p></td>
-        <td colspan="3"><p align="left">VMA Previous Context<br>This signal probably isn’t useful for anything outside of the CPU.</p></td>
+        <td colspan="2"><p align="left">VMA Previous Context<br>This signal probably isn’t useful for anything outside of the CPU.</p></td>
       </tr>
       <tr>
         <td><p align="center">10</p></td>
         <td><p align="center">IO CYCLE</p></td>
-        <td colspan="3">
+        <td colspan="2">
           <p align="left">
             IO Cycle<br>
             When IO CYCLE asserted, this indicates an IO Cycle; otherwise it is a Memory Cycle.<br>
@@ -202,7 +201,7 @@ The address and control ‘flags’ are defined as follows
       <tr>
         <td rowspan="8"><p align="center">11</p></td>
         <td rowspan="8"><p align="center">WRU CYCLE</p></td>
-        <td colspan="3">
+        <td colspan="2">
           <p align="left">
             Who Are You<br>
             When an interrupt is detected by the CPU, the CPU asserts the WRU CYCLE bit and asserts the current interrupt
@@ -214,35 +213,29 @@ The address and control ‘flags’ are defined as follows
       <tr>
         <td><p align="center"><strong>UBA</strong></p></td>
         <td><p align="center"><strong>IDENTIFIER</strong></p></td>
-        <td><p align="center"><strong>(bit setting)</strong></p></td>
       </tr>
       <tr>
         <td><p align="center">UBA0</p></td>
         <td><p align="center">36'o000000_400000</p></td>
-        <td><p align="center">(bit 18, not usable)</p></td>
       </tr>
       <tr>
         <td><p align="center">UBA1</p></td>
         <td><p align="center">36'o000000_200000</p></td>
-        <td><p align="center">(bit 19)</p></td>
       </tr>
       <tr>
         <td><p align="center">UBA2</p></td>
         <td><p align="center">36'o000000_100000</p></td>
-        <td><p align="center">(bit 20, not usable)</p></td>
       </tr>
       <tr>
         <td><p align="center">UBA3</p></td>
         <td><p align="center">36'o000000_040000</p></td>
-        <td><p align="center">(bit 21)</p></td>
       </tr>
       <tr>
         <td><p align="center">UBA4</p></td>
         <td><p align="center">36'o000000_020000</p></td>
-        <td><p align="center">(bit 22)</p></td>
       </tr>
       <tr>
-        <td colspan="3">
+        <td colspan="2">
           <p align="left">
             If no device responds to this request, the microcode assumes that the CPU's APR has requested the interrupt.<br>
             Although the KS10 only supports 3 or 4 UBA devices (depending on how you count), there is nothing in the microcode
@@ -256,7 +249,7 @@ The address and control ‘flags’ are defined as follows
       <tr>
         <td><p align="center">12</p></td>
         <td><p align="center">VECTOR CYCLE</p></td>
-        <td colspan="3">
+        <td colspan="2">
           <p align="left">
             Read Interrupt Vector from UBA<br>
             When the CPU is ready to handle and interrupt, the CPU asserts VECTOR CYCLE and asserts the a UBA device number onto Address Bus bits 14-17.
@@ -267,7 +260,7 @@ The address and control ‘flags’ are defined as follows
       <tr>
         <td><p align="center">13</p></td>
         <td><p align="center">IOBYTE CYCLE</p></td>
-        <td colspan="3">
+        <td colspan="2">
           <p align="left">
             IO BYTE Cycle<br>
             When IOBYTE CYCLE is asserted, this indicates that the byte is being addressed from one of the UBA devices.<br>
