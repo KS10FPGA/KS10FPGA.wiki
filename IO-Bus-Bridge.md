@@ -24,16 +24,9 @@ The KS10 FPGA IO Bus implementation provides a 36-bit control/address bus and a 
 bus whereas Unibus provides a 16-bit address bus and an 18-bit data bus.  The KS10 FPGA IO
 Bus also uses significantly fewer clock cycles to implement the IO bus protocol.
 
-## Paging
+## IO Addressing
 
-The KS10 supports a 20-bit physical address while the IO devices only support a limited
-16-bit address.  The IO Bus Bridge provides a Paging mechanism that allows IO devices
-to access the entire physical memory of the KS10.  Additionally the IO devices require
-8-bit and 16-bit IO while the KS10 only provides 36-bit operation.  This address translation
-is illustrated below.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging.png"/></p>
-<p align="center">IO Bus Address Translation (Paging)</p>
+The KS10 supports 36-bit IO addressing to internal devices, 16/18-bit IO addressing to UBA devices, and 8-bit addressing to UBA devices.
 
 Byte and Word translation is based on the two LSBs of the IO address and is illustrated below.
 
@@ -97,6 +90,17 @@ Byte and Word translation is based on the two LSBs of the IO address and is illu
     </table>
   </div>
 </div>
+
+## Paging
+
+The KS10 supports a 20-bit physical address while the IO devices only support a limited
+16-bit address.  The IO Bus Bridge provides a Paging mechanism that allows IO devices
+to access the entire physical memory of the KS10.  Additionally the IO devices require
+8-bit and 16-bit IO while the KS10 only provides 36-bit operation.  This address translation
+is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging.png"/></p>
+<p align="center">IO Bus Address Translation (Paging)</p>
 
 ## UBA Register Set
 
