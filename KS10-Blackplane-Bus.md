@@ -193,8 +193,9 @@ The address and control ‘flags’ are defined as follows
           <p align="left">
             IO Cycle<br>
             When IO CYCLE asserted, this indicates an IO Cycle; otherwise it is a Memory Cycle.<br>
-            IO Cycles can be wither WORD operations or BYTE operations.<br>
-            See the IOBYTE CYCLE below.
+            IO Cycles can be wither WORD operations or BYTE operations. See the IOBYTE CYCLE below.<br>
+            The 2SB of the address is used to determine if the even word or odd word is to be accessed.<br>
+            IO addressing is described <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#io-addressing">elsewhere in this document.</a>
           </p>
         </td>
       </tr>
@@ -270,7 +271,8 @@ The address and control ‘flags’ are defined as follows
           <p align="left">
             IO BYTE Cycle<br>
             When IOBYTE CYCLE is asserted, this indicates that the byte is being addressed from one of the UBA devices.<br>
-            The LSB of the address is used to determine if the upper or lower byte is to be accessed.
+            The LSB of the address is used to determine if the high byte or low byte is to be accessed.<br>
+            IO addressing is described <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#io-addressing">elsewhere in this document.</a>
           </p>
         </td>
        </tr>
