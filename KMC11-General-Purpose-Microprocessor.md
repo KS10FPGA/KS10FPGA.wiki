@@ -41,11 +41,11 @@ The KMC11 configuration is illustrated below:
   <div align="center">
     <table border="1">
       <thead>
-        <col width="200">
-        <col width="200">
-        <col width="200">
-        <col width="200">
-        <col width="200">
+        <col width="150">
+        <col width="150">
+        <col width="150">
+        <col width="150">
+        <col width="150">
         <tr>
           <td colspan="5"><p align="center"><strong>KMC11 Configuration</strong></p></td>
         </tr>
@@ -79,7 +79,7 @@ A summary of KMC11 registers is shown below:
         <col width="100">
         <col width="100">
         <col width="100">
-        <col width="600">
+        <col width="450">
         <tr>
           <td colspan="5"><p align="center"><strong>KMC11 Register Summary</strong></p></td>
         </tr>
@@ -157,10 +157,10 @@ but it cannot alter the state of the Maintenance Register.
   <div align="center">
     <table border="1">
     <thead>
-      <col width="51">
-      <col width="79">
-      <col width="41">
-      <col width="855">
+      <col width="100">
+      <col width="100">
+      <col width="100">
+      <col width="450">
       <tr>
         <td style="border: 1pt solid windowtext;" colspan="4" align="center">
           <p><strong>KMC11 Maintenance Register (MAINT) – IO Address 760541</strong></p>
@@ -409,10 +409,10 @@ When CSR1[CRAMOUT] is asserted, reads and writes to SEL4 are performed to the Ma
   <div align="center">
     <table border="1">
     <thead>
-      <col width="51">
-      <col width="79">
-      <col width="41">
-      <col width="855">
+      <col width="100">
+      <col width="100">
+      <col width="100">
+      <col width="450">
       <tr>
         <td style="border: 1pt solid windowtext;" colspan="4" align="center">
           <p><strong>KMC11 Maintenance Address Register – IO Address 760544</strong></p>
@@ -456,7 +456,6 @@ When CSR1[CRAMOUT] is asserted, reads and writes to SEL4 are performed to the Ma
   </div>
 </div>
 
-
 ## KMC11 Maintenance Instruction Register
 
 The Maintenance Instruction Register is used to load microcode into the KMC11.
@@ -472,10 +471,10 @@ to SEL6 are performed to CSR6 and CSR7.
   <div align="center">
     <table border="1">
     <thead>
-      <col width="51">
-      <col width="79">
-      <col width="41">
-      <col width="855">
+      <col width="100">
+      <col width="100">
+      <col width="100">
+      <col width="450">
       <tr>
         <td style="border: 1pt solid windowtext;" colspan="4" align="center">
           <p><strong>KMC11 Maintenance Instruction Register – IO Address 760546</strong></p>
@@ -525,10 +524,10 @@ The MISC Register is as follows:
   <div align="center">
     <table border="1">
     <thead>
-      <col width="51">
-      <col width="79">
-      <col width="41">
-      <col width="855">
+      <col width="100">
+      <col width="100">
+      <col width="100">
+      <col width="450">
       <tr>
         <td style="border: 1pt solid windowtext;" colspan="4" align="center">
           <p><strong>KMC11 MISC Register</strong></p>
@@ -674,10 +673,10 @@ The NPR Control Register is as follows:
   <div align="center">
     <table border="1">
     <thead>
-      <col width="51">
-      <col width="79">
-      <col width="41">
-      <col width="855">
+      <col width="100">
+      <col width="100">
+      <col width="100">
+      <col width="450">
       <tr>
         <td style="border: 1pt solid windowtext;" colspan="4" align="center">
           <p><strong>KMC11 NPR Control Register</strong></p>
