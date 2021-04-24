@@ -146,10 +146,12 @@ the KMC11.
 
 The Maintenance Register shadows the CSR1 register which exists in multi-port
 memory.  Writes to that Unibus IO address go to both the Maintenance Register
-and to the CSR1 register in multi-port memory.  That implies that the KMC11 can
-observe the state of Maintenance Register.  The KMC11 can even modify the value
-of the value of CSR1 in the multi-port memory, but it cannot alter the state of
-the Maintenance Register.
+and to the CSR1 register in multi-port memory.  Unibus IO reads return the value
+of the Maintenance Register - not CSR1.
+
+That implies that the KMC11 can observe the state of Maintenance Register.  The
+KMC11 can modify the value of the value of CSR1 in the multi-port memory, 
+but it cannot alter the state of the Maintenance Register.
 
 <div>
   <div align="center">
@@ -175,12 +177,12 @@ the Maintenance Register.
       <tr>
         <td><p align="center">15</p></td>
         <td><p align="center">RUN</p></td>
-        <td><p align="center">W</p></td>
+        <td><p align="center">R/W</p></td>
         <td>
           <p>RUN</p>
-          <p>When asserted, this causes the KMC11 to execute instructions.</p>
-          <p>This bit is set by writing a 1.</p>
-          <p>This bit is cleared by:</p>
+          <p>When RUN is asserted, this causes the KMC11 to execute instructions.</p>
+          <p>This bit is asserted by writing a 1.</p>
+          <p>This bit is negated by:</p>
           <ol>
             <li>Writing a 0, or</li>
             <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
@@ -242,6 +244,7 @@ the Maintenance Register.
             <li>The state associated with NPR Requests, or</li>
             <li>The state associated with Interrupt Requests.</li>
           </ol>
+          <p>MCLR is always read as zero.</p>
         </td>
       </tr>
       <tr>
@@ -256,32 +259,43 @@ the Maintenance Register.
             asserted, the contents of Maintenance Instruction Register is
             loaded into the CRAM at the address specified by Maintenance
             Address Register.</p>
+           <p>CRAMWR is always read as zero.</p>
         </td>
       </tr>
       <tr>
         <td><p align="center">12</p></td>
         <td><p align="center">LUSTEP</p></td>
-        <td><p align="center">W</p></td>
+        <td><p align="center">R/W</p></td>
         <td>
           <p>Line Unit Step</p>
-          <p>Not implemented.</p>
-          <p>Writes ignored.</p>
+          <p>Asserted by writing a '1'.</p>
+          <p>Negated by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+          </ol>
+        </td>
         </td>
       </tr>
       <tr>
         <td><p align="center">11</p></td>
         <td><p align="center">LULOOP</p></td>
-        <td><p align="center">W</p></td>
+        <td><p align="center">R/W</p></td>
         <td>
           <p>Line Unit Loopback</p>
-          <p>Not implemented.</p>
-          <p>Writes ignored.</p>
+          <p>Negated by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+          </ol>
         </td>
       </tr>
       <tr>
         <td><p align="center">10</p></td>
         <td><p align="center">CRAMOUT</p></td>
-        <td><p align="center">W</p></td>
+        <td><p align="center">R/W</p></td>
         <td>
           <p>CRAM Output</p>
           <p>When CRAM Output is negated:</p>
@@ -295,8 +309,8 @@ the Maintenance Register.
               Register, and</li>
             <li>Reads from SEL 4 are from the Maintenance Address Register.</li>
           </ul>
-          <p>This bit is set by writing a 1.
-          <p>This bit is cleared by:</p>
+          <p>This bit is asserted by writing a 1.
+          <p>This bit is negated by:</p>
           <ol>
             <li>Writing a 0, or</li>
             <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
@@ -307,7 +321,7 @@ the Maintenance Register.
       <tr>
         <td><p align="center">9</p></td>
         <td><p align="center">CRAMIN</p></td>
-        <td><p align="center">W</p></td>
+        <td><p align="center">R/W</p></td>
         <td>
           <p>CRAM Input</p>
           <p>When CRAM Input is negated:</p>
@@ -322,8 +336,8 @@ the Maintenance Register.
             <li>Reads from SEL 6 are from the Maintenance Instruction
               Register.</li>
           </ul>
-          <p>This bit is set by writing a 1.
-          <p>This bit is cleared by:</p>
+          <p>This bit is asserted by writing a 1.
+          <p>This bit is negated by:</p>
           <ol>
             <li>Writing a 0, or</li>
             <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
@@ -344,6 +358,7 @@ the Maintenance Register.
             instruction cycle.</p>
           <p>Note: The RUN bit should be negated before executing this control
             function.</p>
+          <p>This bit is always read as zero.</p>
         </td>
       </tr>
       </tr>
@@ -355,18 +370,18 @@ the Maintenance Register.
 The microcode is loaded into the KMC11 using the following procedure:
 <ol>
   <li>Assert only the CRAMOUT bit in CSR0, then</li>
-  <li>Load the PC into CSR4 right justified, then</li>
-  <li>Load CRAM data into CSR6, then</li>
-  <li>Additionally assert CRAMWR (as well as CRAMOUT) in CSR0, then</li>
-  <li>Clear CSR0.</li>
+  <li>Write the CRAM address into Maintenance Address Register (SEL4), then</li>
+  <li>Write the microcode instruction into Maintenance Instruction Register (SEL6), then</li>
+  <li>Assert CRAMWR (leaving CRAMOUT asserted) in CSR0.</li>
+  <li>Negate CRAMWR (leaving CRAMOUT asserted) in CSR0.</li>
   <li>Repeat for each word of microcode.</li>
 </ol>
 
 The microcode may be verified using the following procedure:
 <ol>
   <li>Assert only the CRAMOUT bit in CSR0, then</li>
-  <li>Load the PC into CSR4 right justified, then</li>
-  <li>Read CRAM data from CSR6.</li>
+  <li>Write the CRAM address into Maintenance Address Register (SEL4), then</li>
+  <li>Read data from the Maintenance Instruction Register (SEL6), then</li>
   <li>Clear CSR0.</li>
   <li>Repeat for each word of microcode.</li>
 </ol>
@@ -374,9 +389,9 @@ The microcode may be verified using the following procedure:
 A single microcode instruction may be executed by:
 <ol>
   <li>Assert only the CRAMIN bit is CSR0, then</li>
-  <li>Load the instruction into CSR6, then</li>
-  <li>Additionally assert STEP (as well as CRAMIN) in CSR0, then</li>
-  <li>Clear CSR0.</li>
+  <li>Write the microcode instruction into Maintenance Instruction Register (SEL6), then</li>
+  <li>Assert STEP (as well as CRAMIN) in CSR0, then</li>
+  <li>Negate CRAMIN, CRAMOUT (if asserted), and STEP bits</li>
 </ol>
 
 ## KMC11 Maintenance Address Register
@@ -387,6 +402,8 @@ into the KMC11 Control RAM (CRAM).
 
 From the IO Bus (Unibus) perspective, the Maintenance Address Register shares
 an IO address with CSR4 and CSR5.
+
+When CSR1[CRAMOUT] is asserted, reads and writes to SEL4 are performed to the Maintenance Address Register. When CSR1[CRAMOUT] is negated, reads and writes to SEL4 are performed to CSR4 and CSR5.
 
 <div>
   <div align="center">
@@ -448,8 +465,8 @@ From the IO Bus (Unibus) perspective, the Maintenance Instruction Register
 shares an IO address with CSR6 and CSR7.
 
 When CSR1[CRAMOUT] is asserted, reads and writes to SEL6 are performed to the
-Maintenance Address Register.  When CSR1[CRAMOUT] is negated, reads and writes
-to SEL6 are performed to CSR4 and CSR5.
+Maintenance Instruction Register.  When CSR1[CRAMOUT] is negated, reads and writes
+to SEL6 are performed to CSR6 and CSR7.
 
 <div>
   <div align="center">
