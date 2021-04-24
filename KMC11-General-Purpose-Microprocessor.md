@@ -442,8 +442,8 @@ When CSR1[CRAMOUT] is asserted, reads and writes to SEL4 are performed to the Ma
         <td><p align="center">R/W</p></td>
         <td>
           <p>Control RAM Address</p>
-          <p>These bits is set by writing a ones.
-          <p>This bit is cleared by:</p>
+          <p>These bits are set by writing ones.
+          <p>This bits are cleared by:</p>
           <ol>
             <li>Writing zeros, or</li>
             <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
