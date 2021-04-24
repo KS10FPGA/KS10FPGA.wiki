@@ -702,9 +702,7 @@ The NPR Control Register is as follows:
       <col width="100">
       <col width="450">
       <tr>
-        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
-          <p><strong>KMC11 NPR Control Register</strong></p>
-        </td>
+        <td colspan="4" align="center"><strong>KMC11 NPR Control Register</strong></td>
       </tr>
       <tr>
         <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -741,6 +739,7 @@ The NPR Control Register is as follows:
             address increments (overflows) from the top of memory to the
             bottom of memory.</p>
           <p>Writes ignored.</p>
+          <p>Some documents 
         </td>
       </tr>
       <tr>
