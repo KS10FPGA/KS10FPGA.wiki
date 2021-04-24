@@ -439,7 +439,7 @@ When CSR1[CRAMOUT] is asserted, reads and writes to SEL4 are performed to the Ma
       <tr>
         <td><p align="center">11-0</p></td>
         <td><p align="center">ADDR</p></td>
-        <td><p align="center">R/wW</p></td>
+        <td><p align="center">R/W</p></td>
         <td>
           <p>Control RAM Address</p>
           <p>These bits is set by writing a ones.
