@@ -103,37 +103,37 @@ A summary of KMC11 registers is shown below:
         <td><p>Control and Status Register #1</p></td>
       </tr>
       <tr>
-        <td><p align="center">760752</p></td>
+        <td><p align="center">760542</p></td>
         <td><p align="center">CSR2</td>
         <td><p align="center">Byte (R/W)</td>
         <td><p>Control and Status Register #2</p></td>
       </tr>
       <tr>
-        <td><p align="center">760753</p></td>
+        <td><p align="center">760543</p></td>
         <td><p align="center">CSR3</td>
         <td><p align="center">Byte (R/W)</td>
         <td><p>Control and Status Register #3</p></td>
       </tr>
       <tr>
-        <td><p align="center">760754</p></td>
+        <td><p align="center">760544</p></td>
         <td><p align="center">CSR4</td>
         <td><p align="center">Byte (R/W)</td>
         <td><p>Control and Status Register #4</p></td>
       </tr>
       <tr>
-        <td><p align="center">760755</p></td>
+        <td><p align="center">760545</p></td>
         <td><p align="center">CSR5</td>
         <td><p align="center">Byte (R/W)</td>
         <td><p>Control and Status Register #5</p></td>
       </tr>
       <tr>
-        <td><p align="center">760756</p></td>
+        <td><p align="center">760546</p></td>
         <td><p align="center">CSR6</td>
         <td><p align="center">Byte (R/W)</td>
         <td><p>Control and Status Register #6</p></td>
       </tr>
       <tr>
-        <td><p align="center">760757</p></td>
+        <td><p align="center">760547</p></td>
         <td><p align="center">CSR7</td>
         <td><p align="center">Byte (R/W)</td>
         <td><p>Control and Status Register #7</p></td>
