@@ -9,8 +9,9 @@ and the interrupt vector are controlled by module parameters.
 
 It should be noted that there are two somewhat incompatible versions of the
 KMC11: the KMC11A and the KMC11B.  There is a programming manual for the
-KMC11A and a set of Engineering prints for the KMC11B. Between the two sets
-of documents, you can guess the details of the implementation.
+KMC11A and a set of Engineering prints for the KMC11B. The KS10 diagnostics support the KMC11A.
+
+Between the two sets of documents and the DSKMA diagnostics, you can reverse engineer many of the implementation detail.
 
 These documents are available for download from:
 
@@ -542,9 +543,7 @@ The MISC Register is as follows:
       <col width="100">
       <col width="450">
       <tr>
-        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
-          <p><strong>KMC11 MISC Register</strong></p>
-        </td>
+        <td colspan="4" align="center"><p><strong>KMC11 MISC Register (MISC)</strong></p></td>
       </tr>
       <tr>
         <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -691,7 +690,7 @@ The NPR Control Register is as follows:
       <col width="100">
       <col width="450">
       <tr>
-        <td colspan="4" align="center"><strong>KMC11 NPR Control Register</strong></td>
+        <td colspan="4" align="center"><strong>KMC11 NPR Control Register (NPRC)</strong></td>
       </tr>
       <tr>
         <td><p align="center"><strong>Bit(s)</strong></p></td>
