@@ -324,14 +324,13 @@ but it cannot alter the state of the Maintenance Register.
           <p>CRAM Output</p>
           <p>When CRAM Output is negated:</p>
           <ul>
-            <li>Writes to SEL 4 are to CSR4/5, and</li>
-            <li>Reads from SEL 4 are from CSR4/5.</li>
+            <li>Reads from SEL 4 return the contents of CSR4/5.</li>
+            <li>Reads from SEL 6 return the contents of CSR6/7.</li>
           </ul>
           <p>When CRAM Output is asserted:</p>
           <ul>
-            <li>Writes to SEL 4 are to both CSR4/5 and the Maintenance Address
-              Register, and</li>
-            <li>Reads from SEL 4 are from the Maintenance Address Register.</li>
+            <li>Reads from SEL 4 return the contents of the Maintenance Address Register.</li>
+            <li>Reads from SEL 6 return the contents of the Maintenance Instruction Register.</li>
           </ul>
           <p>This bit is asserted by writing a 1.
           <p>This bit is negated by:</p>
@@ -348,18 +347,8 @@ but it cannot alter the state of the Maintenance Register.
         <td><p align="center">R/W</p></td>
         <td>
           <p>CRAM Input</p>
-          <p>When CRAM Input is negated:</p>
-          <ul>
-            <li>Writes to SEL 6 are to CSR6/7, and<\li>
-            <li>Reads from SEL 6 are from CSR6/7.<\li>
-          </ul>
-          <p>When CRAM Input is asserted:</p>
-          <ul>
-            <li>Writes to SEL 6 are to both CSR6/7 and the Maintenance
-              Instruction Register, and</li>
-            <li>Reads from SEL 6 are from the Maintenance Instruction
-              Register.</li>
-          </ul>
+          <p>When CRAM Input is negated, single-stepped instructions execute the contents of the CRAM at the address pointed-to by the MAR.</p>
+          <p>When CRAM Input is asserted, single-stepped instructions execute the contents of the Maintenance Instruction Register.</p>
           <p>This bit is asserted by writing a 1.
           <p>This bit is negated by:</p>
           <ol>
@@ -394,8 +383,8 @@ but it cannot alter the state of the Maintenance Register.
 The microcode is loaded into the KMC11 using the following procedure:
 <ol>
   <li>Assert only the CRAMOUT bit in CSR0, then</li>
-  <li>Write the CRAM address into Maintenance Address Register (SEL4), then</li>
-  <li>Write the microcode instruction into Maintenance Instruction Register (SEL6), then</li>
+  <li>Write the CRAM address into Maintenance Address Register (SEL 4), then</li>
+  <li>Write the microcode instruction into Maintenance Instruction Register (SEL 6), then</li>
   <li>Assert CRAMWR (leaving CRAMOUT asserted) in CSR0.</li>
   <li>Negate CRAMWR (leaving CRAMOUT asserted) in CSR0.</li>
   <li>Repeat for each word of microcode.</li>
@@ -404,8 +393,8 @@ The microcode is loaded into the KMC11 using the following procedure:
 The microcode may be verified using the following procedure:
 <ol>
   <li>Assert only the CRAMOUT bit in CSR0, then</li>
-  <li>Write the CRAM address into Maintenance Address Register (SEL4), then</li>
-  <li>Read data from the Maintenance Instruction Register (SEL6), then</li>
+  <li>Write the CRAM address into Maintenance Address Register (SEL 4), then</li>
+  <li>Read data from the Maintenance Instruction Register (SEL 6), then</li>
   <li>Clear CSR0.</li>
   <li>Repeat for each word of microcode.</li>
 </ol>
@@ -413,7 +402,7 @@ The microcode may be verified using the following procedure:
 A single microcode instruction may be executed by:
 <ol>
   <li>Assert only the CRAMIN bit is CSR0, then</li>
-  <li>Write the microcode instruction into Maintenance Instruction Register (SEL6), then</li>
+  <li>Write the microcode instruction into Maintenance Instruction Register (SEL 6), then</li>
   <li>Assert STEP (as well as CRAMIN) in CSR0, then</li>
   <li>Negate CRAMIN, CRAMOUT (if asserted), and STEP bits</li>
 </ol>
@@ -421,13 +410,13 @@ A single microcode instruction may be executed by:
 ## KMC11 Maintenance Address Register
 
 The Maintenance Address Register is used to load microcode into the KMC11.
-Specifically, this register provides the address when microcode is written
-into the KMC11 Control RAM (CRAM).
+Specifically, this register provides the address when microcode is written into the KMC11 Control RAM (CRAM).
 
-From the IO Bus (Unibus) perspective, the Maintenance Address Register shares
-an IO address with CSR4 and CSR5.
+From the IO Bus (Unibus) perspective, the Maintenance Address Register shadows CSR4 and CSR5.
+Writes to SEL 4 are directed at both the CSRs and the Maintenance Address Register.
 
-When CSR1[CRAMOUT] is asserted, reads and writes to SEL4 are performed to the Maintenance Address Register. When CSR1[CRAMOUT] is negated, reads and writes to SEL4 are performed to CSR4 and CSR5.
+When CSR1[CRAMOUT] is negated, reads to SEL 4 return the contents of CSR4 and CSR5.
+When CSR1[CRAMOUT] is asserted, reads to SEL 4 return the contents of the Maintenance Address Register.
 
 <div>
   <div align="center">
@@ -484,12 +473,12 @@ When CSR1[CRAMOUT] is asserted, reads and writes to SEL4 are performed to the Ma
 
 The Maintenance Instruction Register is used to load microcode into the KMC11.
 Also, the KMC11 can execute a single instruction placed into this register.
-From the IO Bus (Unibus) perspective, the Maintenance Instruction Register
-shares an IO address with CSR6 and CSR7.
 
-When CSR1[CRAMOUT] is asserted, reads and writes to SEL6 are performed to the
-Maintenance Instruction Register.  When CSR1[CRAMOUT] is negated, reads and writes
-to SEL6 are performed to CSR6 and CSR7.
+From the IO Bus (Unibus) perspective, the Maintenance Instruction Register shadows CSR6 and CSR7.
+Writes to SEL6 are directed at both the CSRs and the Maintenance Address Register.
+
+When CSR1[CRAMOUT] is negated, reads to SEL6 return the contents of CSR6 and CSR7.
+When CSR1[CRAMOUT] is asserted, reads to SEL6 return the contents of the Maintenance Instruction Register.  
 
 <div>
   <div align="center">
