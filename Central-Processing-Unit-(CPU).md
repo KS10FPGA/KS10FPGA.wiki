@@ -510,7 +510,7 @@ does not work correctly.
 
 <ul>
   <li>
-    DSKCGB fails the EXTEND/EDIT instruction on the Start Significance (SIGST) sub-function test only.  All other tests pass.  <br>
+    DSKCGB fails the EXTEND/EDIT instruction on the Start Significance (SIGST) pattern only.  All other tests pass.  <br>
     See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/4">https://github.com/KS10FPGA/KS10FPGA/issues/4</a> for additional information.
   </li>
   <li>
