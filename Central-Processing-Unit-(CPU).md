@@ -505,7 +505,30 @@ href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/timer.v">ht
 
 # Status
 
-The CPU design is very stable with the exception of the Pager.
+The CPU design is very stable with the exception of the Pager.  At this point, it is simpler to document what
+does not work correctly.
+
+<ul>
+  <li>
+    DSKCGB fails the EXTEND/EDIT instruction on the Start Significance (SIGST) sub-function test only.  All other tests pass.  <br>
+    See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/4">https://github.com/KS10FPGA/KS10FPGA/issues/4</a> for additional information.
+  </li>
+  <li>
+     DSKDA fails the BLK instruction test.  The BLT instruction should be interruptable and is not due to a Pager issue. All other tests pass. <br>
+     See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/5">https://github.com/KS10FPGA/KS10FPGA/issues/5</a> for additional information.
+  </li>
+  <li>
+     DSKEB fails.  The KS10 FPGA uses high-speed single-cycle memory and operates at cache speeds.  DSKEB measures loop timing and expects to see a
+     faster execution speed with the cache enable - which doesn't occur.  DSKEB fails as expected.  This is as intended and will not be fixed. <br>
+     See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/6">https://github.com/KS10FPGA/KS10FPGA/issues/6</a> for additional information.
+  </li>
+  <li>
+     DSKEA - DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC has numerous failures. The pager has serious issues.
+  </li>
+  <li>
+     DSKEC - DECSYSTEM KS10 KL-PAGING TEST has numerous failures. The pager has serious issues.
+  </li>
+</ul>
 
 The diagnostic status of the KS10 CPU is summarized below:
 
@@ -534,8 +557,10 @@ DSKCEA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (5) . . . <span style="co
 DSKCFC0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (6) . . . <span style="color: #00b050">Pass</span>
 DSKCGB0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (7) . . . <span style="color: #ff0000">Fail</span>
 DSKDAB0 DECSYSTEM 2020 CPU AND MEMORY RELIABILITY DIAGNOSTIC . . <span style="color: #ff0000">Fail</span>
-DSKEAA0 DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC  . . . . . . . <span style="color: #00b050">Pass</span>
-DSKEBA0 KS10 - CACHE DIAGNOSTIC  . . . . . . . . . . . . . . . . <span style="color: #ff0000">Fail</span>
+DSKEAA0 DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC  . . . . . . . <span style="color: #00b050">Fail</span>
+DSKEBA0 KS10 - CACHE DIAGNOSTIC  . . . . . . . . . . . . . . . . <span style="color: #ff0000">*Pass</span>
 DSKECB0 KS10 - KL-PAGING DIAGNOSTIC  . . . . . . . . . . . . . . <span style="color: #ff0000">Fail</span>
 DSKFAA0 DECSYSTEM 2020 INSTRUCTION TIMING DIAGNOSTIC . . . . . . <span style="color: #ff0000">Pass</span>
+
+*The CACHE Diagnostic has expected failures because the FPGA does not implement a cache.
 </pre>
