@@ -762,8 +762,8 @@ The diagnostic status of the RH11 and RP06 is summarized below:
                            DIAGNOSTIC                            Result
 ---------------------------------------------------------------- ------
 DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  <span style="color: #00b050">Pass</span>
-DSRMA0  DECSYSTEM 2020 RM03-RH11 BASIC DRIVE DIAGNOSTIC          <span style="color: #ff0000">N/A </span>
-DSRMB0  DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC <span style="color: #ff0000">????</span>
+DSRMAB0 DECSYSTEM 2020 RM03-RH11 BASIC DRIVE DIAGNOSTIC          <span style="color: #ff0000">N/A </span>
+DSRMB   DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC <span style="color: #ff0000">????</span>
 </pre>
 
 \* Includes expected failures because the RP06 Diagnostic Mode is not fully implemented.  The RP06 Diagnostic Mode is only used by the diagnostic program and is not required for any of the Monitor programs.
