@@ -226,6 +226,7 @@ The CSR is read/write and can be accessed as bytes or words.
           <p>This bit is cleared by:</p>
           <ol>
             <li>Reading the Receiver Buffer Register (RBUF) or</li>
+            <li>Negating the Silo Alarm Enable bit (CSR[SAE]), or</li>
             <li>Asserting Controller Clear (CSR[CLR]), or</li>
             <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
           </ol>
