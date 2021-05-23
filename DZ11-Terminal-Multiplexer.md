@@ -110,37 +110,37 @@ A summary of DZ11 registers is shown below:
       </thead>
       <tr>
         <td><p align="center">760010</p></td>
-        <td><p align="center">CSR</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-control-and-status-register-csr">CSR</a></p></td>
         <td><p align="center">Byte<br>(R/W)</p></td>
         <td><p>Control/Status Register</p></td>
       </tr>
       <tr>
         <td><p align="center">760012</p></td>
-        <td><p align="center">RBUF</td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-receiver-buffer-register-rbuf">RBUF</a></p></td>
         <td><p align="center">Word<br>(RO)</td>
         <td><p>Receiver Buffer Register</p></td>
       </tr>
       <tr>
         <td><p align="center">760012</p></td>
-        <td><p align="center">LPR</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-line-parameter-register-lpr">LPR</a></p></td>
         <td><p align="center">Word<br>(WO)</p></td>
         <td><p>Line Parameter Register</p></td>
       </tr>
       <tr>
         <td><p align="center">760014</p></td>
-        <td><p align="center">TCR</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-transmit-control-register-tcr">TCR</a></p></td>
         <td><p align="center">Byte<br>(R/W)</p></td>
         <td><p>Transmit Control Register</p></td>
       </tr>
       <tr>
         <td><p align="center">760016</p></td>
-        <td><p align="center">MSR</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-modem-status-register-msr">MSR</a></p></td>
         <td><p align="center">Byte<br>(RO)</p></td>
         <td><p>Modem Status Register</p></td>
       </tr>
       <tr>
         <td><p align="center">760016</p></td>
-        <td><p align="center">TDR</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-transmit-data-register-tdr">TDR</a></p></td>
         <td><p align="center">Byte<br>(WO)</p></td>
         <td><p>Transmitter Data Register</p></td>
       </tr>
@@ -322,7 +322,7 @@ The CSR is read/write and can be accessed as bytes or words.
       </tr>
       <tr>
         <td><p align="center">4</p></td>
-        <td><p align="center">TIE</p></td>
+        <td><p align="center">CLR</p></td>
         <td><p align="center">R/W</p></td>
         <td>
           <p>Controller Clear</p>
@@ -469,7 +469,7 @@ this register (except DVAL) are popped from the receiver data FIFO.
 
 The LPR controls the UART parameters for the selected UART.
 
-The LPR is write/only and should only be accessed as a word.  This IO address is shared with the Receiver Buffer Register.  A lot of the design is constrained by the COM5016 baud rate generator and the AY-5-1012 UART chip that was selected for the original DZ11.
+The LPR is write-only and should only be accessed as a word.  This IO address is shared with the Receiver Buffer Register.  A lot of the design is constrained by the COM5016 baud rate generator and the AY-5-1012 UART chip that was selected for the original DZ11.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/lpr.png"/></p>
 <p align="center">Line Parameter Register</p>
@@ -714,13 +714,15 @@ The TCR is read/write and can be accessed as bytes or words
         <td><p align="center">DTR[7:0]</p></td>
         <td><p align="center">R/W</p></td>
         <td>
-          <p>Data Terminal Ready.</p>
-          <p>These 8 registers control the state of the Data Terminal Ready
-            (DTR) output signal for each of the 8 terminals.  The CSR[CLR] bit
-            does not clear the DTR signals.</p>
-          <p>Note: the DTR signals are implemented but are terminated (open) at
-            the FPGA top level. The FPGA interface does not include these
-            pins.</p>
+          <p>Data Terminal Ready</p>
+          <p>These 8 registers control the state of the Data Terminal Ready (DTR) output signal for each of the 8 UARTs.</p>
+          <p>The DTR bits are asserted by writing ones.</p>
+          <p>The DTR bits are negated by:</p>
+          <ol>
+            <li>Writing zeros, or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+          </ol>
+          <p>Note: the DTR signals are implemented but are terminated (open) at the FPGA top level. The FPGA interface does not include these pins.
         </td>
       </tr>
       <tr>
@@ -728,11 +730,16 @@ The TCR is read/write and can be accessed as bytes or words
         <td><p align="center">LIN[7:0]</p></td>
         <td><p align="center">R/W</p></td>
         <td>
-          <p>Line Enable.</p>
-          <p>These 8 registers control whether or not the an empty transmitter
-            buffer will trigger a transmitter interrupt or set the CSR[TRDY]
-            bit.</p>
-          <p></p>
+          <p>Line Enable</p>
+          <p>These 8 registers control whether or not the associated UART transmitter is enabled.
+             When enabled, an empty transmitter buffer will trigger a transmitter interrupt and/or set the CSR[TRDY] bit.</p>
+          <p>The LIN bits are asserted by writing ones.</p>
+          <p>The LIN bits are negated by:</p>
+          <ol>
+            <li>Writing zeros, or</li>
+            <li>Asserting Controller Clear (CSR[CLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+          </ol>
         </td>
       </tr>
     </tbody>
@@ -845,8 +852,7 @@ Register.  The TDR can be accessed as either bytes or words.
         <td><p align="center">W</p></td>
         <td>
           <p>Transmitter Buffer</p>
-          <p>Data written to the port is written to the UART transmitter buffer
-            that is indicated by CSR[TLINE] register bits.</p>
+          <p>Data written to the port is written to the UART transmitter buffer that is selected by CSR[TLINE] register bits.</p>
         </td>
       </tr>
     </tbody>
