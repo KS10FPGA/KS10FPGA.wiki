@@ -852,7 +852,7 @@ Register.  The TDR can be accessed as either bytes or words.
         <td><p align="center">W</p></td>
         <td>
           <p>Transmitter Buffer</p>
-          <p>Data written to the port is written to the UART transmitter buffer that is selected by CSR[TLINE] register bits.</p>
+          <p>Data written to this register is written to the UART transmitter buffer that is selected by CSR[TLINE] register bits.</p>
         </td>
       </tr>
     </tbody>
