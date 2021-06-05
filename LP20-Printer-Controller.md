@@ -656,17 +656,6 @@ The Control/Status B Register provide general printer control and status and is 
           </ol>
         </td>
       </tr>
-
-
-
-
-
-
-
-
-
-
-
     </tbody>
     </table>
   </div>
