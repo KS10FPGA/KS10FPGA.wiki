@@ -490,6 +490,42 @@ The Control/Status B Register provide general printer control and status and is 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/csrb_reg_def.png"></p>
 <p align="center">Control/Status Register B (CSRB)</p>
 
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="51">
+        <col width="79">
+        <col width="41">
+        <col width="41">
+        <col width="814">
+        <tr>
+          <td colspan="5"><p align="center"><strong>Control/Status B Register (CSRB) - IO Address 775402</strong></p></td>
+        </tr>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td colspan="2"><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">15</p></td>
+        <td><p align="center">VAL</p></td>
+        <td><p align="center">R</p></td>
+        <td colspan="2">
+          <p>Valid Data</p>
+          <p>This bit toggles with each character that is sent to the printer.</p>
+          <p>This bit is held clear when DMA is not active (CSRA[GO] = 0).<\p>
+          <p>This bit toggles when DMA is active and a character is sent to the printer.</p>
+        </td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
 
 ## Bus Address Register (BAR)
 
