@@ -483,6 +483,14 @@ The Control/Status A Register provide general printer control and status and is 
   </div>
 </div>
 
+## Control/Status B Register (CSRB)
+
+The Control/Status B Register provide general printer control and status and is both byte and word addressable.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/csrb_reg_def.png"></p>
+<p align="center">Control/Status Register B (CSRB)</p>
+
+
 ## Bus Address Register (BAR)
 
 The Bus Address Register provides the virtual address of the DMA data.  This virtual
