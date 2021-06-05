@@ -2873,10 +2873,10 @@ The RH11 Massbus Controller and RP06 Disk array appears to be working. I built a
 The diagnostic status of the RH11 and RP06 is summarized below:
 
 <pre>
-                           DIAGNOSTIC                            SIM   TARGET
----------------------------------------------------------------- ----   ----
-DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  Pass   Pass*
-DSRMB0  DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC Pass   Pass*
+                           DIAGNOSTIC                            Result
+---------------------------------------------------------------- ------
+DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  *Pass
+DSRMB0  DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC *Pass
 </pre>
 
 \* Includes expected failures because the RP06 Diagnostic Mode is not implemented. The RP06 Diagnostic Mode is only used by the diagnostic program and is not required for any of the Monitor programs. See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/8">DSRPA DECSYSTEM 2020 RP06-RH11 Basic Drive Diagnostic Failure (Issue #8)</a>
