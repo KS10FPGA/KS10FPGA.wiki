@@ -138,7 +138,7 @@
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer">LP20 Registers</a></li>
       <ol>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#controlstatus-a-register-csra">Control/Status Register A (CSRA)</a></li>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#controlstatus-b-register-csra">Control/Status Register B (CSRB)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#controlstatus-b-register-csrb">Control/Status Register B (CSRB)</a></li>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#bus-address-register-bar">Bus Address Register (BAR)</a></li>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#byte-count-register-bctr">Byte Count Register (BCTR)</a></li>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#page-count-register-pctr">Page Count Register (PCTR)</a></li>
