@@ -35,70 +35,70 @@ A summary of LP20 registers is shown below:
       <tr>
         <td><p align="center">775400</p></td>
         <td><p align="center">775420</p></td>
-        <td><p align="center">CSRA</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#controlstatus-a-register-csra">CSRA</a></p></td>
         <td><p align="center">Byte</p></td>
         <td><p>Control/Status A Register</p></td>
       </tr>
       <tr>
         <td><p align="center">775402</p></td>
         <td><p align="center">775422</p></td>
-        <td><p align="center">CSRB</td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#controlstatus-b-register-csrb">CSRB</a></p></td>
         <td><p align="center">Byte</td>
         <td><p>Control/Status B Register</p></td>
       </tr>
       <tr>
         <td><p align="center">775404</p></td>
         <td><p align="center">775424</p></td>
-        <td><p align="center">BAR</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#bus-address-register-bar">BAR</a></p></td>
         <td><p align="center">Word</p></td>
         <td><p>Bus Address Register</p></td>
       </tr>
       <tr>
         <td><p align="center">775406</p></td>
         <td><p align="center">775426</p></td>
-        <td><p align="center">BCTR</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#byte-count-register-bctr">BCTR</a></p></td>
         <td><p align="center">Word</p></td>
         <td><p>Byte Count Register</p></td>
       </tr>
       <tr>
         <td><p align="center">775410</p></td>
         <td><p align="center">775430</p></td>
-        <td><p align="center">PCTR</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#page-count-register-pctr">PCTR</a></p></td>
         <td><p align="center">Word</p></td>
         <td><p>Page Count Register</p></td>
       </tr>
       <tr>
         <td><p align="center">775412</p></td>
         <td><p align="center">775422</p></td>
-        <td><p align="center">RAMD</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#ram-data-register-ramd">RAMD</a></p></td>
         <td><p align="center">Word</p></td>
         <td><p>Translation RAM Data Register</p></td>
       </tr>
       <tr>
         <td><p align="center">775414</p></td>
         <td><p align="center">775434</p></td>
-        <td><p align="center">CBUF</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#column-counter-register-cctr--character-buffer-register-cbuf">CBUF</a></p></td>
         <td><p align="center">Byte</p></td>
         <td><p>Character Buffer Register</p></td>
       </tr>
       <tr>
         <td><p align="center">775415</p></td>
         <td><p align="center">775435</p></td>
-        <td><p align="center">CCTR</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#column-counter-register-cctr--character-buffer-register-cbuf">CCTR</a></p></td>
         <td><p align="center">Byte</p></td>
         <td><p>Column Counter Register</p></td>
       </tr>
       <tr>
         <td><p align="center">775416</p></td>
         <td><p align="center">775426</p></td>
-        <td><p align="center">PDAT</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#checksum-register-cksm--printer-data-register-pdat">PDAT</a></p></td>
         <td><p align="center">Byte</p></td>
         <td><p>Printer Data Register</p></td>
       </tr>
       <tr>
         <td><p align="center">775417</p></td>
         <td><p align="center">775437</p></td>
-        <td><p align="center">CKSM</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller#checksum-register-cksm--printer-data-register-pdat">CKSM</a></p></td>
         <td><p align="center">Byte</p></td>
         <td><p>Checksum Register</p></td>
       </tr>
