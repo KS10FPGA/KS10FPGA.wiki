@@ -26,7 +26,7 @@ The console hardware is fully implemented, robust, and stable.  The console soft
 The diagnostic status of the KS10 Console is summarized below:
 
 <pre>
-                           DIAGNOSTIC                            SIM   TARGET
----------------------------------------------------------------- ----   ----
-DSLTA   DECSYSTEM 2020 TELETYPE TEST . . . . . . . . . . . . . . Pass   Pass
+                           DIAGNOSTIC                            Result
+---------------------------------------------------------------- ------
+DSLTA   DECSYSTEM 2020 TELETYPE TEST . . . . . . . . . . . . . . Pass
 </pre>
