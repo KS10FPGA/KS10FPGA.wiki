@@ -1371,6 +1371,16 @@ The KS10 diagnostics only tests the DUP11 in SDLC mode; it does not perform
 any testing in DDCMP mode.  The documentation for DDCMP mode is somewhat
 limited.
 
+The diagnostic status is summarized below:
+
+<pre>
+                           DIAGNOSTIC                            Result
+---------------------------------------------------------------- ------
+DSDUA DECSYSTEM 2020 DUP-11 DIAGNOSTICS                          Pass
+
+</pre>
+
+
 A transcript of the DUP11 Diagnostic Tests is included below:
 
 <pre>
