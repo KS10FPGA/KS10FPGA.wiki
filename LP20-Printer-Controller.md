@@ -522,6 +522,75 @@ The Control/Status B Register provide general printer control and status and is 
           <p>This bit toggles when DMA is active and a character is sent to the printer.</p>
         </td>
       </tr>
+      <tr>
+        <td><p align="center">14</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center">R</p></td>
+        <td colspan="2">
+          <p>Reserved</p>
+          <p>Writes ignored.</p>
+          <p>Always read as 0.<\p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">13</p></td>
+        <td><p align="center">NRDY</p></td>
+        <td><p align="center">R</p></td>
+        <td colspan="2">
+          <p>Printer Not Ready</p>
+          <p>This bit is negated when:</p>
+          <ol>
+            <li>Power and DC voltage are up, and</li>
+            <li>All interlocks are closed, and</li>
+            <li>Paper has been loaded, and</li>
+            <li>No printer faults are present, and</li>
+            <li>The alarm indicator is off.</li>
+          </ol>
+          <p>This is not implemented.  The printer is always ready and this bit is always read as zero.<\p>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">12</p></td>
+        <td><p align="center">DPAR</p></td>
+        <td><p align="center">R</p></td>
+        <td colspan="2">
+          <p>LPT Data Parity</p>
+          <p>This bit reflects the printer data parity as sent to the printer.  The printer expects odd parity;
+             therefore, if the data has an even number of bits set to ‘1’, the parity (reflected in the CSRB[DPAR] bit) will be ‘1’</p>
+          <p>The parity is inverted in LPT Parity Test Mode (CSRB[TEST] == 5).  This is used to test the parity.<\p>
+          <p>Writes ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">11</p></td>
+        <td><p align="center">OVFU</p></td>
+        <td><p align="center">R</p></td>
+        <td colspan="2">
+          <p>Optical Vertical Format Unit</p>
+          <p>This OVFU bit is asserted when an Optical Vertical Format Unit is installed.</p>
+          <p>This bit reflects the LPCCR[OVFU] configuration parameter of the LP20 Console Control Register (LPCCR).<\p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">7</p></td>
+        <td><p align="center">OFFLINE</p></td>
+        <td><p align="center">R</p></td>
+        <td colspan="2">
+          <p>Offline</p>
+          <p>This bit reflects the negation of the Online status (CSRA[ONLINE]). Refer there for a description of this bit.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">6</p></td>
+        <td><p align="center">VFUE</p></td>
+        <td><p align="center">R</p></td>
+        <td colspan="2">
+          <p>DAVFU Error</p>
+          <p>This is the negation of the Direct Access Vertical Format Unit (DAVFU) Ready (CSRA[VFURDY]).</p>
+          <p>Refer there for a description of this bit.</p>
+        </td>
+      </tr>
     </tbody>
     </table>
   </div>
