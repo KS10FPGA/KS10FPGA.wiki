@@ -475,9 +475,9 @@ of the DSUBA diagnostics.
 
 The diagnostic status of the KS10 IO Bus Bridge (both devices) is summarized below:
 <pre>
-                           DIAGNOSTIC                            SIM   TARGET
----------------------------------------------------------------- ----   ----
-DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  . . . . . . . . <span style="color: #00b050">Pass</span>   <span style="color: #00b050">Pass*</span>
+                           DIAGNOSTIC                            Result
+---------------------------------------------------------------- ------
+DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  . . . . . . . . Pass
 </pre>
 
 \* Includes expected failures because the Maintenance Loopback Mode is not implemented.
