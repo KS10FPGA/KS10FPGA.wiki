@@ -573,6 +573,24 @@ The Control/Status B Register provide general printer control and status and is 
         </td>
       </tr>
       <tr>
+        <td><p align="center">10-8</p></td>
+        <td><p align="center">TEST</p></td>
+        <td><p align="center">R/W</p></td>
+        <td colspan="2">
+          <p>Test Mode:</p>
+          <ol>
+              <li>Normal operation</li>
+              <li>DEM Time Test</li>
+              <li>MSYN Time Test</li>
+              <li>RAM Parity Test</li>
+              <li>Memory Parity Test</li>
+              <li>LPT Parity Test</li>
+              <li>Page Counter Test</li>
+              <li>Not used.  Does nothing.</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
         <td><p align="center">7</p></td>
         <td><p align="center">OFFLINE</p></td>
         <td><p align="center">R</p></td>
@@ -591,6 +609,64 @@ The Control/Status B Register provide general printer control and status and is 
           <p>Refer there for a description of this bit.</p>
         </td>
       </tr>
+      <tr>
+        <td><p align="center">5</p></td>
+        <td><p align="center">LPE</p></td>
+        <td><p align="center">R</p></td>
+        <td colspan="2">
+          <p>Line Printer Parity Error</p>
+          <p>This bit would normally indicate parity error when transferring data to the line printer.
+             Line printer parity is not implemented in the KS10 FPGA however this is implemented as required to pass the diagnostic tests.</p>
+          <p>This bit is set when:</p>
+          <ul>
+            <li>The controller is in LPT Parity Test Mode (CSRB[TEST] = 5), and</li>
+            <li>DMA Data is written to the printer, and</li>
+            <li>Parity Test is enabled (CSRA[PAR] = 1)</li>
+          </ul>
+          <p>This bit is cleared when:</p>
+          <ul>
+            <li>Parity Test is disabled (CSRA[PAR] = 0) or</li>
+            <li>The controller is no longer in LPT Parity Test Mode (CSRB[TEST]  !=5 ) and DMA Data is written to the printer</li>
+          </ul>
+          <p>Writes are ignored.</p>
+          <p>Issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1), <em>Controller Clear</em> (CSRA[INIT] = 1),
+             or <em>Error Clear</em> (CSRA[ECLR] = 1) does not clear LPE.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">4</p></td>
+        <td><p align="center">MPE</p></td>
+        <td><p align="center">R</p></td>
+        <td colspan="2">
+          <p>Memory Parity Error</p>
+          <p>This bit would normally indicate a memory parity error during a DMA operation.
+             Memory parity is not implemented in the KS10 FPGA but this is implemented as required to pass the diagnostic tests.</p>
+          <p>This bit is set when:</p>
+          <ol>
+            <li>Parity Tests are enabled (CSRA[PAR] = 1), and</li>
+            <li>The Mode is set to Load RAM Mode (CSRA[MODE] = 3), and</li>
+            <li>The Selected Test is Memory Parity Test (CSRB[TEST] = 4), and</li>
+            <li>A DMA cycle is issued (CSRA[GO] = 1) which accesses memory.</li>
+          </ol>
+          <p>This bit is cleared when:</p>
+          <ol>
+            <li>Issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1), or</li>
+            <li>Issuing a <em>Controller Clear</em> (CSRA[INIT] = 1), or</li>
+            <li>Issuing an <em>Error Clear</em> (CSRA[ECLR] = 1).</li>
+          </ol>
+        </td>
+      </tr>
+
+
+
+
+
+
+
+
+
+
+
     </tbody>
     </table>
   </div>
