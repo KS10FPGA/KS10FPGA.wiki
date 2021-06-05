@@ -902,7 +902,7 @@ and is at location 035650.
 The diagnostic status is summarized below:
 
 <pre>
-                           DIAGNOSTIC                            SIM   TARGET
----------------------------------------------------------------- ----   ----
-DSDZAB0 DECSYSTEM 2020 DZ11 ASYNC L MUX  . . . . . . . . . . . . <span style="color: #00b050">Pass</span>   <span style="color: #00b050">Pass</span>
+                           DIAGNOSTIC                            Result
+---------------------------------------------------------------- ------
+DSDZAB0 DECSYSTEM 2020 DZ11 ASYNC L MUX  . . . . . . . . . . . . Pass
 </pre>
