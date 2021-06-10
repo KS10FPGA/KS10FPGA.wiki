@@ -738,9 +738,21 @@ The Control/Status B Register provide general printer control and status and is 
         <td><p align="center">DTE</p></td>
         <td><p align="center">R</p></td>
         <td colspan="2">
-          <p>DAVFU Error</p>
-          <p>This is the negation of the Direct Access Vertical Format Unit (DAVFU) Ready (CSRA[VFURDY]).</p>
-          <p>Refer there for a description of this bit.</p>
+          <p>Demand Timeout Error</p>
+          <p>This bit would normally indicate a handshaking timeout issue between the LP20 and the printer.
+             This interface is not implemented in the KS10 FPGA.</p>
+          <p>This bit is set by:</p>
+          <ol>
+            <li>Enabling Test Mode (CSRA[MODE] = 2), and</li>
+            <li>Setting the Test to Demand Time Test (CSRB[TEST] = 1)</li>
+          </ol>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1), or</li>
+            <li>Issuing a <em>Controller Clear</em> (CSRA[INIT] = 1), or</li>
+            <li>Issuing an <em>Error Clear</em> (CSRA[ECLR] = 1).</li>
+          </ol>
+          <p>Writes are ignored.</p>
         </td>
       </tr>
       <tr>
