@@ -656,6 +656,93 @@ The Control/Status B Register provide general printer control and status and is 
           </ol>
         </td>
       </tr>
+      <tr>
+        <td><p align="center">3</p></td>
+        <td><p align="center">RPE</p></td>
+        <td><p align="center">R</p></td>
+        <td colspan="2">
+          <p>RAM Parity Error</p>
+          <p>This bit indicates a parity failure of the Translation RAM.</p>
+          <p>The parity stored in the Translation RAM is inverted by setting the Test Mode to RAM Parity (CSRB[TEST] = 3).
+            Similarly, the parity read from the Translation RAM is inverted by setting the Test Mode to RAM Parity (CSRB[TEST] = 3).
+            Errors only occur when the data is written and read with a different state of the RAM Parity Test Mode.</p>
+          <p>This bit is set by:</p>
+          <ol>
+            <li>Parity Test are enabled (CSRA[PAR] = 1) , and</li>
+            <li>Not in Load DAVFU Mode (CSRA[MODE]  != 2), and</li>
+            <li>Enabling Parity Test (CSRA[PAR] = 1) , and</li>
+            <li>Reading RAM data which was stored with inverted parity. This occurs when
+                the data is written with the RAM Test mode in one state and is read with
+                the RAM Test mode in the other state.</li>
+          </ol>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1), or</li>
+            <li>Issuing a <em>Controller Clear</em> (CSRA[INIT] = 1), or</li>
+            <li>Issuing an <em>Error Clear</em> (CSRA[ECLR] = 1).</li>
+          </ol>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">2</p></td>
+        <td><p align="center">MSYN</p></td>
+        <td><p align="center">R</p></td>
+        <td colspan="2">
+          <p>IO Bus Time-out Error</p>
+          <p>This bit is set if the LP20 issues a bus request that is not acknowledged.</p>
+          <p>This bit is set by:</p>
+          <ol>
+            <li>Enabling Parity Test (CSRA[PAR] = 1) , and</li>
+            <li>Enabling Test Mode (CSRA[MODE] = 2), and</li>
+            <li>Setting the Test to MSYN Time Test (CSRB[TEST] = 2), and</li>
+            <li>Issuing a DMA operation (CSRA[GO] = 1)</li>
+          </ol>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1), or</li>
+            <li>Issuing a <em>Controller Clear</em> (CSRA[INIT] = 1), or</li>
+            <li>Issuing an <em>Error Clear</em> (CSRA[ECLR] = 1).</li>
+          </ol>
+          <p>Writes are ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">1</p></td>
+        <td><p align="center">DTE</p></td>
+        <td><p align="center">R</p></td>
+        <td colspan="2">
+          <p>DAVFU Error</p>
+          <p>This is the negation of the Direct Access Vertical Format Unit (DAVFU) Ready (CSRA[VFURDY]).</p>
+          <p>Refer there for a description of this bit.</p>
+        </td>
+      </tr>
+      <tr>
+        <td rowspan="2"><p align="center">0</p></td>
+        <td rowspan="2"><p align="center">GOE</p></td>
+        <td><p align="center">R</p></td>
+        <td colspan="2">
+          <p>GO Error</p>
+          <p>This bit is set when an Composite Error (CSRA[ERR]) is present and a GO Command (CSRA[GO]) is issued.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1), or</li>
+            <li>Issuing a <em>Controller Clear</em> (CSRA[INIT] = 1), or</li>
+            <li>Issuing an <em>Error Clear</em> (CSRA[ECLR] = 1).</li>
+          </ol>
+          <p>The Go Error Indication is read-only.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">W</p></td>
+        <td colspan="2">
+          <p>Page Decrement</p>
+          <p>This is unrelated to the Go Error status described above: when the LP20 is in Page Counter
+             Test Mode ((CSRA[MODE] = 1) and (CSRB[TEST] = 6)), asserting this bit will decrement the
+             Page Counter in the Page Count Register.</p>
+          <p>This magic test mode is write-only.</p>
+        </td>
+      </tr>
     </tbody>
     </table>
   </div>
