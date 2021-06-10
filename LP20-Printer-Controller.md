@@ -576,39 +576,45 @@ The Control/Status B Register provide general printer control and status and is 
         <td rowspan="9"><p align="center">10-8</p></td>
         <td rowspan="9"><p align="center">TEST</p></td>
         <td rowspan="9"><p align="center">R/W</p></td>
-        <td colspan="2"><p align="left">Test Mode:</p></td>
+        <td colspan="2">
+          <p align="left">Test Mode</p>
+          <p align="left">When the LP20 is configured to be in Test Mode (CSRA[MODE] == 1), these bits control which test is to be performed.</p>
+        </td>
       </tr>
       <tr>
-        <td> <p align="center">0</p>
-        <td> <p align="left">Normal operation</p>
+        <td> <p align="center">0</p></td>
+        <td> <p align="left">Normal operation</p></td>
       </tr>
       <tr>
-        <td> <p align="center">1</p>
-        <td> <p align="left">DEM Time Test</p>
+        <td> <p align="center">1</p></td>
+        <td> <p align="left">DEM Time Test</p></td>
       </tr>
       <tr>
-        <td> <p align="center">2</p>
-        <td> <p align="left">MSYN Time Test</p>
+        <td> <p align="center">2</p></td>
+        <td> <p align="left">MSYN Time Test</p></td>
       </tr>
       <tr>
-        <td> <p align="center">3</p>
-        <td> <p align="left">RAM Parity Test</p>
+        <td> <p align="center">3</p></td>
+        <td> <p align="left">RAM Parity Test</p></td>
       </tr>
       <tr>
-        <td> <p align="center">4</p>
-        <td> <p align="left">Memory Parity Test</p>
+        <td> <p align="center">4</p></td>
+        <td> <p align="left">Memory Parity Test</p></td>
       </tr>
       <tr>
-        <td> <p align="center">5</p>
-        <td> <p align="left">LPT Parity Test</p>
+        <td> <p align="center">5</p></td>
+        <td> <p align="left">LPT Parity Test</p></td>
       </tr>
       <tr>
-        <td> <p align="center">6</p>
-        <td> <p align="left">Page Counter Test</p>
+        <td> <p align="center">6</p></td>
+        <td> <p align="left">Page Counter Test</p></td>
       </tr>
       <tr>
-        <td> <p align="center">7</p>
-        <td> <p align="left">Not used.  Does nothing.</p>
+        <td> <p align="center">7</p></td>
+        <td>
+           <p align="left">Not used</p>
+           <p align="left">Does nothing</p>
+        </td>
       </tr>
       <tr>
         <td><p align="center">7</p></td>
