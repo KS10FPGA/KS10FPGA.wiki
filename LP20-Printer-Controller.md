@@ -638,16 +638,16 @@ The Control/Status B Register provide general printer control and status and is 
           <p>This bit would normally indicate parity error when transferring data to the line printer.
              Line printer parity is not implemented in the KS10 FPGA however this is implemented as required to pass the diagnostic tests.</p>
           <p>This bit is set when:</p>
-          <ul>
+          <ol>
             <li>The controller is in LPT Parity Test Mode (CSRB[TEST] = 5), and</li>
             <li>DMA Data is written to the printer, and</li>
             <li>Parity Test is enabled (CSRA[PAR] = 1)</li>
-          </ul>
+          </ol>
           <p>This bit is cleared when:</p>
-          <ul>
+          <ol>
             <li>Parity Test is disabled (CSRA[PAR] = 0) or</li>
             <li>The controller is no longer in LPT Parity Test Mode (CSRB[TEST]  !=5 ) and DMA Data is written to the printer</li>
-          </ul>
+          </ol>
           <p>Writes are ignored.</p>
           <p>Issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1), <em>Controller Clear</em> (CSRA[INIT] = 1),
              or <em>Error Clear</em> (CSRA[ECLR] = 1) does not clear LPE.</p>
