@@ -573,22 +573,42 @@ The Control/Status B Register provide general printer control and status and is 
         </td>
       </tr>
       <tr>
-        <td><p align="center">10-8</p></td>
-        <td><p align="center">TEST</p></td>
-        <td><p align="center">R/W</p></td>
-        <td colspan="2">
-          <p>Test Mode:</p>
-          <ol>
-              <li>Normal operation</li>
-              <li>DEM Time Test</li>
-              <li>MSYN Time Test</li>
-              <li>RAM Parity Test</li>
-              <li>Memory Parity Test</li>
-              <li>LPT Parity Test</li>
-              <li>Page Counter Test</li>
-              <li>Not used.  Does nothing.</li>
-          </ol>
-        </td>
+        <td rowspan="9"><p align="center">10-8</p></td>
+        <td rowspan="9"><p align="center">TEST</p></td>
+        <td rowspan="9"><p align="center">R/W</p></td>
+        <td colspan="2"><p align="left">Test Mode:</p></td>
+      </tr>
+      <tr>
+        <td> <p align="center">0</p>
+        <td> <p align="left">Normal operation</p>
+      </tr>
+      <tr>
+        <td> <p align="center">1</p>
+        <td> <p align="left">DEM Time Test</p>
+      </tr>
+      <tr>
+        <td> <p align="center">2</p>
+        <td> <p align="left">MSYN Time Test</p>
+      </tr>
+      <tr>
+        <td> <p align="center">3</p>
+        <td> <p align="left">RAM Parity Test</p>
+      </tr>
+      <tr>
+        <td> <p align="center">4</p>
+        <td> <p align="left">Memory Parity Test</p>
+      </tr>
+      <tr>
+        <td> <p align="center">5</p>
+        <td> <p align="left">LPT Parity Test</p>
+      </tr>
+      <tr>
+        <td> <p align="center">6</p>
+        <td> <p align="left">Page Counter Test</p>
+      </tr>
+      <tr>
+        <td> <p align="center">7</p>
+        <td> <p align="left">Not used.  Does nothing.</p>
       </tr>
       <tr>
         <td><p align="center">7</p></td>
