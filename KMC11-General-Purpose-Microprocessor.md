@@ -822,8 +822,8 @@ way that interrupts work.
 The diagnostic status is summarized below:
 
 <pre>
-                           DIAGNOSTIC                            SIM   TARGET
----------------------------------------------------------------- ----   ----
-DSKMA DECSYSTEM 2020 KMC11 DIAGNOSTICS                           Fail   Fail
+                           DIAGNOSTIC                              SIM   TARGET
+------------------------------------------------------------------ ----   ----
+DSKMAA0 DECSYSTEM 2020 KMC11 DIAGNOSTICS                           Fail   Fail
 
 </pre>
