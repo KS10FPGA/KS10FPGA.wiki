@@ -270,15 +270,19 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <td><p align="center">R/W</p></td>
         <td>
           <p>Adapter Timeout</p>
-          <p>This bit is set under the following conditions:</p>
+          <p>The TMO bit is set under the following conditions:</p>
           <ol>
             <li>Adapter accesses memory that does not exist, or</li>
             <li>Device creates an NPR access with A17 asserted, or</li>
             <li>Device creates an NPR access with A1 asserted, or</li>
             <li>Device creates an NPR access with A0 asserted, or</li>
-            <li>Device creates an NPR access with the Page Valid Flag negated.</li>
+            <li>Device creates an NPR access with the Page Valid Flag negated, or</li>
           </ol>
-          <p>This bit is cleared by issuing a <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          <p>The TMO bit is negated by:</p>
+          <ol>
+            <li>Writing a one to TMO, or</li>
+            <li>Issuing a <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</li>
+          </ol>
         </td>
       </tr>
       <tr>
@@ -309,8 +313,9 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <td><p align="center">R/W</td>
         <td>
           <p>Non Existent Device</p>
-          <p>Set when accessing an IO device attached to this IO Bridge that does not exist.</p>
-          <p>Cleared by:</p>
+          <p>The NXD bit is asserted when accessing an IO device attached to this IO Bridge that does not exist; i.e., 
+             no IO device acknowledges a request at the IO address that was provided.</p>
+          <p>The NXD bit is negated by:</p>
           <ol>
             <li>Writing a one to NXD, or</li>
             <li>Issuing a <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</li>
