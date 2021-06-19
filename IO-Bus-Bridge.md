@@ -312,7 +312,7 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
           <p>Set when accessing an IO device attached to this IO Bridge that does not exist.</p>
           <p>Cleared by:</p>
           <ol>
-            <li>Writing a zero to NXD, or</li>
+            <li>Writing a one to NXD, or</li>
             <li>Issuing a <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</li>
           </ol>
         </td>
