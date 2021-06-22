@@ -290,7 +290,7 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <td><p align="center">BMD</p></td>
         <td><p align="center">R</td>
         <td>
-          <p>Bad Memory Data.</p>
+          <p>Bad Memory Data</p>
           <p>Not implemented.</p>
           <p>Always read as zero.</p>
           <p>Writes are ignored.</p>
@@ -301,7 +301,7 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <td><p align="center">BPE</p></td>
         <td><p align="center">R</td>
         <td>
-          <p>Bus Parity Error.</p>
+          <p>Bus Parity Error</p>
           <p>Not implemented.</p>
           <p>Always read as zero.</p>
           <p>Writes are ignored.</p>
@@ -367,8 +367,8 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <td><p align="center">PWR</p></td>
         <td><p align="center">R</p></td>
         <td>
-          <p>Power Fail.</p>
-          <p>Not implemented</p>
+          <p>Power Fail</p>
+          <p>Not implemented.</p>
           <p>Always read as zero.</p>
           <p>Writes are ignored.</p>
         </td>
@@ -378,8 +378,8 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <td><p align="center">DXF</p></td>
         <td><p align="center">R/W</p></td>
         <td>
-          <p>Disable Transfer.</p>
-          <p>Not implemented</p>
+          <p>Disable Transfer</p>
+          <p>Not implemented.</p>
           <p>This register is modified by a program write.</p>
           <p>This bit is cleared by issuing a <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
         </td>
@@ -400,7 +400,7 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <td><p align="center">PIH</p></td>
         <td><p align="center">R/W</p></td>
         <td>
-          <p>Hi priority PIA.</p>
+          <p>Priority Interrupt High</p>
           <p>Cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1).</p>
         </td>
       </tr>
@@ -409,7 +409,7 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <td><p align="center">PIL</p></td>
         <td><p align="center">R/W</p></td>
         <td>
-          <p>Lo priority PIA.</p>
+          <p>Priority Interrupt Low</p>
           <p>Cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1).</p>
         </td>
       </tr>
