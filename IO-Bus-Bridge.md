@@ -67,7 +67,7 @@ Bus also uses significantly fewer clock cycles to implement the IO bus protocol.
       </tr>
       <tr>
         <td><p align="center">763100</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-control-status-register-ubacsr">UBASR</a>           </p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-status-register-ubasr">UBASR</a>           </p></td>
         <td><p align="center">36-bit word<br>(R/W)</p></td>
         <td><p>IO Bridge Status Register</p></td>
       </tr>
@@ -179,7 +179,7 @@ The IO Bridge Status Register (UBASR) is a 36-bit IO register located at IO Addr
 o763100 and is compatible with the Unibus Status Register of the DEC KS10.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/csr.png"/></p>
-<p align="center">UBA Control/Status Register</p>
+<p align="center">UBA Status Register</p>
 
 <div>
   <div align="center">
