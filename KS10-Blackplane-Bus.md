@@ -311,7 +311,7 @@ The interrupt sequence is as follows:
       using the High Priority and Low Priority register settings in the IO Bus Bridge Control and Status Register.
       The CPU Interrupt signals are asserted on the busINTR[1:7] pins of the Backplane Bus.<br>
       See the Priority Interrupt High (PIH) and the Priority Interrupt Low (PIL) bits of the 
-      <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-control-status-register-ubacsr"> UBA Control Status Register (UBACSR)</a>
+      <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-status-register-ubasr"> UBA Status Register (UBACSR)</a>
       for more information on how this interrupt priority mapping occurs.</li>
   <li>The Backplane Bus Arbiter “ORs” together the External Priority Interrupt signals from each of the IO Bus Bridges
       and sends the result to the Priority Interrupt Controller inside CPU.</li>
