@@ -299,6 +299,17 @@ The KS10 FPGA data bus always provides 36-bit data between the source and destin
 
 ## IO Read Bus Cycle
 
+<p>The KS10 FPGA IO Bus is implemented quite a bit different than the DEC KS10 Unibus.
+   The implementation is more an arbitrated extension of the KS10 Backplane bus where a 36-bit address bus and a 36-bit data bus are bridged by the UBA.  
+   Where the Unibus is limited to 18-bit/16-bit data operations the ks10 FPGA has a 36-bit data path.
+   This greatly increases the bandwidth of the IO operations.<p>
+
+<p>IO Read Cycles are also always 36-bit but can transfer 36-bit, 18-bit, 16-bit, or 8-bit data depending on the register and the addressing mode.<br>
+   The Memory Status Register (address o100000) is an example of a 36-bit IO register.<br>
+   Unibus 18-bit, 16-bit, and 8-bit IO operations are just mapped into specific bits in the 36-bit word during a read operation.
+   The CPU masks off the data that is wanted.<br>
+   This is illustrated in "SECTION TBD"<br>
+
 <p>Like memory reads, IO reads always assert READ (bit 3).</p>
 <p>IO Read Bus Cycles are always to physical addresses and therefore always assert PHYS (bit 8).<br>
   Unlike memory reads, IO reads always assert IO CYCLE (bit 10).</p>
@@ -318,8 +329,11 @@ The KS10 FPGA data bus always provides 36-bit data between the source and destin
 ### 8-bit IO Write Bus Cycle
 
 ## Who Are You (WRU) Bus Cycle
+asserts READ, IO CYCLE, PHYS, WRU, and PI[15:17]
 
 ## Interrupt Vector Bus Cycle
+
+Asserts READ, IO CYCLE, PHYS, VECT, and UBA[14:17]
 
 # Interrupt Sequence
 
