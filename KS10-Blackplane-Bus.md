@@ -279,23 +279,43 @@ The KS10 FPGA data bus always provides 36-bit data between the source and destin
 
 ## Memory Read Bus Cycle
 
-Under Construction.
+<p>Memory reads are always 36-bit bus cycles with a 20-bit address.</p>
+
+<p>Memory reads always assert READ (bit 3).<br>
+  If FETCH (bit 2) is also asserted, this is an instruction fetch.<br>
+  If PHYS (bit 8) is also asserted, this address refers to a physical address (one of the ACs, for example) instead of a virtual (memory) address.</p>
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem_read_cycle.png"></p>
 
 ## Memory Write Bus Cycle
 
-Under Construction.
+<p>Memory writes are always 36-bit bus cycles with a 20-bit address.</p>
+
+<p>Memory writes always assert WRITE (bit 5).<br>
+  If WRTEST (bit 4) is also asserted, the PAGER will also test the address for a non-writable page access violation.<br>
+  If PHYS (bit 8) is also asserted, this address refers to a physical address (one of the ACs, for example) instead of a virtual (memory) address.</p>
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem_write_cycle.png"></p>
 
 ## IO Read Bus Cycle
 
-### IO Read Word Bus Cycle
+<p>Like memory reads, IO reads always assert READ (bit 3).</p>
+<p>IO Read Bus Cycles are always to physical addresses and therefore always assert PHYS (bit 8).<br>
+  Unlike memory reads, IO reads always assert IO CYCLE (bit 10).</p>
 
-### IO Read Byte Bus Cycle
+### 36-bit IO Read Bus Cycle
+
+### 18/16-bit IO Read Bus Cycle
+
+### 8-bit IO Read Bus Cycle
 
 ## IO Write Bus Cycle
 
-### IO Write Word Bus Cycle
+### 36-bit IO Write Bus Cycle
 
-### IO Write Byte Bus Cycle
+### 18/16-bit IO Write Bus Cycle
+
+### 8-bit IO Write Bus Cycle
 
 ## Who Are You (WRU) Bus Cycle
 
