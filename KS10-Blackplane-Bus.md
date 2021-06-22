@@ -307,12 +307,12 @@ The interrupt sequence is as follows:
 <ol>
   <li>The IO Device asserts one of the Device Interrupt Request (devINTR[7:4]) signals.</li>
   <li>The IO Bus Bridge “ORs” the Device Interrupt Request signals (devINTR[7:4]) from each of the IO Devices together.
-      Next the IO Bus Bridge maps the Interrupt Request signals to one of the 7 external interrupt request priorities
+      Next the IO Bus Bridge maps the Device Interrupt Request signals to one of the 7 CPU interrupt request priorities
       using the High Priority and Low Priority register settings in the IO Bus Bridge Control and Status Register.
-      The External Priority Interrupt signals are asserted on the busINTR[1:7] pins of the Backplane Bus.<br>
-      See the Priority Interrupt High (PIH) and Priority Interrupt Low (PIL) bits of the 
-      <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-control-status-register-ubacsr"> UBA Control Status Register (UBACSR)</a>.
-      for more information.</li>
+      The CPU Interrupt signals are asserted on the busINTR[1:7] pins of the Backplane Bus.<br>
+      See the Priority Interrupt High (PIH) and the Priority Interrupt Low (PIL) bits of the 
+      <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-control-status-register-ubacsr"> UBA Control Status Register (UBACSR)</a>
+      for more information on how this interrupt priority mapping occurs.</li>
   <li>The Backplane Bus Arbiter “ORs” together the External Priority Interrupt signals from each of the IO Bus Bridges
       and sends the result to the Priority Interrupt Controller inside CPU.</li>
   <li>The Priority Interrupt Controller inside the CPU selects the highest priority interrupt and interrupts the CPU by
@@ -324,9 +324,10 @@ The interrupt sequence is as follows:
       of the IO Bus Bridge, the IO Bus Bridge responds with its WRU identifier response.</li>
       <ol>
         <li>It is possible that more than one IO Bus Bridge is asserting the same interrupt.  If so, the KS10 Backplane
-            Bus Arbiter selects the highest priority IO Bus Bridge’s WRU response.</li>
+            Bus Arbiter selects the highest priority IO Bus Bridge’s WRU response.<br>
+            Note: the lowest UBA number is the highest priority IO Bus Bridge.</li>
         <li>It is also possible that more than one device attached to the IO Bus Bridge is asserting that same interrupt request.
-            For the purpose of WRU bus cycle, this is irrelevant.  This will be resolved later.</li>
+            For the purpose of WRU bus cycle, this is irrelevant. This will be resolved later during the Interrupt Vector Cycle.</li>
       </ol>
       When this occurs, the microcode in the CPU remembers the UBA number associated with the interrupt.
       Note: the WRU identifiers are enumerated in the WIKI section above describing 
@@ -348,5 +349,4 @@ The interrupt sequence is as follows:
      after the Interrupt Vector bus cycle.</li>
   <li>The CPU software handles the interrupt as described by the KS10 Architecture.</li>
 </ol>
-
 
