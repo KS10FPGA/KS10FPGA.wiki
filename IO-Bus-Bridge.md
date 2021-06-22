@@ -30,7 +30,6 @@ FROM     TO          SIZE/K
 WHICH UNIBUS ADAPTER? (1,3,4):
 </pre>
 
-
 The IO Bus Bridge is fully parameterized so all of these configurations are supported by the UBA
 Verilog module. For now, only UBA1 and UBA3 are implemented in the FPGA.
 
@@ -40,86 +39,7 @@ The KS10 FPGA IO Bus implementation provides a 36-bit control/address bus and a 
 bus whereas Unibus provides a 16-bit address bus and an 18-bit data bus.  The KS10 FPGA IO
 Bus also uses significantly fewer clock cycles to implement the IO bus protocol.
 
-## IO Addressing
-
-The KS10 supports 36-bit IO addressing to internal devices, 16/18-bit IO addressing to UBA devices, and 8-bit addressing to UBA devices.
-
-Byte and Word translation is based on the two LSBs of the IO address and is illustrated below.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/byteword.png"/></p>
-<p align="center">IO Bus Byte and Word Translation into a 36-bit Word</p>
-
-<div>
-  <div align="center">
-    <table border="1">
-      <thead>
-        <col width="80">
-        <col width="80">
-        <col width="80">
-        <col width="800">
-        <tr>
-          <td colspan="4"><p align="center"><strong>UBA Byte and Word Address Translation</strong></p></td>
-        </tr>
-        <tr>
-          <td><p align="center"><strong>UBA<br>A1</strong></p></td>
-          <td><p align="center"><strong>UBA<br>A0</strong></p></td>
-          <td><p align="center"><strong>OP</strong></p></td>
-          <td><p align="center"><strong>UBA Transaction Description</strong></p></td>
-        </tr>
-      </thead>
-      <tr>
-        <td><p align="center">0</p></td>
-        <td><p align="center">0</p></td>
-        <td><p align="center">Byte</p></td>
-        <td><p>Even word, low byte</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">0</p></td>
-        <td><p align="center">1</p></td>
-        <td><p align="center">Byte</td>
-        <td><p>Even word, high byte</td>
-      </tr>
-      <tr>
-        <td><p align="center">1</p></td>
-        <td><p align="center">0</p></td>
-        <td><p align="center">Byte</p></td>
-        <td><p>Odd word, low byte</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">1</p></td>
-        <td><p align="center">1</p></td>
-        <td><p align="center">Byte</p></td>
-        <td><p>Odd word, high byte</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">0</p></td>
-        <td><p align="center">0</p></td>
-        <td><p align="center">Word</p></td>
-        <td><p>Even word</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">1</p></td>
-        <td><p align="center">0</p></td>
-        <td><p align="center">Word</p></td>
-        <td><p>Odd word</p></td>
-      </tr>
-    </table>
-  </div>
-</div>
-
-## Paging
-
-The KS10 supports a 20-bit physical address while the IO devices only support a limited
-16-bit address.  The IO Bus Bridge provides a Paging mechanism that allows IO devices
-to access the entire physical memory of the KS10.  Additionally the IO devices require
-8-bit and 16-bit IO while the KS10 only provides 36-bit operation.  This address translation
-is illustrated below.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging.png"/></p>
-<p align="center">IO Bus Address Translation (Paging)</p>
-
-## UBA Register Set
-
+# UBA Register Set
 
 <div>
   <div align="center">
@@ -161,8 +81,7 @@ is illustrated below.
   </div>
 </div>
 
-
-### UBA Paging Memory
+## UBA Paging Memory (UBAPAG)
 
 The Address Translation is managed by a Translation (Paging) Memory that is located on the IO Bus Bridge.
 
@@ -254,9 +173,9 @@ The bit definitions of the Paging RAM are defined below.
   </div>
 </div>
 
-### UBA Control Status Register (UBACSR)
+## UBA Status Register (UBASR)
 
-The IO Bridge Control Status Register (UBACSR) is a 36-bit IO register located at IO Address
+The IO Bridge Status Register (UBASR) is a 36-bit IO register located at IO Address
 o763100 and is compatible with the Unibus Status Register of the DEC KS10.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/csr.png"/></p>
@@ -271,7 +190,7 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <col width="80">
         <col width="800">
         <tr>
-          <td colspan="4"><p align="center"><strong>IO Bridge Control Status Register (UBACSR) Definitions - IO Address 763100</strong></p></td>
+          <td colspan="4"><p align="center"><strong>IO Bridge Status Register (UBASR) Definitions - IO Address 763100</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -451,7 +370,7 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
   </div>
 </div>
 
-### UBA Maintenance Register (UBAMR)
+## UBA Maintenance Register (UBAMR)
 
 The IO Bridge Maintenance Register (UBAMR) is a 36-bit IO register located at IO Address
 o763101 and controls the maintenance loopback feature of the IO Bus Bridge.  The UBAMR
@@ -508,6 +427,84 @@ of the DSUBA diagnostics.
     </table>
   </div>
 </div>
+
+## IO Addressing
+
+The KS10 supports 36-bit IO addressing to internal devices, 16/18-bit IO addressing to UBA devices, and 8-bit addressing to UBA devices.
+
+Byte and Word translation is based on the two LSBs of the IO address and is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/byteword.png"/></p>
+<p align="center">IO Bus Byte and Word Translation into a 36-bit Word</p>
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="80">
+        <col width="80">
+        <col width="80">
+        <col width="800">
+        <tr>
+          <td colspan="4"><p align="center"><strong>UBA Byte and Word Address Translation</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>UBA<br>A1</strong></p></td>
+          <td><p align="center"><strong>UBA<br>A0</strong></p></td>
+          <td><p align="center"><strong>OP</strong></p></td>
+          <td><p align="center"><strong>UBA Transaction Description</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">Byte</p></td>
+        <td><p>Even word, low byte</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">0</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">Byte</td>
+        <td><p>Even word, high byte</td>
+      </tr>
+      <tr>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">Byte</p></td>
+        <td><p>Odd word, low byte</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
+        <td><p align="center">Byte</p></td>
+        <td><p>Odd word, high byte</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">Word</p></td>
+        <td><p>Even word</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">Word</p></td>
+        <td><p>Odd word</p></td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+## Paging
+
+The KS10 supports a 20-bit physical address while the IO devices only support a limited
+16-bit address.  The IO Bus Bridge provides a Paging mechanism that allows IO devices
+to access the entire physical memory of the KS10.  Additionally the IO devices require
+8-bit and 16-bit IO while the KS10 only provides 36-bit operation.  This address translation
+is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging.png"/></p>
+<p align="center">IO Bus Address Translation (Paging)</p>
 
 ## Status
 
