@@ -335,16 +335,17 @@ The interrupt sequence is as follows:
       handles the interrupt as an APR interrupt.  If an identifier is received, the CPU performs an Interrupt Vector bus
       cycle which is addressed to the IO Bus Bridge that was associated with the WRU identifier that was arbitrated and
       received by the CPU.</li>
-  <li>The addressed IO Bus Bridge arbitrates the the Interrupt Vector bus cycle to the highest priority device asserting
+  <li>The addressed IO Bus Bridge arbitrates the the Interrupt Vector bus cycle to the highest priority device that is asserting
       the highest priority interrupt; but note, the interrupt priority selection occurs before the device selection.
-      The select device responds with its associated Interrupt Vector and the IO Bridge forwards the Interrupt Vector back to the CPU.<br>
+      The selected device responds with its associated Interrupt Vector and the IO Bridge forwards the Interrupt Vector back to the CPU.<br>
       The device uses the Interrupt Vector bus cycle as an Interrupt Acknowledge indication.<br>
       Note: as an implementation detail, the timing of the Interrupt Acknowledge with respect to the Interrupt Vector bus cycle is important:
      <ol>
-       <li>If the interrupt clears during the Interrupt Vector bus cycle, the interrupt vector will be mis-read by the microcode.</li>
-       <li>If the interrupt clears much after the Interrupt Vector bus cycle is complete, the interrupt will be recognized twice.<li>
+       <li>If the interrupt clears during the Interrupt Vector bus cycle, the interrupt vector will be misread by the microcode.</li>
+       <li>If the interrupt clears much after the Interrupt Vector bus cycle is complete, the interrupt will be recognized twice.</li>
      </ol>
-     It is recommend to acknowledge that the interrupt (clear the interrupt) immediately after the Interrupt Vector bus cycle.</li>
+     Therefore, it is recommend that IO devices acknowledge that the interrupt (clear the interrupt) immediately
+     after the Interrupt Vector bus cycle.</li>
   <li>The CPU software handles the interrupt as described by the KS10 Architecture.</li>
 </ol>
 
