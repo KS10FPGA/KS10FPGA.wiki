@@ -127,13 +127,13 @@ The address and control ‘flags’ are defined as follows
       </tr>
       <tr>
         <td><p align="center">3</p></td>
-        <td><p align="center">READ CYCLE</p></td>
+        <td><p align="center">READ</p></td>
         <td colspan="2">
           <p align="left">
             Read Cycle<br>
-            When READ CYCLE is asserted, this indicates that a read cycle is in progress.
+            When READ is asserted, this indicates that a read cycle is in progress.
             This may be either a memory read or an IO read.
-            See the IO CYCLE bit below.
+            See the IO bit below.
           </p>
         </td>
       </tr>
@@ -143,19 +143,19 @@ The address and control ‘flags’ are defined as follows
         <td colspan="2">
           <p align="left">
             When WRTEST is asserted, this will create a page fault on a virtual memory page that is not writeable.<br>
-            This signal will never be asserted independently of WRITE CYCLE.
+            This signal will never be asserted independently of WRITE.
             This signal probably isn’t useful for anything outside of the CPU.
           </p>
         </td>
       </tr>
       <tr>
         <td><p align="center">5</p></td>
-        <td><p align="center">WRITE CYCLE</p></td>
+        <td><p align="center">WRITE</p></td>
         <td colspan="2">
           <p align="left">
             Write Cycle<br>When asserted, this indicates that a write cycle is in progress.
             This may be either a memory write or an IO write.
-            See the IO CYCLE bit below.
+            See the IO bit below.
           </p>
         </td>
       </tr>
@@ -187,12 +187,12 @@ The address and control ‘flags’ are defined as follows
       </tr>
       <tr>
         <td><p align="center">10</p></td>
-        <td><p align="center">IO CYCLE</p></td>
+        <td><p align="center">IO</p></td>
         <td colspan="2">
           <p align="left">
             IO Cycle<br>
-            When IO CYCLE asserted, this indicates an IO Cycle; otherwise it is a Memory Cycle.<br>
-            IO Cycles can be wither WORD operations or BYTE operations. See the IOBYTE CYCLE below.<br>
+            When IO  asserted, this indicates an IO Cycle; otherwise it is a Memory Cycle.<br>
+            IO Cycles can be wither WORD operations or BYTE operations. See the IOBYTE below.<br>
             The 2SB of the address is used to determine if the even word or odd word is to be accessed.<br>
             IO addressing is described <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#io-addressing">elsewhere in this document.</a>
           </p>
@@ -200,11 +200,11 @@ The address and control ‘flags’ are defined as follows
       </tr>
       <tr>
         <td rowspan="8"><p align="center">11</p></td>
-        <td rowspan="8"><p align="center">WRU CYCLE</p></td>
+        <td rowspan="8"><p align="center">WRU</p></td>
         <td colspan="2">
           <p align="left">
             Who Are You<br>
-            When an interrupt is detected by the CPU, the CPU asserts the WRU CYCLE bit and asserts the current interrupt
+            When an interrupt is detected by the CPU, the CPU asserts the WRU bit and asserts the current interrupt
             priority onto the Address Bus bits 15-17. When this occurs, the UBA that is asserting the interrupt request
             should respond with its identifier listed below on the Data Bus:
           </p>
@@ -248,22 +248,22 @@ The address and control ‘flags’ are defined as follows
       </tr>
       <tr>
         <td><p align="center">12</p></td>
-        <td><p align="center">VECTOR CYCLE</p></td>
+        <td><p align="center">VECTOR</p></td>
         <td colspan="2">
           <p align="left">
             Read Interrupt Vector from UBA<br>
-            When the CPU is ready to handle and interrupt, the CPU asserts VECTOR CYCLE and asserts the a UBA device number onto Address Bus bits 14-17.
+            When the CPU is ready to handle and interrupt, the CPU asserts VECTOR and asserts the a UBA device number onto Address Bus bits 14-17.
             The addressed UBA should respond with the 36-bit interrupt vector associated with the device that requested the interrupt on the Data Bus.
           </p>
         </td>
       </tr>
       <tr>
         <td><p align="center">13</p></td>
-        <td><p align="center">IOBYTE CYCLE</p></td>
+        <td><p align="center">IOBYTE</p></td>
         <td colspan="2">
           <p align="left">
-            IO BYTE Cycle<br>
-            When IOBYTE CYCLE is asserted, this indicates that the byte is being addressed from one of the UBA devices.<br>
+            IO BYTE<br>
+            When IOBYTE is asserted, this indicates that the byte is being addressed from one of the UBA devices.<br>
             The LSB of the address is used to determine if the high byte or low byte is to be accessed.<br>
             IO addressing is described <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#io-addressing">elsewhere in this document.</a>
           </p>
@@ -277,29 +277,69 @@ The address and control ‘flags’ are defined as follows
 
 The KS10 FPGA data bus always provides 36-bit data between the source and destination.
 
-## Memory Read Bus Cycle
+## Memory Read and Write Cycles
 
-Under Construction.
+<p>Memory read cycles are always 36-bit bus cycles with a 20-bit address.</p>
 
-## Memory Write Bus Cycle
+### Memory Read Bus Cycle
 
-Under Construction.
+<p>Memory Read Cycles always assert READ (bit 3), negate WRITE (bit 5), and negate IO CYCLE (bit 10).<br>
+   If PHYS (bit 8) is asserted, this address refers to a physical address (one of the ACs, for example) instead of a virtual (memory) address.<br>
+   If FETCH (bit 2) is asserted, this is an instruction fetch.<br>
 
-## IO Read Bus Cycle
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem_read_cycle.png"></p>
 
-### IO Read Word Bus Cycle
+### Memory Write Bus Cycle
 
-### IO Read Byte Bus Cycle
+<p>Memory Write Cycles always assert WRITE (bit 5), negate READ (bit 3), and negate IO CYCLE (bit 10).<br>
+   If PHYS (bit 8) is asserted, this address refers to a physical address (one of the ACs, for example) instead of a virtual address (memory).<br>
+   If WRTEST (bit 4) is also asserted, the PAGER will also test the address for a non-writable page access violation.</p>
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem_write_cycle.png"></p>
+
+## IO Read and Write Bus Cycle
+
+<p>The KS10 FPGA IO Bus is implemented quite a bit different than the DEC KS10 Unibus.
+   Whereas the Unibus is limited to 18-bit/16-bit data operations (the RH11 is 18-bit), the IO Bus in the KS10 FPGA is more like
+   an extension of the KS10 Backplane bus where the 36-bit address and a 36-bit data is arbitrated and bridged by the UBA.  
+   This greatly increases the bandwidth of the IO operations.<p>
+
+<p>IO Read Cycles are also always 36-bit but can transfer 36-bit, 18-bit, 16-bit, or 8-bit data depending on the register and the addressing mode.<br>
+   The Memory Status Register (address o100000) is an example of a 36-bit IO register.<br>
+   Unibus 18-bit, 16-bit, and 8-bit IO operations are just mapped into specific bits in the 36-bit word during a read operation.
+   The CPU masks off the data that is wanted.<br>
+   This is illustrated in "SECTION TBD"<br>
+
+<p>Like memory reads, IO reads always assert READ (bit 3).</p>
+<p>IO Read Bus Cycles are always to physical addresses and therefore always assert PHYS (bit 8).<br>
+  Unlike memory reads, IO reads always assert IO CYCLE (bit 10).</p>
+
+### 36-bit IO Read Bus Cycle
+
+### 18/16-bit IO Read Bus Cycle
+
+### 8-bit IO Read Bus Cycle
 
 ## IO Write Bus Cycle
 
-### IO Write Word Bus Cycle
+### 36-bit IO Write Bus Cycle
 
-### IO Write Byte Bus Cycle
+### 18/16-bit IO Write Bus Cycle
+
+### 8-bit IO Write Bus Cycle
 
 ## Who Are You (WRU) Bus Cycle
 
+<p>The WRU Cycle is an IO READ bus cycle that to determine which UBA, if any, is currently requesting an interrupt.<br>
+
+<p>WRU Cycles always assert READ (bit 3), negate WRITE (bit 5), assert PHYS (bit 8), assert IO CYCLE (bit 10), and assert WRU CYCLE.<br>
+
+
+asserts READ, IO CYCLE, PHYS, WRU, and PI[15:17]
+
 ## Interrupt Vector Bus Cycle
+
+Asserts READ, IO CYCLE, PHYS, VECT, and UBA[14:17]
 
 # Interrupt Sequence
 
