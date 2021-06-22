@@ -13,7 +13,23 @@ Apparently there is a limitation in the KS10 backplane wiring that prevents the 
 but UBA4 works in "non-standard" systems. TOPS-10 looks for devices on all four but never
 finds UBA2 installed. TOPS-20 only looks for UBA1, UBA3, and UBA4.
 
-Lastly, and most importantly, the DSUBA diagnostic will test UBA1, UBA3, and UBA4.
+Lastly, and most importantly, the DSUBA diagnostic will test UBA1, UBA3, and UBA4 per below.
+
+<pre>
+DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ]
+VERSION 0.4, SV=0.3, CPU#=2020, MCV=130, MCO=470, HO=0, KASW=003740 000000
+
+TTY SWITCH CONTROL ? - 0,S OR Y <CR> - 0
+SWITCHES = 000000 000000
+
+MEMORY MAP =
+FROM     TO          SIZE/K
+00000000 03777777       1024
+
+
+WHICH UNIBUS ADAPTER? (1,3,4):
+</pre>
+
 
 The IO Bus Bridge is fully parameterized so all of these configurations are supported by the UBA
 Verilog module. For now, only UBA1 and UBA3 are implemented in the FPGA.
