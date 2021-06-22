@@ -401,7 +401,15 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <td><p align="center">R/W</p></td>
         <td>
           <p>Priority Interrupt High</p>
-          <p>Cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1).</p>
+          <p>PIH maps the priority of the high priority device interrupts (devINTR[7] and devINTR[6]) to the
+             CPU interrupt priority defined by the PIH register.<br>
+             Note: There are seven CPU interrupt priorities - Priority 1 through Priority 7.
+             Setting PIH to 0 disables all high priority interrupts.<p>
+          <p>PIH is cleared by:</p>
+          <ol>
+            <li>Writing a zero to PIH</li>
+            <li>Issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1).</li>
+          </ol>
         </td>
       </tr>
       <tr>
@@ -410,13 +418,20 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <td><p align="center">R/W</p></td>
         <td>
           <p>Priority Interrupt Low</p>
-          <p>Cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1).</p>
+          <p>PIL maps the priority of the low priority device interrupts (devINTR[5] and devINTR[4]) to the
+             CPU interrupt priority defined by the PIL register.<br>
+             Note: There are seven CPU interrupt priorities - Priority 1 through Priority 7.
+             Setting PIL to 0 disables all low priority interrupts.<p>
+          <p>PIL is cleared by:</p>
+          <ol>
+            <li>Writing a zero to PIL</li>
+            <li>Issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1).</li>
+          </ol>
         </td>
       </tr>
     </table>
   </div>
 </div>
-
 
 ### UBA Maintenance Register (UBAMR)
 
@@ -438,7 +453,7 @@ of the DSUBA diagnostics.
       <col width="41">
       <col width="855">
       <tr>
-        <td style="border: 1pt solid windowtext;" colspan="4" align="center">
+        <td colspan="4" align="center">
           <p><strong>IO Bridge Maintenance Register (UBAMR) Definitions - IO Address 763101</strong></p>
         </td>
       </tr>
