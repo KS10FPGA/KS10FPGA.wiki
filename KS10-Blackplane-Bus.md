@@ -192,9 +192,7 @@ The address and control ‘flags’ are defined as follows
           <p align="left">
             IO Cycle<br>
             When IO  asserted, this indicates an IO Cycle; otherwise it is a Memory Cycle.<br>
-            IO Cycles can be wither WORD operations or BYTE operations. See the IOBYTE below.<br>
-            The 2SB of the address is used to determine if the even word or odd word is to be accessed.<br>
-            IO addressing is described <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#io-addressing">elsewhere in this document.</a>
+            IO Cycles can be wither WORD operations or BYTE operations. See the IOBYTE below.
           </p>
         </td>
       </tr>
@@ -263,9 +261,8 @@ The address and control ‘flags’ are defined as follows
         <td colspan="2">
           <p align="left">
             IO BYTE<br>
-            When IOBYTE is asserted, this indicates that the byte is being addressed from one of the UBA devices.<br>
-            The LSB of the address is used to determine if the high byte or low byte is to be accessed.<br>
-            IO addressing is described <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#io-addressing">elsewhere in this document.</a>
+            When IOBYTE is asserted, this indicates that a byte (8-bit object) is being addressed.<br>
+            The LSB of the address is used to determine if the high byte or low byte is to be accessed.
           </p>
         </td>
        </tr>
@@ -283,16 +280,16 @@ The KS10 FPGA data bus always provides 36-bit data between the source and destin
 
 ### Memory Read Bus Cycle
 
-<p>Memory Read Cycles always assert READ (bit 3), negate WRITE (bit 5), and negate IO CYCLE (bit 10).<br>
-   If PHYS (bit 8) is asserted, this address refers to a physical address (one of the ACs, for example) instead of a virtual (memory) address.<br>
+<p>Memory Read Cycles always assert READ (bit 3), negate WRITE (bit 5), and negate IO (bit 10).<br>
+   If PHYSICAL (bit 8) is asserted, this address refers to a physical address (one of the ACs, for example) instead of a virtual (memory) address.<br>
    If FETCH (bit 2) is asserted, this is an instruction fetch.<br>
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem_read_cycle.png"></p>
 
 ### Memory Write Bus Cycle
 
-<p>Memory Write Cycles always assert WRITE (bit 5), negate READ (bit 3), and negate IO CYCLE (bit 10).<br>
-   If PHYS (bit 8) is asserted, this address refers to a physical address (one of the ACs, for example) instead of a virtual address (memory).<br>
+<p>Memory Write Cycles always assert WRITE (bit 5), negate READ (bit 3), and negate IO (bit 10).<br>
+   If PHYSICAL (bit 8) is asserted, this address refers to a physical address (one of the ACs, for example) instead of a virtual address (memory).<br>
    If WRTEST (bit 4) is also asserted, the PAGER will also test the address for a non-writable page access violation.</p>
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem_write_cycle.png"></p>
@@ -300,46 +297,66 @@ The KS10 FPGA data bus always provides 36-bit data between the source and destin
 ## IO Read and Write Bus Cycle
 
 <p>The KS10 FPGA IO Bus is implemented quite a bit different than the DEC KS10 Unibus.
-   Whereas the Unibus is limited to 18-bit/16-bit data operations (the RH11 is 18-bit), the IO Bus in the KS10 FPGA is more like
-   an extension of the KS10 Backplane bus where the 36-bit address and a 36-bit data is arbitrated and bridged by the UBA.  
+   Whereas the DEC Unibus was limited to 16-bit registers and in some cases 18-bit NPR data (the RH11 is 18-bit),
+   the IO Bus in the KS10 FPGA is more like an extension of the KS10 Backplane bus where the 36-bit
+   address and a 36-bit data is arbitrated and bridged by the UBA.  
    This greatly increases the bandwidth of the IO operations.<p>
 
-<p>IO Read Cycles are also always 36-bit but can transfer 36-bit, 18-bit, 16-bit, or 8-bit data depending on the register and the addressing mode.<br>
+<p>From a hardware point of view, IO Read operations are always 36-bit and can transfer 36-bit data, 16-bit data, or 8-bit data.<br>
    The Memory Status Register (address o100000) is an example of a 36-bit IO register.<br>
-   Unibus 18-bit, 16-bit, and 8-bit IO operations are just mapped into specific bits in the 36-bit word during a read operation.
-   The CPU masks off the data that is wanted.<br>
-   This is illustrated in "SECTION TBD"<br>
+   When a 16-bit or 8-bit Unibus register read, the device right justifies the 16-bit data (reads are always 16-bit)
+   and pads the upper 20 data bits with zero.
+   For 8-bit reads, the CPU microcode masks and shifts the 16-bit data as required to select the proper 8-bit byte.<p>
 
-<p>Like memory reads, IO reads always assert READ (bit 3).</p>
-<p>IO Read Bus Cycles are always to physical addresses and therefore always assert PHYS (bit 8).<br>
-  Unlike memory reads, IO reads always assert IO CYCLE (bit 10).</p>
+<p>Similarly, IO Write operations are always 36-bit and can transfer 36-bit data, 16-bit data, or 8-bit data.<br>
+   When a 16-bit or 8-bit Unibus register written, the device truncates the upper 20-bits of data and is left with 16-bit, right justified data.
+   The IO BYTE bit and the LSB of the address can be used to select either or both byte-lanes for writing.</p>
 
-### 36-bit IO Read Bus Cycle
+### Word IO Read Bus Cycle (36-bit or 16-bit)
 
-### 18/16-bit IO Read Bus Cycle
+<p>Word IO Read Cycles always assert READ (bit 3), negate WRITE (bit 5), assert PHYSICAL (bit 8), assert IO (bit 10), and negate IO BYTE (bit 13).
+   The hardware register size (and padding) determines whether 36-bit or 16-bit data is read.</p>
 
-### 8-bit IO Read Bus Cycle
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/word_io_read_cycle.png"></p>
 
-## IO Write Bus Cycle
+### Byte IO Read Bus Cycle
 
-### 36-bit IO Write Bus Cycle
+<p>Word IO Read Cycles always assert READ (bit 3), negate WRITE (bit 5), assert PHYSICAL (bit 8), assert IO (bit 10), and assert IO BYTE (bit 13).<br>
+   When B is negated (Address bit 35), the low byte is read.<br>
+   When B is asserted (Address bit 35), the high byte is read.<p>
 
-### 18/16-bit IO Write Bus Cycle
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/byte_io_read_cycle.png"></p>
 
-### 8-bit IO Write Bus Cycle
+### Word IO Write Bus Cycle  (36-bit or 16-bit)
+
+<p>Word IO Write Cycles always negate READ (bit 3), assert WRITE (bit 5), assert PHYSICAL (bit 8), assert IO (bit 10), and negate IO BYTE (bit 13).
+   The hardware register size determines whether 36-bit or 16-bit data is written.</p>
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/word_io_write_cycle.png"></p>
+
+### Byte IO Write Bus Cycle
+
+<p>Word IO Write Cycles always negate READ (bit 3), assert WRITE (bit 5), assert PHYSICAL (bit 8), assert IO (bit 10), and assert IO BYTE (bit 13).<br>
+   When B is negated (Address bit 35), the low byte is written.<br>
+   When B is asserted (Address bit 35), the high byte is written.</p>
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/byte_io_write_cycle.png"></p>
 
 ## Who Are You (WRU) Bus Cycle
 
 <p>The WRU Cycle is an IO READ bus cycle that to determine which UBA, if any, is currently requesting an interrupt.<br>
 
-<p>WRU Cycles always assert READ (bit 3), negate WRITE (bit 5), assert PHYS (bit 8), assert IO CYCLE (bit 10), and assert WRU CYCLE.<br>
+<p>WRU Cycles always assert READ (bit 3), negate WRITE (bit 5), assert PHYSICAL (bit 8), assert IO (bit 10), and assert WRU (bit 11).<br>
+   The address bits (ADDR[18:0]) are ignored and the requested PI Level is asserted onto PI bits (ADDR[15:17]).</p>
 
-
-asserts READ, IO CYCLE, PHYS, WRU, and PI[15:17]
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/wru_cycle.png"></p>
 
 ## Interrupt Vector Bus Cycle
 
-Asserts READ, IO CYCLE, PHYS, VECT, and UBA[14:17]
+<p>Vector Cycles always assert READ (bit 3), negate WRITE (bit 5), assert PHYSICAL (bit 8), assert IO (bit 10), and assert VECT (bit 12).<br>
+   The address bits (ADDR[18:0]) are ignored and the requested UBA number is asserted onto UBA # bits (ADDR[14:17]).</p>
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/vector_cycle.png"></p>
 
 # Interrupt Sequence
 
