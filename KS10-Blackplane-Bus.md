@@ -192,8 +192,7 @@ The address and control ‘flags’ are defined as follows
           <p align="left">
             IO Cycle<br>
             When IO  asserted, this indicates an IO Cycle; otherwise it is a Memory Cycle.<br>
-            IO Cycles can be wither WORD operations or BYTE operations. See the IOBYTE below.<br>
-            The LSB of the address is used to determine if the upper byte or lower byte is to be accessed.<br>
+            IO Cycles can be wither WORD operations or BYTE operations. See the IOBYTE below.
           </p>
         </td>
       </tr>
