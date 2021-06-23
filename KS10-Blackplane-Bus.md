@@ -327,8 +327,6 @@ The KS10 FPGA data bus always provides 36-bit data between the source and destin
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/byte_io_read_cycle.png"></p>
 
-## IO Write Bus Cycle
-
 ### Word IO Write Bus Cycle  (36-bit or 16-bit)
 
 <p>Word IO Write Cycles always negate READ (bit 3), assert WRITE (bit 5), assert PHYSICAL (bit 8), assert IO (bit 10), and negate IO BYTE (bit 13).
