@@ -61,4 +61,4 @@ Additionally, I've chosen to add a [MiSTer USB HUB Daughter Board](https://githu
 
 ## Hardware Status
 
-I'm just starting to debug the KS10 Daughter Board.
+The KS10 Daughter Board is fully debugged: the 1MW x 36 Synchronous Static RAM works, the Secure Digital (SDHC) card slot works, and the two FTDI FT4232 Mini Modules work.
