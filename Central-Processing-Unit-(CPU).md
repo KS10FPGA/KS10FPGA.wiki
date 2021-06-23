@@ -331,7 +331,7 @@ The Page Flags are:
 
 Note: All page flags are cleared when the Page Table is swept, although clearing the Page Valid flag is sufficient.
 
-The Pager Code is located in the repository at: <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/pager.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/pager.v</a>
+The Pager Code is located in the repository at: <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/pager.sv">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/pager.sv</a>
 
 ## PC Flags (PCFLAGS)
 
