@@ -193,8 +193,7 @@ The address and control ‘flags’ are defined as follows
             IO Cycle<br>
             When IO  asserted, this indicates an IO Cycle; otherwise it is a Memory Cycle.<br>
             IO Cycles can be wither WORD operations or BYTE operations. See the IOBYTE below.<br>
-            The 2SB of the address is used to determine if the even word or odd word is to be accessed.<br>
-            IO addressing is described <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#io-addressing">elsewhere in this document.</a>
+            The LSB of the address is used to determine if the upper byte or lower byte is to be accessed.<br>
           </p>
         </td>
       </tr>
@@ -264,8 +263,7 @@ The address and control ‘flags’ are defined as follows
           <p align="left">
             IO BYTE<br>
             When IOBYTE is asserted, this indicates that a byte (8-bit object) is being addressed.<br>
-            The LSB of the address is used to determine if the high byte or low byte is to be written.  This bit has no effect on read operations.<br>
-            IO addressing is described <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#io-addressing">elsewhere in this document.</a>
+            The LSB of the address is used to determine if the high byte or low byte is to be accessed.
           </p>
         </td>
        </tr>
