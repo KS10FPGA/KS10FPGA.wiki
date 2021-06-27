@@ -246,10 +246,11 @@ but it cannot alter the state of the Maintenance Register.
               </ol>
             <li>Effects the bits in the NPR register as follows:</li>
             <ol>
-              <li>TBD</li>
-              <li>TBD</li>
-              <li>TBD</li>
-              <li>TBD</li>
+              <li>BYTEXFER</li>
+              <li>NPRO</li>
+              <li>BAEI[17:16]</li>
+              <li>NLXFER</li>
+              <li>NPRRQ</li>
             </ol>
             <li>Resets the ALU Zero-bit (Z), and</li>
             <li>Resets the ALU Carry-bit (C), and</li>
