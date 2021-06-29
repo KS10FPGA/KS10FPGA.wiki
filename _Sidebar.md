@@ -29,7 +29,7 @@
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#memory-read-bus-cycle">Memory Read Bus Cycle</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#memory-write-bus-cycle">Memory Write Bus Cycle</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#word-io-read-bus-cycle-36-bit-or-16-bit">Word IO Read Bus Cycle</a></li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#byte-io-read-bus-cycle">Byte IO Read Bus Cycle Byte IO Read Bus Cycle</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#byte-io-read-bus-cycle">Byte IO Read Bus Cycle</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#word-io-write-bus-cycle-36-bit-or-16-bit">Word IO Write Bus Cycle</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#byte-io-write-bus-cycle">Byte IO Write Bus Cycle</li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#who-are-you-wru-bus-cycle">Who Are You (WRU) Bus Cycle</a></li>
