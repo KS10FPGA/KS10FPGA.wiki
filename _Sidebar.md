@@ -29,11 +29,11 @@
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#memory-read-bus-cycle">Memory Read Bus Cycle</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#memory-write-bus-cycle">Memory Write Bus Cycle</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#word-io-read-bus-cycle-36-bit-or-16-bit">Word IO Read Bus Cycle</a></li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#byte-io-read-bus-cycle">Byte IO Read Bus Cycle</a>Byte IO Read Bus Cycle</li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#word-io-write-bus-cycle-36-bit-or-16-bit"></a>Word IO Write Bus Cycle</li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#byte-io-write-bus-cycle"></a>Byte IO Write Bus Cycle</li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#who-are-you-wru-bus-cycle"></a>Who Are You (WRU) Bus Cycle</li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#interrupt-vector-bus-cycle"></a>Interrupt Vector Bus Cycle</li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#byte-io-read-bus-cycle">Byte IO Read Bus Cycle Byte IO Read Bus Cycle</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#word-io-write-bus-cycle-36-bit-or-16-bit">Word IO Write Bus Cycle</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#byte-io-write-bus-cycle">Byte IO Write Bus Cycle</li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#who-are-you-wru-bus-cycle">Who Are You (WRU) Bus Cycle</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#interrupt-vector-bus-cycle">Interrupt Vector Bus Cycle</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Blackplane-Bus#interrupt-sequence">Interrupt Sequence</a></li>
     </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface">Console Interface</a></li>
