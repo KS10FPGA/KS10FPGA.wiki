@@ -303,8 +303,8 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <td><p align="center">R</p></td>
         <td>
           <p>Power Fail</p>
-          <p>Not implemented.</p>
-          <p>Always read as zero.</p>
+          <p>The PWR bit is asserted when any of the IO devices asserts the ACLO signal; otherwise PWR is negated.</p>
+          <p>None of the proper IO devices generate the ACLO signal, however the PWR bit is tested by the Unibus Exerciser (UBE) in DSUBA TEST45.</p>
           <p>Writes are ignored.</p>
         </td>
       </tr>
