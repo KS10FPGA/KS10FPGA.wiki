@@ -306,6 +306,7 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
           <p>Power Fail</p>
           <p>The PWR bit is asserted when any of the IO devices asserts the ACLO signal; otherwise PWR is negated.</p>
           <p>None of the proper IO devices generate the ACLO signal, however the PWR bit is tested by the Unibus Exerciser (UBE) in DSUBA TEST45.</p>
+          <p>The KS10 FPGA version of the IO Bus does not implement the Unibus DCLO signal since it is not used by anything.<p>
           <p>Writes are ignored.</p>
         </td>
       </tr>
