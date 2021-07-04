@@ -69,9 +69,11 @@ The KMC11 configuration is illustrated below:
   </div>
 </div>
 
-# KMC11 Registers
+# KMC11 Interface Registers
 
-A summary of KMC11 registers is shown below:
+These registers are visible to the KS10 processor
+
+A summary of KMC11 interface registers is summarized below:
 
 <div>
   <div align="center">
