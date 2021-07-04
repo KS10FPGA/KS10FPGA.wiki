@@ -527,7 +527,7 @@ When CSR1[CRAMOUT] is asserted, reads to SEL6 return the contents of the Mainten
 
 ## KMC11 Microprocessor Registers
 
-The KMC11 provides several 8-bit registers that are read/write.
+The following registers are visible from the KMC11 and may or may not be visible to the KS10 depending on the register.
 
 ### KMC11 MISC Register
 
