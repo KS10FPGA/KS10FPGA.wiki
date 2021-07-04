@@ -525,11 +525,177 @@ When CSR1[CRAMOUT] is asserted, reads to SEL6 return the contents of the Mainten
   </div>
 </div>
 
-## KMC11 Microprocessor Registers
+# KMC11 Microprocessor Registers
 
 The following registers are visible from the KMC11 and may or may not be visible to the KS10 depending on the register.
 
-### KMC11 MISC Register
+## KMC11 NPR Input Data (NPRID) Register
+
+## KMC11 NPR Output Data (NPROD) Register
+
+## KMC11 NPR Input Address (NPRIA) Register
+
+## KMC11 NPR Output Address (NPROA) Register
+
+## KMC11 CSR0 Register
+
+## KMC11 CSR1 Register
+
+## KMC11 CSR2 Register
+
+## KMC11 CSR3 Register
+
+## KMC11 CSR4 Register
+
+## KMC11 CSR5 Register
+
+## KMC11 CSR6 Register
+
+## KMC11 CSR7 Register
+
+## KMC11 NPR Control Register
+
+The NPR Control Register is an 8-bit register in the KMC11 Microprocessor that performs some basic IO.  It is not addressable by the KS10 in any way.
+
+The NPR Control Register is as follows:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/kmc11/kmc_nprc.png"></p>
+<p align="center">KMC11 NPR Control Register (NPRC)</p>
+
+<div>
+  <div align="center">
+    <table border="1">
+    <thead>
+      <col width="100">
+      <col width="100">
+      <col width="100">
+      <col width="450">
+      <tr>
+        <td colspan="4" align="center"><strong>KMC11 NPR Control Register (NPRC)</strong></td>
+      </tr>
+      <tr>
+        <td><p align="center"><strong>Bit(s)</strong></p></td>
+        <td><p align="center"><strong>Mnemonic</strong></p></td>
+        <td><p align="center"><strong>R/W</strong></p></td>
+        <td><p align="center"><strong>Description</strong></p></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p align="center">7</p></td>
+        <td><p align="center">BYTEXFER</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Byte Transfer</p>
+          <p>Asserting this bit causes the DMA to do byte transfers; otherwise
+            the DMA will do word transfers.</p>
+          <p>This bit is set by writing a 1.</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">6</p></td>
+        <td><p align="center">MAR[10]</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>MAR[10]</p>
+          <p>This provides access to the Memory Address Register bit 10.</p>
+          <p>The KMC11 provides 1K of memory.  This bit is set when the memory
+            address increments (overflows) from the top of memory to the
+            bottom of memory.</p>
+          <p>Writes ignored.</p>
+          <p>Some documents 
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">5</p></td>
+        <td><p align="center">MAR[8]</p></td>
+        <td><p align="center">R</p></td>
+        <td>
+          <p>MAR[8]</p>
+          <p>This provides access to the Memory Address Register bit 8.</p>
+          <p>The memory address is segmented into 4x 256 byte pages.  This bit
+            is located at the page boundary.  This is useful because the
+            address increment can increment the page.</p>
+          <p>Writes ignored.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">4</p></td>
+        <td><p align="center">NPRO</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>DMA Out</p>
+          <p>When NPRO is asserted and NPRQ is asserted, the KMC11 will perform
+            a DMA write operation. When NPRO is negated and NPRQ is asserted,
+            the KMC11 will perform a DMA read operation.</p>
+          <p></p>
+          <p></p>
+          <p>This bit is set by writing a 1.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">3-2</p></td>
+        <td><p align="center">BAEI[17:16]</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Base Address Extension for DMA Reads (Bits 17:16)</p>
+          <p>These bits provide the upper two bits of the DMA address during
+            DMA read transactions.</p>
+          <p>These bits are set by writing a ones.</p>
+          <p>These bits are cleared by:</p>
+          <ol>
+            <li>Writing a zeros, or</li>
+            <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">1</p></td>
+        <td><p align="center">NLXFER</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Not Last Transfer</p>
+          <p>This bit allows multiple DMA transactions to occur without
+            renegotiating for access to the KS10 Backplane Bus.  This is not
+            implemented.  Every DMA access is negotiated.</p>
+          <p></p>
+          <p></p>
+          <p>This bit is set by writing a 1.</p>
+          <p>This bit is cleared by:</p>
+          <ol>
+            <li>Writing a 0, or</li>
+            <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">0</p></td>
+        <td><p align="center">NPRRQ</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>DMA Request</p>
+          <p>Asserting this bit will start a DMA transaction.  When the DMA
+            transaction is completed, this bit will automatically clear.</p>
+        </td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
+
+## KMC11 MISC Register
 
 The MISC Register is an 8-bit register in the KMC11 Microprocessor that performs some basic IO.  It is not addressable by the KS10 in any way.
 
@@ -675,147 +841,7 @@ The MISC Register is as follows:
   </div>
 </div>
 
-### KMC11 NPR Control Register
 
-The NPR Control Register is an 8-bit register in the KMC11 Microprocessor that performs some basic IO.  It is not addressable by the KS10 in any way.
-
-The NPR Control Register is as follows:
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/kmc11/kmc_nprc.png"></p>
-<p align="center">KMC11 NPR Control Register (NPRC)</p>
-
-<div>
-  <div align="center">
-    <table border="1">
-    <thead>
-      <col width="100">
-      <col width="100">
-      <col width="100">
-      <col width="450">
-      <tr>
-        <td colspan="4" align="center"><strong>KMC11 NPR Control Register (NPRC)</strong></td>
-      </tr>
-      <tr>
-        <td><p align="center"><strong>Bit(s)</strong></p></td>
-        <td><p align="center"><strong>Mnemonic</strong></p></td>
-        <td><p align="center"><strong>R/W</strong></p></td>
-        <td><p align="center"><strong>Description</strong></p></td>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><p align="center">7</p></td>
-        <td><p align="center">BYTEXFER</p></td>
-        <td><p align="center">R/W</p></td>
-        <td>
-          <p>Byte Transfer</p>
-          <p>Asserting this bit causes the DMA to do byte transfers; otherwise
-            the DMA will do word transfers.</p>
-          <p>This bit is set by writing a 1.</p>
-          <ol>
-            <li>Writing a 0, or</li>
-            <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
-            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
-          </ol>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">6</p></td>
-        <td><p align="center">MAR[10]</p></td>
-        <td><p align="center">R</p></td>
-        <td>
-          <p>MAR[10]</p>
-          <p>This provides access to the Memory Address Register bit 10.</p>
-          <p>The KMC11 provides 1K of memory.  This bit is set when the memory
-            address increments (overflows) from the top of memory to the
-            bottom of memory.</p>
-          <p>Writes ignored.</p>
-          <p>Some documents 
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">5</p></td>
-        <td><p align="center">MAR[8]</p></td>
-        <td><p align="center">R</p></td>
-        <td>
-          <p>MAR[8]</p>
-          <p>This provides access to the Memory Address Register bit 8.</p>
-          <p>The memory address is segmented into 4x 256 byte pages.  This bit
-            is located at the page boundary.  This is useful because the
-            address increment can increment the page.</p>
-          <p>Writes ignored.</p>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">4</p></td>
-        <td><p align="center">NPRO</p></td>
-        <td><p align="center">R/W</p></td>
-        <td>
-          <p>DMA Out</p>
-          <p>When NPRO is asserted and NPRQ is asserted, the KMC11 will perform
-            a DMA write operation. When NPRO is negated and NPRQ is asserted,
-            the KMC11 will perform a DMA read operation.</p>
-          <p></p>
-          <p></p>
-          <p>This bit is set by writing a 1.</p>
-          <p>This bit is cleared by:</p>
-          <ol>
-            <li>Writing a 0, or</li>
-            <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
-            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
-          </ol>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">3-2</p></td>
-        <td><p align="center">BAEI[17:16]</p></td>
-        <td><p align="center">R/W</p></td>
-        <td>
-          <p>Base Address Extension for DMA Reads (Bits 17:16)</p>
-          <p>These bits provide the upper two bits of the DMA address during
-            DMA read transactions.</p>
-          <p>These bits are set by writing a ones.</p>
-          <p>These bits are cleared by:</p>
-          <ol>
-            <li>Writing a zeros, or</li>
-            <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
-            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">1</p></td>
-        <td><p align="center">NLXFER</p></td>
-        <td><p align="center">R/W</p></td>
-        <td>
-          <p>Not Last Transfer</p>
-          <p>This bit allows multiple DMA transactions to occur without
-            renegotiating for access to the KS10 Backplane Bus.  This is not
-            implemented.  Every DMA access is negotiated.</p>
-          <p></p>
-          <p></p>
-          <p>This bit is set by writing a 1.</p>
-          <p>This bit is cleared by:</p>
-          <ol>
-            <li>Writing a 0, or</li>
-            <li>Asserting KMC11 Master Clear (CSR1[MCLR]), or</li>
-            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
-          </ol>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">0</p></td>
-        <td><p align="center">NPRRQ</p></td>
-        <td><p align="center">R/W</p></td>
-        <td>
-          <p>DMA Request</p>
-          <p>Asserting this bit will start a DMA transaction.  When the DMA
-            transaction is completed, this bit will automatically clear.</p>
-        </td>
-      </tr>
-    </tbody>
-    </table>
-  </div>
-</div>
 
 # KMC11 Status
 
