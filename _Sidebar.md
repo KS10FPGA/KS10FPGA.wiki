@@ -195,7 +195,7 @@
     </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor">KMC11 General Purpose Microprocessor</a></li>
     <ol>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor#kmc11-registers">KMC11 Registers</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor#kmc11-interface-registers">KMC11 Interface Registers</a></li>
       <ol>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor#kmc11-control-and-status-registers">KMC11 Control and Status Registers</a></li>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor#kmc11-maintenance-register">KMC11 Maintenance Register</a></li>
