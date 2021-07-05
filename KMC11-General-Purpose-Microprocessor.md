@@ -844,20 +844,9 @@ The MISC Register is as follows:
 </div>
 
 
-
-# KMC11 Status
-
-The KMC11 is under development and is not stable.  There are issues with the
-way that interrupts work.
-
-The diagnostic status is summarized below:
+# DSKMA Transcript
 
 <pre>
-                           DIAGNOSTIC                              Result
------------------------------------------------------------------- ------
-DSKMAA0 DECSYSTEM 2020 KMC11 DIAGNOSTICS                           Pass 
-
-
 SMMON CMD - DSKMA
 
 DSKMA DECSYSTEM 2020 KMC11 DIAGNOSTICS
@@ -998,5 +987,19 @@ STARTING MAIN MEMORY TESTING
 STARTING ALU TESTING
 STARTING JUMP(I) TESTING MICRO CODE WILL BE MODIFIED
 END PASS 1.
+
+</pre>
+
+# KMC11 Status
+
+The KMC11 is under development and is not stable.  There are issues with the
+way that interrupts work.
+
+The diagnostic status is summarized below:
+
+<pre>
+                           DIAGNOSTIC                              Result
+------------------------------------------------------------------ ------
+DSKMAA0 DECSYSTEM 2020 KMC11 DIAGNOSTICS                           Pass 
 
 </pre>
