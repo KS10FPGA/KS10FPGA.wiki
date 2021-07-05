@@ -1235,12 +1235,7 @@ The Load DAVFU Mode allows the DAVFU to be updated via DMA.
 
 The Load RAM Mode allows the Translation RAM to be updated via DMA.
 
-# FPGA Status
-
-The LP20 Printer Controller and the LP26 printer emulation is stable with no known deficiencies.
-While the KS10 system supported printers other than the LP26, only the LP26 printer emulation is
-provided.  The DSLPA diagnostics has provisions for testing an LP07 printer which will fail as
-expected because the LP07 and LP26 behave differently in some cases.
+# DSLPA Transcript
 
 A transcript of the Line Printer Diagnostic Tests is included below:
 
@@ -1406,4 +1401,18 @@ TEST#           FUNCTION                TEST#           FUNCTION
  152    COLUMN COUNTER (SPECIAL)         153    SWIRL PATTERN
 
 *
+</pre>
+
+# FPGA Status
+
+The LP20 Printer Controller and the LP26 printer emulation is stable with no known deficiencies.
+While the KS10 system supported printers other than the LP26, only the LP26 printer emulation is
+provided.  The DSLPA diagnostics has provisions for testing an LP07 printer which will fail as
+expected because the LP07 and LP26 behave differently in some cases.
+
+<pre>
+                           DIAGNOSTIC                              Result
+------------------------------------------------------------------ ------
+DSLPA DECSYSTEM 2020 LINE PRINTER DIAGNOSTIC [DSLPA]               Pass 
+
 </pre>
