@@ -330,11 +330,14 @@ but it cannot alter the state of the Maintenance Register.
           <ul>
             <li>Reads from SEL 4 return the contents of CSR4/5.</li>
             <li>Reads from SEL 6 return the contents of CSR6/7.</li>
+            <li>The NPROD Register provides the data for an NPR output operation.<li>
           </ul>
           <p>When CRAM Output is asserted:</p>
           <ul>
             <li>Reads from SEL 4 return the contents of the Maintenance Address Register.</li>
             <li>Reads from SEL 6 return the contents of the Maintenance Instruction Register.</li>
+            <li>The Maintenance Address Register provides the data for an NPR output operation.<li>
+            <li></li>
           </ul>
           <p>This bit is asserted by writing a 1.
           <p>This bit is negated by:</p>
