@@ -11,7 +11,7 @@ It should be noted that there are two somewhat incompatible versions of the
 KMC11: the KMC11A and the KMC11B.  There is a programming manual for the
 KMC11A and a set of Engineering prints for the KMC11B. The KS10 diagnostics support the KMC11A.
 
-Between the two sets of documents and the DSKMA diagnostics, you can reverse engineer many of the implementation detail.
+Between the two sets of documents and the DSKMA diagnostics, you can reverse engineer many of the implementation details.
 
 These documents are available for download from:
 
