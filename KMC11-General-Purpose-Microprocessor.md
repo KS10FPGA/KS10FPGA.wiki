@@ -992,8 +992,7 @@ END PASS 1.
 
 # KMC11 Status
 
-The KMC11 is under development and is not stable.  There are issues with the
-way that interrupts work.
+The KMC11 is fully debugged and stable.
 
 The diagnostic status is summarized below:
 
