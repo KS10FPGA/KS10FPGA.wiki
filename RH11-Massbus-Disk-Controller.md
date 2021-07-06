@@ -55,31 +55,31 @@ That controller state includes the following registers:
       <tbody>
         <tr>
           <td><p align="center">776700</p></td>
-          <td><p align="center">RHCS1</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-control-and-status-1-rhcs1-register">RHCS1</a></p></td>
           <td><p align="center">R/W</p></td>
           <td><p align="left">Control and Status Register #1</p></td>
         </tr>
         <tr>
           <td><p align="center">776702</p></td>
-          <td><p align="center">RHWC</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-word-count-rhwc-register">RHWC</a></p></td>
           <td><p align="center">R/W</p></td>
           <td><p align="left">Word Count Register</p></td>
         </tr>
         <tr>
           <td><p align="center">776704</p></td>
-          <td><p align="center">RHBA</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-word-count-rhba-register">RHBA</a></p></td>
           <td><p align="center">R/W</p></td>
           <td><p align="left">Bus Address Register</p></td>
         </tr>
         <tr>
           <td><p align="center">776710</p></td>
-          <td><p align="center">RHCS2</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-control-and-status-2-rhcs2-register">RHCS2</a></p></td>
           <td><p align="center">R/W</p></td>
           <td><p align="left">Control and Status Register #2</p></td>
         </tr>
         <tr>
           <td><p align="center">776722</p></td>
-          <td><p align="center">RHDB</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-data-buffer-rhdb-register">RHDB</a></p></td>
           <td><p align="center">R/W</p></td>
           <td><p align="left">Data Buffer Register</p></td>
         </tr>
