@@ -674,7 +674,7 @@ This register may be written as a byte or a word.
             <p align="left">
               Unit Select<br>
               UNIT selects the active disk drive.<br>
-              UNIT is asserted by writing a '1' to UNIT.<br>
+              UNIT is altered by writing to UNIT.<br>
               UNIT is negated by:
               <ol>
                 <li>Writing a '0' to UNIT, or</li>
