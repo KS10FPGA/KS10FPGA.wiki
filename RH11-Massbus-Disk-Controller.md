@@ -618,7 +618,7 @@ This register may be written as a byte or a word.
         </tr>
         <tr>
           <td><p align="center">5</p></td>
-          <td><p align="center">CLK</p></td>
+          <td><p align="center">CLR</p></td>
           <td><p align="center">W</p></td>
           <td>
             <p align="left">
