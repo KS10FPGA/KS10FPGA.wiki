@@ -140,7 +140,8 @@ The bit definitions of the Paging RAM are defined below.
         <td>
           <p>Enable 16-bit IO Bus Transfers and disable 18-bit IO Bus Transfers.</p>
           <p>Not implemented.</p>
-          <p>IO Bus transactions are always 36-bit.</p>
+          <p>IO Bus transactions are always 36-bit.
+          </p>
         </td>
       </tr>
       <tr>
@@ -149,9 +150,10 @@ The bit definitions of the Paging RAM are defined below.
         <td><p align="center">R/W</p></td>
         <td>
           <p>Fast Transfer Mode.</p>
-          <p>In this mode, both odd and even words of Unibus data were transferred during a single
-            KS10 memory operation. This is implemented as required for the maintenance loopback
-            diagnostics.</p>
+          <p>In this mode, reads from even words on Unibus are stored in the UBA and not immediately transferred to memory.  
+            When the odd word is accessed, the even word and odd word is transferred in a single 36-bit KS10 operation.
+            This is used by the RH11 to efficiently transfer data been memory and disk drives.
+            This is implemented as required for the maintenance loopback diagnostics.</p>
           <p>This bit is ignored for IO Bus transactions which are always 36-bit.</p>
         </td>
       </tr>
