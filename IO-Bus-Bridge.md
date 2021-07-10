@@ -339,7 +339,7 @@ of the DSUBA diagnostics.
   </div>
 </div>
 
-# Address Translation (Paging)
+# IO Address Translation (Paging)
 
 The KS10 supports a 20-bit physical address while the IO devices only support a limited
 16-bit address.  The IO Bus Bridge provides a Paging mechanism that allows IO devices
@@ -449,8 +449,8 @@ RAM control the type of KS10 Bus to IO Bus (Unibus) translation that occurs in t
 A IO Bridge Page Failure occurs when:
 <ol>
   <li>IO Address Bit 17 is asserted.  This bit must be zero for a memory operation.</li>
-  <li>The paging memory for this page is configured for Fast Transfer Mode (FTM) and IO Address Bit 0 is asserted.</li>
-  <li>The paging memory for this page is configured for Fast Transfer Mode (FTM) and IO Address Bit 1 is asserted.</li>
+  <li>The paging data for this page is requests Fast Transfer Mode (FTM) and IO Address Bit 0 is asserted.</li>
+  <li>The paging data for this page is requests Fast Transfer Mode (FTM) and IO Address Bit 1 is asserted.</li>
   <li>The paging data for this page is not valid (see VLD bit).</li>
 </ol>
 
