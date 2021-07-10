@@ -453,47 +453,47 @@ Byte and Word translation is based on the two LSBs of the IO address and is illu
           <td colspan="4"><p align="center"><strong>UBA Byte and Word Address Translation</strong></p></td>
         </tr>
         <tr>
+          <td><p align="center"><strong>BYTE<br>OP</strong></p></td>
           <td><p align="center"><strong>UBA<br>A1</strong></p></td>
           <td><p align="center"><strong>UBA<br>A0</strong></p></td>
-          <td><p align="center"><strong>OP</strong></p></td>
           <td><p align="center"><strong>UBA Transaction Description</strong></p></td>
         </tr>
       </thead>
       <tr>
         <td><p align="center">0</p></td>
         <td><p align="center">0</p></td>
-        <td><p align="center">Byte</p></td>
-        <td><p>Even word, low byte</p></td>
+        <td><p align="center">0</p></td>
+        <td><p>Even word</p></td>
       </tr>
       <tr>
         <td><p align="center">0</p></td>
         <td><p align="center">1</p></td>
-        <td><p align="center">Byte</td>
+        <td><p align="center">0</p></td>
+        <td><p>Odd word</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">1</p></td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">0</p></td>
+        <td><p>Even word, low byte</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">1</td>
+        <td><p align="center">0</p></td>
+        <td><p align="center">1</p></td>
         <td><p>Even word, high byte</td>
       </tr>
       <tr>
         <td><p align="center">1</p></td>
+        <td><p align="center">1</p></td>
         <td><p align="center">0</p></td>
-        <td><p align="center">Byte</p></td>
         <td><p>Odd word, low byte</p></td>
       </tr>
       <tr>
         <td><p align="center">1</p></td>
         <td><p align="center">1</p></td>
-        <td><p align="center">Byte</p></td>
-        <td><p>Odd word, high byte</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">0</p></td>
-        <td><p align="center">0</p></td>
-        <td><p align="center">Word</p></td>
-        <td><p>Even word</p></td>
-      </tr>
-      <tr>
         <td><p align="center">1</p></td>
-        <td><p align="center">0</p></td>
-        <td><p align="center">Word</p></td>
-        <td><p>Odd word</p></td>
+        <td><p>Odd word, high byte</p></td>
       </tr>
     </table>
   </div>
