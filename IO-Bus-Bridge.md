@@ -349,6 +349,9 @@ is illustrated below.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging.png"/></p>
 <p align="center">IO Bus Address Translation (Paging)</p>
 
+Please be aware that KS10 address and data is big-endian (Bit 0, on the left, is the Most Significant Bit (MSB)) while
+the IO Bus address and data (like Unibus) is little-endian (Bit 0, on the right, is the Least Significant Bit (LSB).
+
 ## UBA Paging Memory (UBAPAG)
 
 The Address Translation is managed by a Translation (Paging) Memory that is located on the IO Bus Bridge.
