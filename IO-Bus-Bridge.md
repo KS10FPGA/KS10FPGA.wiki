@@ -466,7 +466,7 @@ term for this would be an "alignment error".
 
 The KS10 supports 36-bit IO addressing to internal devices, 16/18-bit IO addressing to UBA devices, and 8-bit addressing to UBA devices.
 
-The IO Bus Bridge operation is governed by a few rules:
+The IO Bus Bridge data translation between the KS10 Backplane Bus and IO Bus is governed by a few rules:
 <ol>
    <li>In normal mode (not "Read Reverse" mode), when a 16-bit or 18-bit Word is being accessed, the access
        to the Even Word occurs first and is a normal access.  The access to the Odd Word is a Read-Pause-Write
@@ -480,7 +480,7 @@ The IO Bus Bridge operation is governed by a few rules:
        result of these two operations are combined into a single 36-bit access.</li>
 </ol>
 
-
+Note: I don't really know if Read Reverse mode works with Byte Transfers or works in Fast Transfer Mode.
 
 Byte and Word translation is based on the two LSBs of the IO address and is illustrated below.
 
