@@ -102,7 +102,8 @@ The format of the IO Bridge Paging Memory when read is summarized below.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging_read.png"/></p>
 <p align="center">IO Bridge Paging RAM (Read)</p>
 
-The bit definitions of the Paging RAM are defined below.
+The bit definitions of the Paging RAM are defined below.  The "Read Reverse", "Enable 16-bit IO Transfers", and "Fast Transfer Mode" bits in the paging
+RAM control the type of KS10 Bus to IO Bus (Unibus) translation that occurs in the IO Bridge.
 
 <div>
   <div align="center">
