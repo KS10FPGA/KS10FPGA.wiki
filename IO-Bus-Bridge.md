@@ -82,100 +82,6 @@ Bus also uses significantly fewer clock cycles to implement the IO bus protocol.
   </div>
 </div>
 
-## UBA Paging Memory (UBAPAG)
-
-The Address Translation is managed by a Translation (Paging) Memory that is located on the IO Bus Bridge.
-
-The IO Bus Page Translation Memory is a sequence of memory locations at IO Address o76300 – o763077
-and is register-compatible with the Unibus Paging Memory of the DEC KS10.
-
-The paging memory is a lookup table that is used to translate the IO Virtual Address to the KS10
-Physical Address.   For each of the 64 Virtual Pages there are a possible 2048 Physical Pages
-
-The format of the IO Bridge Paging Memory when written is summarized below.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging_write.png"/></p>
-<p align="center">IO Bridge Paging RAM (Write)</p>
-
-The format of the IO Bridge Paging Memory when read is summarized below.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging_read.png"/></p>
-<p align="center">IO Bridge Paging RAM (Read)</p>
-
-The bit definitions of the Paging RAM are defined below.  The "Read Reverse", "Enable 16-bit IO Transfers", and "Fast Transfer Mode" bits in the paging
-RAM control the type of KS10 Bus to IO Bus (Unibus) translation that occurs in the IO Bridge.
-
-<div>
-  <div align="center">
-    <table border="1">
-      <thead>
-        <col width="80">
-        <col width="80">
-        <col width="80">
-        <col width="800">
-        <tr>
-          <td colspan="4"><p align="center"><strong>UBA Paging RAM Definitions - IO Addresses 763000-763077</strong></p></td>
-        </tr>
-        <tr>
-          <td><p align="center"><strong>Bit(s)</strong></p></td>
-          <td><p align="center"><strong>Mnemonic</strong></p></td>
-          <td><p align="center"><strong>R/W</strong></p></td>
-          <td><p align="center"><strong>Description</strong></p></td>
-        </tr>
-      </thead>
-      <tr>
-        <td><p align="center">5/18</p></td>
-        <td><p align="center">RRV</p></td>
-        <td><p align="center">R/W</p></td>
-        <td>
-          <p>Read Reverse</p>
-          <p>This is also known as “” in some of the documents. This is implemented
-            as required for the maintenance loopback diagnostics.  This bit is ignored. IO Bus
-            transactions are never RPW.</p>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">6/19</p></td>
-        <td><p align="center">E16</p></td>
-        <td><p align="center">R/W</td>
-        <td>
-          <p>Enable 16-bit IO Bus Transfers and disable 18-bit IO Bus Transfers.</p>
-          <p>Not implemented.</p>
-          <p>IO Bus transactions are always 36-bit.
-          </p>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">7/20</p></td>
-        <td><p align="center">FTM</p></td>
-        <td><p align="center">R/W</p></td>
-        <td>
-          <p>Fast Transfer Mode.</p>
-          <p>In this mode, reads from even words on Unibus are stored in the UBA and not immediately transferred to memory.  
-            When the odd word is accessed, the even word and odd word is transferred in a single 36-bit KS10 operation.
-            This is used by the RH11 to efficiently transfer data been memory and disk drives.
-            This is implemented as required for the maintenance loopback diagnostics.</p>
-          <p>This bit is ignored for IO Bus transactions which are always 36-bit.</p>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">8/21</p></td>
-        <td><p align="center">VLD</p></td>
-        <td><p align="center">R/W</p></td>
-        <td>
-          <p>Page valid.</p>
-          <p>This bit is set when the page data is loaded.</p>
-        </td>
-      </tr>
-      <tr>
-        <td><p align="center">16:26<br>25:36</p></td>
-        <td><p align="center">PPM</p></td>
-        <td><p align="center">R/W</p></td>
-        <td><p>Physical Page Number.</p></td>
-      </tr>
-    </table>
-  </div>
-</div>
 
 ## UBA Status Register (UBASR)
 
@@ -433,7 +339,126 @@ of the DSUBA diagnostics.
   </div>
 </div>
 
-## IO Addressing
+# Address Translation (Paging)
+
+The KS10 supports a 20-bit physical address while the IO devices only support a limited
+16-bit address.  The IO Bus Bridge provides a Paging mechanism that allows IO devices
+to access the entire physical memory of the KS10.  This address translation
+is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging.png"/></p>
+<p align="center">IO Bus Address Translation (Paging)</p>
+
+## UBA Paging Memory (UBAPAG)
+
+The Address Translation is managed by a Translation (Paging) Memory that is located on the IO Bus Bridge.
+
+The IO Bus Page Translation Memory is a sequence of memory locations at IO Address o76300 – o763077
+and is register-compatible with the Unibus Paging Memory of the DEC KS10.
+
+The paging memory is a lookup table that is used to translate the IO Virtual Address to the KS10
+Physical Address.   For each of the 64 Virtual Pages there are a possible 2048 Physical Pages
+
+The format of the IO Bridge Paging Memory when written is summarized below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging_write.png"/></p>
+<p align="center">IO Bridge Paging RAM (Write)</p>
+
+The format of the IO Bridge Paging Memory when read is summarized below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging_read.png"/></p>
+<p align="center">IO Bridge Paging RAM (Read)</p>
+
+The bit definitions of the Paging RAM are defined below.  The "Read Reverse", "Enable 16-bit IO Transfers", and "Fast Transfer Mode" bits in the paging
+RAM control the type of KS10 Bus to IO Bus (Unibus) translation that occurs in the IO Bridge.
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="80">
+        <col width="80">
+        <col width="80">
+        <col width="800">
+        <tr>
+          <td colspan="4"><p align="center"><strong>UBA Paging RAM Definitions - IO Addresses 763000-763077</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">5/18</p></td>
+        <td><p align="center">RRV</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Read Reverse</p>
+          <p>This is also known as “” in some of the documents. This is implemented
+            as required for the maintenance loopback diagnostics.  This bit is ignored. IO Bus
+            transactions are never RPW.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">6/19</p></td>
+        <td><p align="center">E16</p></td>
+        <td><p align="center">R/W</td>
+        <td>
+          <p>Enable 16-bit IO Bus Transfers and disable 18-bit IO Bus Transfers.</p>
+          <p>Not implemented.</p>
+          <p>IO Bus transactions are always 36-bit.
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">7/20</p></td>
+        <td><p align="center">FTM</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Fast Transfer Mode.</p>
+          <p>In this mode, reads from even words on Unibus are stored in the UBA and not immediately transferred to memory.  
+            When the odd word is accessed, the even word and odd word is transferred in a single 36-bit KS10 operation.
+            This is used by the RH11 to efficiently transfer data been memory and disk drives.
+            This is implemented as required for the maintenance loopback diagnostics.</p>
+          <p>This bit is ignored for IO Bus transactions which are always 36-bit.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">8/21</p></td>
+        <td><p align="center">VLD</p></td>
+        <td><p align="center">R/W</p></td>
+        <td>
+          <p>Page valid.</p>
+          <p>This bit is set when the page data is loaded.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><p align="center">16:26<br>25:36</p></td>
+        <td><p align="center">PPM</p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p>Physical Page Number.</p></td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+## Page Failure
+
+A IO Bridge Page Failure occurs when:
+<ol>
+  <li>IO Address Bit 17 is asserted.  This bit must be zero for a memory operation.</li>
+  <li>The paging memory for this page is configured for Fast Transfer Mode (FTM) and IO Address Bit 0 is asserted.</li>
+  <li>The paging memory for this page is configured for Fast Transfer Mode (FTM) and IO Address Bit 1 is asserted.</li>
+  <li>The paging data for this page is not valid (see VLD bit).</li>
+</ol>
+
+Paging only occurs on memory operations and never occurs on IO operations.  
+
+In Fast Transfer Mode (FTM), the device transfers 36-bit data and the two LSBs must be zero.
+
+# IO Data Translation
 
 The KS10 supports 36-bit IO addressing to internal devices, 16/18-bit IO addressing to UBA devices, and 8-bit addressing to UBA devices.
 
@@ -500,16 +525,7 @@ Byte and Word translation is based on the two LSBs of the IO address and is illu
   </div>
 </div>
 
-## Paging
 
-The KS10 supports a 20-bit physical address while the IO devices only support a limited
-16-bit address.  The IO Bus Bridge provides a Paging mechanism that allows IO devices
-to access the entire physical memory of the KS10.  Additionally the IO devices require
-8-bit and 16-bit IO while the KS10 only provides 36-bit operation.  This address translation
-is illustrated below.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging.png"/></p>
-<p align="center">IO Bus Address Translation (Paging)</p>
 
 ## Status
 
