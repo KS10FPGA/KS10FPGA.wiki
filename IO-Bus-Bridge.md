@@ -459,11 +459,28 @@ A IO Bridge Page Failure occurs when:
 
 Paging only occurs on memory operations and never occurs on IO operations.  
 
-In Fast Transfer Mode (FTM), the device transfers 36-bit data and the two LSBs must be zero.
+In Fast Transfer Mode (FTM), the device transfers 36-bit data and the two LSBs must be zero.  The more modern
+term for this would be an "alignment error". 
 
 # IO Data Translation
 
 The KS10 supports 36-bit IO addressing to internal devices, 16/18-bit IO addressing to UBA devices, and 8-bit addressing to UBA devices.
+
+The IO Bus Bridge operation is governed by a few rules:
+<ol>
+   <li>In normal mode (not "Read Reverse" mode), when a 16-bit or 18-bit Word is being accessed, the access
+       to the Even Word occurs first and is a normal access.  The access to the Odd Word is a Read-Pause-Write
+       (Read/Modify/Write) access.</li>
+   <li>In Read Reverse mode, when a 16-bit or 18-bit Word is being accessed, the access to the Odd Word occurs
+       first and is a normal access.  The access to the Even Word is a Read-Pause-Write (Read/Modify/Write) access.</li>
+   <li>In normal mode (not "Read Reverse" mode), when a Byte is being accessed, the access to the Even Word Low Byte
+       occurs first and is a normal access. The accesses to the Even Word High Byte, Odd Word Low Byte, Odd Word High Byte
+       follow in order and are Read-Pause-Write(Read/Modify/Write) accesses.</li>
+   <li>In Fast Transfer Mode, accesses to Even Words are stored by the IO Bridge.  When the Odd Word is accessed, the 36-bit
+       result of these two operations are combined into a single 36-bit access.</li>
+</ol>
+
+
 
 Byte and Word translation is based on the two LSBs of the IO address and is illustrated below.
 
