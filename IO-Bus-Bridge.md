@@ -124,11 +124,11 @@ The bit definitions of the Paging RAM are defined below.
       </thead>
       <tr>
         <td><p align="center">5/18</p></td>
-        <td><p align="center">RPW</p></td>
+        <td><p align="center">RRV</p></td>
         <td><p align="center">R/W</p></td>
         <td>
-          <p>Read-Pause-Write</p>
-          <p>This is also known as “Read Reverse” in some of the documents. This is implemented
+          <p>Read Reverse</p>
+          <p>This is also known as “” in some of the documents. This is implemented
             as required for the maintenance loopback diagnostics.  This bit is ignored. IO Bus
             transactions are never RPW.</p>
         </td>
