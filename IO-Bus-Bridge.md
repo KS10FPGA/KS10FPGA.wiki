@@ -472,7 +472,8 @@ The IO Bus Bridge data translation between the KS10 Backplane Bus and IO Bus is 
        to the Even Word occurs first and is a normal access.  The access to the Odd Word is a Read-Pause-Write
        (Read/Modify/Write) access.</li>
    <li>In Read Reverse mode, when a 16-bit or 18-bit Word is being accessed, the access to the Odd Word occurs
-       first and is a normal access.  The access to the Even Word is a Read-Pause-Write (Read/Modify/Write) access.</li>
+       first and is a Read-Pause-Write (Read/Modify/Write) access.  The access to the Even Word is also a
+       Read-Pause-Write (Read/Modify/Write) access.</li>
    <li>In normal mode (not "Read Reverse" mode), when a Byte is being accessed, the access to the Even Word Low Byte
        occurs first and is a normal access. The accesses to the Even Word High Byte, Odd Word Low Byte, Odd Word High Byte
        follow in order and are Read-Pause-Write(Read/Modify/Write) accesses.</li>
