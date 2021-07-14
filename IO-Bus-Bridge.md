@@ -466,7 +466,7 @@ term for this would be an "alignment error".
 
 The KS10 supports 36-bit IO addressing to internal devices, 16/18-bit IO addressing to UBA devices, and 8-bit addressing to UBA devices.
 
-The IO Bus Bridge data translation between the KS10 Backplane Bus and IO Bus is governed by a few rules:
+The DEC UBA data translation between the KS10 Backplane Bus and IO Bus is governed by a few rules:
 <ol>
    <li>In normal mode (not "Read Reverse" mode), when a 16-bit or 18-bit Word is being accessed, the access
        to the Even Word occurs first and is a normal access.  The access to the Odd Word is a Read-Pause-Write
@@ -545,6 +545,12 @@ Byte and Word translation is based on the two LSBs of the IO address and is illu
     </table>
   </div>
 </div>
+
+Having acknowledged the DEC UBA design, the KS10 FPGA is not implemented the same way.  As noted previously, the KS10 FPGA IO Bus
+is 36-bit wide and does not require the IO Bus Bridge to perform any of these data translation operations.  The interface and
+IO translation between the IO device and the KS10 backplane is performed by the device.  For example, the RH11 always operates
+in Fast Transfer Mode.
+
 
 
 
