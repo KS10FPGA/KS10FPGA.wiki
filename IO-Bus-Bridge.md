@@ -552,6 +552,71 @@ IO translation between the IO device and the KS10 backplane is performed by the 
 in Fast Transfer Mode.
 
 
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="80">
+        <col width="80">
+        <col width="80">
+        <col width="80">
+        <col width="720">
+        <tr>
+          <td colspan="5"><p align="center"><strong>UBA Byte and Word Address Translation</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Device</strong></p></td>
+          <td><p align="center"><strong>NPR<br>Mode</strong></p></td>
+          <td><p align="center"><strong>NPR<br>In</strong></p></td>
+          <td><p align="center"><strong>NPR<br>Out</strong></p></td>
+          <td><p align="center"><strong>Comments</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">DUP11</p></td>
+        <td><p align="center">N/A</p></td>
+        <td><p align="center">No</p></td>
+        <td><p align="center">No</p></td>
+        <td><p>Does not support NPR operations.</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">DZ11</p></td>
+        <td><p align="center">N/A</p></td>
+        <td><p align="center">No</p></td>
+        <td><p align="center">No</p></td>
+        <td><p>Does not support NPR operations.</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">KMC11</p></td>
+        <td><p align="center">RPW</p></td>
+        <td><p align="center">Yes</p></td>
+        <td><p align="center">Yes</p></td>
+        <td><p>Supports both memory and IO NPR operations.</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">LP20</p></td>
+        <td><p align="center">RPW</p></td>
+        <td><p align="center">Yes</p></td>
+        <td><p align="center">No</p></td>
+        <td><p>Supports NPR operations to load translation RAM and to transfer printer data from memory to the character buffer.</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">RH11</p></td>
+        <td><p align="center">FTM</p></td>
+        <td><p align="center">Yes</p></td>
+        <td><p align="center">Yes</p></td>
+        <td><p>Always Fast Transfer Mode (FTM)</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">UBE</p></td>
+        <td><p align="center">FTM<br>RPW<br>RRV</p></td>
+        <td><p align="center">Yes</p></td>
+        <td><p align="center">Yes</p></td>
+        <td><p>Testing only.</p></td>
+      </tr>
+    </table>
+  </div>
+</div>
 
 
 ## Status
