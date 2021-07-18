@@ -562,7 +562,7 @@ in Fast Transfer Mode.
         <col width="80">
         <col width="720">
         <tr>
-          <td colspan="5"><p align="center"><strong>UBA Byte and Word Address Translation</strong></p></td>
+          <td colspan="5"><p align="center"><strong>Supported Device NPR Operations</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Device</strong></p></td>
