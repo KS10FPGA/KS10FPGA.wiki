@@ -38,7 +38,9 @@ The KS10 FPGA Daughter Board contains KS10 memory and IO interfaces that are not
 <ol>
   <li>1 MW of KS10 Memory using a <a href="https://www.cypress.com/file/157951/download">Cypress Semiconductor CY7C1463KV33 2M x 18-bit Pipelined Synchronous Static RAM</a>.  The KS10 FPGA performs all memory accesses using a two 18-bit word burst.  The two word burst saves a lot of pins and does not affect performance.</li>
   <li>SDHC (Secure Digital) card slot (used by the RP06 Disks).</li>
-  <li>8x RS-232 to 2x USB (used by the DZ11 and LP20). The RS-232 to USB connectivity is provided by two <a href="https://www.ftdichip.com/Support/Documents/DataSheets/Modules/DS_FT4232H_Mini_Module.pdf">FTDI FT4232 Mini Modules</a> - each providing 4x RS-232 devices. 
+  <li>8x RS-232 to 2x USB (used by the DZ11 and LP20). The RS-232 to USB connectivity is provided by two
+  <a href="https://www.ftdichip.com/Support/Documents/DataSheets/Modules/DS_FT4232H_Mini_Module.pdf">FTDI FT4232 Mini Modules</a> - 
+  each providing 4x RS-232 devices. 
 </li>
   <li>Connector for external KS10 front panel switches and status LEDs.</li>
   <li>Connector for 8x external RP06 disk drives.</li>
@@ -53,12 +55,19 @@ Some photographs of the KS10 FPGA Daughter Board are presented below:
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/KS10_bd_front.jpg"></p>
 <p align="center">KS10 FPGA Hardware (Front View)</p>
 
-<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hw/board_top.jpg">KS10 FPGA Daughter Board (bare) top view</a>
-
-<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hw/board_bot.jpg">KS10 FPGA Daughter Board (bare) bottom view</a>
-
 Additionally, I've chosen to add a [MiSTer USB HUB Daughter Board](https://github.com/MiSTer-devel/Main_MiSTer/wiki/USB-Hub-daughter-board) to the board stack underneath the DE10-Nano board (not shown).  The KS10 has 5 USB connections and the USB Hub simplifies wiring greatly.
 
+## Schematic and PWB Layout Design Information
+
+The Schematic and PWB Layout was generated using the 
+<a href="https://www.expresspcb.com/">ExpressPCB</a> Classic tool set.
+
+A document that provides schematics, PWB layout information, Bill of Material, and Assembly Information is available from:
+<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04.pdf">https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04.pdf</a>
+
+A zip file containing ExpressPCB Schematic and PWB Layout files is also available from: 
+<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04-order.zip">https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04-order.zip</a>
+ 
 ## Hardware Status
 
 The KS10 Daughter Board is fully debugged: the 1MW x 36 Synchronous Static RAM works, the Secure Digital (SDHC) card slot works, and the two FTDI FT4232 Mini Modules work.
