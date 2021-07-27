@@ -411,6 +411,7 @@ RAM control the type of KS10 Bus to IO Bus (Unibus) translation that occurs in t
         <td><p align="center">E16</p></td>
         <td><p align="center">R/W</td>
         <td>
+          <p>Enable 16-bit</p>
           <p>Enable 16-bit NPR operations and disable 18-bit NPR operations.</p>
         </td>
       </tr>
