@@ -88,6 +88,8 @@
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#control-status-register-ubacsr">Control/Status Register (CSR)</a></li>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#maintenance-register">Maintenance Register (MR)</a></li>
       </ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#io-address-translation-paging">IO Address Translation (Paging)</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#io-data-translation">IO Data Translation</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#status">FPGA Status</a></li>
     </ol>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer">DZ11 Terminal Multiplexer</a></li>
