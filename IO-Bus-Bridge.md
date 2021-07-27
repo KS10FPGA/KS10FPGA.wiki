@@ -399,9 +399,11 @@ RAM control the type of KS10 Bus to IO Bus (Unibus) translation that occurs in t
         <td><p align="center">R/W</p></td>
         <td>
           <p>Read Reverse</p>
-          <p>This is also known as “” in some of the documents. This is implemented
-            as required for the maintenance loopback diagnostics.  This bit is ignored. IO Bus
-            transactions are never RPW.</p>
+          <p>In normal mode (not "Read Reverse" mode), when a 16-bit or 18-bit NPR operation occurs, the access
+             to the Even Word occurs first and writes the entire 36-bit word. The access to the Odd Word is a
+             Read-Pause-Write (or Read/Modify/Write) access. In Read Reverse mode, when a 16-bit or 18-bit Word
+             is being accessed, the access to the Odd Word occurs first and is a Read-Pause-Write (or Read/Modify/Write)
+             access. The access to the Even Word is also a Read-Pause-Write (or Read/Modify/Write) access.</p>
         </td>
       </tr>
       <tr>
@@ -409,10 +411,7 @@ RAM control the type of KS10 Bus to IO Bus (Unibus) translation that occurs in t
         <td><p align="center">E16</p></td>
         <td><p align="center">R/W</td>
         <td>
-          <p>Enable 16-bit IO Bus Transfers and disable 18-bit IO Bus Transfers.</p>
-          <p>Not implemented.</p>
-          <p>IO Bus transactions are always 36-bit.
-          </p>
+          <p>Enable 16-bit NPR operations and disable 18-bit NPR operations.</p>
         </td>
       </tr>
       <tr>
@@ -468,10 +467,10 @@ The KS10 supports 36-bit IO addressing to internal devices, 16/18-bit IO address
 
 The DEC UBA data translation between the KS10 Backplane Bus and IO Bus is governed by a few rules:
 <ol>
-   <li>In normal mode (not "Read Reverse" mode), when a 16-bit or 18-bit Word is being accessed, the access
-       to the Even Word occurs first and is a normal access.  The access to the Odd Word is a Read-Pause-Write
+   <li>In normal mode (not "Read Reverse" mode), when a 16-bit or 18-bit NPR operation occurs, the access
+       to the Even Word normally occurs first and is a normal access.  The access to the Odd Word is a Read-Pause-Write
        (Read/Modify/Write) access.</li>
-   <li>In Read Reverse mode, when a 16-bit or 18-bit Word is being accessed, the access to the Odd Word occurs
+   <li>In Read Reverse mode, when a 16-bit or 18-bit NPR operation occurs, the access to the Odd Word occurs
        first and is a Read-Pause-Write (Read/Modify/Write) access.  The access to the Even Word is also a
        Read-Pause-Write (Read/Modify/Write) access.</li>
    <li>In normal mode (not "Read Reverse" mode), when a Byte is being accessed, the access to the Even Word Low Byte
