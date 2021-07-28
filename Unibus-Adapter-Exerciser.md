@@ -294,3 +294,189 @@ This register may be accessed as a byte or a word.
     </table>
   </div>
 </div>
+
+## UBE Control/Status Register #1 (UBECSR1)
+
+This register may be accessed as a byte or a word.
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>UBE Control/Status Register (UBECSR1) – IO Offset 6</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p align="center">ERR</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>Error</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p align="center">UNK5</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Unknown</p>
+            <p>The purpose of this bit is unknown.</p>
+            <p>UNK5 is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="center">UNK4</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Unknown</p>
+            <p>The purpose of this bit is unknown.</p>
+            <p>UNK4 is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">UNK3</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Unknown</p>
+            <p>The purpose of this bit is unknown.</p>
+            <p>UNK3 is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">FTM</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Fast Transfer Mode</p>
+            <p>In Fast Transfer Mode (FTM), even word transfers on Unibus are stored in the UBA and not immediately transferred to memory.
+               When the odd word is accessed, the even word and odd word is transferred in a single 36-bit KS10 operation.</p>
+            <p>FTM is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          </td>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">USED2</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Unknown</p>
+            <p>The purpose of this bit is unknown.</p>
+            <p>USED2 is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">9</p></td>
+          <td><p align="center">DATO<br>Unibus C1</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>DATO Operation</p>
+            <p>When asserted, NPR operations are output from the UBE to memory.  Otherwise, NPR operations are from memory to the UBE.</p>
+            <p>DATO is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="center">BYTE<br>Unibus C0</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Byte Operation</p>
+            <p>When BYTE is asserted, NPR operations are byte operations.  Otherwise, NPR operations are either 16-bit or 18-bit word operations.</p>
+            <p>BYTE is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">UNK3</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>Unknown</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">UNK2</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Unknown</p>
+            <p>The purpose of this bit is unknown.</p>
+            <p>UNK2 is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="center">USED1</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Unknown</p>
+            <p>The purpose of this bit is unknown.</p>
+            <p>USED1 is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">BR7</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Interrupt Request 7</p>
+            <p>When BR7 is asserted and UBECSR1[GO] is asserted, the UBE will generate a BR7 interrupt request.</p>
+            <p>BR7 is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="center">BR6</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Interrupt Request 6</p>
+            <p>When BR6 is asserted and UBECSR1[GO] is asserted, the UBE will generate a BR6 interrupt request.</p>
+            <p>BR6 is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="center">BR5</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Interrupt Request 5</p>
+            <p>When BR5 is asserted and UBECSR1[GO] is asserted, the UBE will generate a BR5 interrupt request.</p>
+            <p>BR5 is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+         </td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">BR4</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Interrupt Request 4</p>
+            <p>When BR4 is asserted and UBECSR1[GO] is asserted, the UBE will generate a BR4 interrupt request.</p>
+            <p>BR4 is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">GO</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>GO</p>
+            <p>When GO is asserted and depending on the other bits in UBECSR1, the state machine will generate an interrupt or an NPR operation.</p>
+            <p>GO is always read as zero.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
