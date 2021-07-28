@@ -308,7 +308,7 @@ This register may be accessed as a byte or a word.
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>UBE Control/Status Register (UBECSR1) – IO Offset 6</strong></p></td>
+          <td colspan="4"><p align="center"><strong>UBE Control/Status Register #1 (UBECSR1) – IO Offset 6</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -474,6 +474,177 @@ This register may be accessed as a byte or a word.
             <p>GO</p>
             <p>When GO is asserted and depending on the other bits in UBECSR1, the state machine will generate an interrupt or an NPR operation.</p>
             <p>GO is always read as zero.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+## UBE Control/Status Register #2 (UBECSR2)
+
+This register may be accessed as a byte or a word.
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>UBE Control/Status Register #2 (UBECSR2) – IO Offset o16</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p align="center">TIMEOUT</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>Timeout</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p align="center">BMD</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>Bad Memory Data</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="center">BPE</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Bus Parity Error</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">NXD</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>Non Existent Device</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">USSE</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>Unibus No Interrupt Slave SSYNC Error</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">UNGG</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>Unibus Not Grant or Not One Grant</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">9</p></td>
+          <td><p align="center">UWAL</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>Unibus Wrong A Lines</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="center">UNSE</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>Unibus No SSYN Error</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">UNST</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>Unibus No No SACK Timeout</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">UMLE</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>Unibus Max Late Error</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="center">UWGB</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>Unibus Wrong Grant Back</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        </tr>
+       <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">ACLO</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>AC Low</p>
+            <p>This bit indicates to the UBA that the power is off for this device.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="center">USED3</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>USED3</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="center">USED2</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>USED2</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">USED1</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>USED1</p>
+            <p>The purpose of this bit is unknown.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">USED0</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>USED0</p>
+            <p>The purpose of this bit is unknown.</p>
           </td>
         </tr>
       </tbody>
