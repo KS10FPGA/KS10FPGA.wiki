@@ -512,7 +512,8 @@ This register may be accessed as a byte or a word.
           <td><p align="center">W</p></td>
           <td>
             <p>Reserved</p>
-            <p>Writes ignored.  Reads generate IO failures.</p>
+            <p>Writes ignored.<p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -521,7 +522,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">W</p></td>
           <td>
             <p>Clear Error</p>
-            <p>Writing a '1' does ... </p>
+            <p>Asserting CLR resets the state machine that generates Interrupts and NPR operations.</p>
+            <p>Negating CLR has no effect.</p>
+            <p>CLR is always read as zero.</p>
           </td>
         </tr>
       </tbody>
@@ -704,7 +707,19 @@ This register may be accessed as a byte or a word.
 
 ## UBE Simultaneous GO Register (SIMGO)
 
-Writes to this register has the effect as if every UBECSR1[GO] on every UBE was asserted simultaneously.  Every UBE decodes this address.
+This register is very different than all of the other UBE registers as it is affects every UBE.  In other words,
+every UBE device decodes this address and has an identical copy of this register.
+
+Writes to this register has the same effect as if every UBECSR1[GO] on every UBE was asserted simultaneously.  
+
+The software uses this feature for several tests:
+<ul>
+  <li>The DSUBA software configures several UBE devices with different interrupt priorities, then asserts SIMGO to simultaneously
+      cause each of the UBEs to generate an interrupt.  The software verifies that the interrupts were handled in the proper order
+      according to priority.</li>
+  <li>The DSUBA software configures a UBE to generate an NPR operation and configures another UBE to generate an interrupt operation.
+      The software verifies that the NPR operation is handled before the interrupt operation.</li>
+</ul>
 
 This register may be accessed as a byte or a word.
 
@@ -733,7 +748,8 @@ This register may be accessed as a byte or a word.
           <td><p align="center">W</p></td>
           <td>
             <p>Reserved</p>
-            <p>Writes ignored.  Reads generate IO failures.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -742,7 +758,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">W</p></td>
           <td>
             <p>Simultaneous GO</p>
-            <p>Writing a '1' does ... </p>
+            <p>Asserting SIMGO has the same effect as if every UBECSR1[GO] on every UBE was asserted simultaneously.<p>
+            <p>Negating SIMGO has no effect.</p>
+            <p>SIMGO is always read as zero.</p>
           </td>
         </tr>
       </tbody>
