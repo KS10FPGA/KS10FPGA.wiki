@@ -481,6 +481,54 @@ This register may be accessed as a byte or a word.
   </div>
 </div>
 
+## UBE Clear Error Register (UBECLR)
+
+This register may be accessed as a byte or a word.
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>UBE Clear Error Register (UBEBA) – IO Offset o10</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-1</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">W</p></td>
+          <td>
+            <p>Reserved</p>
+            <p>Writes ignored.  Reads generate IO failures.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">CLR</p></td>
+          <td><p align="center">W</p></td>
+          <td>
+            <p>Clear Error</p>
+            <p>Writing a '1' does ... </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
 ## UBE Control/Status Register #2 (UBECSR2)
 
 This register may be accessed as a byte or a word.
@@ -651,3 +699,52 @@ This register may be accessed as a byte or a word.
     </table>
   </div>
 </div>
+
+## UBE Simultaneous GO Register (SIMGO)
+
+Writes to this register has the effect as if every UBECSR1[GO] on every UBE was asserted simultaneously.  Every UBE decodes this address.
+
+This register may be accessed as a byte or a word.
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>UBE SIMGO Register (SIMGO) – IO Address 770014</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-1</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">W</p></td>
+          <td>
+            <p>Reserved</p>
+            <p>Writes ignored.  Reads generate IO failures.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">SIMGO</p></td>
+          <td><p align="center">W</p></td>
+          <td>
+            <p>Simultaneous GO</p>
+            <p>Writing a '1' does ... </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
