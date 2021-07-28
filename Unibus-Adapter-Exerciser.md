@@ -3,6 +3,8 @@ The Unibus Adapter Exerciser (UBE) is a device that is used to test the KS10 Uni
 There is virtually no engineering information available for the UBE available. The information provided here is reverse engineered from the DSUBA
 software and documentation.
 
+There are 12 known UBE devices.  The UBE device is fully parameterized and can be configured as any of the UBE devices. The current firmware implements the first 4 UBE devices attached to UBA4.
+
 <div>
   <div align="center">
     <table border="1">
@@ -747,4 +749,8 @@ This register may be accessed as a byte or a word.
     </table>
   </div>
 </div>
+
+# DSUBA Diagnostic Transcript
+
+# UBE FPGA Status
 
