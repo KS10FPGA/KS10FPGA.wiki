@@ -1,3 +1,8 @@
+The Unibus Adapter Exerciser (UBE) is a device that is used to test the KS10 Unibus Adapter.
+
+There is virtually no engineering information available for the UBE available. The information provided here is reverse engineered from the DSUBA
+software and documentation.
+
 <div>
   <div align="center">
     <table border="1">
@@ -89,5 +94,75 @@
         <td><p align="center">770260</p></td>
       </tr>
      </table>
+  </div>
+</div>
+
+# UBE Interface Registers
+
+These registers are visible to the KS10 processor
+
+A summary of UBE interface registers is summarized below:
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="200">
+        <col width="100">
+        <col width="100">
+        <col width="350">
+        <tr>
+          <td colspan="5"><p align="center"><strong>UBE Register Summary</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>IO Addr</strong></p></td>
+          <td><p align="center"><strong>Register<br>Name</strong></p></td>
+          <td><p align="center"><strong>Access</strong></p></td>
+          <td><p align="center"><strong>Register Description</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">Base + 0</p></td>
+        <td><p align="center">UBEDB<br>UBEDB1</p></td>
+        <td><p align="center">Byte (R/W)</p></td>
+        <td><p>UBE Data Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">Base + 2</p></td>
+        <td><p align="center">UBECC<br>UBECC1</p></td>
+        <td><p align="center">Byte (R/W)</p></td>
+        <td><p>UBE Cycle Count Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">Base + 4</p></td>
+        <td><p align="center">UBEBA<br>UBEBA1</td>
+        <td><p align="center">Byte (R/W)</td>
+        <td><p>UBE Buffer Address Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">Base + 6</p></td>
+        <td><p align="center">UBECSR1<br>UBEC1A</td>
+        <td><p align="center">Byte (R/W)</td>
+        <td><p>UBE Control/Status Register #1</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">Base + o10</p></td>
+        <td><p align="center">UBECLR</td>
+        <td><p align="center">Byte (R/W)</td>
+        <td><p>UBE Clear Error Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">Base + o16</p></td>
+        <td><p align="center">UBECSR2<br>UBEC1B</td>
+        <td><p align="center">Byte (R/W)</td>
+        <td><p>UBE Control/Status Register #2</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">770014</p></td>
+        <td><p align="center">SIMGO</td>
+        <td><p align="center">Byte (R/W)</td>
+        <td><p>Simultaneous GO Register</p></td>
+      </tr>
+    </table>
   </div>
 </div>
