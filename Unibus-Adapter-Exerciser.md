@@ -662,6 +662,7 @@ This register may be accessed as a byte or a word.
           <td>
             <p>AC Low</p>
             <p>This bit indicates to the UBA that the power is off for this device.</p>
+            <p>This is used to test UBASR[PWR]</p>
           </td>
         </tr>
         <tr>
