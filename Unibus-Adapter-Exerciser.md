@@ -169,6 +169,10 @@ A summary of UBE interface registers is summarized below:
 
 ## UBE Data Buffer Register (UBEDB)
 
+The DB register is a data source or data sink for UBE NPR transfers.
+
+This register may be accessed as a byte or a word.
+
 <div>
   <div align="center">
     <table border="1">
@@ -194,7 +198,6 @@ A summary of UBE interface registers is summarized below:
           <td><p align="center">R/W</p></td>
           <td>
             <p>Data Buffer</p>
-            <p>The DB register is a data source or data sink for UBE NPR transfers.</p>
             <p>This register is modified by writing to this register.</p>
             <p>The DB register is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
           </td>
@@ -205,6 +208,15 @@ A summary of UBE interface registers is summarized below:
 </div>
 
 ## UBE Cycle Count Register (UBECC)
+
+The Cycle Count register is loaded with the two's complement of the number of NPR transfers to perform.
+
+The Cycle Count register is incremented by one each time an 16-bit or 18-bit word NPR occurs.
+The Cycle register is incremented by two every time a 36-bit (Fast Transfer Mode) NPR operation occurs.
+
+When the Cycle Count register is incremented to zero, the NPR operation is complete.
+
+This register may be accessed as a byte or a word.
 
 <div>
   <div align="center">
@@ -231,10 +243,8 @@ A summary of UBE interface registers is summarized below:
           <td><p align="center">R/W</p></td>
           <td>
             <p>Cycle Count</p>
-            <p>The Cycle Count register is loaded with the two's complement of the number of NPR transfers to perform.</p>
-            <p>This register is modified by writing to this register and is increment each time an NPR operation occurs.
-                When the Cycle Count register is incremented to zero, the NPR operation is complete.</p>
-            <p>The CC register is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+            <p>The Cycle Count register is modified by writing to this register and incremented as described above.</p>
+            <p>The Cycle Count register is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
           </td>
         </tr>
       </tbody>
@@ -243,6 +253,13 @@ A summary of UBE interface registers is summarized below:
 </div>
 
 ## UBE Buffer Address Register (UBEBA)
+
+The program loads the starting address (virtual address) of source memory (for writes) or the destination memory (for reads).
+
+Each time a 16-bit or 18-bit word is transferred, the address is incremented by one.  Each time a 36-bit word is transferred in
+Fast Transfer Mode (FTM), the address is incremented by two.  In Fast Transfer Mode, the LSB must be zero, or the UBA will generate an IO Page Fault.
+
+This register may be accessed as a byte or a word.
 
 <div>
   <div align="center">
@@ -269,9 +286,7 @@ A summary of UBE interface registers is summarized below:
           <td><p align="center">R/W</p></td>
           <td>
             <p>Buffer Address</p>
-            <p>The Buffer Address register is loaded with the initial source address or destination address of the NPR operation.</p>
-            <p>The Buffer Address register is incremented by one each time a NPR word transfer operation occurs.  The Buffer Address register
-               is incremented by two when a 2-word transfer operation occurs in Fast Transfer Mode (FTM).
+            <p>The Buffer Address register is modified by writing to this register and incremented as described above.</p>
             <p>The BA register is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
           </td>
         </tr>
