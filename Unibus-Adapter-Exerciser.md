@@ -125,7 +125,7 @@ A summary of UBE interface registers is summarized below:
         <td><p align="center">Base + 0</p></td>
         <td><p align="center">UBEDB<br>UBEDB1</p></td>
         <td><p align="center">Byte (R/W)</p></td>
-        <td><p>UBE Data Register</p></td>
+        <td><p>UBE Data Buffer Register</p></td>
       </tr>
       <tr>
         <td><p align="center">Base + 2</p></td>
@@ -163,6 +163,119 @@ A summary of UBE interface registers is summarized below:
         <td><p align="center">Byte (R/W)</td>
         <td><p>Simultaneous GO Register</p></td>
       </tr>
+    </table>
+  </div>
+</div>
+
+## UBE Data Buffer Register (UBEDB)
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>UBE Data Buffer Register (UBEDB) – IO Offset 0</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-0</p></td>
+          <td><p align="center">DB</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Data Buffer</p>
+            <p>The DB register is a data source or data sink for UBE NPR transfers.</p>
+            <p>This register is modified by writing to this register.</p>
+            <p>The DB register is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+## UBE Cycle Count Register (UBECC)
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>UBE Data Buffer Register (UBEDB) – IO Offset 2</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-0</p></td>
+          <td><p align="center">CC</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Cycle Count</p>
+            <p>The Cycle Count register is loaded with the two's complement of the number of NPR transfers to perform.</p>
+            <p>This register is modified by writing to this register and is increment each time an NPR operation occurs.
+                When the Cycle Count register is incremented to zero, the NPR operation is complete.</p>
+            <p>The CC register is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+## UBE Buffer Address Register (UBEBA)
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>UBE Buffer Address Register (UBEBA) – IO Offset 4</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-0</p></td>
+          <td><p align="center">BA</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Buffer Address</p>
+            <p>The Buffer Address register is loaded with the initial source address or destination address of the NPR operation.</p>
+            <p>The Buffer Address register is incremented by one each time a NPR word transfer operation occurs.  The Buffer Address register
+               is incremented by two when a 2-word transfer operation occurs in Fast Transfer Mode (FTM).
+            <p>The BA register is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+          </td>
+        </tr>
+      </tbody>
     </table>
   </div>
 </div>
