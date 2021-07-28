@@ -578,7 +578,7 @@ This register may be accessed as a byte or a word.
         <tr>
           <td><p align="center">13</p></td>
           <td><p align="center">BPE</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">R</p></td>
           <td>
             <p>Bus Parity Error</p>
             <p>The purpose of this bit is unknown.</p>
