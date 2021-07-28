@@ -485,6 +485,8 @@ This register may be accessed as a byte or a word.
 
 ## UBE Clear Error Register (UBECLR)
 
+The UBECLR register is used to clear error status in UBECSR2 and to clear the state machine that generates NPR operations and interrupts.
+
 This register may be accessed as a byte or a word.
 
 <div>
