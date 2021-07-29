@@ -125,44 +125,77 @@ A summary of UBE interface registers is summarized below:
       </thead>
       <tr>
         <td><p align="center">Base + 0</p></td>
-        <td><p align="center">UBEDB<br>UBEDB1</p></td>
+        <td>
+          <p align="center">
+            <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-data-buffer-register-ubedb">UBEDB</a><br>
+            <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-data-buffer-register-ubedb">UBEDB1</a>
+          </p>
+        </td>
         <td><p align="center">Byte (R/W)</p></td>
         <td><p>UBE Data Buffer Register</p></td>
       </tr>
       <tr>
         <td><p align="center">Base + 2</p></td>
-        <td><p align="center">UBECC<br>UBECC1</p></td>
+        <td>
+          <p align="center">
+            <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-cycle-count-register-ubecc">UBECC</a><br>
+            <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-cycle-count-register-ubecc">UBECC1</a>
+          </p>
+        </td>
         <td><p align="center">Byte (R/W)</p></td>
         <td><p>UBE Cycle Count Register</p></td>
       </tr>
       <tr>
         <td><p align="center">Base + 4</p></td>
-        <td><p align="center">UBEBA<br>UBEBA1</td>
-        <td><p align="center">Byte (R/W)</td>
+        <td>
+          <p align="center">
+            <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-buffer-address-register-ubeba">UBEBA</a><br>
+            <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-buffer-address-register-ubeba">UBEBA1</a>
+          </p>
+        </td>
+        <td><p align="center">Byte (R/W)</p></td>
         <td><p>UBE Buffer Address Register</p></td>
       </tr>
       <tr>
         <td><p align="center">Base + 6</p></td>
-        <td><p align="center">UBECSR1<br>UBEC1A</td>
-        <td><p align="center">Byte (R/W)</td>
+        <td>
+          <p align="center">
+            <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-controlstatus-register-1-ubecsr1">UBECSR1</a><br>
+            <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-controlstatus-register-1-ubecsr1">UBEC1A</a>
+          </p>
+        </td>
+        <td><p align="center">Byte (R/W)</p></td>
         <td><p>UBE Control/Status Register #1</p></td>
       </tr>
       <tr>
         <td><p align="center">Base + o10</p></td>
-        <td><p align="center">UBECLR</td>
-        <td><p align="center">Byte (R/W)</td>
+        <td>
+          <p align="center">
+            <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-clear-error-register-ubeclr">UBECLR</a>
+          </p>
+        </td>
+        <td><p align="center">Byte (R/W)</p></td>
         <td><p>UBE Clear Error Register</p></td>
       </tr>
       <tr>
         <td><p align="center">Base + o16</p></td>
-        <td><p align="center">UBECSR2<br>UBEC1B</td>
+        <td>
+          <p align="center">
+            <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-controlstatus-register-2-ubecsr2">UBECSR2</a>
+            <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-controlstatus-register-2-ubecsr2">UBEC1B</a>
+          </p>
+        </td>
         <td><p align="center">Byte (R/W)</td>
         <td><p>UBE Control/Status Register #2</p></td>
       </tr>
       <tr>
         <td><p align="center">770014</p></td>
-        <td><p align="center">SIMGO</td>
-        <td><p align="center">Byte (R/W)</td>
+        <td>
+          <p align="center">
+            <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-simultaneous-go-register-simgo">SIMGO</a>
+          </p>
+        </td>
+        <td><p align="center">Byte (R/W)</p></td>
         <td><p>Simultaneous GO Register</p></td>
       </tr>
     </table>
