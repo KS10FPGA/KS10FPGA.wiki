@@ -212,7 +212,20 @@
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KMC11-General-Purpose-Microprocessor#kmc11-status">KMC11 Status</a></li>
     </ol>
-    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser">Unibus Adapter Exerciser</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser">Unibus Adapter Exerciser (UBE)</a></li>
+    <ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-interface-registers">UBE Register Set</a></li>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-data-buffer-register-ubedb">UBE Data Buffer Register(UBEDB)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-cycle-count-register-ubecc">UBE Cycle Count Register (UBECC)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-buffer-address-register-ubeba">UBE Base Address Register(UBEBA)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-controlstatus-register-1-ubecsr1">UBE Control/Status Register #1 (UBECSR1)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-clear-error-register-ubeclr">UBE Clear Error Register(UBECLR)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-controlstatus-register-2-ubecsr2">UBE Control/Status Register #2 (UBECSR2)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-simultaneous-go-register-simgo">UBE Simultaneous GO Register(SIMGO)</a></li>
+      </ol>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-status">UBE Status</a></li>
+    </ol>
     <ol>
     </ol>
   </ol>
