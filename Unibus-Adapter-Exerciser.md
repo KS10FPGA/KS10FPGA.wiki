@@ -808,7 +808,9 @@ This register may be accessed as a byte or a word.
   </div>
 </div>
 
-# DSUBA Diagnostic Transcript
+# UBE Status 
 
-# UBE FPGA Status
+## DSUBA Diagnostic Transcript
+
+## UBE FPGA Status
 
