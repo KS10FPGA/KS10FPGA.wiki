@@ -332,6 +332,8 @@ This register may be accessed as a byte or a word.
 
 ## UBE Control/Status Register #1 (UBECSR1)
 
+The UBE Control/Status Register #1 is the primary register that is used to control the operation of the UBE.
+
 This register may be accessed as a byte or a word.
 
 <div>
@@ -570,6 +572,8 @@ This register may be accessed as a byte or a word.
 
 
 ## UBE Control/Status Register #2 (UBECSR2)
+
+The UBE Control/Status Register #2 is the primary register that is used to check the error status of the UBE.
 
 This register may be accessed as a byte or a word.
 
