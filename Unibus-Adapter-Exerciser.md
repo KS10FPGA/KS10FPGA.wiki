@@ -416,17 +416,17 @@ This register may be accessed as a byte or a word.
         </tr>
         <tr>
           <td><p align="center">9</p></td>
-          <td><p align="center">DATO<br>Unibus C1</p></td>
+          <td><p align="center">NPRO</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p>DATO Operation</p>
+            <p>NPR Out</p>
             <p>When asserted, NPR operations are output from the UBE to memory.  Otherwise, NPR operations are from memory to the UBE.</p>
-            <p>DATO is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+            <p>NPRO is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">8</p></td>
-          <td><p align="center">BYTE<br>Unibus C0</p></td>
+          <td><p align="center">BYTE</p></td>
           <td><p align="center">R/W</p></td>
           <td>
             <p>Byte Operation</p>
