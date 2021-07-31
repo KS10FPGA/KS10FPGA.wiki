@@ -589,8 +589,7 @@ The NPR Control Register is as follows:
         <td><p align="center">R/W</p></td>
         <td>
           <p>Byte Transfer</p>
-          <p>Asserting this bit causes the DMA to do byte transfers; otherwise
-            the DMA will do word transfers.</p>
+          <p>When asserted, NPR operations will be byte transfers; otherwise the NPR transfers will be 16-bit or 18-bit word transfers.</p>
           <p>This bit is set by writing a 1.</p>
           <ol>
             <li>Writing a 0, or</li>
@@ -631,10 +630,9 @@ The NPR Control Register is as follows:
         <td><p align="center">NPRO</p></td>
         <td><p align="center">R/W</p></td>
         <td>
-          <p>DMA Out</p>
-          <p>When NPRO is asserted and NPRQ is asserted, the KMC11 will perform
-            a DMA write operation. When NPRO is negated and NPRQ is asserted,
-            the KMC11 will perform a DMA read operation.</p>
+          <p>NPR Out</p>
+          <p>When NPRO is asserted and NPRQ is asserted, the KMC11 will perform a NPR write operation. When NPRO is negated and NPRQ is asserted,
+            the KMC11 will perform a NPR read operation.</p>
           <p></p>
           <p></p>
           <p>This bit is set by writing a 1.</p>
@@ -651,9 +649,8 @@ The NPR Control Register is as follows:
         <td><p align="center">BAEI[17:16]</p></td>
         <td><p align="center">R/W</p></td>
         <td>
-          <p>Base Address Extension for DMA Reads (Bits 17:16)</p>
-          <p>These bits provide the upper two bits of the DMA address during
-            DMA read transactions.</p>
+          <p>Base Address Extension for NPR Reads (Bits 17:16)</p>
+          <p>These bits provide the upper two bits of the NPR address during NPR read transactions.</p>
           <p>These bits are set by writing a ones.</p>
           <p>These bits are cleared by:</p>
           <ol>
@@ -668,9 +665,8 @@ The NPR Control Register is as follows:
         <td><p align="center">R/W</p></td>
         <td>
           <p>Not Last Transfer</p>
-          <p>This bit allows multiple DMA transactions to occur without
-            renegotiating for access to the KS10 Backplane Bus.  This is not
-            implemented.  Every DMA access is negotiated.</p>
+          <p>This bit allows multiple NPR transactions to occur without renegotiating for access to the KS10 Backplane Bus.  This is not
+            implemented.  Every NPR access is negotiated.</p>
           <p></p>
           <p></p>
           <p>This bit is set by writing a 1.</p>
@@ -687,9 +683,8 @@ The NPR Control Register is as follows:
         <td><p align="center">NPRRQ</p></td>
         <td><p align="center">R/W</p></td>
         <td>
-          <p>DMA Request</p>
-          <p>Asserting this bit will start a DMA transaction.  When the DMA
-            transaction is completed, this bit will automatically clear.</p>
+          <p>NPR Request</p>
+          <p>Asserting this bit will start a single NPR transaction.  When the NPR transaction is completed, this bit will automatically clear.</p>
         </td>
       </tr>
     </tbody>
