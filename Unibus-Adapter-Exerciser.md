@@ -1,4 +1,5 @@
-The Unibus Adapter Exerciser (UBE) is a device that is used to test the KS10 Unibus Adapter.
+The Unibus Adapter Exerciser (UBE) is a device that is used to test the KS10 Unibus Adapter.  As such, the UBE has been implemented as required to
+test the functionality of the UBA.
 
 There is virtually no engineering information available for the UBE available. The information provided here is reverse engineered from the DSUBA
 software and documentation.
