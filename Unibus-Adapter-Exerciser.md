@@ -4,7 +4,8 @@ test the functionality of the UBA.
 There is virtually no engineering information available for the UBE available. The information provided here is reverse engineered from the DSUBA
 software and documentation.
 
-There are 12 known UBE devices.  The UBE device is fully parameterized and can be configured as any of the UBE devices. The current firmware implements the first 4 UBE devices attached to UBA4.
+There are 12 known UBE devices.  The UBE device is fully parameterized and can be configured as any of the UBE devices. The current firmware implements the first 4 UBE devices attached to UBA4.  The DSUBA diagnostic searches for the UBE devices from the lowest IO address to the highest IO address and calls the first device to UBA1, calls the next device to UBA2.  Therefore the IO assignments in the table below do not necessarily match the names that
+UBE inventory performs.
 
 <div>
   <div align="center">
@@ -606,7 +607,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R</p></td>
           <td>
             <p>Timeout</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>The purpose of this bit is unknown and is not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -615,7 +618,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R</p></td>
           <td>
             <p>Bad Memory Data</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>The purpose of this bit is unknown and is not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -624,7 +629,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R</p></td>
           <td>
             <p>Bus Parity Error</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>The purpose of this bit is unknown and is not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -633,7 +640,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R</p></td>
           <td>
             <p>Non Existent Device</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>The purpose of this bit is unknown and is not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -642,7 +651,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R</p></td>
           <td>
             <p>Unibus No Interrupt Slave SSYNC Error</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>The purpose of this bit is unknown and is not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         <tr>
           <td><p align="center">10</p></td>
@@ -650,7 +661,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R</p></td>
           <td>
             <p>Unibus Not Grant or Not One Grant</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>The purpose of this bit is unknown and is not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -659,7 +672,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R</p></td>
           <td>
             <p>Unibus Wrong A Lines</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>The purpose of this bit is unknown and is not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -668,7 +683,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R</p></td>
           <td>
             <p>Unibus No SSYN Error</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>The purpose of this bit is unknown and is not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -677,7 +694,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R</p></td>
           <td>
             <p>Unibus No No SACK Timeout</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>The purpose of this bit is unknown and is not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -686,7 +705,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R</p></td>
           <td>
             <p>Unibus Max Late Error</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>The purpose of this bit is unknown and is not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -695,7 +716,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R</p></td>
           <td>
             <p>Unibus Wrong Grant Back</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>The purpose of this bit is unknown and is not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
        <tr>
@@ -704,8 +727,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R/W</p></td>
           <td>
             <p>AC Low</p>
-            <p>This bit indicates to the UBA that the power is off for this device.</p>
-            <p>This is used to test UBASR[PWR]</p>
+            <p>This bit indicates to the UBA that the power is off for this device.  This is used to test UBASR[PWR].</p>
+            <p>The ACLO register is altered by writing.</p>
+            <p>The ACLO register is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1).</p>
           </td>
         </tr>
         <tr>
@@ -714,7 +738,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R/W</p></td>
           <td>
             <p>USED3</p>
-            <p>The purpose of this bit is unknown.</p>
+           <p>The purpose of this bit is unknown and is not implemented.</p>
+            <p>The USED3 register is altered by writing.</p>
+            <p>The USED3 register is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
           </td>
         </tr>
         <tr>
@@ -723,7 +749,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R/W</p></td>
           <td>
             <p>USED2</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>The purpose of this bit is unknown and is not implemented.</p>
+            <p>The USED2 register is altered by writing.</p>
+            <p>The USED2 register is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
           </td>
         </tr>
         <tr>
@@ -732,7 +760,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R/W</p></td>
           <td>
             <p>USED1</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>The purpose of this bit is unknown and is not implemented.</p>
+            <p>The USED1 register is altered by writing.</p>
+            <p>The USED1 register is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
           </td>
         </tr>
         <tr>
@@ -741,7 +771,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R/W</p></td>
           <td>
             <p>USED0</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>The purpose of this bit is unknown and is not implemented.</p>
+            <p>The USED0 register is altered by writing.</p>
+            <p>The USED0 register is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
           </td>
         </tr>
       </tbody>
