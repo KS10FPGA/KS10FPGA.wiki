@@ -410,7 +410,8 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R/W</p></td>
           <td>
             <p>Unknown</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>I think that when this bit is asserted, the UBE transfers data until the CC register increments to zero.
+               DSUBA mentions a "XFER TIL CCOVF" bit but doesn't describe it's location.</p>
             <p>USED2 is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
           </td>
         </tr>
@@ -459,7 +460,7 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R/W</p></td>
           <td>
             <p>Unknown</p>
-            <p>The purpose of this bit is unknown.</p>
+            <p>I think this bit is asserted any time NPR operations are being generated.</p>
             <p>USED1 is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
           </td>
         </tr>
