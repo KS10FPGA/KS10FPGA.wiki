@@ -406,13 +406,14 @@ This register may be accessed as a byte or a word.
           </td>
         <tr>
           <td><p align="center">10</p></td>
-          <td><p align="center">USED2</p></td>
+          <td><p align="center">XTCCO</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p>Unknown</p>
-            <p>I think that when this bit is asserted, the UBE transfers data until the CC register increments to zero.
+            <p>Transfer Until Cycle Count Register Overflow</p>
+            <p>When this bit is asserted, the UBE performs NPR operations until the UBECC register increments to zero or overflow.</p>
+            <p><em>Note:</em> I could be completely wrong about the meaning of this bit.
                DSUBA mentions a "XFER TIL CCOVF" bit but doesn't describe it's location.</p>
-            <p>USED2 is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+            <p>XTCCO is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
           </td>
         </tr>
         <tr>
@@ -456,12 +457,13 @@ This register may be accessed as a byte or a word.
         </tr>
         <tr>
           <td><p align="center">5</p></td>
-          <td><p align="center">USED1</p></td>
+          <td><p align="center">NPRS</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p>Unknown</p>
+            <p>Simulate NPR Cycles</p>
             <p>I think this bit is asserted any time NPR operations are being generated.</p>
-            <p>USED1 is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
+            <p><em>Note:</em> I could be completely wrong about the meaning of this bit.</p>
+            <p>NPRS is cleared by issuing an <em>IO Bridge Clear</em> (UBACSR[INI] = 1)</p>
           </td>
         </tr>
         <tr>
