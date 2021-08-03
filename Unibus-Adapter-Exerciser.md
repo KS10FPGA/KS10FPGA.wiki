@@ -844,9 +844,42 @@ This register may be accessed as a byte or a word.
   </div>
 </div>
 
-# UBE Status 
+# DSUBA Transcript
 
-## DSUBA Diagnostic Transcript
+<pre>
+SMMON CMD - DSUBA
 
-## UBE FPGA Status
+DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ]
+VERSION 0.4, SV=0.3, CPU#=2020, MCV=130, MCO=470, HO=0, KASW=003740 000000
 
+TTY SWITCH CONTROL ? - 0,S OR Y <CR> - 0
+SWITCHES = 000000 000000
+
+MEMORY MAP =
+FROM     TO          SIZE/K
+00000000 03777777       1024
+
+
+WHICH UNIBUS ADAPTER? (1,3,4):4
+
+UBE     BASE ADDRESS    VECTOR
+______________________________
+01      4770000         0510
+02      4770020         0520
+03      4770040         0530
+04      4770060         0540
+
+END PASS 1.
+</pre>
+
+# UBE Status
+
+The UBE is fully debugged and stable.
+
+The diagnostic status is summarized below:
+
+<pre>
+                           DIAGNOSTIC                            Result
+---------------------------------------------------------------- ------
+DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  . . . . . . . . Pass
+</pre>
