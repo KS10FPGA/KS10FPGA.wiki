@@ -74,14 +74,13 @@ Bus also uses significantly fewer clock cycles to implement the IO bus protocol.
       </tr>
       <tr>
         <td><p align="center">763101</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-maintenance-register-ubamr">UBAMR</a>           </p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-maintenance-register-ubamr">UBAMR</a></p></td>
         <td><p align="center">36-bit word<br>(R/W)</p></td>
         <td><p>IO Bridge Maintenace Register</p></td>
       </tr>
     </table>
   </div>
 </div>
-
 
 ## UBA Status Register (UBASR)
 
@@ -617,7 +616,36 @@ in Fast Transfer Mode.
   </div>
 </div>
 
-# DSUBA Transcript
+# DSUBA Transcript With No UBEs Attached
+
+<pre>
+SMMON CMD - DSUBA
+
+DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ]
+VERSION 0.4, SV=0.3, CPU#=2020, MCV=130, MCO=470, HO=0, KASW=003740 000000
+
+TTY SWITCH CONTROL ? - 0,S OR Y <CR> - 0
+SWITCHES = 000000 000000
+
+MEMORY MAP =
+FROM     TO          SIZE/K
+00000000 03777777       1024
+
+
+WHICH UNIBUS ADAPTER? (1,3,4):1
+
+
+***** NO EXERCISERS ON UNIBUS *****
+
+ - TESTING UNIBUS ADAPTER 1
+
+
+***** WARNING: NO EXERCISERS ON BUS,-UBE MEDIATED TESTS ABORTED *****
+END PASS 1.
+</pre>
+
+# DSUBA Transcript With UBEs Attached
+
 <pre>
 SMMON CMD - DSUBA
 
