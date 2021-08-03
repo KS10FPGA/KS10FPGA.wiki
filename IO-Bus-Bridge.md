@@ -551,7 +551,6 @@ is 36-bit wide and does not require the IO Bus Bridge to perform any of these da
 IO translation between the IO device and the KS10 backplane is performed by the device.  For example, the RH11 always operates
 in Fast Transfer Mode.
 
-
 <div>
   <div align="center">
     <table border="1">
@@ -618,7 +617,6 @@ in Fast Transfer Mode.
   </div>
 </div>
 
-
 ## Status
 
 The diagnostic status of the KS10 IO Bus Bridge (both devices) is summarized below:
@@ -627,7 +625,3 @@ The diagnostic status of the KS10 IO Bus Bridge (both devices) is summarized bel
 ---------------------------------------------------------------- ------
 DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  . . . . . . . . Pass
 </pre>
-
-\* Includes expected failures because the Maintenance Loopback Mode is not implemented.
-The Maintenance Loopback Mode is only used by the diagnostic program and is not required
-for any of the Monitor programs.
