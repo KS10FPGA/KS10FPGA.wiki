@@ -293,8 +293,8 @@ This register may be accessed as a byte or a word.
 
 The program loads the starting address (virtual address) of source memory (for writes) or the destination memory (for reads).
 
-Each time a 16-bit or 18-bit word is transferred, the address is incremented by two.  Each time a 36-bit word is transferred in
-Fast Transfer Mode (FTM), the address is incremented by four.  In Fast Transfer Mode, the 2 LSBs must be zero, or the UBA will generate an IO Page Fault.
+<p>Each time a 16-bit or 18-bit word is transferred, the address is incremented by two.  Each time a 36-bit word is transferred in
+Fast Transfer Mode (FTM), the address is incremented by four.  In Fast Transfer Mode, the 2 LSBs must be zero, or the UBA will generate an IO Page Fault as described in the section that details <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#page-failure">IO Bridge Page Failures</a>.</p>
 
 This register may be accessed as a byte or a word.
 
