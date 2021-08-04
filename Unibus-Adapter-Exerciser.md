@@ -293,8 +293,8 @@ This register may be accessed as a byte or a word.
 
 The program loads the starting address (virtual address) of source memory (for writes) or the destination memory (for reads).
 
-Each time a 16-bit or 18-bit word is transferred, the address is incremented by one.  Each time a 36-bit word is transferred in
-Fast Transfer Mode (FTM), the address is incremented by two.  In Fast Transfer Mode, the LSB must be zero, or the UBA will generate an IO Page Fault.
+Each time a 16-bit or 18-bit word is transferred, the address is incremented by two.  Each time a 36-bit word is transferred in
+Fast Transfer Mode (FTM), the address is incremented by four.  In Fast Transfer Mode, the 2 LSBs must be zero, or the UBA will generate an IO Page Fault.
 
 This register may be accessed as a byte or a word.
 
