@@ -75,7 +75,7 @@ Bus also uses significantly fewer clock cycles to implement the IO bus protocol.
       <tr>
         <td><p align="center">763101</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#uba-maintenance-register-ubamr">UBAMR</a></p></td>
-        <td><p align="center">36-bit word<br>(R/W)</p></td>
+        <td><p align="center">36-bit word<br>(W)</p></td>
         <td><p>IO Bridge Maintenace Register</p></td>
       </tr>
     </table>
