@@ -994,6 +994,6 @@ The diagnostic status is summarized below:
 <pre>
                            DIAGNOSTIC                              Result
 ------------------------------------------------------------------ ------
-DSKMAA0 DECSYSTEM 2020 KMC11 DIAGNOSTICS                           Pass 
+DSKMAA0 DECSYSTEM 2020 KMC11 DIAGNOSTICS                           Pass  
 
 </pre>
