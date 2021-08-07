@@ -47,7 +47,9 @@ The RH11 FPGA implementation is fully parameterized and may be configured as fol
   </div>
 </div>
 
-Right now, the RH11 is attached to a Disk Controller that is register compatible with the RP03/04/06 series of disk drives.  This disk controller 'front-ends' a single Secure Digital High-Capacity (SDHC) disk card interface that emulates an array of 8 RP06 Disk Drives.
+Right now, the RH11 is hard-wired to a Disk Controller that is register compatible with the RP03/04/06 series of disk drives.  At present, there isn't a clean interface between the RH11 and the Disk Drives that would allow a TU45 to be connected to the Massbus instead of the Disk Array.
+
+This disk controller 'front-ends' a single Secure Digital High-Capacity (SDHC) disk card interface that emulates an array of 8 RP06 Disk Drives.
 
 A block diagram of the RH11 Disk Controller and the RP06 Disk Drive emulator is illustrated below.
 
