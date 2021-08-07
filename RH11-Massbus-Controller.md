@@ -47,9 +47,7 @@ The RH11 FPGA implementation is fully parameterized and may be configured as fol
   </div>
 </div>
 
- an a Disk Controller that is register compatible with the RH11 Massbus Disk Controller. This disk controller 'front-ends' a single Secure Digital High-Capacity (SDHC) disk card interface that emulates an array of 8 RP06 Disk Drives.
-
-The KS10 FPGA can support multiple RH11 devices.   The configuration parameters of these devices are summarized below in Table 54.
+Right now, the RH11 is attached to a Disk Controller that is register compatible with the RP03/04/06 series of disk drives.  This disk controller 'front-ends' a single Secure Digital High-Capacity (SDHC) disk card interface that emulates an array of 8 RP06 Disk Drives.
 
 A block diagram of the RH11 Disk Controller and the RP06 Disk Drive emulator is illustrated below.
 
