@@ -5,6 +5,9 @@ This page is very preliminary.  I have no idea how or if I will implement a TM02
 I suspect I will want to use the Linux Filesystem to serve files to the device with some kind of interface between Linux and
 the FPGA-based controller.  The goal is to read and write standard 'SIMH' tapes without modification.
 
+This SIMH Tape Format is documented at <a href="http://simh.trailing-edge.com/docs/simh_magtape.pdf">http://simh.trailing-edge.com/docs/simh_magtape.pdf</a> although this doesn't describe how 36-bit data is managed by the tape drive.
+
+
 The TM02/TU45 is a Massbus tape drive system, consisting of a TM02 Tape Controller/Formatter and one or more TU45 Tape Transports. This
 system reads and writes data in the industry standard Phase Encoded (PE) or Non-Return-to-Zero Inverted (NRZI) mode.
 
