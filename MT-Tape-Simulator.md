@@ -332,10 +332,10 @@ Some of the bits in the RPCS1 Register are implemented in the RH11 Controller an
           <td rowspan="28"><p align="center">FUN</p></td>
           <td rowspan="28"><p align="center">R/W</p></td>
           <td colspan="2">
-            <p align="left"
-              Controller Function<br>
-              FUN is only modified by writing to this field.<br>
-              <em>FUN is NOT reset by either the IO Bridge Clear or Controller Clear.</em>
+            <p>Controller Function</p>
+              <p>See <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#functions">https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#functions</a> for a description of these functions.</p>
+              <p>FUN is only modified by writing to this field.</p>
+              <p><em>FUN is NOT reset by either the IO Bridge Clear or Controller Clear.</em></p>
             </p>
           </td>
         </tr>
@@ -1303,6 +1303,7 @@ The maintenance register is implemented as much as is required to pass diagnosti
           <td>
             <p>200 BPI Clock</p>
             <p>Writes ignored</p>
+            <p>Note: The TU45 transport seems to write at 75 inches per second.  This implies that the clock is 15 KHz.</p>
           </td>
         </tr>
         <tr>
