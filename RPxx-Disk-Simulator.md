@@ -1,17 +1,30 @@
 # RPxx Disk Simulator
 
-## Disk Parameters
-The disk simulator can simulate most types of massbus disk drives.  This includes
+This disk controller 'front-ends' a single Secure Digital High-Capacity (SDHC) disk card interface that emulates an array of 8 Disk Drives.
+
+A block diagram of the RH11 Disk Controller and the RP06 Disk Drive emulator is illustrated below.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/RH11.png"></p>
+
+Although this picture above shows RP06 drives, the disk controller can control any type of supported disk drives.
+
+Unlike some of the other KS10 circuitry, the RH11 controller in the KS10 FPGA deviates significantly from the DEC RH11 design.  The design uses modern inexpensive solid state Secure Digital High Capacity (SDHC) media for the disk drives.  The design is fully parameterized to support the implementation of varying sized (and geometry) of disk drives.  It can be conditionally compiled to support the the following disk drive types:
 
 <ul>
-    <li>RM03</li>
-    <li>RP04</li>
-    <li>RP05</li>
-    <li>RP06</li>
-    <li>RM80</li>
-    <li>RM05</li>
-    <li>RP07</li>
+   <li>RP04</li>
+   <li>RP05</li>
+   <li>RP06</li>
+   <li>RP07</li>
+   <li>RM03</li>
+   <li>RM05</li>
+   <li>RM80</li>
 </ul>
+
+Having said that, only the RP06 has received any testing at all.  The RMxx series disks will probably require a little tweaking.  I don't have any good diagnostics for the other disk drives.
+
+The RP06 Disk can be conditionally compiled in one of two modes: "fast and loose" and "slow but accurate". The "slow but accurate" mode is required to pass many of the DSRPA diagnostics. In this mode, the FPGA simulates head motion (seek times), disk rotation (search times), and data transfer rates. The "fast and loose" mode just uses the SD Card with very little external delays. That seems to be good enough for everything but everything except the diagnostics and is consistent with the SIMH implementation. 
+
+## Disk Parameters
 
 These disk geometries are summarized as follows:
 
@@ -67,7 +80,7 @@ These disk geometries are summarized as follows:
         <td><p align="center">32</p></td>
       </tr>
       <tr>
-        <td><p align="center">Cylinders per Pack *</p></td>
+        <td><p align="center">Cylinders per Pack<br>(Including FE cylinders)</p></td>
         <td><p align="center">823</p></td>
         <td><p align="center">823</p></td>
         <td><p align="center">559</p></td>
@@ -96,8 +109,6 @@ These disk geometries are summarized as follows:
      </table>
   </div>
 </div>
-
-* Including FE cylinders.
 
 See <a href="https://groups.google.com/forum/#!msg/alt.sys.pdp10/PmbYHKCUqmY/TRIFBkROulsJ">this discussion</a> regarding TOPS-10 and Tops-20 support of the RP07.
 
