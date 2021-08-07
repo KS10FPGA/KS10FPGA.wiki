@@ -2,7 +2,11 @@
 
 This page is very preliminary.  I have no idea how or if I will implement a TM02/TU45 Massbus Device.
 
-I suspect I will want to use the Linux Filesystem to serve files to the device with some kind of interface into the FPGA-based controller.
+I suspect I will want to use the Linux Filesystem to serve files to the device with some kind of interface between Linux and
+the FPGA-based controller.  The goal is to read and write standard 'SIMH' tapes without modification.
+
+The TM02/TU45 is a Massbus tape drive system, consisting of a TM02 Tape Controller/Formatter and one or more TU45 Tape Transports. This
+system reads and writes data in the industry standard PE or NRZI mode.
 
 ## Device Registers Summary
 
@@ -1816,6 +1820,140 @@ This register contains the current head position.
               “unsynchronized”. This behavior is tested by DSRPA TEST-270. Exiting Diagnostic Mode and
               executing a Recalibrate function restores synchronization.
             </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+# Functions
+
+The TWU45 can execute the following commands:
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="550">
+        <tr>
+          <td colspan="3"><p align="center"><strong>Command Function Codes</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Function Code<br>(Octal)</strong></p></td>
+          <td><p align="center"><strong>Operation</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">01</p></td>
+          <td><p align="center">No Op</p></td>
+          <td>
+            <p>Does nothing</p>
+            <p>Clears CSR1[GO] immediately.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">03</p></td>
+          <td><p align="center">Rewind Offline</p></td>
+          <td>
+            <p>Does TBD</p>
+            <p>Clears CSR1[GO] when completed.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">07</p></td>
+          <td><p align="center">Rewind</p></td>
+          <td>
+            <p>Does TBD</p>
+            <p>Clears CSR1[GO] when completed.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">Drive Clear</p></td>
+          <td>
+            <p>Resets all TMO2 and the selected transport devices only.  This does not affect unselected transport devices.</p>
+            <p>Clears CSR1[GO] immediately.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">25</p></td>
+          <td><p align="center">Erase</p></td>
+          <td>
+            <p>Erases approximately 3 inches of tape.</p>
+            <p>Clears GO and sets ATA when completed.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">27</p></td>
+          <td><p align="center">Write Tape Mark</p></td>
+          <td>
+            <p>Writes a special tape mark on the selected transport.<p>
+            <p>Clears GO and sets ATA when completed.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">31</p></td>
+          <td><p align="center">Space Forward</p></td>
+          <td>
+            <p>Moves the tape forward (toward EOT) on the selected transport over the number of records specified by the Frame Count register.
+               This function aborts if a Tape Mark or End-Of-Tape indication is detected prior to specified frame count.</p>
+            <p>Clears GO and sets ATA when completed.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">33</p></td>
+          <td><p align="center">Space Reverse</p></td>
+          <td>
+            <p>Moves the tape reverse(toward BOT) on the selected transport over the number of records specified by the Frame Count register.
+               This function aborts if a Tape Mark or Beginning-Of-Tape indication is detected prior to specified frame count.</p>
+            <p>Clears GO and sets ATA when completed.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">51</p></td>
+          <td><p align="center">Write Check Forward</p></td>
+          <td>
+            <p>Does a word-by-word comparison of specified memory locations with the tape record read from tape in the forward direction.
+               The Record Length is set by Frame Count register.</p>
+            <p>Clears GO when completed.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">57</p></td>
+          <td><p align="center">Write Check Reverse</p></td>
+          <td>
+            <p>Does a word-by-word comparison of specified memory locations with the tape record read from tape in the reverse direction.
+               The Record Length is set by Frame Count register.</p>
+            <p>Clears GO when completed.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">61</p></td>
+          <td><p align="center">Write Forward</p></td>
+          <td>
+            <p>Writes one tape record on the selected transport in the forward direction. The Record Length is set by Frame Count register.</p>
+            <p>Clears GO when completed.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">71</p></td>
+          <td><p align="center">Read Forward</p></td>
+          <td>
+            <p>Reads one tape record on the selected transport in the forward direction. The Record Length is set by Frame Count register.</p>
+            <p>Clears GO when completed.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">77</p></td>
+          <td><p align="center">Read Reverse</p></td>
+          <td>
+            <p>Reads one tape record from the selected transport in the reverse direction. The Record Length is set by Frame Count register.</p>
+            <p>Clears GO when completed.</p>
           </td>
         </tr>
       </tbody>
