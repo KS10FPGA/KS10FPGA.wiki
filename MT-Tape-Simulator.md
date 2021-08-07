@@ -71,19 +71,19 @@ Each of the individual tape drives maintains its own state.  In this context, th
       </tr>
       <tr>
         <td><p align="center">772454</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-error-register-mter">MTER</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-error-register-mter">MTER</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Error Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772456</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-attention-summary-register-mtas">MTAS</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-attention-summary-register-mtas">MTAS</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Attention Summary Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772460</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-check-character-register-mtck">MTCK</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-check-character-register-mtck">MTCK</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Check Character Register</p></td>
       </tr>
@@ -95,37 +95,37 @@ Each of the individual tape drives maintains its own state.  In this context, th
       </tr>
       <tr>
         <td><p align="center">772464</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-maintenance-register-mtmr">MTMR</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-maintenance-register-mtmr">MTMR</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Maintenance Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772466</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-drive-type-register-mtdt">MTDT</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-drive-type-register-mtdt">MTDT</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Drive Type Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772470</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-serial-number-register-mtsn">MTSN</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-serial-number-register-mtsn">MTSN</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Serial Number Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772472</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-tape-control-register-mttc">MTTC</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-tape-control-register-mttc">MTTC</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Tape Control Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772474</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-bus-address-extension-register-mtbae">MTBAE</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-bus-address-extension-register-mtbae">MTBAE</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Bus Address Extension Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772476</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-control-and-status-3-register-mtcs3">MTCS3</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-control-and-status-3-register-mtcs3">MTCS3</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Control/Status Register #3</p></td>
       </tr>
