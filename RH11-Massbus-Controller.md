@@ -285,7 +285,7 @@ This register may be accessed as a byte or a word.
         </tr>
         <tr>
           <td><p align="center">6</p></td>
-          <td><p align="center">IE<br>(DONE)</p></td>
+          <td><p align="center">IE</p></td>
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">
@@ -334,7 +334,11 @@ This register may be accessed as a byte or a word.
 
 The program loads the RPWC Register with the two-complement number of the words to be read from or written to the disk/tape drive.
 
-Each time a 36-bit word is transferred, the word count is incremented by two. The disk/tape always reads and writes full sectors. On writes, partial sectors are filled with zero.
+Each time a 36-bit word is transferred, the word count is incremented by two. 
+
+Disks always read and write full sectors. On writes, partial sectors are filled with zero.
+
+Tapes always transfer an even number of words.
 
 This register may be accessed as a byte or a word.
 
