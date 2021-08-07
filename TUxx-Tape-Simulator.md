@@ -1358,9 +1358,20 @@ This register indicates the type of tape drive that is connected to the controll
           <td><p align="center">R</td>
           <td><p align="center">All</td>
           <td>
-             <p>Not Sector Addressed.</p>
+             <p>Not Sector Addressed</p>
              <p>Writes Ignored.</p>
-             <p>Always read as zero.</p>
+             <p>Always read as 1.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">14</td>
+          <td><p align="center">TAP</td>
+          <td><p align="center">R</td>
+          <td><p align="center">All</td>
+          <td>
+             <p>Tape Transport</p>
+             <p>Writes Ignored.</p>
+             <p>Always read as 1.</p>
           </td>
         </tr>
         <tr>
@@ -1368,35 +1379,62 @@ This register indicates the type of tape drive that is connected to the controll
           <td><p align="center">MOH</td>
           <td><p align="center">R</td>
           <td><p align="center">All</td>
-          <td><p align="left">Always one. <br>Indicates a 'moving head' tape drive.</td>
+          <td>
+             <p>Moving Head</p>
+             <p>Writes Ignored.</p>
+             <p>Always read as 0.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">12</td>
-          <td><p align="center">-</td>
+          <td><p align="center">7CH</td>
           <td><p align="center">R</td>
           <td><p align="center">All</td>
-          <td><p align="left">Always zero.</td>
+          <td>
+             <p>7 Channel</p>
+             <p>Writes Ignored.</p>
+             <p>Always read as 0 for a TU45.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">11</td>
           <td><p align="center">DRQ</td>
           <td><p align="center">R</td>
           <td><p align="center">All</td>
-          <td><p align="left">Always one. <br>This is not a 'dual port' tape drive.</td><
+          <td>
+             <p>Drive Request Required.</p>
+             <p>Writes Ignored.</p>
+             <p>Always negated to indicate a single port device.</p>
+          </td>
         </tr>
         <tr>
-          <td><p align="center">10-8</td>
+          <td><p align="center">10</td>
+          <td><p align="center">SPR</td>
+          <td><p align="center">R</td>
+          <td><p align="center">All</td>
+          <td>
+             <p>Slave Present</p>
+             <p>Writes Ignored.</p>
+             <p>SPR is asserted after the transport is powered-up and the selection code has been written tot he MTCC register; otherwise negated.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">10</td>
           <td><p align="center">-</td>
           <td><p align="center">R</td>
           <td><p align="center">All</td>
-          <td><p align="left">Always zero.</td>
+          <td>
+             <p>Reserved</p>
+             <p>Writes Ignored.</p>
+             <p>Always read as 0.</p>
+          </td>
         </tr>
         <tr>
-          <td rowspan="8"><p align="center">7-0</p></td>
+          <td rowspan="8"><p align="center">8-0</p></td>
           <td rowspan="8"><p align="center">DT</p></td>
           <td rowspan="8"><p align="center">R</p></td>
-          <td><p align="center">MT04</td>
-          <td><p align="left">020. RPDT reports 020020</td>
+          <td><p align="center">TM02/TU45</td>
+          <td><p align="left">011. RPDT reports 020020</td>
         </tr>
         <tr>
           <td><p align="center">MT05</td>
@@ -1427,12 +1465,12 @@ This register indicates the type of tape drive that is connected to the controll
   </div>
 </div>
 
-### TUxx Serial Number Register (RPSN)
+### TUxx Serial Number Register (MTSN)
 
-The RPSN register reports the Serial Number of the tape drive.  The Serial Number is hardwired to the tape drive number. The values implemented in the FPGA are the same values that SIMH uses.
+The MTSN register reports the Serial Number of the tape drive.  The Serial Number is hardwired to the tape drive number. The values implemented in the FPGA are the same values that SIMH uses.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/sn.png"></p>
-<p align="center">TUxx Serial Number Register (RPSN)</p>
+<p align="center">TUxx Serial Number Register (MTSN)</p>
 
 <div>
   <div align="center">
@@ -1444,7 +1482,7 @@ The RPSN register reports the Serial Number of the tape drive.  The Serial Numbe
         <col width="100">
         <col width="350">
         <tr>
-          <td colspan="5"><p align="center"><strong>RP Serial Number Register (RPSN) – IO Address 776730</strong></p></td>
+          <td colspan="5"><p align="center"><strong>MT Serial Number Register (MTSN) – IO Address 772470</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -1460,48 +1498,47 @@ The RPSN register reports the Serial Number of the tape drive.  The Serial Numbe
           <td rowspan="8"><p align="center">SN</p></td>
           <td rowspan="8"><p align="center">R</p></td>
           <td><p align="center">0</td>
-          <td><p align="left">000021</td>
+          <td><p align="left">000031</td>
         </tr>
         <tr>
           <td><p align="center">1</td>
-          <td><p align="left">000022</td>
+          <td><p align="left">000032</td>
         </tr>
         <tr>
           <td><p align="center">2</td>
-          <td><p align="left">000023</td>
+          <td><p align="left">000033</td>
         </tr>
         <tr>
           <td><p align="center">3</td>
-          <td><p align="left">000024</td>
+          <td><p align="left">000034</td>
         </tr>
         <tr>
           <td><p align="center">4</td>
-          <td><p align="left">000025</td>
+          <td><p align="left">000035</td>
         </tr>
         <tr>
           <td><p align="center">5</td>
-          <td><p align="left">000026</td>
+          <td><p align="left">000036</td>
         </tr>
         <tr>
           <td><p align="center">6</td>
-          <td><p align="left">000027</td>
+          <td><p align="left">000037</td>
         </tr>
         <tr>
           <td><p align="center">7</td>
-          <td><p align="left">000030</td>
+          <td><p align="left">000040</td>
         </tr>
       </tbody>
     </table>
   </div>
 </div>
 
-### TUxx Offset Register (RPOF)
+### TUxx Tape Control Register (MTTC)
 
 An TUxx drive has the ability to offset its heads off of the track centerline in either direction.  This would have been useful to read data of a tape drive where the head position was uncalibrated or where the tape had become damaged.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/of.png"></p>
-<p align="center">TUxx Offset Register (RPOF)</p>
-
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/tc.png"></p>
+<p align="center">TUxx Offset Register (MTTC)</p>
 <div>
   <div align="center">
     <table border="1">
@@ -1511,7 +1548,7 @@ An TUxx drive has the ability to offset its heads off of the track centerline in
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>RP Offset Register (RPOF) – IO Address 776732</strong></p></td>
+          <td colspan="4"><p align="center"><strong>MT Tape Control Register (MTTC) – IO Address 772472</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -1662,12 +1699,11 @@ An TUxx drive has the ability to offset its heads off of the track centerline in
   </div>
 </div>
 
-### TUxx Desired Cylinder Register (RPDC)
+### TUxx Bus Address External Register (MTBAE)
 
-A seek operation, implied or otherwise, seeks to the cylinder that is specified in this register.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/dc.png"></p>
-<p align="center">TUxx Desired Cylinder Register (RPDC)</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/bae.png"></p>
+<p align="center">TUxx Bus Address External Register (MTBAE)</p>
 
 <div>
   <div align="center">
@@ -1678,7 +1714,7 @@ A seek operation, implied or otherwise, seeks to the cylinder that is specified 
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>RP Desired Cylinder (RPDC) – IO Address 776734</strong></p></td>
+          <td colspan="4"><p align="center"><strong>MT Bus Address External (MTBAE) – IO Address 772474</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -1715,12 +1751,12 @@ A seek operation, implied or otherwise, seeks to the cylinder that is specified 
   </div>
 </div>
 
-### TUxx Current Cylinder Register (RPCC)
+### TUxx Control and Status #3 Register (MTCSR3)
 
 This register contains the current head position.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/cc.png"></p>
-<p align="center">TUxx Current Cylinder Register (RPCC)</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/csr3.png"></p>
+<p align="center">TUxx Control and Status #3 Register (MTCSR3)</p>
 
 <div>
   <div align="center">
@@ -1731,7 +1767,7 @@ This register contains the current head position.
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>RP Desired Cylinder (RPDC) – IO Address 776734</strong></p></td>
+          <td colspan="4"><p align="center"><strong>MT Control and Status #3 Register (MTCSR3) – IO Address 772476</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -1782,654 +1818,6 @@ This register contains the current head position.
     </table>
   </div>
 </div>
-
-
-### TUxx Error Status #2 Register (RPER2)
-
-The RPER2 Register would normally report tape hardware status.   This register is read/write but is never modified by the tape controller.   This is tested by the DSRPA diagnostics.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/er2.png"></p>
-<p align="center">TUxx Error Status #2 (RPER2)</p>
-
-<div>
-  <div align="center">
-    <table border="1">
-      <thead>
-        <col width="100">
-        <col width="100">
-        <col width="100">
-        <col width="450">
-        <tr>
-          <td colspan="4"><p align="center"><strong>RP Error Status Register #2 (RPER2) – IO Address 776740</strong></p></td>
-        </tr>
-        <tr>
-          <td><p align="center"><strong>Bit(s)</strong></p></td>
-          <td><p align="center"><strong>Mnemonic</strong></p></td>
-          <td><p align="center"><strong>R/W</strong></p></td>
-          <td><p align="center"><strong>Description</strong></p></td>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><p align="center">15</p></td>
-          <td><p align="center">-</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Not used<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
-              <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
-              </ol>
-            </p>
-          <br>
-        </tr>
-        <tr>
-          <td><p align="center">14</p></td>
-          <td><p align="center">-</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Not used<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
-              <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
-              </ol>
-            </p>
-          <br>
-        </tr>
-        <tr>
-          <td><p align="center">13</p></td>
-          <td><p align="center">PLO<br>(PLU)</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              PLO unsafe<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Cleared by one of the following:
-              <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
-              </ol>
-            </p>
-          <br>
-        </tr>
-        <tr>
-          <td><p align="center">12</p></td>
-          <td><p align="center">IXE</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Index Error<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
-              <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
-              </ol>
-            </p>
-          <br>
-        </tr>
-        <tr>
-          <td><p align="center">10</p></td>
-          <td><p align="center">NHS</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              No Head Select<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
-              <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
-              </ol>
-            </p>
-          <br>
-        </tr>
-        <tr>
-          <td><p align="center">9</p></td>
-          <td><p align="center">MHS</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Multiple Head Select<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
-              <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
-              </ol>
-            </p>
-          <br>
-        </tr>
-        <tr>
-          <td><p align="center">8</p></td>
-          <td><p align="center">WRU</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Write Ready Unsafe<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
-              <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
-              </ol>
-            </p>
-          <br>
-        </tr>
-        <tr>
-          <td><p align="center">7</p></td>
-          <td><p align="center">ABS</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Abnormal Stop<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
-              <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
-              </ol>
-            </p>
-          <br>
-        </tr>
-        <tr>
-          <td><p align="center">6</p></td>
-          <td><p align="center">TUF</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Transitions Unsafe<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
-              <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
-              </ol>
-            </p>
-          <br>
-        </tr>
-        <tr>
-          <td><p align="center">5</p></td>
-          <td><p align="center">TDF</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Transitions Detected Failure<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
-              <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
-              </ol>
-            </p>
-          <br>
-        </tr>
-        <tr>
-          <td><p align="center">4</p></td>
-          <td><p align="center">RAW</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Read And Write<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
-              <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
-              </ol>
-            </p>
-          <br>
-        </tr>
-        <tr>
-          <td><p align="center">3</p></td>
-          <td><p align="center">CSU</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Current Switch Unsafe<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
-              <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
-              </ol>
-            </p>
-          <br>
-        </tr>
-        <tr>
-          <td><p align="center">2</p></td>
-          <td><p align="center">WSU</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Write Select Unsafe<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
-              <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
-              </ol>
-            </p>
-          <br>
-        </tr>
-        <tr>
-          <td><p align="center">1</p></td>
-          <td><p align="center">CSF</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Current Sink Failure<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
-              <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
-              </ol>
-            </p>
-          <br>
-        </tr>
-        <tr>
-          <td><p align="center">0</p></td>
-          <td><p align="center">WCU</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Write Current Unsafe<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
-              <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
-              </ol>
-            </p>
-          <br>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-
-### TUxx Error Status #3 Register (RPER3)
-
-The RPER3 Register would normally report error status.   This register is read/write but is never modified by the tape controller.   This is tested by the DSRPA diagnostics.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/er3.png"></p>
-<p align="center">TUxx Error Status #3 (RPER3)</p>
-
-<div>
-  <div align="center">
-    <table border="1">
-      <thead>
-        <col width="100">
-        <col width="100">
-        <col width="100">
-        <col width="450">
-        <tr>
-          <td colspan="4"><p align="center"><strong>RP Error Status Register #3 (RPER3) – IO Address 776742</strong></p></td>
-        </tr>
-        <tr>
-          <td><p align="center"><strong>Bit(s)</strong></p></td>
-          <td><p align="center"><strong>Mnemonic</strong></p></td>
-          <td><p align="center"><strong>R/W</strong></p></td>
-          <td><p align="center"><strong>Description</strong></p></td>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><p align="center">15</p></td>
-          <td><p align="center">OCE<br>(OCYL)</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">Off Cylinder Error<br>
-              Not implemented. <br>
-              Set by writing a '1'<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">14</p></td>
-          <td><p align="center">SKI</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Seek Incomplete<br>
-              Not implemented.<br>
-              Set by:
-              <ol>
-                <li>Writing a '1' <\li>
-                <li>Set in Maintenace Mode if you attempt to seek off the edge of the tape.<\li>
-              </ol>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">13</p></td>
-          <td><p align="center">OPE</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Unused.<br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">12-7</p></td>
-          <td><p align="center">-</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Unused.<br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">6</p></td>
-          <td><p align="center">ACL</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              AC Low<br>
-              Not implemented.<br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
-          </td>
-        </tr>
-       <tr>
-          <td><p align="center">5</p></td>
-          <td><p align="center">DCL</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              DC Low.<br>
-              Not implemented.<br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">4</p></td>
-          <td><p align="center">F35</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              35V Regulator Failure<br>
-              Not implemented.<br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">3-2</p></td>
-          <td><p align="center">F35</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Unused.<br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">1</p></td>
-          <td><p align="center">VLU<br>(WA0)</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Velocity Unsafe.<br>
-              Not implemented. <br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">0</p></td>
-          <td><p align="center">DCU</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              DC Unsafe<br>
-              Not implemented. <br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-### TUxx Error Position Register (RPEC1)
-
-The ECC in the RP06 tape is a “Fire Code” with the following generator polynomial:
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/fire_poly.png"></p>
-
-The RPEC1 Register reports the error position.  The ECC (Fire Code) in the RP06 is only useful with a record length of 4644 bits or less. This is a valid assumption because the maximum RP06 record length in 18-bit mode is 4608 bits – which is 128 36-bit words. The record length is smaller in 16-bit mode.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/ec1.png"></p>
-<p align="center">TUxx Error Position Register (RPEC1)</p>
-
-<div>
-  <div align="center">
-    <table border="1">
-      <thead>
-        <col width="100">
-        <col width="100">
-        <col width="100">
-        <col width="450">
-        <tr>
-          <td colspan="4"><p align="center"><strong>RP Error Position Register (RPEC1) – IO Address 776744</strong></p></td>
-        </tr>
-        <tr>
-          <td><p align="center"><strong>Bit(s)</strong></p></td>
-          <td><p align="center"><strong>Mnemonic</strong></p></td>
-          <td><p align="center"><strong>R/W</strong></p></td>
-          <td><p align="center"><strong>Description</strong></p></td>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><p align="center">15-13</p></td>
-          <td><p align="center">-</p></td>
-          <td><p align="center">R</p></td>
-          <td>
-            <p align="left">
-              Writes ignored. <br>
-              Always read as zero.
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">12-0</p></td>
-          <td><p align="center">EC1</p></td>
-          <td><p align="center">R</p></td>
-          <td>
-            <p align="left">
-              Not implemented. <br>
-              Writes ignored. <br>
-              Always read as zero.
-            </p>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-### TUxx Error Pattern Register (RPEC2)
-
-The RPEC2 Register reports error correction data. The ECC (Fire Code) in the RP06 can only correct burst errors with a length of 11 bits or less.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/ec2.png"></p>
-<p align="center">TUxx Error Pattern Register (RPEC2)</p>
-
-<div>
-  <div align="center">
-    <table border="1">
-      <thead>
-        <col width="100">
-        <col width="100">
-        <col width="100">
-        <col width="450">
-        <tr>
-          <td colspan="4"><p align="center"><strong>RP Error Pattern Register (RPEC2) – IO Address 776746</strong></p></td>
-        </tr>
-        <tr>
-          <td><p align="center"><strong>Bit(s)</strong></p></td>
-          <td><p align="center"><strong>Mnemonic</strong></p></td>
-          <td><p align="center"><strong>R/W</strong></p></td>
-          <td><p align="center"><strong>Description</strong></p></td>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><p align="center">15-12</p></td>
-          <td><p align="center">-</p></td>
-          <td><p align="center">R</p></td>
-          <td>
-            <p align="left">
-              Writes ignored. <br>
-              Always read as zero.
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">11-0</p></td>
-          <td><p align="center">EC2</p></td>
-          <td><p align="center">R</p></td>
-          <td>
-            <p align="left">
-              Not implemented. <br>
-              Writes ignored. <br>
-              Always read as zero.
-            </p>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
 
 ## Status
 
