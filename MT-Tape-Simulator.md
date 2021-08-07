@@ -251,8 +251,8 @@ Some of the bits in the MTCS1 Register are implemented in the RH11 Controller an
         <col width="100">
         <col width="100">
         <col width="100">
-        <col width="50">
-        <col width="400">
+        <col width="100">
+        <col width="300">
         <tr>
           <td colspan="5"><p align="center"><strong>MT Control and Status Register #1 (MTCS1) – IO Address 772440</strong></p></td>
         </tr>
@@ -328,14 +328,14 @@ Some of the bits in the MTCS1 Register are implemented in the RH11 Controller an
           <td colspan="2" align="left"><p>See RH controller</p></td>
         </tr>
         <tr>
-          <td rowspan="28"><p align="center">5-1</p></td>
-          <td rowspan="28"><p align="center">FUN</p></td>
-          <td rowspan="28"><p align="center">R/W</p></td>
+          <td rowspan="23"><p align="center">5-1</p></td>
+          <td rowspan="23"><p align="center">FUN[4:0]</p></td>
+          <td rowspan="23"><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Controller Function</p>
-              <p>See <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#functions">
-                https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#functions</a>
-                for a description of these functions.</p>
+              <p>See the section entitled
+                <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#functions">
+                Simulator Functions</a> for a description of these functions.</p>
               <p>FUN is only modified by writing to this field.</p>
               <p><em>FUN is NOT reset by either the IO Bridge Clear or Controller Clear.</em></p>
             </p>
@@ -351,102 +351,82 @@ Some of the bits in the MTCS1 Register are implemented in the RH11 Controller an
         </tr>
         <tr>
           <td><p align="center">01</p></td>
-          <td><p>No operation</p></td>
-        </tr>
-         <tr>
+          <td><p>Unload</p></td>
+        ​</tr>
+        <tr>
           <td><p align="center">02</p></td>
           <td><p>Illegal function</p></td>
         ​</tr>
         <tr>
           <td><p align="center">03</p></td>
-          <td><p>Rewind off-line</p></td>
-        ​</tr>
-        <tr>
-          <td><p align="center">04-06</p></td>
-          <td><p>Illegal function(s)</p></td>
-        ​</tr>
-        <tr>
-          <td><p align="center">07</p></td>
           <td><p>Rewind</p></td>
         ​</tr>
         <tr>
-          <td><p align="center">10</p></td>
-          <td><p>Illegal function</p></td>
-        ​</tr>
-        <tr>
-          <td><p align="center">11</p></td>
+          <td><p align="center">04</p></td>
           <td><p>Drive Clear</p></td>
         ​</tr>
         <tr>
-          <td><p align="center">12-24</p></td>
-          <td><p>Illegal function(2)</p></td>
+          <td><p align="center">05-07</p></td>
+          <td><p>Illegal function</p></td>
         ​</tr>
         <tr>
-          <td><p align="center">25</p></td>
+          <td><p align="center">10</p></td>
+          <td><p>Read-in Preset</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p>Illegal function</p></td>
+        ​</tr>
+        <tr>
+          <td><p align="center">12</p></td>
           <td><p>Erase</p></td>
         ​</tr>
         <tr>
-          <td><p align="center">26</p></td>
+          <td><p align="center">13</p></td>
+          <td><p>Write tape mark</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p>Space forward</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p>Space Reverse</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">16-23</p></td>
+          <td><p>Illegal function</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">24</p></td>
+          <td><p>Write check forward</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">25-26</p></td>
           <td><p>Illegal function</p></td>
         </tr>
         <tr>
           <td><p align="center">27</p></td>
-          <td><p>Write tape mark</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">30</p></td>
-          <td><p>Illegal function</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">31</p></td>
-          <td><p>Space forward</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">32</p></td>
-          <td><p>Illegal function</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">33</p></td>
-          <td><p>Space Reverse</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">34-50</p></td>
-          <td><p>Illegal function(s)</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">51</p></td>
-          <td><p>Write check forward</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">52-56</p></td>
-          <td><p>Illegal function(s)</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">57</p></td>
           <td><p>Write check reverse</p></td>
         </tr>
         <tr>
-          <td><p align="center">60</p></td>
-          <td><p>Illegal function</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">61</p></td>
+          <td><p align="center">30</p></td>
           <td><p>Write forward</p></td>
         </tr>
         <tr>
-          <td><p align="center">62-70</p></td>
-          <td><p>Illegal function(s)</p></td>
+          <td><p align="center">31-33</p></td>
+          <td><p>Illegal function</p></td>
         </tr>
         <tr>
-          <td><p align="center">71</p></td>
+          <td><p align="center">34</p></td>
           <td><p>Read forward</p></td>
         </tr>
         <tr>
-          <td><p align="center">72-76</p></td>
-          <td><p>Illegal function(s)</p></td>
+          <td><p align="center">35-36</p></td>
+          <td><p>Illegal function</p></td>
         </tr>
         <tr>
-          <td><p align="center">77</p></td>
+          <td><p align="center">37</p></td>
           <td><p>Read reverse</p></td>
         </tr>
         <tr>
@@ -1558,7 +1538,7 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
 An MT drive has the ability to offset its heads off of the track centerline in either direction.  This would have been useful to read data of a tape drive where the head position was uncalibrated or where the tape had become damaged.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/tc.png"></p>
-<p align="center">MT Offset Register (MTTC)</p>
+<p align="center">MT Tape Control Register (MTTC)</p>
 <div>
   <div align="center">
     <table border="1">
@@ -1861,7 +1841,7 @@ The TWU45 can execute the following commands:
       </thead>
       <tbody>
         <tr>
-          <td><p align="center">01</p></td>
+          <td><p align="center">0</p></td>
           <td><p align="center">No Op</p></td>
           <td>
             <p>Does nothing</p>
@@ -1869,11 +1849,11 @@ The TWU45 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">03</p></td>
-          <td><p align="center">Rewind Offline</p></td>
+          <td><p align="center">01</p></td>
+          <td><p align="center">Unload</p></td>
           <td>
             <p>Initiates a rewind on selected transport, places it off-line, and unloads tape.</p>
-            <p>When initiated, the Rewind Offline function does the following:</p>
+            <p>When initiated, the Unload function does the following:</p>
             <ul>
               <li>Sets Drive Ready (MTDS[DRY]), and</li>
               <li>Sets Slave Status Change (MDTS[SSC]), and</li>
@@ -1883,7 +1863,7 @@ The TWU45 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">07</p></td>
+          <td><p align="center">02</p></td>
           <td><p align="center">Rewind</p></td>
           <td>
             <p>Rewinds to the Beginning-of-Tape (BOT) marker on selected transport.</p>
@@ -1893,8 +1873,8 @@ The TWU45 can execute the following commands:
               <li>Sets Positioning in Progress (MTDS[PIP]), and</li>
               <li>Sets Attention Active (MTDS[ATA])</li>
             </ul>
-            <p>The BOT marker is found, the function:</p>
-            <li>
+            <p>When the BOT marker is found, the function:</p>
+            <ul>
               <li>Sets Slave Status Change (MDTS[SSC]), and</li>
               <li>Clears Positioning in Progress (MTDS[PIP]).</li>
             </ul>
@@ -1906,7 +1886,7 @@ The TWU45 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">11</p></td>
+          <td><p align="center">04</p></td>
           <td><p align="center">Drive Clear</p></td>
           <td>
             <p>Resets all TMO2 and the selected transport devices only.
@@ -1915,7 +1895,7 @@ The TWU45 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">25</p></td>
+          <td><p align="center">12</p></td>
           <td><p align="center">Erase</p></td>
           <td>
             <p>Erases approximately 3 inches of tape.</p>
@@ -1927,7 +1907,7 @@ The TWU45 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">27</p></td>
+          <td><p align="center">13</p></td>
           <td><p align="center">Write Tape Mark</p></td>
           <td>
             <p>Writes a special tape mark on the selected transport.<p>
@@ -1939,7 +1919,7 @@ The TWU45 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">31</p></td>
+          <td><p align="center">14</p></td>
           <td><p align="center">Space Forward</p></td>
           <td>
             <p>Moves the tape forward (toward EOT) on the selected transport over the number of records
@@ -1953,7 +1933,7 @@ The TWU45 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">33</p></td>
+          <td><p align="center">14</p></td>
           <td><p align="center">Space Reverse</p></td>
           <td>
             <p>Moves the tape reverse(toward BOT) on the selected transport over the number
@@ -1967,7 +1947,7 @@ The TWU45 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">51</p></td>
+          <td><p align="center">24</p></td>
           <td><p align="center">Write Check Forward</p></td>
           <td>
             <p>Does a word-by-word comparison of specified memory locations with the tape record
@@ -1976,7 +1956,7 @@ The TWU45 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">57</p></td>
+          <td><p align="center">27</p></td>
           <td><p align="center">Write Check Reverse</p></td>
           <td>
             <p>Does a word-by-word comparison of specified memory locations with
@@ -1986,7 +1966,7 @@ The TWU45 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">61</p></td>
+          <td><p align="center">30</p></td>
           <td><p align="center">Write Forward</p></td>
           <td>
             <p>Writes one tape record on the selected transport in the forward
@@ -1995,7 +1975,7 @@ The TWU45 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">71</p></td>
+          <td><p align="center">34</p></td>
           <td><p align="center">Read Forward</p></td>
           <td>
             <p>Reads one tape record on the selected transport in the forward
@@ -2004,7 +1984,7 @@ The TWU45 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">77</p></td>
+          <td><p align="center">37</p></td>
           <td><p align="center">Read Reverse</p></td>
           <td>
             <p>Reads one tape record from the selected transport in the reverse
