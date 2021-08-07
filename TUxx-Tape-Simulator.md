@@ -734,12 +734,12 @@ This register reports the status of the tape drive
   </div>
 </div>
 
-### TUxx Error #1 Register (RPER1)
+### TUxx Error #1 Register (MTER)
 
 This register contains the error status of the addressed drive.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/er1.png"></p>
-<p align="center">TUxx Error Register #1 (RPER1)</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/er.png"></p>
+<p align="center">TUxx Error Register (MTER)</p>
 
 <div>
   <div align="center">
@@ -750,7 +750,7 @@ This register contains the error status of the addressed drive.
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>RP Error Register #1 (RPER1) – IO Address 776714</strong></p></td>
+          <td colspan="4"><p align="center"><strong>MT Error Register (MTER) – IO Address 772454</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -762,42 +762,21 @@ This register contains the error status of the addressed drive.
       <tbody>
         <tr>
           <td><p align="center">15</p></td>
-          <td><p align="center">DCK</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">COR/<br>CRC</p></td>
+          <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Data Check<br>
-              DCK is implemented only as necessary to pass certain diagnostic tests.<br>
-              DCK is asserted under the following conditions:
-              <ol>
-                <li>Writing a '1' to DCK, or </li>
-                <li>DCK is asserted in Diagnostic Mode (RPMR[DMD] asserted) when the data ECC check fails.<\li>
-              </ol>
-              DCK is negated under the following conditions:
-              <ol>
-                <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
-              </ol>
-            </p>
+            <p>Correctable Data/CRC Error</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">14</p></td>
           <td><p align="center">UNS</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Unsafe<br>
-              Not implemented.<br>
-              UNS is asserted by writing a '1' to DCK.<br>
-              UNS is negated under the following conditions:
-              <ol>
-                <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
-              </ol>
-            </p>
+            <p>Unsafe</p>
+            <p>Not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -805,8 +784,7 @@ This register contains the error status of the addressed drive.
           <td><p align="center">OPI</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Operation Incomplete<br>
+            <p>Operation Incomplete</p>
               OPI is implemented only as necessary to pass certain diagnostic tests.<br>
               OPI is asserted under the following conditions:
               <ol>
@@ -825,14 +803,13 @@ This register contains the error status of the addressed drive.
             </p>
           </td>
         </tr>
-
         <tr>
           <td><p align="center">12</p></td>
           <td><p align="center">DTE</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Drive Timing Error<br>
+            <p>Drive Timing Error</p>
+            <p>
               DTE is implemented only as necessary to pass certain diagnostic tests.<br>
               DTE is asserted under the following conditions:
               <ol>
@@ -1087,7 +1064,7 @@ This register contains the error status of the addressed drive.
 The Attention Summary Pseudo Register allows the program to examine or modify the status of all tape drives in a single operation.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/as.png"></p>
-<p align="center">TUxx Attention Summary Register (RPAS</p>
+<p align="center">TUxx Attention Summary Register (MTAS</p>
 
 <div>
   <div align="center">
@@ -1098,7 +1075,7 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>RP Attention Summary (RPAS) – IO Address 776716</strong></p></td>
+          <td colspan="4"><p align="center"><strong>MT Attention Summary (MTAS) – IO Address 772456</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -1112,7 +1089,10 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">15-8</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left">Writes ignored. <br> Always read as zero.</p></td>
+          <td>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">7</p></td>
