@@ -1,4 +1,55 @@
-The KS10 FPGA includes an a Disk Controller that is register compatible with the RH11 Massbus Disk Controller. This disk controller 'front-ends' a single Secure Digital High-Capacity (SDHC) disk card interface that emulates an array of 8 RP06 Disk Drives.
+
+The KS10 FPGA includes one or more RH11 Massbus Controllers.  Typically one Massbus Controller attached to UBA1 interfaces to a Disk Controller.  The other Massbus Controller is attached to UBA3 and interfaces to a Tape Controller.  In the KS10 FPGA, the Tape Controller is not implemented.
+
+The RH11 FPGA implementation is fully parameterized and may be configured as follows:
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="250">
+        <tr>
+          <td colspan="6"><p align="center"><strong>RH11 Configuration</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Device</strong></p></td>
+          <td><p align="center"><strong>UBA</strong></p></td>
+          <td><p align="center"><strong>Interrupt</strong></p></td>
+          <td><p align="center"><strong>Interrupt<br>Vector</strong></p></td>
+          <td><p align="center"><strong>Base<br>Address</strong></p></td>
+          <td><p align="center"><strong>Use</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">RH11 #1</p></td>
+          <td><p align="center">UBA1</p></td>
+          <td><p align="center">6</p></td>
+          <td><p align="center">000254</p></td>
+          <td><p align="center">776700</p></td>
+          <td><p align="left">Disk Controller</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">RH11 #2</p></td>
+          <td><p align="center">UBA3</p></td>
+          <td><p align="center">6</p></td>
+          <td><p align="center">000224</p></td>
+          <td><p align="center">772440</p></td>
+          <td><p align="left">Tape Controller</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+ an a Disk Controller that is register compatible with the RH11 Massbus Disk Controller. This disk controller 'front-ends' a single Secure Digital High-Capacity (SDHC) disk card interface that emulates an array of 8 RP06 Disk Drives.
+
+The KS10 FPGA can support multiple RH11 devices.   The configuration parameters of these devices are summarized below in Table 54.
 
 A block diagram of the RH11 Disk Controller and the RP06 Disk Drive emulator is illustrated below.
 
