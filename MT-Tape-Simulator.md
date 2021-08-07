@@ -119,13 +119,13 @@ Each of the individual tape drives maintains its own state.  In this context, th
       </tr>
       <tr>
         <td><p align="center">772474</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-bus-address-extension-register-mtbae">MTBAE</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-bus-address-external-register-mtbae">MTBAE</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Bus Address Extension Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772476</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-control-and-status-3-register-mtcs3">MTCS3</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-control-and-status-3-register-mtcsr3">MTCS3</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Control/Status Register #3</p></td>
       </tr>
