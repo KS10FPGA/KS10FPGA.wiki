@@ -35,7 +35,7 @@ Each of the individual tape drives maintains its own state.  In this context, th
       </thead>
       <tr>
         <td><p align="center">772440</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-control-and-status-1-register-mtcs1">MTCS1</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-control-and-status-1-register-mtcs1">MTCS1</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Control and Status Register #1</p></td>
       </tr>
@@ -53,7 +53,7 @@ Each of the individual tape drives maintains its own state.  In this context, th
       </tr>
       <tr>
         <td><p align="center">772446</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-frame-count-register-mtfc">MTFC</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-frame-count-register-mtfc">MTFC</a></p></td>
         <td><p align="center">R/W</td>
         <td><p align="left">Frame Count Register</p></td>
       </tr>
@@ -65,7 +65,7 @@ Each of the individual tape drives maintains its own state.  In this context, th
       </tr>
       <tr>
         <td><p align="center">772452</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-drive-status-register-rpds">MTDS</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-drive-status-register-rpds">MTDS</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Drive Status Register</p></td>
       </tr>
