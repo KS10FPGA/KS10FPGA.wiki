@@ -83,7 +83,7 @@ Each of the individual tape drives maintains its own state.  In this context, th
       </tr>
       <tr>
         <td><p align="center">772460</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-check-character-register-mtck">MTCK</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-check-character-register-mtcc">MTCC</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Check Character Register</p></td>
       </tr>
