@@ -333,7 +333,9 @@ Some of the bits in the MTCS1 Register are implemented in the RH11 Controller an
           <td rowspan="28"><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Controller Function</p>
-              <p>See <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#functions">https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#functions</a> for a description of these functions.</p>
+              <p>See <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#functions">
+                https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#functions</a>
+                for a description of these functions.</p>
               <p>FUN is only modified by writing to this field.</p>
               <p><em>FUN is NOT reset by either the IO Bridge Clear or Controller Clear.</em></p>
             </p>
@@ -1857,31 +1859,53 @@ The TWU45 can execute the following commands:
           <td><p align="center">No Op</p></td>
           <td>
             <p>Does nothing</p>
-            <p>Clears CSR1[GO] immediately.</p>
+            <p>Clears GO (MTCSR1[GO]) immediately.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">03</p></td>
           <td><p align="center">Rewind Offline</p></td>
           <td>
-            <p>Does TBD</p>
-            <p>Clears CSR1[GO] when completed.</p>
+            <p>Initiates a rewind on selected transport, places it off-line, and unloads tape.</p>
+            <p>When initiated, the Rewind Offline function does the following:</p>
+            <ul>
+              <li>Sets Drive Ready (MTDS[DRY]), and</li>
+              <li>Sets Slave Status Change (MDTS[SSC]), and</li>
+              <li>Sets Attention Active (MTDS[ATA]).</li>
+            </ul>
+            <p>Rewind clears GO (CSR1[GO]) when completed.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">07</p></td>
           <td><p align="center">Rewind</p></td>
           <td>
-            <p>Does TBD</p>
-            <p>Clears CSR1[GO] when completed.</p>
+            <p>Rewinds to the Beginning-of-Tape (BOT) marker on selected transport.</p>
+            <p>When the rewind function is initiated, the function:</p>
+            <ul>
+              <li>Sets Data Ready (MTDS[DRY]), and</li>
+              <li>Sets Positioning in Progress (MTDS[PIP]), and</li>
+              <li>Sets Attention Active (MTDS[ATA])</li>
+            </ul>
+            <p>The BOT marker is found, the function:</p>
+            <li>
+              <li>Sets Slave Status Change (MDTS[SSC]), and</li>
+              <li>Clears Positioning in Progress (MTDS[PIP]).</li>
+            </ul>
+            <p>The Rewind function causes two interrupts:</p>
+            <ul>
+              <li>Rewind underway, and</li>
+              <li>Slave Status Change when BOT is found.</li>
+            </ul>
           </td>
         </tr>
         <tr>
           <td><p align="center">11</p></td>
           <td><p align="center">Drive Clear</p></td>
           <td>
-            <p>Resets all TMO2 and the selected transport devices only.  This does not affect unselected transport devices.</p>
-            <p>Clears CSR1[GO] immediately.</p>
+            <p>Resets all TMO2 and the selected transport devices only.
+               This does not affect unselected transport devices.</p>
+            <p>The Drive Clear function clears GO (CSR1[GO]) immediately.</p>
           </td>
         </tr>
         <tr>
@@ -1889,7 +1913,11 @@ The TWU45 can execute the following commands:
           <td><p align="center">Erase</p></td>
           <td>
             <p>Erases approximately 3 inches of tape.</p>
-            <p>Clears GO and sets ATA when completed.</p>
+            <p>When completed, Erase does the following:</p>
+            <ul>
+              <li>Sets Attention Active (MTDS[ATA]), and</li>
+              <li>Clears GO (MTCSR1[GO]).</p>
+            </ul>
           </td>
         </tr>
         <tr>
@@ -1897,67 +1925,85 @@ The TWU45 can execute the following commands:
           <td><p align="center">Write Tape Mark</p></td>
           <td>
             <p>Writes a special tape mark on the selected transport.<p>
-            <p>Clears GO and sets ATA when completed.</p>
+            <p>When completed, Write Tape Mark does the following:</p>
+            <ul>
+              <li>Sets Attention Active (MTDS[ATA]), and</li>
+              <li>Clears GO (MTCSR1[GO]).</p>
+            </ul>
           </td>
         </tr>
         <tr>
           <td><p align="center">31</p></td>
           <td><p align="center">Space Forward</p></td>
           <td>
-            <p>Moves the tape forward (toward EOT) on the selected transport over the number of records specified by the Frame Count register.
-               This function aborts if a Tape Mark or End-Of-Tape indication is detected prior to specified frame count.</p>
-            <p>Clears GO and sets ATA when completed.</p>
+            <p>Moves the tape forward (toward EOT) on the selected transport over the number of records
+               specified by the Frame Count register. This function aborts if a Tape Mark or End-Of-Tape
+                indication is detected prior to specified frame count.</p>
+            <p>When completed, the Space Forward function:</p>
+            <ul>
+              <li>Sets Attention Active (MTDS[ATA]), and</li>
+              <li>Clears GO (MTCSR1[GO]).</p>
+            </ul>
           </td>
         </tr>
         <tr>
           <td><p align="center">33</p></td>
           <td><p align="center">Space Reverse</p></td>
           <td>
-            <p>Moves the tape reverse(toward BOT) on the selected transport over the number of records specified by the Frame Count register.
-               This function aborts if a Tape Mark or Beginning-Of-Tape indication is detected prior to specified frame count.</p>
-            <p>Clears GO and sets ATA when completed.</p>
+            <p>Moves the tape reverse(toward BOT) on the selected transport over the number
+               of records specified by the Frame Count register. This function aborts if a
+               Tape Mark or Beginning-Of-Tape indication is detected prior to specified frame count.</p>
+            <p>When completed, the Space Reverse function:</p>
+            <ul>
+              <li>Sets Attention Active (MTDS[ATA]), and</li>
+              <li>Clears GO (MTCSR1[GO]).</p>
+            </ul>
           </td>
         </tr>
         <tr>
           <td><p align="center">51</p></td>
           <td><p align="center">Write Check Forward</p></td>
           <td>
-            <p>Does a word-by-word comparison of specified memory locations with the tape record read from tape in the forward direction.
-               The Record Length is set by Frame Count register.</p>
-            <p>Clears GO when completed.</p>
+            <p>Does a word-by-word comparison of specified memory locations with the tape record
+               read from tape in the forward direction. The Record Length is set by Frame Count register.</p>
+            <p>When completed, the Write Check Forward function clears MTCSR1[GO].</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">57</p></td>
           <td><p align="center">Write Check Reverse</p></td>
           <td>
-            <p>Does a word-by-word comparison of specified memory locations with the tape record read from tape in the reverse direction.
-               The Record Length is set by Frame Count register.</p>
-            <p>Clears GO when completed.</p>
+            <p>Does a word-by-word comparison of specified memory locations with
+               the tape record read from tape in the reverse direction. The Record
+               Length is set by Frame Count register.</p>
+            <p>When completed, the Write Check Reverse function clears MTCSR1[GO].</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">61</p></td>
           <td><p align="center">Write Forward</p></td>
           <td>
-            <p>Writes one tape record on the selected transport in the forward direction. The Record Length is set by Frame Count register.</p>
-            <p>Clears GO when completed.</p>
+            <p>Writes one tape record on the selected transport in the forward
+               direction. The Record Length is set by Frame Count register.</p>
+            <p>When completed, the Write Forward function clears MTCSR1[GO].</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">71</p></td>
           <td><p align="center">Read Forward</p></td>
           <td>
-            <p>Reads one tape record on the selected transport in the forward direction. The Record Length is set by Frame Count register.</p>
-            <p>Clears GO when completed.</p>
+            <p>Reads one tape record on the selected transport in the forward
+              direction. The Record Length is set by Frame Count register.</p>
+            <p>When completed, the Read Forward function clears MTCSR1[GO].</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">77</p></td>
           <td><p align="center">Read Reverse</p></td>
           <td>
-            <p>Reads one tape record from the selected transport in the reverse direction. The Record Length is set by Frame Count register.</p>
-            <p>Clears GO when completed.</p>
+            <p>Reads one tape record from the selected transport in the reverse
+               direction. The Record Length is set by Frame Count register.</p>
+            <p>When completed, the Read Forward function clears MTCSR1[GO].</p>
           </td>
         </tr>
       </tbody>
