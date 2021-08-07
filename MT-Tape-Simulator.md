@@ -239,7 +239,7 @@ The MASSBUS Register addresses are summarized below. This is provided for refere
 
 ### MT Control and Status #1 Register (MTCS1)
 
-Some of the bits in the RPCS1 Register are implemented in the RH11 Controller and some bits are implemented in the MT Device.
+Some of the bits in the MTCS1 Register are implemented in the RH11 Controller and some bits are implemented in the MT Device.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/cs1.png"></p>
 <p align="center">MT Control and Status Register #1 (MTCS1)</p>
@@ -254,7 +254,7 @@ Some of the bits in the RPCS1 Register are implemented in the RH11 Controller an
         <col width="50">
         <col width="400">
         <tr>
-          <td colspan="5"><p align="center"><strong>MT Control and Status Register #1 (RPCS1) – IO Address 772440</strong></p></td>
+          <td colspan="5"><p align="center"><strong>MT Control and Status Register #1 (MTCS1) – IO Address 772440</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -570,7 +570,7 @@ This register reports the status of the tape drive
                <li>Writing a ‘1’ to the bit associated with this drive in the Attention Summary (MTAS) pseudo register, or</li>
                <li>Writing to MTCS1 under the following conditions:</li>
                <ol>
-                 <li>Go-bit (RPCS1[GO]) asserted, and
+                 <li>Go-bit (MTCS1[GO]) asserted, and
                  <li>No Parity Error (MTCS2[PAT] negated), and
                  <li>No Composite Error (MTDS[ERR] negated)
                </ol>
@@ -585,7 +585,7 @@ This register reports the status of the tape drive
           <td>
             <p align="left">
              Composite Error<br>
-             ERR is asserted if any bits in RPER1, RPER2, or RPER3 are set.  This bit is combinationally
+             ERR is asserted if any bits in MTER1, MTER2, or MTER3 are set.  This bit is combinationally
              derived from those registers – clearing that bit in that register will negate ERR.<br>
              When ERR is asserted , the only command that is accepted is the “Drive Clear” command.
             </p>
