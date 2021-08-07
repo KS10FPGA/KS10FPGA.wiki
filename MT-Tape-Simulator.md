@@ -695,6 +695,8 @@ This register reports the status of the tape drive
           <td><p align="center">R</p></td>
           <td>
             <p>Slave Attention</p>
+            <p>Set by a selected slave which requires attention due to coming on-line.</p>
+            <p>SLA is cleared by asserting <em>Drive Clear (RHCS1[CLR] / MTCS1[CLR])</em> or asserting <em>IO Bridge Clear (UBASR[INI])</em>.
           </td>
         </tr>
       </tbody>
@@ -1866,8 +1868,12 @@ The TWU45 can execute the following commands:
           <td><p align="center">0</p></td>
           <td><p align="center">No Op</p></td>
           <td>
-            <p>Does nothing</p>
-            <p>Clears GO (MTCSR1[GO]) immediately.</p>
+            <p>No tape motion or status change occurs in the selected slave.</p>
+            <p>Executing a No Op does the following:</p>
+            <ul>
+              <li>Sets Drive Ready (MTDS[DRY]) immediately.</li>
+              <li>Clears GO (MTCSR1[GO]) immediately.</li>
+            </ul>
           </td>
         </tr>
         <tr>
@@ -1878,10 +1884,12 @@ The TWU45 can execute the following commands:
             <p>When initiated, the Unload function does the following:</p>
             <ul>
               <li>Sets Drive Ready (MTDS[DRY]), and</li>
+              <li>Sets Slave Attention (MTDS[SLA], and</li>
               <li>Sets Slave Status Change (MDTS[SSC]), and</li>
               <li>Sets Attention Active (MTDS[ATA]).</li>
             </ul>
             <p>Rewind clears GO (CSR1[GO]) when completed.</p>
+            <p>Note: Operator intervention is required to bring the slave back ONLINE.</p>
           </td>
         </tr>
         <tr>
