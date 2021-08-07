@@ -118,12 +118,6 @@ Each of the individual tape drives maintains its own state.  In this context, th
         <td><p align="left">Tape Control Register</p></td>
       </tr>
       <tr>
-        <td><p align="center">772474</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-bus-address-external-register-mtbae">MTBAE</a></p></td>
-        <td><p align="center">R/W</p></td>
-        <td><p align="left">Bus Address Extension Register</p></td>
-      </tr>
-      <tr>
         <td><p align="center">772476</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-control-and-status-3-register-mtcsr3">MTCS3</a></p></td>
         <td><p align="center">R</p></td>
@@ -179,7 +173,7 @@ The MASSBUS Register addresses are summarized below. This is provided for refere
       <tr>
         <td><p align="center">5</p></td>
         <td><p align="center">5</p></td>
-        <td><p align="center">MTDA</p></td>
+        <td><p align="center">MTFC</p></td>
       </tr>
       <tr>
         <td><p align="center">6</p></td>
@@ -189,7 +183,7 @@ The MASSBUS Register addresses are summarized below. This is provided for refere
       <tr>
         <td><p align="center">7</p></td>
         <td><p align="center">7</p></td>
-        <td><p align="center">MTLA</p></td>
+        <td><p align="center">MTCC</p></td>
       </tr>
       <tr>
         <td><p align="center">8</p></td>
@@ -199,37 +193,12 @@ The MASSBUS Register addresses are summarized below. This is provided for refere
       <tr>
         <td><p align="center">9</p></td>
         <td><p align="center">11</p></td>
-        <td><p align="center">MTOF</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">10</p></td>
-        <td><p align="center">12</p></td>
-        <td><p align="center">MTDC</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">11</p></td>
-        <td><p align="center">13</p></td>
-        <td><p align="center">MTCC</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">12</p></td>
-        <td><p align="center">14</p></td>
-        <td><p align="center">MTER2</p></td>
+        <td><p align="center">MTTC</p></td>
       </tr>
       <tr>
         <td><p align="center">13</p></td>
         <td><p align="center">15</p></td>
         <td><p align="center">MTER3</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">14</p></td>
-        <td><p align="center">16</p></td>
-        <td><p align="center">MTEC1</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">15</p></td>
-        <td><p align="center">17</p></td>
-        <td><p align="center">MTEC2</p></td>
       </tr>
     </table>
   </div>
@@ -1266,15 +1235,16 @@ The maintenance register is implemented as much as is required to pass diagnosti
         <col width="100">
         <col width="100">
         <col width="100">
-        <col width="450">
+        <col width="100">
+        <col width="350">
         <tr>
-          <td colspan="4"><p align="center"><strong>MT Maintenance Register (MTMR) – IO Address 772464</strong></p></td>
+          <td colspan="5"><p align="center"><strong>MT Maintenance Register (MTMR) – IO Address 772464</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
           <td><p align="center"><strong>Mnemonic</strong></p></td>
           <td><p align="center"><strong>R/W</strong></p></td>
-          <td><p align="center"><strong>Description</strong></p></td>
+          <td colspan="2"><p align="center"><strong>Description</strong></p></td>
         </tr>
       </thead>
       <tbody>
@@ -1282,39 +1252,91 @@ The maintenance register is implemented as much as is required to pass diagnosti
           <td><p align="center">15-7</p></td>
           <td><p align="center">MDF[8:0]</p></td>
           <td><p align="center">R/W</p></td>
-          <td><p>Maintenance Data Field</p></td>
+          <td colspan="2"><p>Maintenance Data Field</p></td>
         </tr>
         <tr>
           <td><p align="center">6</p></td>
           <td><p align="center">BPICLK</p></td>
           <td><p align="center">R</p></td>
-          <td>
+          <td colspan="2">
             <p>200 BPI Clock</p>
             <p>Writes ignored</p>
-            <p>Note: The TU45 transport seems to write at 75 inches per second.  This implies that the clock is 15 KHz.</p>
+            <p>Note: The TU45 transport seems to write at 75<br>
+               inches per second.  This implies that the clock is 15 KHz.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">5</p></td>
           <td><p align="center">MC</p></td>
           <td><p align="center">R</p></td>
-          <td>
+          <td colspan="2">
             <p>Maintenance Clock</p>
          </td>
         </tr>
         <tr>
-          <td><p align="center">4-1</p></td>
-          <td><p align="center">MOP[3:0]</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p>Maintenance Opcode</p>
-          </td>
+          <td rowspan="15"><p align="center">4-1</p></td>
+          <td rowspan="15"><p align="center">MOP[3:0]</p></td>
+          <td rowspan="15"><p align="center">R/W</p></td>
+          <td colspan="2"><p align="center"><strong>Maintenance Opcode</strong></p></td>
+        </tr>
+        <tr>
+        <tr>
+           <td><p align="center"><strong>Op Code<br>(Octal)</strong></p></td>
+           <td><p align="center"><strong>Remarks</strong></p></td>
+        </tr>
+        <tr>
+           <td><p align="center">00</p></td>
+           <td><p>No OP</p></td>
+        </tr>
+        <tr>
+           <td><p align="center">01</p></td>
+           <td><p>Interchange Read</p></td>
+        </tr>
+        <tr>
+           <td><p align="center">02</p></td>
+           <td><p>Even Parity</p></td>
+        </tr>
+        <tr>
+           <td><p align="center">03</p></td>
+           <td><p>Data Wraparound, Global</p></td>
+        </tr>
+        <tr>
+           <td><p align="center">04</p></td>
+           <td><p>Data Wraparound, Partial</p></td>
+        </tr>
+        <tr>
+           <td><p align="center">05</p></td>
+           <td><p>Data Wraparound, Formatter Write</p></td>
+        </tr>
+        <tr>
+           <td><p align="center">06</p></td>
+           <td><p>Data Wraparound, Formatter Read</p></td>
+        </tr>
+        <tr>
+           <td><p align="center">07</p></td>
+           <td><p>Cripple Reception of OCC</p></td>
+        </tr>
+        <tr>
+           <td><p align="center">10</p></td>
+           <td><p>Suppress CRC check in NRZI mode.<br>Suppress detection of data in logical track 1 in PE mode.</p></td>
+        </tr>
+        <tr>
+           <td><p align="center">11</p></td>
+           <td><p>Set Bit-5 of tape date in NRZI mode.<br>Suppress detection of data in logical track 1 and 2 in PE mode.</p></td>
+        </tr>
+        <tr>
+           <td><p align="center">12</p></td>
+           <td><p>Maintenance Mode End of Record.</p></td>
+        </tr>
+        <tr>
+           <td><p align="center">13</p></td>
+           <td><p>Invert Bit-1 of preamble and postamble in PE mode.</p></td>
         </tr>
         <tr>
           <td><p align="center">0</p></td>
           <td><p align="center">MM</p></td>
           <td><p align="center">R/W</p></td>
-          <td>
+          <td colspan="2">
             <p>Maintenance Mode</p>
           </td>
         </tr>
