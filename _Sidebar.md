@@ -142,7 +142,7 @@
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#status">FPGA Status</a></li>
     </ol>
-    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/TUxx-Tape-Simulator">TM02/TU45 Tape Simulator</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tm02tu45-mt-tape-simulator">TM02/TU45 Tape Simulator</a></li>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller">LP20 Printer Controller</a></li>
     <ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer">LP20 Registers</a></li>
