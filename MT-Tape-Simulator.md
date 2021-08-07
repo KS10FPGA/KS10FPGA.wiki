@@ -65,7 +65,7 @@ Each of the individual tape drives maintains its own state.  In this context, th
       </tr>
       <tr>
         <td><p align="center">772452</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-drive-status-register-rpds">MTDS</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-drive-status-register-mtds">MTDS</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Drive Status Register</p></td>
       </tr>
@@ -515,7 +515,7 @@ The Frame Count Register counts tape events.
   </div>
 </div>
 
-### MT Drive Status Register (RPDS)
+### MT Drive Status Register (MTDS)
 
 This register reports the status of the tape drive
 
@@ -531,7 +531,7 @@ This register reports the status of the tape drive
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>MT Drive Status Register (RPDS) – IO Address 772452</strong></p></td>
+          <td colspan="4"><p align="center"><strong>MT Drive Status Register (MTDS) – IO Address 772452</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -550,8 +550,8 @@ This register reports the status of the tape drive
              Attention Active<br>
              ATA is asserted under the following conditions:
              <ol>
-               <li>The tape transitions to “on-line” or “off-line” (i.e., RPDS[MOL]  changes state), or</li>
-               <li>Go with Composite Error (RPDS[ERR]) asserted, or</li>
+               <li>The tape transitions to “on-line” or “off-line” (i.e., MTDS[MOL]  changes state), or</li>
+               <li>Go with Composite Error (MTDS[ERR]) asserted, or</li>
                <li>One of the following “Positioning Commands” completes:</li>
                <ol>
                  <li>Unload, or</li>
@@ -567,12 +567,12 @@ This register reports the status of the tape drive
                <li>IO Bridge Clear, or</li>
                <li>Controller Clear, or</li>
                <li>Drive Clear command, or</li>
-               <li>Writing a ‘1’ to the bit associated with this drive in the Attention Summary (RPAS) pseudo register, or</li>
-               <li>Writing to RPCS1 under the following conditions:</li>
+               <li>Writing a ‘1’ to the bit associated with this drive in the Attention Summary (MTAS) pseudo register, or</li>
+               <li>Writing to MTCS1 under the following conditions:</li>
                <ol>
                  <li>Go-bit (RPCS1[GO]) asserted, and
-                 <li>No Parity Error (RPCS2[PAT] negated), and
-                 <li>No Composite Error (RPDS[ERR] negated)
+                 <li>No Parity Error (MTCS2[PAT] negated), and
+                 <li>No Composite Error (MTDS[ERR] negated)
                </ol>
              </ol>
             </p>
@@ -1014,7 +1014,7 @@ This register contains the error status of the addressed drive.
               RMR is asserted under the following conditions:
               <ol>
                  <li>Writing a '1' to RMR, or.</li>
-                 <li>Modifying any register (except RPAS or RPMR) when the unit is not ready; i.e., RPDS[DRY] is negated.</li>
+                 <li>Modifying any register (except RPAS or RPMR) when the unit is not ready; i.e., MTDS[DRY] is negated.</li>
               </ol>
               RMR is negated under the following conditions:
               <ol>
@@ -1054,7 +1054,7 @@ This register contains the error status of the addressed drive.
               <ol>
                  <li>Writing a '1' to ILF, or</li>
                  <li>Executing an illegal function, or</li>
-                 <li>Executing any function other than “Drive Clear” with Composite Error (RPDS[ERR]) asserted.</li>
+                 <li>Executing any function other than “Drive Clear” with Composite Error (MTDS[ERR]) asserted.</li>
               </ol>
               ILF is negated under the following conditions:
               <ol>
@@ -1112,8 +1112,8 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td>
             <p align="left">
               Attention Active on Tape 7<br>
-              ATA7 reflects value of Tape 7's RPDS[ATA].<br>
-              ATA7 is negated by writing 1 to Tape 7's RPDS[ATA].
+              ATA7 reflects value of Tape 7's MTDS[ATA].<br>
+              ATA7 is negated by writing 1 to Tape 7's MTDS[ATA].
            </p>
          </td>
        </tr>
@@ -1124,8 +1124,8 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td>
             <p align="left">
               Attention Active on Tape 6<br>
-              ATA6 reflects value of Tape 6's RPDS[ATA].<br>
-              ATA6 is negated by writing 1 to Tape 6's RPDS[ATA].
+              ATA6 reflects value of Tape 6's MTDS[ATA].<br>
+              ATA6 is negated by writing 1 to Tape 6's MTDS[ATA].
            </p>
          </td>
        </tr>
@@ -1136,8 +1136,8 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td>
             <p align="left">
               Attention Active on Tape 5<br>
-              ATA5 reflects value of Tape 5's RPDS[ATA].<br>
-              ATA5 is negated by writing 1 to Tape 5's RPDS[ATA].
+              ATA5 reflects value of Tape 5's MTDS[ATA].<br>
+              ATA5 is negated by writing 1 to Tape 5's MTDS[ATA].
            </p>
          </td>
        </tr>
@@ -1148,8 +1148,8 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td>
             <p align="left">
               Attention Active on Tape 4<br>
-              ATA4 reflects value of Tape 4's RPDS[ATA].<br>
-              ATA4 is negated by writing 1 to Tape 4's RPDS[ATA].
+              ATA4 reflects value of Tape 4's MTDS[ATA].<br>
+              ATA4 is negated by writing 1 to Tape 4's MTDS[ATA].
            </p>
          </td>
        </tr>
@@ -1160,8 +1160,8 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td>
             <p align="left">
               Attention Active on Tape 3<br>
-              ATA3 reflects value of Tape 3's RPDS[ATA].<br>
-              ATA3 is negated by writing 1 to Tape 3's RPDS[ATA].
+              ATA3 reflects value of Tape 3's MTDS[ATA].<br>
+              ATA3 is negated by writing 1 to Tape 3's MTDS[ATA].
            </p>
          </td>
        </tr>
@@ -1172,8 +1172,8 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td>
             <p align="left">
               Attention Active on Tape 2<br>
-              ATA2 reflects value of Tape 2's RPDS[ATA].<br>
-              ATA2 is negated by writing 1 to Tape 2's RPDS[ATA].
+              ATA2 reflects value of Tape 2's MTDS[ATA].<br>
+              ATA2 is negated by writing 1 to Tape 2's MTDS[ATA].
            </p>
          </td>
        </tr>
@@ -1184,8 +1184,8 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td>
             <p align="left">
               Attention Active on Tape 1<br>
-              ATA1 reflects value of Tape 1's RPDS[ATA].<br>
-              ATA1 is negated by writing 1 to Tape 1's RPDS[ATA].
+              ATA1 reflects value of Tape 1's MTDS[ATA].<br>
+              ATA1 is negated by writing 1 to Tape 1's MTDS[ATA].
            </p>
          </td>
        </tr>
@@ -1196,8 +1196,8 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td>
             <p align="left">
               Attention Active on Tape 0<br>
-              ATA0 reflects value of Tape 0's RPDS[ATA].<br>
-              ATA0 is negated by writing 1 to Tape 0's RPDS[ATA].
+              ATA0 reflects value of Tape 0's MTDS[ATA].<br>
+              ATA0 is negated by writing 1 to Tape 0's MTDS[ATA].
            </p>
          </td>
        </tr>
