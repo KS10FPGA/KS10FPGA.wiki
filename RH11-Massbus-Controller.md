@@ -113,7 +113,7 @@ That controller state includes the following registers:
           <td><p align="center">776722<br>772462</p></td>
           <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-data-buffer-rhdb-register">RHDB</a></p></td>
           <td><p align="center">R/W</p></td>
-          <td><p align="left">RP Data Buffer Register<br>MT Data Buffer Register<</p></td>
+          <td><p align="left">RP Data Buffer Register<br>MT Data Buffer Register</p></td>
         </tr>
       </tbody>
     </table>
