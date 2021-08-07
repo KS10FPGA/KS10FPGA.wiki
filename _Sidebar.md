@@ -106,7 +106,7 @@
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-interrupts">DZ11 Interrupts</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-status">FPGA Status</a></li>
     </ol>
-    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller">RH11 Massbus Disk Controller</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller">RH11 Massbus Controller</a></li>
     <ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#register-set">Register Set</a></li>
       <ol>
