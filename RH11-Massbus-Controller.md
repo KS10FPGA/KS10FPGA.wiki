@@ -49,40 +49,21 @@ The RH11 FPGA implementation is fully parameterized and may be configured as fol
 
 Right now, the RH11 is hard-wired to a Disk Controller that is register compatible with the RP03/04/06 series of disk drives.  At present, there isn't a clean interface between the RH11 and the Disk Drives that would allow a TU45 to be connected to the Massbus instead of the Disk Array.
 
-This disk controller 'front-ends' a single Secure Digital High-Capacity (SDHC) disk card interface that emulates an array of 8 RP06 Disk Drives.
-
-A block diagram of the RH11 Disk Controller and the RP06 Disk Drive emulator is illustrated below.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/RH11.png"></p>
-
-Unlike some of the other KS10 circuitry, the RH11 controller in the KS10 FPGA deviates significantly from the DEC RH11 design.  The design uses modern inexpensive solid state Secure Digital High Capacity (SDHC) media for the disk drives.  The design is fully parameterized to support the implementation of varying sized (and geometry) of disk drives.  It can be conditionally compiled to support the the following disk drive types:
-
-<ul>
-   <li>RP04</li>
-   <li>RP05</li>
-   <li>RP06</li>
-   <li>RP07</li>
-   <li>RM03</li>
-   <li>RM05</li>
-   <li>RM80</li>
-</ul>
-
-Having said that, only the RP06 has received any testing at all.  The RMxx series disks will probably require a little tweaking.  I don't have any good diagnostics for the other disk drives.
-
-The RP06 Disk can be conditionally compiled in one of two modes: "fast and loose" and "slow but accurate". The "slow but accurate" mode is required to pass many of the DSRPA diagnostics. In this mode, the FPGA simulates head motion (seek times), disk rotation (search times), and data transfer rates. The "fast and loose" mode just uses the SD Card with very little external delays. That seems to be good enough for everything but everything except the diagnostics and is consistent with the SIMH implementation. 
-
 ## Register Set
 
-The KS10 disk system exposes two different types of registers to the programmer:
+The RH11 Massbus Controller exposes two different types of registers to the programmer:
 
 <ul>
-  <li> Controller Registers that are located in the RH11 disk controller which apply to all disk drives, and</li>
-  <li>Device Registers that are located inside the individual disk drives and apply only to that disk drive.</li>
+  <li>Controller Registers that are located in the RH11 Massbus Controller which apply to all disk/tape drives, and</li>
+  <li>Device Registers that are located inside the individual disk/tape drives and apply only to that device.</li>
 </ul>
 
-In a real KS10, the Controller Registers were part of the RH11 Controller, and the Device Registers were located in the disk drives on the device side of the Massbus cabling.  This hierarchy is maintained in the KS10 FPGA although the cabling is more a logical concept than a physical implementation.
+In a real KS10, the Controller Registers were part of the RH11 Controller, and the Device Registers were located in the
+disk drives or tape drives on the device side of the Massbus cabling.  This hierarchy is maintained in the KS10 FPGA
+although the Massbus cabling is more a logical concept than a physical implementation.
 
-The RH11 Compatible Disk Controller maintains state and reports status that is applicable to the entire disk system.  For example the Controller RPCS2 register has 3 bits which select which of the 8 disks is addressed to receive commands or report status. 
+The RH11 Massbus Controller maintains state and reports status that is applicable to the entire Massbus system.
+For example the Controller RPCS2 register has 3 bits which select which of the 8 disk/tape devices is addressed to receive commands or report status. 
 That controller state includes the following registers: 
 
 <div>
@@ -105,34 +86,34 @@ That controller state includes the following registers:
       </thead>
       <tbody>
         <tr>
-          <td><p align="center">776700</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-control-and-status-1-rhcs1-register">RHCS1</a></p></td>
+          <td><p align="center">776700<br>772440</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-control-and-status-1-rhcs1-register">RHCS1</a></p></td>
           <td><p align="center">R/W</p></td>
-          <td><p align="left">Control and Status Register #1</p></td>
+          <td><p align="left">RP Control and Status Register #1<br>MT Control and Status Register #1</p></td>
         </tr>
         <tr>
-          <td><p align="center">776702</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-word-count-rhwc-register">RHWC</a></p></td>
+          <td><p align="center">776702<br>772442</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-word-count-rhwc-register">RHWC</a></p></td>
           <td><p align="center">R/W</p></td>
-          <td><p align="left">Word Count Register</p></td>
+          <td><p align="left">RP Word Count Register<br>MT Word Count Register</p></td>
         </tr>
         <tr>
-          <td><p align="center">776704</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-word-count-rhba-register">RHBA</a></p></td>
+          <td><p align="center">776704<br>772444</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-word-count-rhba-register">RHBA</a></p></td>
           <td><p align="center">R/W</p></td>
-          <td><p align="left">Bus Address Register</p></td>
+          <td><p align="left">RP Bus Address Register<br>MT Bus Address Register</p></td>
         </tr>
         <tr>
-          <td><p align="center">776710</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-control-and-status-2-rhcs2-register">RHCS2</a></p></td>
+          <td><p align="center">776710<br>772450</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-control-and-status-2-rhcs2-register">RHCS2</a></p></td>
           <td><p align="center">R/W</p></td>
-          <td><p align="left">Control and Status Register #2</p></td>
+          <td><p align="left">RP Control and Status Register #2<br>MT Control and Status Register #2</p></td>
         </tr>
         <tr>
-          <td><p align="center">776722</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Disk-Controller#rh11-data-buffer-rhdb-register">RHDB</a></p></td>
+          <td><p align="center">776722<br>772462</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-data-buffer-rhdb-register">RHDB</a></p></td>
           <td><p align="center">R/W</p></td>
-          <td><p align="left">Data Buffer Register</p></td>
+          <td><p align="left">RP Data Buffer Register<br>MT Data Buffer Register<</p></td>
         </tr>
       </tbody>
     </table>
@@ -141,7 +122,7 @@ That controller state includes the following registers:
 
 ### RH11 Control and Status #1 (RHCS1) Register 
 
-This register provides high level control and status of the disk system.
+This register provides high level control and status of the disk/tape system.
 
 This register may be accessed as a byte or a word.
 
@@ -351,9 +332,9 @@ This register may be accessed as a byte or a word.
 
 ### RH11 Word Count (RHWC) Register
 
-The program loads the RPWC Register with the two-complement number of the words to be read from or written to the disk drive.
+The program loads the RPWC Register with the two-complement number of the words to be read from or written to the disk/tape drive.
 
-Each time a 36-bit word is transferred, the word count is incremented by two. The disk always reads and writes full sectors. On writes, partial sectors are filled with zero.
+Each time a 36-bit word is transferred, the word count is incremented by two. The disk/tape always reads and writes full sectors. On writes, partial sectors are filled with zero.
 
 This register may be accessed as a byte or a word.
 
@@ -385,8 +366,8 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">Word Count<br>
-              WC is altered by writing and increments by two each time a 36-bit word is read from or written to the disk drive.<br>
-              When the disk drive has completed reading or writing data, the register contents should be zero.  There is no reset mechanism.
+              WC is altered by writing and increments by two each time a 36-bit word is read from or written to the disk/tape drive.<br>
+              When the disk/tape drive has completed reading or writing data, the register contents should be zero.  There is no reset mechanism.
             </p>
           </td>
         </tr>
@@ -431,7 +412,7 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">Bus Address. See also RHCS1[A17:A16].<br>
-              BA is altered by writing and increments by two each time a 36-bit word is read from or written to the disk drive.<br>
+              BA is altered by writing and increments by two each time a 36-bit word is read from or written to the disk/tape drive.<br>
               BA is cleared by:
               <ol>
                 <li>Writing the register to zero, or</li>
@@ -447,7 +428,7 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R</p></td>
           <td>
             <p align="left">Bus Address (Bit 0).<br>
-              WC is altered by writing and increments by two each time a 36-bit word is read from or written to the disk drive.<br>
+              WC is altered by writing and increments by two each time a 36-bit word is read from or written to the disk/tape drive.<br>
               Writes ignored.  Always read as zero.
             </p>
           </td>
@@ -499,7 +480,7 @@ This register may be written as a byte or a word.
                     storing 66 words into the FIFO via writes to the rhDB register.</li>
                 <li>Issuing a Write Command with an empty SILO or by reading rhDB with an empty FIFO.</li>
               </ol>
-              Otherwise the DLT is not implemented as far as disk operation is concerned.  Disk data bypasses the SILO.<br>
+              Otherwise the DLT is not implemented as far as disk/tape operation is concerned.  Disk/tape data bypasses the SILO.<br>
               DLT is negated by:
               <ol>
                  <li>IO Bridge Clear, or</li>
@@ -516,7 +497,7 @@ This register may be written as a byte or a word.
           <td>
             <p align="left">
               Write Check Error<br>
-              WCE is asserted by the Write Check Command when the data read from disk does not match the data read from memory.<br>
+              WCE is asserted by the Write Check Command when the data read from disk/tape does not match the data read from memory.<br>
               WCE is negated by:
               <ol>
                  <li>IO Bridge Clear, or</li>
@@ -705,7 +686,7 @@ This register may be written as a byte or a word.
           <td>
             <p align="left">
               Bus Address Increment Inhibit<br>
-              When BAI is asserted, the Bus Address is not incremented when words are transferred to/from the disk.<br>
+              When BAI is asserted, the Bus Address is not incremented when words are transferred to/from the disk/tape.<br>
               BAI is asserted by writing a '1' to BAI  when the drive is ready (RHCS1[RDY] is asserted).<br>
               BAI is negated by:
               <ol>
@@ -724,7 +705,7 @@ This register may be written as a byte or a word.
           <td>
             <p align="left">
               Unit Select<br>
-              UNIT selects the active disk drive.<br>
+              UNIT selects the active disk/tape drive.<br>
               UNIT is altered by writing to UNIT.<br>
               UNIT is negated by:
               <ol>
@@ -745,7 +726,7 @@ This register may be written as a byte or a word.
 
 ### RH11 Data Buffer (RHDB) Register
 
-The RHDB register interfaces to the data SILO for read and write operations.   The disk unit as implemented does not use the data SILO – disk data flows directly between memory and the SD Card; however, the data SILO operation is tested as part of the DSRPA diagnostic program.   Therefore the RHDB register and data SILO is implemented as required by that diagnostic.   Data can be written to the SILO and read back from the SILO but has no other effect on the disk operation.
+The RHDB register interfaces to the data SILO for read and write operations.   The disk/tape unit as implemented does not use the data SILO – disk/tape data flows directly between memory and the SD Card; however, the data SILO operation is tested as part of the DSRPA diagnostic program.   Therefore the RHDB register and data SILO is implemented as required by that diagnostic.   Data can be written to the SILO and read back from the SILO but has no other effect on the disk/tape operation.
 
 The Input Ready flag of the Control and Status #2 (RHCS2[IR]) is asserted when the data SILO is not full.   The 66th write to the data SILO after reset should cause the SILO to indicate that the data SILO is full.
 
@@ -781,7 +762,7 @@ RHDB is a SILO input/output so I don’t see how it could be byte addressable.
           <td>
             <p align="left">Data Buffer<br>
               The DB register is only implemented as required to pass certain diagnostic tests.
-              Normally disk data would pass through the DB SILO, but in this implementation, the DB SILO is only for diagnostics.<br>
+              Normally disk/tape data would pass through the DB SILO, but in this implementation, the DB SILO is only for diagnostics.<br>
               DB is a read/write register that interfaces to the data SILO.<br>
               Data written to the DB register is pushed into the SILO.<br>
               Data read from the DB register is popped from the SILO.<br>
