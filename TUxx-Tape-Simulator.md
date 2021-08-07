@@ -24,7 +24,7 @@ Each of the individual tape drives maintains its own state.  In this context, th
         <col width="100">
         <col width="400">
         <tr>
-          <td colspan="4"><p align="center"><strong>TUxx Device Registers</strong></p></td>
+          <td colspan="4"><p align="center"><strong>MT Device Registers</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Unibus Address</strong></p></td>
@@ -35,7 +35,7 @@ Each of the individual tape drives maintains its own state.  In this context, th
       </thead>
       <tr>
         <td><p align="center">772440</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/TUxx-Tape-Simulator#tuxx-control-and-status-1-register-mtcs1">MTCS1</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-control-and-status-1-register-mtcs1">MTCS1</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Control and Status Register #1</p></td>
       </tr>
@@ -53,7 +53,7 @@ Each of the individual tape drives maintains its own state.  In this context, th
       </tr>
       <tr>
         <td><p align="center">772446</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/TUxx-Tape-Simulator#tuxx-frame-count-register-mtfc">MTFC</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-frame-count-register-mtfc">MTFC</a></p></td>
         <td><p align="center">R/W</td>
         <td><p align="left">Frame Count Register</p></td>
       </tr>
@@ -65,25 +65,25 @@ Each of the individual tape drives maintains its own state.  In this context, th
       </tr>
       <tr>
         <td><p align="center">772452</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/TUxx-Tape-Simulator#tuxx-drive-status-register-rpds">MTDS</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-drive-status-register-rpds">MTDS</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Drive Status Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772454</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/TUxx-Tape-Simulator#tuxx-error-register-mter">MTER</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-error-register-mter">MTER</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Error Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772456</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/TUxx-Tape-Simulator#tuxx-attention-summary-register-mtas">MTAS</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-attention-summary-register-mtas">MTAS</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Attention Summary Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772460</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/TUxx-Tape-Simulator#tuxx-check-character-register-mtck">MTCK</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-check-character-register-mtck">MTCK</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Check Character Register</p></td>
       </tr>
@@ -95,37 +95,37 @@ Each of the individual tape drives maintains its own state.  In this context, th
       </tr>
       <tr>
         <td><p align="center">772464</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/TUxx-Tape-Simulator#tuxx-maintenance-register-mtmr">MTMR</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-maintenance-register-mtmr">MTMR</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Maintenance Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772466</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/TUxx-Tape-Simulator#tuxx-drive-type-register-mtdt">MTDT</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-drive-type-register-mtdt">MTDT</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Drive Type Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772470</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/TUxx-Tape-Simulator#tuxx-serial-number-register-mtsn">MTSN</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-serial-number-register-mtsn">MTSN</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Serial Number Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772472</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/TUxx-Tape-Simulator#tuxx-tape-control-register-mttc">MTTC</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-tape-control-register-mttc">MTTC</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Tape Control Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772474</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/TUxx-Tape-Simulator#tuxx-bus-address-extension-register-mtbae">MTBAE</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-bus-address-extension-register-mtbae">MTBAE</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Bus Address Extension Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772476</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/TUxx-Tape-Simulator#tuxx-control-and-status-3-register-mtcs3">MTCS3</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tuxx-control-and-status-3-register-mtcs3">MTCS3</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Control/Status Register #3</p></td>
       </tr>
@@ -237,12 +237,12 @@ The MASSBUS Register addresses are summarized below. This is provided for refere
 
 ## Register Set
 
-### TUxx Control and Status #1 Register (MTCS1)
+### MT Control and Status #1 Register (MTCS1)
 
-Some of the bits in the RPCS1 Register are implemented in the RH11 Controller and some bits are implemented in the TUxx Device.
+Some of the bits in the RPCS1 Register are implemented in the RH11 Controller and some bits are implemented in the MT Device.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/cs1.png"></p>
-<p align="center">TUxx Control and Status Register #1 (MTCS1)</p>
+<p align="center">MT Control and Status Register #1 (MTCS1)</p>
 
 <div>
   <div align="center">
@@ -466,7 +466,7 @@ Some of the bits in the RPCS1 Register are implemented in the RH11 Controller an
   </div>
 </div>
 
-### TUxx Frame Count Register (MTFC)
+### MT Frame Count Register (MTFC)
 
 The Frame Count Register counts tape events.
 
@@ -515,12 +515,12 @@ The Frame Count Register counts tape events.
   </div>
 </div>
 
-### TUxx Drive Status Register (RPDS)
+### MT Drive Status Register (RPDS)
 
 This register reports the status of the tape drive
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/ds.png"></p>
-<p align="center">TUxx Drive Status Register (MTDS)</p>
+<p align="center">MT Drive Status Register (MTDS)</p>
 
 <div>
   <div align="center">
@@ -745,12 +745,12 @@ This register reports the status of the tape drive
   </div>
 </div>
 
-### TUxx Error #1 Register (MTER)
+### MT Error #1 Register (MTER)
 
 This register contains the error status of the addressed drive.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/er.png"></p>
-<p align="center">TUxx Error Register (MTER)</p>
+<p align="center">MT Error Register (MTER)</p>
 
 <div>
   <div align="center">
@@ -1070,12 +1070,12 @@ This register contains the error status of the addressed drive.
   </div>
 </div>
 
-### TUxx Attention Summary Register (RPAS)
+### MT Attention Summary Register (RPAS)
 
 The Attention Summary Pseudo Register allows the program to examine or modify the status of all tape drives in a single operation.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/as.png"></p>
-<p align="center">TUxx Attention Summary Register (MTAS</p>
+<p align="center">MT Attention Summary Register (MTAS</p>
 
 <div>
   <div align="center">
@@ -1206,12 +1206,12 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
   </div>
 </div>
 
-### TUxx Character Check Register (MTCC)
+### MT Character Check Register (MTCC)
 
 The check character register is a nine-bit, read-only register that permits the programmer to check the validity of a data transfer.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/cc.png"></p>
-<p align="center">TUxx Character Check (MTCC)</p>
+<p align="center">MT Character Check (MTCC)</p>
 
 <div>
   <div align="center">
@@ -1264,12 +1264,12 @@ The check character register is a nine-bit, read-only register that permits the 
 </div>
 
 
-### TUxx Maintenance Register (MTMR)
+### MT Maintenance Register (MTMR)
 
 The maintenance register is implemented as much as is required to pass diagnostic tests.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/mr.png"></p>
-<p align="center">TUxx Maintenance Register (MTMR)</p>
+<p align="center">MT Maintenance Register (MTMR)</p>
 
 <div>
   <div align="center">
@@ -1335,12 +1335,12 @@ The maintenance register is implemented as much as is required to pass diagnosti
 </div>
 
 
-### TUxx Drive Type Register (MTDT)
+### MT Drive Type Register (MTDT)
 
 This register indicates the type of tape drive that is connected to the controller.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/dt.png"></p>
-<p align="center">TUxx Drive Type Register (MTDT)</p>
+<p align="center">MT Drive Type Register (MTDT)</p>
 
 <div>
   <div align="center">
@@ -1476,12 +1476,12 @@ This register indicates the type of tape drive that is connected to the controll
   </div>
 </div>
 
-### TUxx Serial Number Register (MTSN)
+### MT Serial Number Register (MTSN)
 
 The MTSN register reports the Serial Number of the tape drive.  The Serial Number is hardwired to the tape drive number. The values implemented in the FPGA are the same values that SIMH uses.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/sn.png"></p>
-<p align="center">TUxx Serial Number Register (MTSN)</p>
+<p align="center">MT Serial Number Register (MTSN)</p>
 
 <div>
   <div align="center">
@@ -1544,12 +1544,12 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
   </div>
 </div>
 
-### TUxx Tape Control Register (MTTC)
+### MT Tape Control Register (MTTC)
 
-An TUxx drive has the ability to offset its heads off of the track centerline in either direction.  This would have been useful to read data of a tape drive where the head position was uncalibrated or where the tape had become damaged.
+An MT drive has the ability to offset its heads off of the track centerline in either direction.  This would have been useful to read data of a tape drive where the head position was uncalibrated or where the tape had become damaged.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/tc.png"></p>
-<p align="center">TUxx Offset Register (MTTC)</p>
+<p align="center">MT Offset Register (MTTC)</p>
 <div>
   <div align="center">
     <table border="1">
@@ -1710,11 +1710,11 @@ An TUxx drive has the ability to offset its heads off of the track centerline in
   </div>
 </div>
 
-### TUxx Bus Address External Register (MTBAE)
+### MT Bus Address External Register (MTBAE)
 
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/bae.png"></p>
-<p align="center">TUxx Bus Address External Register (MTBAE)</p>
+<p align="center">MT Bus Address External Register (MTBAE)</p>
 
 <div>
   <div align="center">
@@ -1762,12 +1762,12 @@ An TUxx drive has the ability to offset its heads off of the track centerline in
   </div>
 </div>
 
-### TUxx Control and Status #3 Register (MTCSR3)
+### MT Control and Status #3 Register (MTCSR3)
 
 This register contains the current head position.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/csr3.png"></p>
-<p align="center">TUxx Control and Status #3 Register (MTCSR3)</p>
+<p align="center">MT Control and Status #3 Register (MTCSR3)</p>
 
 <div>
   <div align="center">
