@@ -1,5 +1,9 @@
 # TUxx Tape Simulator
 
+This page is very preliminary.  I have no idea how or if I will implement a TC02/TU45 Massbus Device.
+
+I suspect I will want to use the Linux Filesystem to serve files to the device with some kind of interface into the FPGA-based controller.
+
 ## Device Registers Summary
 
 Each of the individual tape drives maintains its own state.  In this context, that device state includes everything that would normally be associated with the physical tape drive.  That device state includes the following registers:
