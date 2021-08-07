@@ -1,6 +1,6 @@
 # TUxx Tape Simulator
 
-This page is very preliminary.  I have no idea how or if I will implement a TC02/TU45 Massbus Device.
+This page is very preliminary.  I have no idea how or if I will implement a TM02/TU45 Massbus Device.
 
 I suspect I will want to use the Linux Filesystem to serve files to the device with some kind of interface into the FPGA-based controller.
 
