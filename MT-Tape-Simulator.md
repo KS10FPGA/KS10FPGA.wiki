@@ -71,7 +71,7 @@ Each of the individual tape drives maintains its own state.  In this context, th
       </tr>
       <tr>
         <td><p align="center">772454</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-error-register-mter">MTER</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-error-1-register-mter">MTER</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Error Register</p></td>
       </tr>
@@ -1014,7 +1014,7 @@ This register contains the error status of the addressed drive.
               RMR is asserted under the following conditions:
               <ol>
                  <li>Writing a '1' to RMR, or.</li>
-                 <li>Modifying any register (except RPAS or RPMR) when the unit is not ready; i.e., MTDS[DRY] is negated.</li>
+                 <li>Modifying any register (except MTAS or MTMR) when the unit is not ready; i.e., MTDS[DRY] is negated.</li>
               </ol>
               RMR is negated under the following conditions:
               <ol>
@@ -1070,12 +1070,12 @@ This register contains the error status of the addressed drive.
   </div>
 </div>
 
-### MT Attention Summary Register (RPAS)
+### MT Attention Summary Register (MTAS)
 
 The Attention Summary Pseudo Register allows the program to examine or modify the status of all tape drives in a single operation.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/as.png"></p>
-<p align="center">MT Attention Summary Register (MTAS</p>
+<p align="center">MT Attention Summary Register (MTAS)</p>
 
 <div>
   <div align="center">
