@@ -1195,118 +1195,12 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
   </div>
 </div>
 
-### TUxx Look Ahead Register (RPLA)
+### TUxx Character Check Register (MTCC)
 
-This register would normally report the sector “under the head”.  Highly optimized software could look at the current sector and optimally access data based on the actual sector position.  This is not really necessary for Secure Digital (SDHC) media as it has no rotational latency.
+The check character register is a nine-bit, read-only register that permits the programmer to check the validity of a data transfer.
 
-HOWEVER –
-
-Some DSRPA diagnostics expect that the bit fields in the RPLA register change in a sensible manner - i.e., the tape rotates at 3600 RPM and the sectors change accordingly.  Also some diagnostics expect that when a search command completes, the contents of the RPLA register are consistent with the sector specified in the RPDA register.
-
-The TUXX has special Diagnostic Mode hardware that allows the sector addressing to be tested via the Maintenance Mode Register (RPMR) and the Look Ahead Register (RPLA).   This is enabled when the unit is in Diagnostic Mode (RPMR[DMD] asserted).
-
-In 18-bit mode (RPMR[FMT22] negated), there are 20 sectors per track.  There are 672 bytes per sector and therefore 13440 bytes per track.  Of the 672 bytes of data per sector, 576 bytes are payload and 96 bytes are pre-header, header, header gap, ECC, data gap, and tolerance gap.
-
-In 16-bit mode, (RPMR[FMT22] asserted), there are 22 sectors per track. There are 608 bytes per sector and therefore 13376 bytes per track. Of the 608 bytes of data per sector, 512 bytes are payload and 96 bytes are pre-header, header, header gap, ECC, data gap, and tolerance gap.
-
-The sector byte counter can be reset by simulating an index pulse by setting then clearing the Diagnostic Index Pulse bit of the Maintenance Register (RPMR[DIND]).  Thereafter, the sector byte counter can be incremented by bit-banging the Diagnostic Sector Clock (RPMR[DSCK]) bit.  The result can be observed via the Look Ahead Register.
-
-The Look Ahead Extension (RPLA[LAE]) field is incremented to 1 on the 127th clock pulse, incremented to 2 on the 255th clock pulse, and incremented to 3 on the 511th clock pulse.  In 18-bit mode (RPMR[FMT22] negated), the Look Ahead Extension field is incremented back to 0 and the Look Ahead Sector (RLPA[LAS]) field is incremented on the 672nd clock pulse. In 16-bit mode, (RPMR[FMT22] asserted), the Look Ahead Extension field is incremented back to 0 and the Look Ahead Sector field is incremented on the 609th clock pulse.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/la.png"></p>
-<p align="center">TUxx Look Ahead Register (RPLA)</p>
-
-<div>
-  <div align="center">
-    <table border="1">
-      <thead>
-        <col width="100">
-        <col width="100">
-        <col width="100">
-        <col width="50">
-        <col width="50">
-        <col width="350">
-        <tr>
-          <td colspan="6"><p align="center"><strong>RP Look Ahead (RPLA) – IO Address 776720</strong></p></td>
-        </tr>
-        <tr>
-          <td><p align="center"><strong>Bit(s)</strong></p></td>
-          <td><p align="center"><strong>Mnemonic</strong></p></td>
-          <td><p align="center"><strong>R/W</strong></p></td>
-          <td><p align="center"><strong>Description</strong></p></td>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><p align="center">15-12</p></td>
-          <td><p align="center">-</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="3"><p align="left">Writes ignored. <br> Always read as zero.</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">11-6</p></td>
-          <td><p align="center">LAS</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="3">
-            <p align="left">
-              Look Ahead Sector<br>
-              LAS is implemented only as necessary to pass certain diagnostic tests.<br>
-              In Diagnostic Mode (RPMR[DMD] asserted), LAS indicates the Sector ‘under the head’.<br>
-              Writes ignored.
-            </p>
-          </td>
-        </tr>
-       <tr>
-          <td rowspan="6"><p align="center">5-4</p></td>
-          <td rowspan="6"><p align="center">LAE</p></td>
-          <td rowspan="6"><p align="center">R</p></td>
-          <td colspan="3">
-            <p align="left">Look Ahead Extention</p>
-          </td>
-        </tr>
-       <tr>
-          <td><p align="center"><strong>BIT<br>5</strong></p></td>
-          <td><p align="center"><strong>BIT<br>4</strong></p></td>
-          <td><p align="center"><strong>Description</strong></p></td>
-        </tr>
-       <tr>
-          <td><p align="center">0</p></td>
-          <td><p align="center">0</p></td>
-          <td><p align="left">First quarter</p></td>
-        </tr>
-       <tr>
-          <td><p align="center">0</p></td>
-          <td><p align="center">1</p></td>
-          <td><p align="left">Second quarter</p></td>
-        </tr>
-       <tr>
-          <td><p align="center">1</p></td>
-          <td><p align="center">0</p></td>
-          <td><p align="left">Third quarter</p></td>
-        </tr>
-       <tr>
-          <td><p align="center">1</p></td>
-          <td><p align="center">1</p></td>
-          <td><p align="left">Fourth quarter</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">3-0</p></td>
-          <td><p align="center">-</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="3"><p align="left">Writes ignored. <br> Always read as zero.</p></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-
-### TUxx Maintenance Register (RPMR)
-
-The maintenance register is implemented as much as is required to pass diagnostic tests.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/mr.png"></p>
-<p align="center">TUxx Maintenance Register (RPMR)</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/cc.png"></p>
+<p align="center">TUxx Character Check (MTCC)</p>
 
 <div>
   <div align="center">
@@ -1317,7 +1211,65 @@ The maintenance register is implemented as much as is required to pass diagnosti
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>RP Maintenance Register (RPMR) – IO Address 776724</strong></p></td>
+          <td colspan="4"><p align="center"><strong>MT Character Check (MTCC) – IO Address 772460</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">15-9</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>Reserved.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="center">CRCP<br>DTP</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>CRC Parity<br>Dead Track Parity</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">7-0</p></td>
+          <td><p align="center">CRC<br>DT</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>CRC Data<br>Dead Track Data</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+### TUxx Maintenance Register (MTMR)
+
+The maintenance register is implemented as much as is required to pass diagnostic tests.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/mr.png"></p>
+<p align="center">TUxx Maintenance Register (MTMR)</p>
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>MT Maintenance Register (MTMR) – IO Address 772464</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -1328,155 +1280,56 @@ The maintenance register is implemented as much as is required to pass diagnosti
       </thead>
       <tbody>
         <tr>
-          <td><p align="center">15-11</p></td>
-          <td><p align="center">-</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Writes ignored. <br> Always read as zero.</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">10</p></td>
-          <td><p align="center">NCD</p></td>
+          <td><p align="center">15-7</p></td>
+          <td><p align="center">MDF[8:0]</p></td>
           <td><p align="center">R/W</p></td>
-          <td><p align="left">Writes ignored. <br> Always read as zero.</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">8</p></td>
-          <td><p align="center">ZD</p></td>
-          <td><p align="center">R</p></td>
-          <td>
-            <p align="left">
-              Zero detect<br>
-              Read only. Writes ignored.<br>
-              ZD is implemented in Diagnostic Mode only and is asserted if the ECC is zero after reading the ECC field..
-              This implementation is only required to pass certain diagnostics.
-           </p>
-         </td>
-        </tr>
-        <tr>
-          <td><p align="center">7</p></td>
-          <td><p align="center">DFE</p></td>
-          <td><p align="center">R</p></td>
-          <td>
-            <p align="left">
-              Data Field Envelope<br>
-              Read only. Writes ignored.<br>
-              DFE is implemented in Diagnostic Mode only and is asserted when the Data Field of the sector is under the tape head.
-              This field of the tape stores 256 words of data. This corresponds to 4608 bits in 16-bit mode or 4096 bits in 16-bit mode.<br>
-              DFE is asserted on the bits (set by RPMR[DCLK]) of the sector as follows:
-              <ol>
-                <li>496th to 4591st bits (16-bit mode) </li>
-                <li>496th to 5103rd bits (18-bit mode) </li>
-              </ol>
-              Note: The EK-RP056-MM-01 (Dec 1975) Maintenance Manual documents this bit in the wrong position of the RPMR.
-              See MP-00086 Schematics (M7774/RG2) and DSRPA diagnostic
-            </p>
-          </td>
+          <td><p>Maintenance Data Field</p></td>
         </tr>
         <tr>
           <td><p align="center">6</p></td>
-          <td><p align="center">ECE</p></td>
+          <td><p align="center">BPICLK</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Error Correction Envelope<br>
-              Read only. Writes ignored.<br>
-              ECE is asserted when the ECC Field or the sector is under the tape head.
-              This field of the tape stores 2x 16-bit words of data or a 32 bits.<br>
-              DFE is asserted on the bits (set by RPMR[DCLK]) of the sector as follows:
-              <ol>
-                <li>4592nd to 4623nd bits (16-bit mode)</li>
-                <li>5104th to 5135th bits (18-bit mode)</li>
-              </ol>
-              Note: The EK-RP056-MM-01 (Dec 1975) Maintenance Manual documents this bit in the wrong position of the RPMR.
-              See MP-00086 Schematics (M7774/RG2) and DSRPA diagnostic
-            </p>
+            <p>200 BPI Clock</p>
+            <p>Writes ignored</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">5</p></td>
-          <td><p align="center">DWRD</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">MC</p></td>
+          <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Diagnostic Write Data<br>
-              Read only. Writes ignored.<br>
-              In Diagnostic Mode (RPMR[DMD] asserted) and during a Write Data Command or Write Header Command the bits that would
-              have been written to the tape can be read serially from this bit.   This includes the sector
-              header (if applicable), data fields, ECC fields, and data gap. These bits are clocked by the
-              falling edge of the Diagnostic Data Clock (RPMR[DCLK]).
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">4</p></td>
-          <td><p align="center">DRDD</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Diagnostic Read Data<br>
-              In Diagnostic Mode (RPMR[DMD] asserted) and during a Read Command, Read Header Command, Write Check Command,
-              or Write Check Header Command, the bits that are read by this port are handled by the
-              controller as if they had been read by the tape drive.  This includes the sector header
-              (if applicable), data fields, ECC fields, and data gap. These bits are clocked by the falling
-              edge of the Diagnostic Data Clock (RPMR[DCLK]). <br>
-              Reading this bit returns the last value that was written.<br>
-              When RPMR[DMD] is negated, this signal is held in reset. Read as zero. Writes ignored.
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">3</p></td>
-          <td><p align="center">DSCK</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Diagnostic Sector Clock<br>
-              In Diagnostic Mode (RPMR[DMD] asserted), DSCK is used to 'bit-bang' a Diagnostic Sector
-              Clock which simulates the Sector Clock. The Sector Counter (and Sector Extension Counter)
-              is incremented once per byte of data and may be observed by reading the RPLA register contents.<br>
-              See the RPLA register description.<br>
-              When RPMR[DMD] is negated,  this signal is held in reset. Read as zero. Writes ignored.
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">2</p></td>
-          <td><p align="center">DIND</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Diagnostic Index Pulse<br>
-              In Diagnostic Mode (RPMR[DMD] asserted), DIND generates a Diagnostic Index Pulse which simulates the Sector Pulse.
-              This resets the Sector Counter – see RPLA register.<br>
-              When RPMR[DMD] is negated,  this signal is held in reset. Read as zero. Writes ignored.
-           </p>
+            <p>Maintenance Clock</p>
          </td>
-       </tr>
+        </tr>
+        <tr>
+          <td><p align="center">4-1</p></td>
+          <td><p align="center">MOP[3:0]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Maintenance Opcode</p>
+          </td>
+        </tr>
         <tr>
           <td><p align="center">0</p></td>
-          <td><p align="center">DCLK</p></td>
+          <td><p align="center">MM</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-             Diagnostic Data Clock<br>
-             In Diagnostic Mode (RPMR[DMD] asserted) which simulates the tape drives Data Clock.
-             Each rising edge of the DCLK clocks one bit of data as if the data was read from the tape drive.<br>
-             When RPMR[DMD] is negated,  this signal is held in reset. Read as zero. Writes ignored.
-           </p>
-         </td>
-       </tr>
+            <p>Maintenance Mode</p>
+          </td>
+        </tr>
       </tbody>
     </table>
   </div>
 </div>
 
 
-### TUxx Drive Type Register (RPDT)
+### TUxx Drive Type Register (MTDT)
 
-This register indicates the type of tape drive or tape drive that is connected to the controller.
+This register indicates the type of tape drive that is connected to the controller.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/dt.png"></p>
-<p align="center">TUxx Drive Type Register (RPDT)</p>
+<p align="center">TUxx Drive Type Register (MTDT)</p>
 
 <div>
   <div align="center">
@@ -1500,11 +1353,15 @@ This register indicates the type of tape drive or tape drive that is connected t
       </thead>
       <tbody>
         <tr>
-          <td><p align="center">15-14</td>
-          <td><p align="center">-</td>
+          <td><p align="center">15</td>
+          <td><p align="center">NSA</td>
           <td><p align="center">R</td>
           <td><p align="center">All</td>
-          <td><p align="left">Always zero.</td>
+          <td>
+             <p>Not Sector Addressed.</p>
+             <p>Writes Ignored.</p>
+             <p>Always read as zero.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">13</td>
