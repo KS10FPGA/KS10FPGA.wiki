@@ -472,6 +472,10 @@ Some of the bits in the MTCS1 Register are implemented in the RH11 Controller an
 
 The Frame Count Register counts tape events.
 
+The Frame Count register is loaded with the two's complement of the number of frames to be written.
+
+When the Frame Count register overflows to zero, the transfer terminates on the Slave Bus.
+
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/fc.png"></p>
 <p align="center">MT Frame Register (MTFC)</p>
 
@@ -502,11 +506,13 @@ The Frame Count Register counts tape events.
             <p align="left">Frame Count.</p>
             <p>The Frame Count Register operates as follows:</p>
             <ul>
-              <li>During a data transfer operation (read/write), this register is incremented each time a tape character is transferred to or from the tape.</li>
+              <li>During a data transfer operation (read/write), this register is incremented each
+                  time a tape character is transferred to or from the tape.</li>
               <li>During a space operation, this register is incremented each time a record is detected.</li>
             </ul>
-            <p> The Frame Count register output may be read by the controller at any time; but the controller can only write into this register
-                when the transport is not performing a space or data transfer (GO negated).</p>
+            <p> The Frame Count register output may be read by the controller at any time; but the
+                controller can only write into this register when the transport is not performing a
+                space or data transfer (GO negated).</p>
             <p>Altered by writing.</p>
             <p>Cleared by TBD.</p>
             </p>
