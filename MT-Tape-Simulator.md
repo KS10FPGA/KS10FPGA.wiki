@@ -1494,7 +1494,7 @@ The information in the table below was extracted from the DSTUA diagnostic.
         </tr>
         <tr>
           <td><p align="center">13</td>
-          <td><p align="left">Unknown</td>
+          <td><p align="left">TE16</td>
         </tr>
         <tr>
           <td><p align="center">14</td>
