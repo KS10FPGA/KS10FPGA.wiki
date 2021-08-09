@@ -1443,7 +1443,7 @@ This register indicates the type of tape drive that is connected to the controll
           </td>
         </tr>
         <tr>
-          <td><p align="center">9</td>
+          <td><p align="center">9-6</td>
           <td><p align="center">-</td>
           <td><p align="center">R</td>
           <td><p align="center">All</td>
@@ -1454,11 +1454,61 @@ This register indicates the type of tape drive that is connected to the controll
           </td>
         </tr>
         <tr>
-          <td rowspan="8"><p align="center">8-0</p></td>
+          <td><p align="center">5</td>
+          <td><p align="center">FMT</td>
+          <td><p align="center">R</td>
+          <td><p align="center">All</td>
+          <td>
+             <p>Formatter Type</p>
+             <p>Writes Ignored.</p>
+             <p>This bit is asserted for a TM03 and negated for a TM02.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">4</td>
+          <td><p align="center">-</td>
+          <td><p align="center">R</td>
+          <td><p align="center">All</td>
+          <td>
+             <p>Reserved</p>
+             <p>Writes Ignored.</p>
+             <p>Always read as 0.</p>
+          </td>
+        </tr>
+        <tr>
+          <td rowspan="8"><p align="center">3-0</p></td>
           <td rowspan="8"><p align="center">DT</p></td>
           <td rowspan="8"><p align="center">R</p></td>
-          <td><p align="center">TU45</td>
-          <td><p align="left">011. RPDT reports 0142011</td>
+          <td><p align="center">10</td>
+          <td><p align="left">Unknown.</td>
+        </tr>
+        <tr>
+          <td><p align="center">11</td>
+          <td><p align="left">TU16</td>
+        </tr>
+        <tr>
+          <td><p align="center">12</td>
+          <td><p align="left">TU45</td>
+        </tr>
+        <tr>
+          <td><p align="center">13</td>
+          <td><p align="left">Unknown</td>
+        </tr>
+        <tr>
+          <td><p align="center">14</td>
+          <td><p align="left">TU77</td>
+        </tr>
+        <tr>
+          <td><p align="center">15</td>
+          <td><p align="left">Unknown</td>
+        </tr>
+        <tr>
+          <td><p align="center">16</td>
+          <td><p align="left">Unknown</td>
+        </tr>
+        <tr>
+          <td><p align="center">17</td>
+          <td><p align="left">Unknown</td>
         </tr>
       </tbody>
     </table>
