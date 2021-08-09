@@ -1352,6 +1352,8 @@ The maintenance register is implemented as much as is required to pass diagnosti
 
 This register indicates the type of tape drive that is connected to the controller.
 
+The information in the table below was extracted from the DSTUA diagnostic.
+
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/dt.png"></p>
 <p align="center">MT Drive Type Register (MTDT)</p>
 
