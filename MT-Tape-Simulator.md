@@ -1587,8 +1587,6 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
 
 ### MT Tape Control Register (MTTC)
 
-An MT drive has the ability to offset its heads off of the track centerline in either direction.  This would have been useful to read data of a tape drive where the head position was uncalibrated or where the tape had become damaged.
-
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/tc.png"></p>
 <p align="center">MT Tape Control Register (MTTC)</p>
 <div>
@@ -1598,152 +1596,138 @@ An MT drive has the ability to offset its heads off of the track centerline in e
         <col width="100">
         <col width="100">
         <col width="100">
-        <col width="450">
+        <col width="100">
+        <col width="350">
         <tr>
-          <td colspan="4"><p align="center"><strong>MT Tape Control Register (MTTC) – IO Address 772472</strong></p></td>
+          <td colspan="5"><p align="center"><strong>MT Tape Control Register (MTTC) – IO Address 772472</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
           <td><p align="center"><strong>Mnemonic</strong></p></td>
           <td><p align="center"><strong>R/W</strong></p></td>
-          <td><p align="center"><strong>Description</strong></p></td>
+          <td colspan="2"><p align="center"><strong>Description</strong></p></td>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><p align="center">15</p></td>
-          <td><p align="center">SCG</p></td>
+          <td><p align="center">ACCL</p></td>
           <td><p align="center">R</p></td>
-          <td>
-            <p align="left">
-              Sign Change<br>
-              Not implemented. A real tape would use this to verify head alignment.<br>
-              Writes ignored. Always read as zero.<br>
-              SCG is masked/ignored by diagnostics.<br>
-              Note: The document “RP04 Moving Head Tape Subsystem Maintenance Manual” (DEC-11-HRJPA-B-D) says
-              that SCG is read/write while the schematic shows it as read-only.
-            </p>
+          <td colspan="2">
+            <p>Acceleration<\p>
+            <p>Writes ignored.</p>
+            <p>Asserted when the transport is not actively reading or writing data.</p>
           </td>
         </tr>
         <tr>
-          <td><p align="center">14-13</p></td>
+          <td><p align="center">14</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left">Writes ignored. Always read as zero.<br></p></td>
+          <td colspan="2">
+            <p>Frame Count Status<\p>
+            <p>Writes ignored.</p>
+            <p>Asserted when ...</p>
+          </td>
         </tr>
         <tr>
-          <td><p align="center">12</p></td>
-          <td><p align="center">FMT22</p></td>
+          <td><p align="center">13</p></td>
+          <td><p align="center">TCW</p></td>
           <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Format<br>
-              FMT22 is implemented only as necessary to pass certain diagnostic tests.<br>
-              In Diagnostic Mode (RPMR[DMD] asserted), FMT22 controls whether the tape is configured for 16-bit or 18-bit operation.<br>
-              When FMT22 is negated, the tape drive and controller is configured for 18-bit operation.
-              When FMT22 is asserted, the tape drive and controller is configured for 16-bit operation.<br>
-              Regardless of the settings when not in Diagnostic Mode, the tape drive always operates in 18-bit mode.<br>
-              FMT22 is asserted by writing a '1 to FMT22.<br>
-              FMT22 is negated by:
-              <ol>
-                 <li>Writing a '0' to FMT22, or</li>
-                 <li>Executing a Read-in Preset command.</li>
-              </ol>
-            </p>
+          <td colspan="2">
+            <p>Tape Control Write<\p>
+            <p>Writes ignored.</p>
+            <p>Asserted when ...</p>
+          </td>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">EAODTE</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Enable Abort On Data Transfer Errors<\p>
+            <p>Writes...</p>
+            <p>Asserted when ...</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">11</p></td>
-          <td><p align="center">ECI</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Error Correction Inhibit<br>
-              ECI is implemented only as necessary to pass certain diagnostic tests.<br>
-              In Diagnostic Mode (RPMR[DMD] asserted), ECI inhibits the Error Correction when a ECC error is detected.<br>
-              ECI is asserted by writing a '1 to ECI.<br>
-              ECI is negated by:
-              <ol>
-                 <li>Writing a '0' to ECI, or</li>
-                 <li>Executing a Read-in Preset command.</li>
-              </ol>
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">10</p></td>
-          <td><p align="center">HCI</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Header Compare Inhibit<br>
-              HCI is implemented only as necessary to pass certain diagnostic tests.<br>
-              In Diagnostic Mode (RPMR[DMD] asserted), HCI prevents reporting the header CRC errors. See RPER1[HCRC].<br>
-              HCI is asserted by writing a '1 to HCI.<br>
-              HCI is negated by:
-              <ol>
-                 <li>Writing a '0' to HCI, or</li>
-                 <li>Executing a Read-in Preset command.</li>
-              </ol>
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">9-8</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left">Writes ignored. Always read as zero.<br></p></td>
-        </tr>
-        <tr>
-          <td><p align="center">7</p></td>
-          <td><p align="center">OFD</p></td>
-          <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Head offset Direction<br>
-              HCI is implemented only as necessary to pass certain diagnostic tests.  HCI does nothing.
-              Normally this would control the direction that the head is offset from the center of the track.<br>
-              OFD is asserted by writing a '1 to OFD.<br>
-              OFD is negated by:
-              <ol>
-                 <li>Writing a '0' to OFD , or</li>
-                 <li>IO Bridge Clear, or</li>
-                 <li>Controller Clear, or</li>
-                 <li>Executing a Return to Center command, or</li>
-                 <li>Executing a Seek command, or</li>
-                 <li>Executing a command that has an associated implied Return to Center command such as:</li>
-                 <ol>
-                   <li>Write Command</li>
-                   <li>Write Header Command</li>
-                 </ol>
-              </ol>
-            </p>
+          <td colspan="2">
+            <p>Reserved<\p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero</p>
           </td>
         </tr>
         <tr>
-          <td><p align="center">6-0</p></td>
-          <td><p align="center">OFS</p></td>
+          <td rowspan="10"><p align="center">10-8</p></td>
+          <td rowspan="10"><p align="center">DEN[2:0]</p></td>
+          <td rowspan="10"><p align="center">R/W</p></td>
+          <td colspan="2"><p align="center">Density Select<\p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>DEN[2:0]</strong><\p></td>
+          <td><p align="center"><strong>Description</strong><\p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0<\p></td>
+          <td><p>Format Unknown.<\p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1<\p></td>
+          <td><p>800 BPI NRZ.<\p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2<\p></td>
+          <td><p>Format Unknown.<\p></td>
+        </tr>
+        <tr>
+          <td><p align="center">3<\p></td>
+          <td><p>800 BPI NRZ.<\p></td>
+        </tr>
+        <tr>
+          <td><p align="center">4<\p></td>
+          <td><p>1600 BPI PE.<\p></td>
+        </tr>
+        <tr>
+          <td><p align="center">5<\p></td>
+          <td><p>Format Unknown.<\p></td>
+        </tr>
+        <tr>
+          <td><p align="center">6<\p></td>
+          <td><p>Format Unknown.<\p></td>
+        </tr>
+        <tr>
+          <td><p align="center">7<\p></td>
+          <td><p>Format Unknown.<\p></td>
+        </tr>
+        <tr>
+          <td><p align="center">7-4</p></td>
+          <td><p align="center">FMT[3:0]</p></td>
           <td><p align="center">R/W</p></td>
-          <td>
-            <p align="left">
-              Head offset in 25 micro-inch increments<br>
-              HCI is implemented only as necessary to pass certain diagnostic tests.  HCI does nothing.
-              Normally this would control the distance that the head is offset from the center of the track.<br>
-              OFD is asserted by writing a '1 to OFS.<br>
-              OFD is negated by:
-              <ol>
-                 <li>Writing a '0' to OFS , or</li>
-                 <li>IO Bridge Clear, or</li>
-                 <li>Controller Clear, or</li>
-                 <li>Executing a Return to Center command, or</li>
-                 <li>Executing a Seek command, or</li>
-                 <li>Executing a command that has an associated implied Return to Center command such as:</li>
-                 <ol>
-                   <li>Write Command</li>
-                   <li>Write Header Command</li>
-                 </ol>
-              </ol>
-            </p>
+          <td colspan="2">
+            <p>Format Select<\p>
+            <p>....</p>
+            <p>...</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="center">EV PAR</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Even Parity<\p>
+            <p>....</p>
+            <p>...</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">2-0</p></td>
+          <td><p align="center">SS[2:0]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Slave Select<\p>
+            <p>....</p>
+            <p>...</p>
           </td>
         </tr>
       </tbody>
