@@ -1443,7 +1443,7 @@ This register indicates the type of tape drive that is connected to the controll
           </td>
         </tr>
         <tr>
-          <td><p align="center">10</td>
+          <td><p align="center">9</td>
           <td><p align="center">-</td>
           <td><p align="center">R</td>
           <td><p align="center">All</td>
@@ -1457,32 +1457,8 @@ This register indicates the type of tape drive that is connected to the controll
           <td rowspan="8"><p align="center">8-0</p></td>
           <td rowspan="8"><p align="center">DT</p></td>
           <td rowspan="8"><p align="center">R</p></td>
-          <td><p align="center">TM02/TU45</td>
-          <td><p align="left">011. RPDT reports 020020</td>
-        </tr>
-        <tr>
-          <td><p align="center">MT05</td>
-          <td><p align="left">021. RPDT reports 020021</td>
-        </tr>
-        <tr>
-          <td><p align="center">MT06</td>
-          <td><p align="left">022. RPDT reports 020022</td>
-        </tr>
-        <tr>
-          <td><p align="center">RM03</td>
-          <td><p align="left">024. RPDT reports 020024</td>
-        </tr>
-        <tr>
-          <td><p align="center">RM80</td>
-          <td><p align="left">026. RPDT reports 020026</td>
-        </tr>
-        <tr>
-          <td><p align="center">RM05</td>
-          <td><p align="left">027. RPDT reports 020027</td>
-        </tr>
-        <tr>
-          <td><p align="center">MT07</td>
-          <td><p align="left">042. RPDT reports 020042</td>
+          <td><p align="center">TU45</td>
+          <td><p align="left">011. RPDT reports 0142011</td>
         </tr>
       </tbody>
     </table>
