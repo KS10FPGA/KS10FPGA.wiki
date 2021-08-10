@@ -1740,7 +1740,7 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
             <p>Slave Select<\p>
             <p>Specifies the unit number of the tape transport.</p>
             <p>Modified by writing.</p>
-            <p>SS[2:0] is <strong>NOT</strong> cleared by asserting IO Bridge Clear (UBACSR[INI]) or by asserting Drive Clear (CSR[CLR]).</p
+            <p>SS[2:0] is <strong>NOT</strong> cleared by asserting IO Bridge Clear (UBACSR[INI]) or by issuing Drive Clear Command (MTCS1[FUN] = 4).</p
           </td>
         </tr>
       </tbody>
