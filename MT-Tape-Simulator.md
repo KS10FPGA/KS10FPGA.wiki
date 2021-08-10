@@ -117,12 +117,6 @@ Each of the individual tape drives maintains its own state.  In this context, th
         <td><p align="center">R/W</p></td>
         <td><p align="left">Tape Control Register</p></td>
       </tr>
-      <tr>
-        <td><p align="center">772476</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-control-and-status-3-register-mtcsr3">MTCS3</a></p></td>
-        <td><p align="center">R</p></td>
-        <td><p align="left">Control/Status Register #3</p></td>
-      </tr>
     </table>
   </div>
 <div>
@@ -158,7 +152,7 @@ The MASSBUS Register addresses are summarized below. This is provided for refere
       <tr>
         <td><p align="center">2</p></td>
         <td><p align="center">2</p></td>
-        <td><p align="center">MTER1</p></td>
+        <td><p align="center">MTER</p></td>
       </tr>
       <tr>
         <td><p align="center">3</p></td>
@@ -194,11 +188,6 @@ The MASSBUS Register addresses are summarized below. This is provided for refere
         <td><p align="center">9</p></td>
         <td><p align="center">11</p></td>
         <td><p align="center">MTTC</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">13</p></td>
-        <td><p align="center">15</p></td>
-        <td><p align="center">MTER3</p></td>
       </tr>
     </table>
   </div>
@@ -704,7 +693,7 @@ This register reports the status of the tape drive
   </div>
 </div>
 
-### MT Error #1 Register (MTER)
+### MT Error Register (MTER)
 
 This register contains the error status of the addressed drive.
 
@@ -1824,74 +1813,6 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
             </ol>
             This register is NOT reset by either the IO Bridge Clear, or Controller Clear.
            </p>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-### MT Control and Status #3 Register (MTCSR3)
-
-This register contains the current head position.
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/csr3.png"></p>
-<p align="center">MT Control and Status #3 Register (MTCSR3)</p>
-
-<div>
-  <div align="center">
-    <table border="1">
-      <thead>
-        <col width="100">
-        <col width="100">
-        <col width="100">
-        <col width="450">
-        <tr>
-          <td colspan="4"><p align="center"><strong>MT Control and Status #3 Register (MTCSR3) – IO Address 772476</strong></p></td>
-        </tr>
-        <tr>
-          <td><p align="center"><strong>Bit(s)</strong></p></td>
-          <td><p align="center"><strong>Mnemonic</strong></p></td>
-          <td><p align="center"><strong>R/W</strong></p></td>
-          <td><p align="center"><strong>Description</strong></p></td>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><p align="center">15-10</p></td>
-          <td><p align="center">-</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Writes ignored.  Always read as zero.<br></p></td>
-        </tr>
-        <tr>
-          <td><p align="center">9-0</p></td>
-          <td><p align="center">CCA</p></td>
-          <td><p align="center">R</p></td>
-          <td>
-            <p align="left">Current Cylinder Address<br>
-              The Current Cylinder Address (CCA) is updated with the contents of the Desired Cylinder Address (DCA) under the following conditions:
-              <ol>
-                <li>IO Bridge Clear, or</li>
-                <li>Controller Clear, or</li>
-                <li>After the following commands that cause head motion:</li>
-                <ol>
-                  <li>Unload Command</li>
-                  <li>Seek Command </li>
-                  <li>Implied seek, which includes the following commands:<\li>
-                  <ol>
-                    <li>Read Command, or<\li>
-                    <li>Write Command, or<\li>
-                    <li>Write Check Command, or<\li>
-                    <li>Search Command<\li>
-                   </ol>
-                 </ol>
-              </ol>
-              CCA is cleared by a Recalibrate Command. <br>
-              Note: In Diagnostic Mode (RPMR[DMD]  asserted), everything described above still occurs;
-              however, the actual RP06 head does not move.  This causes the controller and tape to become
-              “unsynchronized”. This behavior is tested by DSRPA TEST-270. Exiting Diagnostic Mode and
-              executing a Recalibrate function restores synchronization.
-            </p>
           </td>
         </tr>
       </tbody>
