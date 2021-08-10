@@ -1701,14 +1701,26 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
           <td><p>Format Unknown.<\p></td>
         </tr>
         <tr>
-          <td><p align="center">7-4</p></td>
-          <td><p align="center">FMT[3:0]</p></td>
-          <td><p align="center">R/W</p></td>
-          <td colspan="2">
-            <p>Format Select<\p>
-            <p>....</p>
-            <p>...</p>
-          </td>
+          <td rowspan="5"><p align="center">7-4</p></td>
+          <td rowspan="5"><p align="center">FMT[3:0]</p></td>
+          <td rowspan="5"><p align="center">R/W</p></td>
+          <td colspan="2"><p align="center">Format Select<\p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>FMT[3:0]</strong><\p></td>
+          <td><p align="center"><strong>Description</strong><\p></td>
+        </tr>
+        <tr>
+          <td><p align="center">12<\p></td>
+          <td><p>Normal mode.<\p></td>
+        </tr>
+        <tr>
+          <td><p align="center">13<\p></td>
+          <td><p>Core dump mode.<\p></td>
+        </tr>
+        <tr>
+          <td><p align="center">14<\p></td>
+          <td><p>15 mode.<\p></td>
         </tr>
         <tr>
           <td><p align="center">3</p></td>
@@ -1726,8 +1738,9 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Slave Select<\p>
-            <p>....</p>
-            <p>...</p>
+            <p>Specifies the unit number of the tape transport.</p>
+            <p>Modified by writing.</p>
+            <p>SS[2:0] is <strong>NOT</strong> cleared by asserting IO Bridge Clear (UBACSR[INI]) or by asserting Drive Clear (CSR[CLR]).</p
           </td>
         </tr>
       </tbody>
