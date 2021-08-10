@@ -1614,17 +1614,17 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
           <td><p align="center">ACCL</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
-            <p>Acceleration<\p>
+            <p>Acceleration</p>
             <p>Writes ignored.</p>
             <p>Asserted when the transport is not actively reading or writing data.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">14</p></td>
-          <td><p align="center">-</p></td>
+          <td><p align="center">FCS</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
-            <p>Frame Count Status<\p>
+            <p>Frame Count Status</p>
             <p>Writes ignored.</p>
             <p>Asserted when ...</p>
           </td>
@@ -1634,7 +1634,7 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
           <td><p align="center">TCW</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
-            <p>Tape Control Write<\p>
+            <p>Tape Control Write</p>
             <p>Writes ignored.</p>
             <p>Asserted when ...</p>
           </td>
@@ -1643,7 +1643,7 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
           <td><p align="center">EAODTE</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
-            <p>Enable Abort On Data Transfer Errors<\p>
+            <p>Enable Abort On Data Transfer Errors</p>
             <p>Writes...</p>
             <p>Asserted when ...</p>
           </td>
@@ -1653,7 +1653,7 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
-            <p>Reserved<\p>
+            <p>Reserved</p>
             <p>Writes ignored.</p>
             <p>Always read as zero</p>
           </td>
@@ -1662,72 +1662,102 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
           <td rowspan="10"><p align="center">10-8</p></td>
           <td rowspan="10"><p align="center">DEN[2:0]</p></td>
           <td rowspan="10"><p align="center">R/W</p></td>
-          <td colspan="2"><p align="center">Density Select<\p></td>
+          <td colspan="2"><p align="center"><strong>Density Select</strong></p></td>
         </tr>
         <tr>
-          <td><p align="center"><strong>DEN[2:0]</strong><\p></td>
-          <td><p align="center"><strong>Description</strong><\p></td>
+          <td><p align="center"><strong>DEN[2:0]</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
         </tr>
         <tr>
-          <td><p align="center">0<\p></td>
-          <td><p>Format Unknown.<\p></td>
+          <td><p align="center">0</p></td>
+          <td><p>Format Unknown.</p></td>
         </tr>
         <tr>
-          <td><p align="center">1<\p></td>
-          <td><p>800 BPI NRZ.<\p></td>
+          <td><p align="center">1</p></td>
+          <td><p>800 BPI NRZ.</p></td>
         </tr>
         <tr>
-          <td><p align="center">2<\p></td>
-          <td><p>Format Unknown.<\p></td>
+          <td><p align="center">2</p></td>
+          <td><p>Format Unknown.</p></td>
         </tr>
         <tr>
-          <td><p align="center">3<\p></td>
-          <td><p>800 BPI NRZ.<\p></td>
+          <td><p align="center">3</p></td>
+          <td><p>800 BPI NRZ.</p></td>
         </tr>
         <tr>
-          <td><p align="center">4<\p></td>
-          <td><p>1600 BPI PE.<\p></td>
+          <td><p align="center">4</p></td>
+          <td><p>1600 BPI PE.</p></td>
         </tr>
         <tr>
-          <td><p align="center">5<\p></td>
-          <td><p>Format Unknown.<\p></td>
+          <td><p align="center">5</p></td>
+          <td><p>Format Unknown.</p></td>
         </tr>
         <tr>
-          <td><p align="center">6<\p></td>
-          <td><p>Format Unknown.<\p></td>
+          <td><p align="center">6</p></td>
+          <td><p>Format Unknown.</p></td>
         </tr>
         <tr>
-          <td><p align="center">7<\p></td>
-          <td><p>Format Unknown.<\p></td>
+          <td><p align="center">7</p></td>
+          <td><p>Format Unknown.</p></td>
         </tr>
         <tr>
-          <td rowspan="5"><p align="center">7-4</p></td>
-          <td rowspan="5"><p align="center">FMT[3:0]</p></td>
-          <td rowspan="5"><p align="center">R/W</p></td>
-          <td colspan="2"><p align="center">Format Select<\p></td>
+          <td rowspan="8"><p align="center">7-4</p></td>
+          <td rowspan="8"><p align="center">FMT[3:0]</p></td>
+          <td rowspan="8"><p align="center">R/W</p></td>
+          <td colspan="2"><p align="center"><strong>Format Select</strong></p></td>
         </tr>
         <tr>
-          <td><p align="center"><strong>FMT[3:0]</strong><\p></td>
-          <td><p align="center"><strong>Description</strong><\p></td>
+          <td><p align="center"><strong>FMT[3:0]<br>(decimal)</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
         </tr>
         <tr>
-          <td><p align="center">12<\p></td>
-          <td><p>Normal mode.<\p></td>
+          <td><p align="center">0</p></td>
+          <td>
+            <p>PDP-10 Core Dump</p>
+            <p>4x 8-bit characters plus 1x 4-bit character</p>
+          </td>
         </tr>
         <tr>
-          <td><p align="center">13<\p></td>
-          <td><p>Core dump mode.<\p></td>
+          <td><p align="center">1</p></td>
+          <td>
+            <p>PDP-15 Core Dump</p>
+            <p>3x 6-bit characters.</p>
+          </td>
         </tr>
         <tr>
-          <td><p align="center">14<\p></td>
-          <td><p>15 mode.<\p></td>
+          <td><p align="center">3</p></td>
+          <td>
+            <p>PDP-10 Normal</p>
+            <p>3x 6-bit characters.</p>
+          </td>
         </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td>
+            <p>PDP-11 Normal</p>
+            <p>2x 8-bit characters.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td>
+            <p>PDP-11 Core Dump</p>
+            <p>4x 4-bit characters.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td>
+            <p>PDP-15 Normal</p>
+            <p>2x 8-bit characters.</p>
+          </td>
+        </tr>  
         <tr>
           <td><p align="center">3</p></td>
           <td><p align="center">EV PAR</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
-            <p>Even Parity<\p>
+            <p>Even Parity</p>
             <p>....</p>
             <p>...</p>
           </td>
@@ -1737,10 +1767,11 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
           <td><p align="center">SS[2:0]</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
-            <p>Slave Select<\p>
+            <p>Slave Select</p>
             <p>Specifies the unit number of the tape transport.</p>
             <p>Modified by writing.</p>
-            <p>SS[2:0] is <strong>NOT</strong> cleared by asserting IO Bridge Clear (UBACSR[INI]) or by issuing Drive Clear Command (MTCS1[FUN] = 4).</p
+            <p>SS[2:0] is <strong>NOT</strong> cleared by asserting
+              IO Bridge Clear (UBACSR[INI]) or by issuing Drive Clear Command (MTCS1[FUN] = 4).</p
           </td>
         </tr>
       </tbody>
