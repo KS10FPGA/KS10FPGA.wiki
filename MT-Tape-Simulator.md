@@ -414,6 +414,8 @@ The Frame Count register is loaded with the two's complement of the number of fr
 
 When the Frame Count register overflows to zero, the transfer terminates on the Slave Bus.
 
+This register is located on the M8909 Board and is on Sheet MBI 8 of the schematic.
+
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/fc.png"></p>
 <p align="center">MT Frame Register (MTFC)</p>
 
@@ -463,7 +465,9 @@ When the Frame Count register overflows to zero, the transfer terminates on the 
 
 ### MT Drive Status Register (MTDS)
 
-This register reports the status of the tape drive
+This register reports the status of the tape drive.
+
+This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/ds.png"></p>
 <p align="center">MT Drive Status Register (MTDS)</p>
@@ -587,7 +591,7 @@ This register reports the status of the tape drive
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
+            <p>Reserved</p>
             <p>Writes ignored.</p>
             <p>Always read as zero.</p>
           </td>
@@ -611,6 +615,7 @@ This register reports the status of the tape drive
             <p>Drive Ready</p>
             <p>DRY is asserted at the completion of every command.</p>
             <p>DRY is negated at the start of every valid command.</p>
+            <p>DRY is GO (RHCS1[GO]) negated.
           </td>
         </tr>
         <tr>
@@ -719,6 +724,8 @@ This register reports the status of the tape drive
 ### MT Error Register (MTER)
 
 This register contains the error status of the addressed drive.
+
+This register is located on the M8909 Board and is on the schematic Sheet MBI 10 and Sheet MBI 11.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/er.png"></p>
 <p align="center">MT Error Register (MTER)</p>
@@ -1158,6 +1165,8 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
 
 The check character register is a nine-bit, read-only register that permits the programmer to check the validity of a data transfer.
 
+This register is located on the M8905 Board and is on the schematic Sheet MR4.
+
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/cc.png"></p>
 <p align="center">MT Character Check (MTCC)</p>
 
@@ -1215,6 +1224,8 @@ The check character register is a nine-bit, read-only register that permits the 
 ### MT Maintenance Register (MTMR)
 
 The maintenance register is implemented as much as is required to pass diagnostic tests.
+
+This register is located on the M8905 Board and is on the schematic Sheet MR5.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/mr.png"></p>
 <p align="center">MT Maintenance Register (MTMR)</p>
@@ -1340,6 +1351,8 @@ The maintenance register is implemented as much as is required to pass diagnosti
 ### MT Drive Type Register (MTDT)
 
 This register indicates the type of tape drive that is connected to the controller.
+
+This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
 
 The information in the table below was extracted from the DSTUA diagnostic.
 
@@ -1510,6 +1523,8 @@ The information in the table below was extracted from the DSTUA diagnostic.
 
 The MTSN register reports the Serial Number of the tape drive.  The Serial Number is hardwired to the tape drive number. The values implemented in the FPGA are the same values that SIMH uses.
 
+This register is located on the M8908 Board (single sheet).
+
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/sn.png"></p>
 <p align="center">MT Serial Number Register (MTSN)</p>
 
@@ -1575,6 +1590,8 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
 </div>
 
 ### MT Tape Control Register (MTTC)
+
+This register is located on the M8905 Board and is on the schematic Sheet MR6.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/tc.png"></p>
 <p align="center">MT Tape Control Register (MTTC)</p>
