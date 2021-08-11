@@ -443,11 +443,11 @@ When the Frame Count register overflows to zero, the transfer terminates on the 
           <td>
             <p align="left">Frame Count.</p>
             <p>The Frame Count Register operates as follows:</p>
-            <ul>
+            <ol>
               <li>During a data transfer operation (read/write), this register is incremented each
                   time a tape character is transferred to or from the tape.</li>
               <li>During a space operation, this register is incremented each time a record is detected.</li>
-            </ul>
+            </ol>
             <p> The Frame Count register output may be read by the controller at any time; but the
                 controller can only write into this register when the transport is not performing a
                 space or data transfer (GO negated).</p>
@@ -492,36 +492,34 @@ This register reports the status of the tape drive
           <td><p align="center">ATA</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Attention Active<br>
-             ATA is asserted under the following conditions:
-             <ol>
-               <li>The tape transitions to “on-line” or “off-line” (i.e., MTDS[MOL]  changes state), or</li>
-               <li>Go with Composite Error (MTDS[ERR]) asserted, or</li>
-               <li>One of the following “Positioning Commands” completes:</li>
-               <ol>
-                 <li>Unload, or</li>
-                 <li>Recalibrate, or</li>
-                 <li>Search, or</li>
-                 <li>Seek, or</li>
-                 <li>Offset, or</li>
-                 <li>Return-to-centerline.</li>
-               </ol>
-             </ol>
-             ATA is negated under the following conditions:
-             <ol>
-               <li>IO Bridge Clear, or</li>
-               <li>Controller Clear, or</li>
-               <li>Drive Clear command, or</li>
-               <li>Writing a ‘1’ to the bit associated with this drive in the Attention Summary (MTAS) pseudo register, or</li>
-               <li>Writing to MTCS1 under the following conditions:</li>
-               <ol>
-                 <li>Go-bit (MTCS1[GO]) asserted, and
-                 <li>No Parity Error (MTCS2[PAT] negated), and
-                 <li>No Composite Error (MTDS[ERR] negated)
-               </ol>
-             </ol>
-            </p>
+            <p>Attention Active</p>
+            <p>ATA is asserted under the following conditions:</p>
+            <ol>
+              <li>The tape transitions to “on-line” or “off-line” (i.e., MTDS[MOL]  changes state), or</li>
+              <li>Go with Composite Error (MTDS[ERR]) asserted, or</li>
+              <li>One of the following “Positioning Commands” completes:</li>
+              <ol>
+                <li>Unload, or</li>
+                <li>Recalibrate, or</li>
+                <li>Search, or</li>
+                <li>Seek, or</li>
+                <li>Offset, or</li>
+                <li>Return-to-centerline.</li>
+              </ol>
+            </ol>
+            <p>ATA is negated under the following conditions:</p>
+            <ol>
+              <li>IO Bridge Clear, or</li>
+              <li>Controller Clear, or</li>
+              <li>Drive Clear command, or</li>
+              <li>Writing a ‘1’ to the bit associated with this drive in the Attention Summary (MTAS) pseudo register, or</li>
+              <li>Writing to MTCS1 under the following conditions:</li>
+              <ol>
+                <li>Go-bit (MTCS1[GO]) asserted, and
+                <li>No Parity Error (MTCS2[PAT] negated), and
+                <li>No Composite Error (MTDS[ERR] negated)
+              </ol>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -529,12 +527,17 @@ This register reports the status of the tape drive
           <td><p align="center">ERR</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Composite Error<br>
-             ERR is asserted if any bits in MTER1, MTER2, or MTER3 are set.  This bit is combinationally
-             derived from those registers – clearing that bit in that register will negate ERR.<br>
-             When ERR is asserted , the only command that is accepted is the “Drive Clear” command.
-            </p>
+            <p>Composite Error</p>
+            <p>ERR is asserted if any bits in MTER are set.  This bit is combinatorially
+               derived from those registers – clearing that bit in that register will negate ERR.</p>
+            <p>Because every bit in the Error Register (MTER) is reset by any of the following methods,
+               the ERR bit is also negated by:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol
+            <p>When ERR is asserted , the only command that is accepted is the “Drive Clear” command.</p>
           </td>
         </tr>
         <tr>
@@ -542,33 +545,19 @@ This register reports the status of the tape drive
           <td><p align="center">PIP</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Positioning in progress<br>
-             PIP is asserted when of the following “Positioning Commands” is active:
-             <ol>
-                <li>Unload, or </li>
-                <li>Recalibrate or </li>
-                <li>Seek or </li>
-                <li>Offset or </li>
-                <li>Return-to-Center operation.
-             </ol>
-             PIP is negated when the positioning command completes.<br>
-             PIP is not set during an implied seek or a mid-transfer seek.<br>
-             Note: The RP05/RP06 Control Logic Maintenance Manual (EK-RP056-MM-01) Table 2-1 says that PIP
-             is asserted during a search operation. This is incorrect. The RP06 will fail the DSRPA diagnostics
-             TEST-276 if PIP is set during a search operation
-            </p>
+            <p>Positioning in progress</p>
+            <p>PIP is asserted when space command or rewind command is active.</p>
+            <p>PIP is negated when the positioning command completes</p>
           </td>
         <tr>
           <td><p align="center">12</p></td>
           <td><p align="center">MOL</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Media On-line<br>
-             MOL is asserted when an SD Card is inserted in the SD socket and has been initialized successfully.<br>
-             MOL is negated when the SD Card is removed from the SD Socket.
-            </p>
+            <p>Media On-line</p>
+            <p>MOL is asserted the selected slave is loaded and is on-line; otherwise negated.</p>
+            <p>Note: I expect that there will be a KS10 console command to open the tape file and mark the interface as on-line</p>
+            <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
           </td>
         </tr>
         <tr>
@@ -576,23 +565,21 @@ This register reports the status of the tape drive
           <td><p align="center">WRL</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Write Lock<br>
-             On a 'real' tape drive, this would be controlled by a switch on the tape drive.
-             In the KS10 FPGA, this is controlled by the RH11 Console Control Register which allows
-             the operator to write protect the tape drive.
-            </p>
+            <p>Write Lock</p>
+            <p>On a 'real' tape drive, this would be asserted when a reel of tape without a write enable ring is loaded on the selected slave.
+               In the KS10 FPGA, this is controlled by the MT Console Control Register which allows the operator to write protect the tape drive.</p>
+            <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
         </tr>
         <tr>
           <td><p align="center">10</p></td>
           <td><p align="center">EOT</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             End of Tape<br>
-             FIXME: LST is asserted when the last addressable sector has been read or written.<br>
-             FIXME: LST is negated when RPDA is written
-            </p>
+            <p>End of Tape</p>
+            <p>EOT is asserted when the EOT marker is recognized during forward tape motion.</p>
+            <p>EOT is negated when the EOT marker is passed over during reverse tape motion.</p>
+            <p>Note: Execution of a rewind command causes EOT to be cleared.</p>
+            <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
           </td>
         </tr>
         <tr>
@@ -610,12 +597,10 @@ This register reports the status of the tape drive
           <td><p align="center">DPR</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Drive Present<br>
-             On a 'real' tape drive, this would be controlled by the tape drive.
-             In the KS10 FPGA, this is controlled by the RH11 Console Control Register which allows
-             the operator to take tape drive offline.
-            </p>
+            <p>Drive Present</p>
+            <p>On a 'real' tape drive, this would be controlled by physically attaching the tape drive to the Massbus.</p>
+            <p>In the KS10 FPGA, this is controlled by the MT Console Control Register which allows
+               the operator to remove the tape drive.</p>
           </td>
         </tr>
         <tr>
@@ -623,11 +608,9 @@ This register reports the status of the tape drive
           <td><p align="center">DRY</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Drive Ready<br>
-             DRY is asserted at the completion of every command.<br>
-             DRY is negated at the start of every command.
-            </p>
+            <p>Drive Ready</p>
+            <p>DRY is asserted at the completion of every command.</p>
+            <p>DRY is negated at the start of every valid command.</p>
           </td>
         </tr>
         <tr>
@@ -636,6 +619,21 @@ This register reports the status of the tape drive
           <td><p align="center">R</p></td>
           <td>
             <p>Slave Status Change</p>
+            <p>SSC is asserted when any slave transport requires attention due to one of the following conditions:</p>
+            <ol>
+              <li>the completion of a rewind command, or</li>
+              <li>a power failure (not implemented), or</li>
+              <li>the transport transitions to on-line, or</li>
+              <li>the transport transitions to off-line.</li>
+            </ol>
+            <p>Since SSC is a composite status of all slave devices, SSC is negated by:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Issuing a Drive Clear Commands to every slave device.</li>
+            </ol>
+            <p>Note: Issuing Drive Clear Command to the currently selected slave device will only negate SSC
+               if the currently selected slave is the only slave that requires attention.</p>
           </td>
         </tr>
         <tr>
@@ -643,15 +641,21 @@ This register reports the status of the tape drive
           <td><p align="center">PES</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p>Phase Encoded Status<p>
+            <p>Phase Encoder Status<p>
+            <p>PES is asserted when the selected slave is in PE mode; otherwise negated when the selected slave is in NRZI mode.</p>
+            <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">4</p></td>
-          <td><p align="center">SDWM</p></td>
+          <td><p align="center">SDWN</p></td>
           <td><p align="center">R</p></td>
           <td>
             <p>Slowing Down</p>
+            <p>SDWN is asserted when the tape motion stops.</p>
+            <p>Because the KS10 FPGA simulates the tape drive operation, the tape motion is simulated by a timer.  SDWN is asserted when 
+               the timer expires.</p>
+            <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
           </td>
         </tr>
         <tr>
@@ -660,6 +664,14 @@ This register reports the status of the tape drive
           <td><p align="center">R</p></td>
           <td>
             <p>Identification Burst</p>
+            <p>Not implemented.</p>
+            <p>IDB is negated by:</p>
+            <ol>
+              <li>Any another command is issued, or</li>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Issuing a Drive Clear Commands to every slave device.</li>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -668,6 +680,14 @@ This register reports the status of the tape drive
           <td><p align="center">R</p></td>
           <td>
             <p>Tape Mark</p>
+            <p>TM is asserted when a tape mark is detected and remains set until the next tape motion operation is initiated.</p>
+            <p>TM is negated by:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Issuing a Drive Clear Commands to every slave device.</li>
+            </ol>
+            </p>Note: The SIMH tape format has a different mechanism for encoding Tape Marks.</p>
           </td>
         </tr>
         <tr>
@@ -676,6 +696,9 @@ This register reports the status of the tape drive
           <td><p align="center">R</p></td>
           <td>
             <p>Beginning of Tape</p>
+            <p>BOT is asserted by passing BOT (Beginning of Tape) in the reverse direction.
+            <p>BOT is negated by passing BOT (Beginning of Tape) in the forward direction.</p>
+            </p>Note: The SIMH tape format has a different mechanism for encoding BOT.</p>
           </td>
         </tr>
         <tr>
@@ -746,7 +769,7 @@ This register contains the error status of the addressed drive.
             <p>Unsafe</p>
             <p>UNS is asserted when:</p>
             <ol>
-              <li>MOL bit negated (MTDS[MOL] = 0), and<li>
+              <li>MOL bit negated (MTDS[MOL] = 0), and</li>
               <li>any command code other than Drive Clear (RHCS2[FUN] = 4) is selected, and</li>
               <li>the GO bit is asserted (MTCS1[GO] = 1).</li>
             </ol>
@@ -769,7 +792,7 @@ This register contains the error status of the addressed drive.
               <li>read or space operation indicates that a tape record has not been detected within 4.3 sec from command initiation, or</li>
               <li>A write operation indicates that a read-after-write tape record has not been detected within 0.43 sec from command initiation.</li>
               <li>Can also indicate that NSG > 0.8 inches.</li>
-            <ol>
+            </ol>
             <p>OPI is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
@@ -799,11 +822,11 @@ This register contains the error status of the addressed drive.
             <ol>
               <li>A write operation is issued on a write-protect transport (MTDR[WRL] = 1), or</li>
               <li>A space reverse, read reverse, or write check reverse is issued when the tape is at BOT, or</li>
-              <li>The Phase Encoded Status bit (MTDS[PES]) status bit mismatches the Density Select bits (MTTC[DEN]).  
+              <li>The Phase Encoder Status bit (MTDS[PES]) status bit mismatches the Density Select bits (MTTC[DEN]).  
                   (ie., the MTTC[DEN] is configured for PE and the PES bit indicates NRZI - or vice versa), or
               <li>A space or write operation is issued when Frame Count Status is zero (MTTC[FCS] = 0), or</li>
               <li> A read or write operation is attempted with an NRZI format (MTTC[DEN] < 4)
-                   and the initial value in the Frame Count Register (MTFC) is less than 13 (two's complement).<li>
+                   and the initial value in the Frame Count Register (MTFC) is less than 13 (two's complement).</li>
             </ol>
             <p>NEF is negated under the following conditions:</p>
             <ol>
@@ -895,7 +918,7 @@ This register contains the error status of the addressed drive.
             <ol>
               <li>a vertical parity error occurs, or </li>
               <li>the data has occurs after the skew delay is over.</li>
-            <ol>
+            </ol>
             <p>WCF is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
@@ -1044,11 +1067,9 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">ATA7</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Attention Active on Tape 7<br>
-              ATA7 reflects value of Tape 7's MTDS[ATA].<br>
-              ATA7 is negated by writing 1 to Tape 7's MTDS[ATA].
-           </p>
+            <p>Attention Active on Tape 7</p>
+            <p>ATA7 reflects value of Tape 7's MTDS[ATA].</p>
+            <p>ATA7 is negated by writing 1 to Tape 7's MTDS[ATA].</p>
          </td>
        </tr>
         <tr>
@@ -1057,9 +1078,9 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">
-              Attention Active on Tape 6<br>
-              ATA6 reflects value of Tape 6's MTDS[ATA].<br>
-              ATA6 is negated by writing 1 to Tape 6's MTDS[ATA].
+            <p>Attention Active on Tape 6</p>
+            <p>ATA6 reflects value of Tape 6's MTDS[ATA].</p>
+            <p>ATA6 is negated by writing 1 to Tape 6's MTDS[ATA].</p>
            </p>
          </td>
        </tr>
@@ -1069,9 +1090,9 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">
-              Attention Active on Tape 5<br>
-              ATA5 reflects value of Tape 5's MTDS[ATA].<br>
-              ATA5 is negated by writing 1 to Tape 5's MTDS[ATA].
+            <p>Attention Active on Tape 5</p>
+            <p>ATA5 reflects value of Tape 5's MTDS[ATA].</p>
+            <p>ATA5 is negated by writing 1 to Tape 5's MTDS[ATA].</p>
            </p>
          </td>
        </tr>
@@ -1080,10 +1101,9 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">ATA4</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Attention Active on Tape 4<br>
-              ATA4 reflects value of Tape 4's MTDS[ATA].<br>
-              ATA4 is negated by writing 1 to Tape 4's MTDS[ATA].
+             <p>Attention Active on Tape 4</p>
+            <p>ATA4 reflects value of Tape 4's MTDS[ATA].</p>
+            <p>ATA4 is negated by writing 1 to Tape 4's MTDS[ATA].</p>
            </p>
          </td>
        </tr>
@@ -1092,10 +1112,9 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">ATA3</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Attention Active on Tape 3<br>
-              ATA3 reflects value of Tape 3's MTDS[ATA].<br>
-              ATA3 is negated by writing 1 to Tape 3's MTDS[ATA].
+            <p>Attention Active on Tape 3</p>
+            <p>ATA3 reflects value of Tape 3's MTDS[ATA].</p>
+            <p>ATA3 is negated by writing 1 to Tape 3's MTDS[ATA].</p>
            </p>
          </td>
        </tr>
@@ -1104,10 +1123,9 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">ATA2</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Attention Active on Tape 2<br>
-              ATA2 reflects value of Tape 2's MTDS[ATA].<br>
-              ATA2 is negated by writing 1 to Tape 2's MTDS[ATA].
+            <p>Attention Active on Tape 2</p>
+            <p>ATA2 reflects value of Tape 2's MTDS[ATA].</p>
+            <p>ATA2 is negated by writing 1 to Tape 2's MTDS[ATA].</p>
            </p>
          </td>
        </tr>
@@ -1116,11 +1134,9 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">ATA1</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Attention Active on Tape 1<br>
-              ATA1 reflects value of Tape 1's MTDS[ATA].<br>
-              ATA1 is negated by writing 1 to Tape 1's MTDS[ATA].
-           </p>
+            <p>Attention Active on Tape 1</p>
+            <p>ATA1 reflects value of Tape 1's MTDS[ATA].</p>
+            <p>ATA1 is negated by writing 1 to Tape 1's MTDS[ATA].</p>
          </td>
        </tr>
         <tr>
@@ -1128,11 +1144,9 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
           <td><p align="center">ATA0</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Attention Active on Tape 0<br>
-              ATA0 reflects value of Tape 0's MTDS[ATA].<br>
-              ATA0 is negated by writing 1 to Tape 0's MTDS[ATA].
-           </p>
+            <p>Attention Active on Tape 0</p>
+            <p>ATA0 reflects value of Tape 0's MTDS[ATA].</p>
+            <p>ATA0 is negated by writing 1 to Tape 0's MTDS[ATA].</p>
          </td>
        </tr>
       </tbody>
@@ -1781,10 +1795,10 @@ The TM02/TM03/TU77 can execute the following commands:
           <td>
             <p>No tape motion or status change occurs in the selected slave.</p>
             <p>Executing a No Op does the following:</p>
-            <ul>
+            <ol>
               <li>Sets Drive Ready (MTDS[DRY]) immediately.</li>
               <li>Clears GO (MTCSR1[GO]) immediately.</li>
-            </ul>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -1793,12 +1807,12 @@ The TM02/TM03/TU77 can execute the following commands:
           <td>
             <p>Initiates a rewind on selected transport, places it off-line, and unloads tape.</p>
             <p>When initiated, the Unload function does the following:</p>
-            <ul>
+            <ol>
               <li>Sets Drive Ready (MTDS[DRY]), and</li>
               <li>Sets Slave Attention (MTDS[SLA], and</li>
               <li>Sets Slave Status Change (MDTS[SSC]), and</li>
               <li>Sets Attention Active (MTDS[ATA]).</li>
-            </ul>
+            </ol>
             <p>Rewind clears GO (CSR1[GO]) when completed.</p>
             <p>Note: Operator intervention is required to bring the slave back ONLINE.</p>
           </td>
@@ -1809,21 +1823,21 @@ The TM02/TM03/TU77 can execute the following commands:
           <td>
             <p>Rewinds to the Beginning-of-Tape (BOT) marker on selected transport.</p>
             <p>When the rewind function is initiated, the function:</p>
-            <ul>
+            <ol>
               <li>Sets Data Ready (MTDS[DRY]), and</li>
               <li>Sets Positioning in Progress (MTDS[PIP]), and</li>
               <li>Sets Attention Active (MTDS[ATA])</li>
-            </ul>
+            </ol>
             <p>When the BOT marker is found, the function:</p>
-            <ul>
+            <ol>
               <li>Sets Slave Status Change (MDTS[SSC]), and</li>
               <li>Clears Positioning in Progress (MTDS[PIP]).</li>
-            </ul>
+            </ol>
             <p>The Rewind function causes two interrupts:</p>
-            <ul>
+            <ol>
               <li>Rewind underway, and</li>
               <li>Slave Status Change when BOT is found.</li>
-            </ul>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -1858,10 +1872,10 @@ The TM02/TM03/TU77 can execute the following commands:
           <td>
             <p>Erases approximately 3 inches of tape.</p>
             <p>When completed, Erase does the following:</p>
-            <ul>
+            <ol>
               <li>Sets Attention Active (MTDS[ATA]), and</li>
               <li>Clears GO (MTCSR1[GO]).</p>
-            </ul>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -1870,10 +1884,10 @@ The TM02/TM03/TU77 can execute the following commands:
           <td>
             <p>Writes a special tape mark on the selected transport.<p>
             <p>When completed, Write Tape Mark does the following:</p>
-            <ul>
+            <ol>
               <li>Sets Attention Active (MTDS[ATA]), and</li>
               <li>Clears GO (MTCSR1[GO]).</p>
-            </ul>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -1884,10 +1898,10 @@ The TM02/TM03/TU77 can execute the following commands:
                specified by the Frame Count register. This function aborts if a Tape Mark or End-Of-Tape
                 indication is detected prior to specified frame count.</p>
             <p>When completed, the Space Forward function:</p>
-            <ul>
+            <ol>
               <li>Sets Attention Active (MTDS[ATA]), and</li>
               <li>Clears GO (MTCSR1[GO]).</p>
-            </ul>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -1898,10 +1912,10 @@ The TM02/TM03/TU77 can execute the following commands:
                of records specified by the Frame Count register. This function aborts if a
                Tape Mark or Beginning-Of-Tape indication is detected prior to specified frame count.</p>
             <p>When completed, the Space Reverse function:</p>
-            <ul>
+            <ol>
               <li>Sets Attention Active (MTDS[ATA]), and</li>
               <li>Clears GO (MTCSR1[GO]).</p>
-            </ul>
+            </ol>
           </td>
         </tr>
         <tr>
