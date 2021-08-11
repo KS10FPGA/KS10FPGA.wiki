@@ -721,10 +721,21 @@ This register contains the error status of the addressed drive.
       <tbody>
         <tr>
           <td><p align="center">15</p></td>
-          <td><p align="center">COR/<br>CRC</p></td>
+          <td><p align="center">COR/CRC</p></td>
           <td><p align="center">R</p></td>
           <td>
             <p>Correctable Data/CRC Error</p>
+            <p>COR/CRC is set when:</p>
+            <ol>
+              <li>a tape character is used to correct the data on-the-fly in PE mode.</li>
+              <li>when the CRC character generated from read back data does not agree with the CRC read from tape in NRZI mode.</li>
+            </ol>
+            <p>COR/CRC is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol
           </td>
         </tr>
         <tr>
@@ -733,140 +744,120 @@ This register contains the error status of the addressed drive.
           <td><p align="center">R</p></td>
           <td>
             <p>Unsafe</p>
-            <p>Not implemented.</p>
-            <p>Writes ignored.</p>
-            <p>Always read as zero.</p>
+            <p>UNS is asserted when:</p>
+            <ol>
+              <li>MOL bit negated (MTDS[MOL] = 0), and<li>
+              <li>any command code other than Drive Clear (RHCS2[FUN] = 4) is selected, and</li>
+              <li>the GO bit is asserted (MTCS1[GO] = 1).</li>
+            </ol>
+            <p>UNS is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol      
           </td>
         </tr>
         <tr>
           <td><p align="center">13</p></td>
           <td><p align="center">OPI</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">R</p></td>
           <td>
             <p>Operation Incomplete</p>
-              OPI is implemented only as necessary to pass certain diagnostic tests.<br>
-              OPI is asserted under the following conditions:
-              <ol>
-                <li>Writing a '1' to OPI, or </li>
-                <li>OPI is asserted in Diagnostic Mode (RPMR[DMD] asserted) when a search operation
-                or an search associated with a read or write operation is performed and three Diagnostic
-                Index Pulses have been created (RPMR[DIND] asserted).  On a tape drive this would indicate
-                that the Sector Pulse was missing.
-              </ol>
-              OPI is negated under the following conditions:
-              <ol>
-                <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
-              </ol>
-            </p>
+            <p>OPI is asserted when:</p>
+            <ol>
+              <li>read or space operation indicates that a tape record has not been detected within 4.3 sec from command initiation, or</li>
+              <li>A write operation indicates that a read-after-write tape record has not been detected within 0.43 sec from command initiation.</li>
+              <li>Can also indicate that NSG > 0.8 inches.</li>
+            <ol>
+            <p>OPI is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
           </td>
         </tr>
         <tr>
           <td><p align="center">12</p></td>
           <td><p align="center">DTE</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">R</p></td>
           <td>
             <p>Drive Timing Error</p>
-            <p>
-              DTE is implemented only as necessary to pass certain diagnostic tests.<br>
-              DTE is asserted under the following conditions:
-              <ol>
-                <li>Writing a '1' to DTE, or </li>
-                <li>OPI is asserted in Diagnostic Mode (RPMR[DMD] asserted) when a sector
-                    pulse is created (RPMR[DIND] asserted) during a data transfer.
-              </ol>
-              DTEis negated under the following conditions:
-              <ol>
-                <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
-              </ol>
-            </p>
+            <p>DTE is not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">11</p></td>
-          <td><p align="center">WLE</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">NEF</p></td>
+          <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Write Lock Error<br>
-              WLE is assserted by executing a Write Command on a write protected drive.
-              OPI is asserted under the following conditions:
-              OPI is negated under the following conditions:
-              <ol>
-                <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
-              </ol>
-            </p>
+            <p>Non-Executable Function</p>
+            <p>NEF is asserted when:</p>
+            <ol>
+              <li>A write operation is issued on a write-protect transport (MTDR[WRL] = 1), or</li>
+              <li>A space reverse, read reverse, or write check reverse is issued when the tape is at BOT, or</li>
+              <li>The Phase Encoded Status bit (MTDS[PES]) status bit mismatches the Density Select bits (MTTC[DEN]).  
+                  (ie., the MTTC[DEN] is configured for PE and the PES bit indicates NRZI - or vice versa), or
+              <li>A space or write operation is issued when Frame Count Status is zero (MTTC[FCS] = 0), or</li>
+              <li> A read or write operation is attempted with an NRZI format (MTTC[DEN] < 4)
+                   and the initial value in the Frame Count Register (MTFC) is less than 13 (two's complement).<li>
+            </ol>
+            <p>NEF is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
           </td>
         </tr>
         <tr>
           <td><p align="center">10</p></td>
-          <td><p align="center">IAE</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">CS/ITM</p></td>
+          <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Invalid Address Error<br>
-              IAE is asserted when an invalid cylinder, sector, or track is selected and any of the following commands is executed:
-              <ol>
-                <li>Read, or</li>
-                <li>Read Header, or</li>
-                <li>Write, or</li>
-                <li>Write Header, </li>
-                <li>Write Check, or</li>
-                <li>Write Check Header, or</li>
-                <li>Search, or</li>
-                <li>Seek</li>
-              </ol>
-              OPI is negated under the following conditions:
-              <ol>
-                <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
-              </ol>
-            </p>
+            <p>Correctable skew / Illegal Tape Mark</p>
+            <p>CS/ITM is asserted when:</p>
+            <ol>
+              <li>excessive but correctable skew is detected in data read back from tape in PE mode, or</li>
+              <li>a bit pattern is detected on tape which has the general characteristics of an NRZI filemark.<br>
+                (specifically, two single characters separated by seven blank character spaces) but which does not
+                contain the exact data expected in an NRZI filemark).</li>
+            </ol>
+            <p>CS/ITM is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
           </td>
         </tr>
         <tr>
           <td><p align="center">9</p></td>
-          <td><p align="center">AOE</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">FCE</p></td>
+          <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Address Overflow Error<br>
-              AOE is implemented only as necessary to pass certain diagnostic tests.<br>
-              AOE is asserted under the following conditions:
-              <ol>
-                <li>Writing a '1' to AOE, or </li>
-                <li>AOE is asserted when the controller requests a data transfer beyond last sector of
-                    the last cylinder of the last track on the pack.</li>
-              </ol>
-              AOE is negated under the following conditions:
-              <ol>
-                <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
-              </ol>
-            </p>
+            <p>Frame Count Error</p>
+            <p>FCE is asserted when a space operation has terminated and the frame counter is not cleared. </p>
+            <p>FCE is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
           </td>
         </tr>
        <tr>
           <td><p align="center">8</p></td>
-          <td><p align="center">HCRC</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">NSG</p></td>
+          <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Address Overflow Error<br>
-              HCRC is implemented only as necessary to pass certain diagnostic tests.<br>
-              HCRC is asserted under the following conditions:
-              <ol>
-                <li>Writing a '1' to AOE, or </li>
-                <li>AOE is asserted a header CRC error is detected and Header Compare Inhibit is not enabled (rpOF[HCI] negated).</li>
-              </ol>
-              AOE is negated under the following conditions:
+            <p>Non-Standard Gap</p>
+            <p>NSG is asserted after a data transfer operation and when any tape characters are read
+               while the read head is scanning the first half of the inter-record gap.</p>
+              NSG is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
                 <li>Asserting Controller Clear, or <\li>
@@ -877,141 +868,135 @@ This register contains the error status of the addressed drive.
         </tr>
         <tr>
           <td><p align="center">7</p></td>
-          <td><p align="center">HCE</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">PEF/LRC</p></td>
+          <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Operation Incomplete<br>
-              HCE is not implemented.<br>
-              HCE is asserted by writing a '1' to HCE.<br>
-              HCE is negated under the following conditions:
-              <ol>
-                <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
-              </ol>
-            </p>
+            <p>PE Format Error/LRC</p>
+            <p>This bit is asserted under the following conditions:</p>
+            <ol>
+               <li>When an invalid preamble or postamble is detected in PE mode, or</li>
+               <li>When the LRC character generated from readback data does not match the LRC character read from tape in NRZI mode.</li>
+            </ol>
+            <p>PEF/LRC is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">INC/VPE</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>In-correctable Data / Vertical Parity Error</p>
+            <p>INC/VPE is asserted during an NRZI read operation when:
+            <ol>
+              <li>a vertical parity error occurs, or </li>
+              <li>the data has occurs after the skew delay is over.</li>
+            <ol>
+            <p>WCF is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
           </td>
         </tr>
         <tr>
           <td><p align="center">5</p></td>
-          <td><p align="center">WCF</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">DPAR</p></td>
+          <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Write Clock Failure<br>
-              WCF is not implemented.<br>
-              WCF is asserted by writing a '1' to WCF.<br>
-              WCF is negated under the following conditions:
-              <ol>
-                <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
-              </ol>
-            </p>
+            <p>Data Parity Error</p>
+            <p>Data parity is not implemented except as noted below.</p>
+            <p>DPAR is asserted when performing a write operation when the Parity Test bit is asserted (RHCS2[PAT] = 1).
+               This doesn't actually test parity but it does cause the diagnostics to work properly.</p>
+            <p>DPAR is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
           </td>
         </tr>
         <tr>
           <td><p align="center">4</p></td>
-          <td><p align="center">FER</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">FMT</p></td>
+          <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Format Error<br>
-              FER is not implemented.<br>
-              FER is asserted by writing a '1' to FER.<br>
-              FER is negated under the following conditions:
-              <ol>
-                <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
-              </ol>
-            </p>
+            <p>Format Error</p>
+            <p>FMT is asserted when a data transfer function is issued with an unsupported format code (MTTC[FMT]).</p>
+            <p>FER is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
           </td>
         </tr>
         <tr>
           <td><p align="center">3</p></td>
-          <td><p align="center">PAR</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">CPAR</p></td>
+          <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Parity Error<br>
-              PAR is implemented only as necessary to pass certain diagnostic tests.<br>
-              PAR is asserted under the following conditions:
-              <ol>
-                 <li>Writing a '1' to PAR, or.</li>
-                 <li>Set if any write is received with Parity Test (RPCS2[PAT]) asserted.
-                     No other conditions can create a parity error as parity is not implemented.</li>
-              </ol>
-              PAR is negated under the following conditions:
-              <ol>
-                <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
-              </ol>
-            </p>
+            <p>Control Parity Error</p>
+            <p>Not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as 0.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">2</p></td>
           <td><p align="center">RMR</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Register Modification Refused<br>
-              RMR is asserted under the following conditions:
-              <ol>
-                 <li>Writing a '1' to RMR, or.</li>
-                 <li>Modifying any register (except MTAS or MTMR) when the unit is not ready; i.e., MTDS[DRY] is negated.</li>
-              </ol>
-              RMR is negated under the following conditions:
-              <ol>
-                <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
-              </ol>
-            </p>
+            <p>Register Modification Refused</p>
+            <p>RMR is asserted when the controller attempts to write into any implemented tape transport
+               register except the Maintenance Register (MTMR) or the Attention Summary Register (MTAS) when the
+               GO bit is asserted.</p>
+            <p> RMR is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
           </td>
         </tr>
         <tr>
           <td><p align="center">1</p></td>
           <td><p align="center">ILR</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Illegal Register<br>
-              ILR is not implemented.<br>
-              ILR is asserted by writing a '1' to ILR.<br>
-              ILR is negated under the following conditions:
-              <ol>
-                <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
-              </ol>
-            </p>
+            <p>Illegal Register</p>
+            <p>ILR is asserted when a non-existent register is read or written.</p>
+            <p>ILR is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
           </td>
         </tr>
         <tr>
           <td><p align="center">0</p></td>
           <td><p align="center">ILF</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Illegal Function<br>
-              ILF is asserted under the following conditions:
-              <ol>
-                 <li>Writing a '1' to ILF, or</li>
-                 <li>Executing an illegal function, or</li>
-                 <li>Executing any function other than “Drive Clear” with Composite Error (MTDS[ERR]) asserted.</li>
-              </ol>
-              ILF is negated under the following conditions:
-              <ol>
-                <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
-              </ol>
-              The illegal functions are 
-            </p>
+            <p>Illegal Function</p>
+            <p>ILF is asserted when and illegal function (RHCS2[FUN]) is selected and GO is asserted (RHCS1[GO]).
+            <p>The illegal functions are:</p>
+            <ol>
+               <li>TBD, or</li>
+               <li>TBG, or</li>
+            </ol>
+            <p>ILF is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
           </td>
         </tr>
       </tbody>
