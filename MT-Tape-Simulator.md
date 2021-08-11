@@ -1010,6 +1010,7 @@ This register contains the error status of the addressed drive.
                 <li>Asserting Controller Clear, or <\li>
                 <li>Asserting Drive Clear.<\li>
               </ol>
+              The illegal functions are 
             </p>
           </td>
         </tr>
@@ -1768,61 +1769,9 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
   </div>
 </div>
 
-### MT Bus Address External Register (MTBAE)
-
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/bae.png"></p>
-<p align="center">MT Bus Address External Register (MTBAE)</p>
-
-<div>
-  <div align="center">
-    <table border="1">
-      <thead>
-        <col width="100">
-        <col width="100">
-        <col width="100">
-        <col width="450">
-        <tr>
-          <td colspan="4"><p align="center"><strong>MT Bus Address External (MTBAE) – IO Address 772474</strong></p></td>
-        </tr>
-        <tr>
-          <td><p align="center"><strong>Bit(s)</strong></p></td>
-          <td><p align="center"><strong>Mnemonic</strong></p></td>
-          <td><p align="center"><strong>R/W</strong></p></td>
-          <td><p align="center"><strong>Description</strong></p></td>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><p align="center">15-10</p></td>
-          <td><p align="center">-</p></td>
-          <td><p align="center">R</p></td>
-          <td><p align="left">Always read as zero.<br>
-        </tr>
-        <tr>
-          <td><p align="center">9-0</p></td>
-          <td><p align="center">DCA</p></td>
-          <td><p align="center">R/W</p></td>
-          <td><p align="left">Desired Cylinder <br>
-            Set by writing a '1' <br>
-            Incremented following a read/write of the last sector of the last track of the cylinder. <br>
-            Cleared by:
-            <ol>
-              <li>Read-in Preset command</li>
-              <li>Recalibrate command</li>
-            </ol>
-            This register is NOT reset by either the IO Bridge Clear, or Controller Clear.
-           </p>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
 # Functions
 
-The TWU45 can execute the following commands:
+The TM02/TM03/TU77 can execute the following commands:
 
 <div>
   <div align="center">
@@ -1870,7 +1819,7 @@ The TWU45 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">02</p></td>
+          <td><p align="center">03</p></td>
           <td><p align="center">Rewind</p></td>
           <td>
             <p>Rewinds to the Beginning-of-Tape (BOT) marker on selected transport.</p>
@@ -1901,6 +1850,23 @@ The TWU45 can execute the following commands:
             <p>The Drive Clear function clears GO (CSR1[GO]) immediately.</p>
           </td>
         </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">Read-in Preset</p></td>
+          <td>
+            <p>The Read-In Preset function does the following:</p>
+            <ol>
+              <li>Modifies the Tape Control register (MTTC) as follows:</li>
+                <ol>
+                  <li>Sets Slave Select to Unit 0 (MTTC[SS] = 0), and</li>
+                  <li>Sets Odd Parity (MTTC[EVPAR] = 0), and</li>
+                  <li>Sets the format select to PDP-10 core dump format (MTTC[FMT] = 0), and</li>
+                  <li>Sets the density to 800 BPI NRZI (MTTC[DEN] = 1);</li>
+                </ol>
+              <li>then causes slave 0 to rewind.
+            </ol/
+          </td>
+        </tr>      
         <tr>
           <td><p align="center">12</p></td>
           <td><p align="center">Erase</p></td>
