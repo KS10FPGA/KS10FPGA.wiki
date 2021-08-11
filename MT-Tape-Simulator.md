@@ -1605,7 +1605,10 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
           <td colspan="2">
             <p>Acceleration</p>
             <p>Writes ignored.</p>
-            <p>Asserted when the transport is not actively reading or writing data.</p>
+            <p>When a command is initiated that requires tape motion, the ACCL bit is asserted when
+               the command is initiated and is negated when transport is up to speed.  Similarly,
+               ACCL is asserted upon the termination of the tape motion and negated after a delay.</p>
+               In the TM03, the negation is controlled by a timer.</p>
           </td>
         </tr>
         <tr>
@@ -1614,18 +1617,20 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
           <td><p align="center">R</p></td>
           <td colspan="2">
             <p>Frame Count Status</p>
+            <p>FCS is asserted when data is written into the Frame Count Register (MTFC).</p>
+            <p>FCS is negated when data the Frame Count Register (MTFC) overflows, indicating all of the frames have been transferred.</p>
             <p>Writes ignored.</p>
-            <p>Asserted when ...</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">13</p></td>
-          <td><p align="center">TCW</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">SAC</p></td>
+          <td><p align="center">R</p></td>
           <td colspan="2">
-            <p>Tape Control Write</p>
+            <p>Slave Access Change</p>
+            <p>SAC is asserted when the Slave Select (MTTC[SS]) is modified.</p>
+            <p>SAC is negated "on the next drive set pulse" - whatever that means...</p>
             <p>Writes ignored.</p>
-            <p>Asserted when ...</p>
           </td>
         <tr>
           <td><p align="center">12</p></td>
@@ -1633,8 +1638,15 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Enable Abort On Data Transfer Errors</p>
-            <p>Writes...</p>
-            <p>Asserted when ...</p>
+            <p>EAODTE is modified by writing.</p>
+            <p>EAODTE is negate when ...</p>
+            <p>When asserted, EAODTE aborts read and write operations when any of the following errors occur:</p>
+            <ol>
+              <li>COR/CRC (MTER[COR/CRC]), or</li>
+              <li>PEF/LRC (MTER[PEF/LRC]), or</li>
+              <li>INC/VPE (MTER[INC/VPE]), or</li>
+              <li>DPAR    (MTER[DPAR]).</li>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -1740,18 +1752,20 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
             <p>PDP-15 Normal</p>
             <p>2x 8-bit characters.</p>
           </td>
-        </tr>  
+        </tr>
         <tr>
           <td><p align="center">3</p></td>
           <td><p align="center">EV PAR</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Even Parity</p>
-            <p>....</p>
-            <p>...</p>
+            <p>When asserted in NRZI mode, even parity will be written on tape and even parity is expected on read-back.</p>
+            <p>When negated in NRZI mode, odd parity will be written on tape and odd parity is expected on read-back.</p>
+            <p>Odd parity is always used in PE mode.</p>
+            <p>EV PAR is modified by writing.</p>
+            <p>EV PAR is negated by TBD.</p>
           </td>
         </tr>
-        <tr>
           <td><p align="center">2-0</p></td>
           <td><p align="center">SS[2:0]</p></td>
           <td><p align="center">R/W</p></td>
@@ -1759,8 +1773,7 @@ The MTSN register reports the Serial Number of the tape drive.  The Serial Numbe
             <p>Slave Select</p>
             <p>Specifies the unit number of the tape transport.</p>
             <p>Modified by writing.</p>
-            <p>SS[2:0] is <strong>NOT</strong> cleared by asserting
-              IO Bridge Clear (UBACSR[INI]) or by issuing Drive Clear Command (MTCS1[FUN] = 4).</p
+            <p>SS[2:0] is <strong>NOT</strong> cleared by IO Bridge Clear, Controller Clear, or a Drive Clear Command.</p>
           </td>
         </tr>
       </tbody>
