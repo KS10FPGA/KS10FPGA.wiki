@@ -90,7 +90,7 @@ Each of the individual tape drives maintains its own state.  In this context, th
       <tr>
         <td><p align="center">772462</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-data-buffer-rhdb-register">MTDB</a></p></td>
-        <td><p align="center">R</p></td>
+        <td><p align="center">R/W</p></td>
         <td><p align="left">Data Buffer Register</p></td>
       </tr>
       <tr>
