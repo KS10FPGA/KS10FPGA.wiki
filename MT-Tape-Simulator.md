@@ -498,18 +498,9 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td>
             <p>Attention Active</p>
             <p>ATA is asserted under the following conditions:</p>
-            <ol>
-              <li>The tape transitions to “on-line” or “off-line” (i.e., MTDS[MOL]  changes state), or</li>
-              <li>Go with Composite Error (MTDS[ERR]) asserted, or</li>
-              <li>One of the following “Positioning Commands” completes:</li>
-              <ol>
-                <li>Unload, or</li>
-                <li>Recalibrate, or</li>
-                <li>Search, or</li>
-                <li>Seek, or</li>
-                <li>Offset, or</li>
-                <li>Return-to-centerline.</li>
-              </ol>
+              <li>The selected transport is indicating that a Slave Status Change has occurred (RPDS[SSC] = 1), or<li>
+              <li>The selected transport have become ready after a non-data transfer operation, or</li>
+              <li>At the completion of any command.</li>
             </ol>
             <p>ATA is negated under the following conditions:</p>
             <ol>
