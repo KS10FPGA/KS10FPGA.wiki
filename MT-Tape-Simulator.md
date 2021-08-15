@@ -968,10 +968,10 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
         </tr>
         <tr>
           <td><p align="center">3</p></td>
-          <td><p align="center">CPAR</p></td>
+          <td><p align="center">PAR</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p>Control Parity Error</p>
+            <p>Parity Error</p>
             <p>Not implemented.</p>
             <p>Writes ignored.</p>
             <p>Always read as 0.</p>
