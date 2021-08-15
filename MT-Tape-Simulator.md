@@ -1676,11 +1676,11 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
         <tr>
           <td><p align="center">11</p></td>
           <td><p align="center">-</p></td>
-          <td><p align="center">R</p></td>
+          <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Reserved</p>
-            <p>Writes ignored.</p>
-            <p>Always read as zero</p>
+            <p>Does nothing.</p>
+            <p>Altered by writes.</p>
           </td>
         </tr>
         <tr>
