@@ -1639,13 +1639,14 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
             <p>Frame Count Status</p>
             <p>FCS is asserted when data is written into the Frame Count<br>
                Register (MTFC).</p>
-            <p>FCS is negated when:</p>
+            <p>FCS is negated when any of the following occur:</p>
             <ol>
-              <li>FCS is negated when data the Frame Count Register (MTFC)<br>
-                  overflows, indicating all of the frames have been transferred.</li>>
+              <li>FCS is negated when data the Frame Count Register<br>
+                  (MTFC) overflows, indicating all of the frames have<br>
+                  been transferred.</li>
               <li>IO Bridge Clear, or</li>
               <li>Controller Clear, or</li>
-              <li>Drive Clear command, or</li>
+              <li>Drive Clear command.</li>
             </ol>
           </td>
         </tr>
