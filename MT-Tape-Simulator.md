@@ -410,9 +410,9 @@ Some of the bits in the MTCS1 Register are implemented in the RH11 Controller an
 
 The Frame Count Register counts tape events.
 
-The Frame Count register is loaded with the two's complement of the number of frames to be written.
+When writing to tapes, the Frame Count register is loaded with the two's complement of the number of frames to be written.  When the Frame Count register overflows to zero, the write operation terminates.
 
-When the Frame Count register overflows to zero, the transfer terminates on the Slave Bus.
+When reading or performing a write-check operation, the Frame Count need not be specified and is automatically reset to zero for those operation.  When the read or write-check operation is complete, the Frame Count register contains the number of frames read from tape.
 
 This register is located on the M8909 Board and is on Sheet MBI 8 of the schematic.
 
