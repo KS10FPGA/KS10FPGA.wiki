@@ -960,13 +960,19 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
         </tr>
         <tr>
           <td><p align="center">3</p></td>
-          <td><p align="center">PAR</p></td>
+          <td><p align="center">PAR<br>CPAR</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p>Parity Error</p>
-            <p>Not implemented.</p>
-            <p>Writes ignored.</p>
-            <p>Always read as 0.</p>
+            <p>Parity Error or Controller Parity Error</p>
+            <p>Controller parity is not implemented except as noted below.</p>
+            <p>PAR is asserted when performing a write operation when the Parity Test bit is asserted (RHCS2[PAT] = 1).
+               This doesn't actually test parity but it does cause the diagnostics to work properly.</p>
+            <p>PAR is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
           </td>
         </tr>
         <tr>
