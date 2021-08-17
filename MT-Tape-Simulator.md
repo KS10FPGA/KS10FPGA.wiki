@@ -998,7 +998,7 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
           <td><p align="center">R</p></td>
           <td>
             <p>Illegal Register</p>
-            <p>ILR is asserted when a non-existent register is read or written.</p>
+            <p>ILR is asserted when an attempt to read or write any register with an address higher than the MTTC register.</p>
             <p>ILR is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
