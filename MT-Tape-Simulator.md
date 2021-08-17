@@ -1014,11 +1014,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
           <td>
             <p>Illegal Function</p>
             <p>ILF is asserted when and illegal function (RHCS2[FUN]) is selected and GO is asserted (RHCS1[GO]).
-            <p>The illegal functions are:</p>
-            <ol>
-               <li>TBD, or</li>
-               <li>TBG, or</li>
-            </ol>
+            <p>The illegal functions are (octal, without "GO" bit):  02, 05, 06, 07, 11, 16, 17, 20, 21, 22, 23,
+               25, 26, 31, 32, 33, 35, and 36.</p>
             <p>ILF is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
