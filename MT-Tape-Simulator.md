@@ -879,7 +879,7 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>Non-Standard Gap</p>
             <p>NSG is asserted after a data transfer operation and when any tape characters are read
                while the read head is scanning the first half of the inter-record gap.</p>
-              NSG is negated under the following conditions:
+              <p>NSG is negated under the following conditions:</p>
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
                 <li>Asserting Controller Clear, or <\li>
