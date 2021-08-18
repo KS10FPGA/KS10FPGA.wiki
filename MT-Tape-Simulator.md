@@ -1901,10 +1901,10 @@ The TM02/TM03/TU77 can execute the following commands:
                   <li>Sets Slave Select to Unit 0 (MTTC[SS] = 0), and</li>
                   <li>Sets Odd Parity (MTTC[EVPAR] = 0), and</li>
                   <li>Sets the format select to PDP-10 core dump format (MTTC[FMT] = 0), and</li>
-                  <li>Sets the density to 800 BPI NRZI (MTTC[DEN] = 1);</li>
+                  <li>Sets the density to 800 BPI NRZI (MTTC[DEN] = 1); and</li>
                 </ol>
               <li>then causes slave 0 to rewind.</li>
-            </ol/
+            </ol>
           </td>
         </tr>      
         <tr>
