@@ -761,7 +761,7 @@ RHDB is a SILO input/output so I don’t see how it could be byte addressable.
       <tbody>
         <tr>
           <td><p align="center">15-0</p></td>
-          <td><p align="center">DB[15:1]</p></td>
+          <td><p align="center">DB[15:0]</p></td>
           <td><p align="center">R/W</p></td>
           <td>
             <p align="left">Data Buffer<br>
