@@ -1649,18 +1649,18 @@ The bit definitions of the Firmware Version Register is defined below.
           <td><p align="left">Always 'R'</p></td>
         </tr>
         <tr>
-          <td><p align="center"1</p></td>
+          <td><p align="center">1</p></td>
           <td><p align="center">0x45</p></td>
           <td><p align="center">'E'</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left">Always 'R'</p></td>
+          <td><p align="left">Always 'E'</p></td>
         </tr>
         <tr>
           <td><p align="center">2</p></td>
           <td><p align="center">0x56</p></td>
-          <td><p align="center">'E'</p></td>
+          <td><p align="center">'V'</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left">Always 'E'</p></td>
+          <td><p align="left">Always 'V'</p></td>
         </tr>
         <tr>
           <td><p align="center">3</p></td>
