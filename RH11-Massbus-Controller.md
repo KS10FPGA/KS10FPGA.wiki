@@ -89,36 +89,182 @@ That controller state includes the following registers:
           <td><p align="center">776700<br>772440</p></td>
           <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-control-and-status-1-rhcs1-register">RHCS1</a></p></td>
           <td><p align="center">R/W</p></td>
-          <td><p align="left">RP Control and Status Register #1<br>MT Control and Status Register #1</p></td>
+          <td><p align="left">Control and Status Register #1</p></td>
         </tr>
         <tr>
           <td><p align="center">776702<br>772442</p></td>
           <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-word-count-rhwc-register">RHWC</a></p></td>
           <td><p align="center">R/W</p></td>
-          <td><p align="left">RP Word Count Register<br>MT Word Count Register</p></td>
+          <td><p align="left">Word Count Register</p></td>
         </tr>
         <tr>
           <td><p align="center">776704<br>772444</p></td>
           <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-word-count-rhba-register">RHBA</a></p></td>
           <td><p align="center">R/W</p></td>
-          <td><p align="left">RP Bus Address Register<br>MT Bus Address Register</p></td>
+          <td><p align="left">Bus Address Register</p></td>
         </tr>
         <tr>
           <td><p align="center">776710<br>772450</p></td>
           <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-control-and-status-2-rhcs2-register">RHCS2</a></p></td>
           <td><p align="center">R/W</p></td>
-          <td><p align="left">RP Control and Status Register #2<br>MT Control and Status Register #2</p></td>
+          <td><p align="left">Control and Status Register #2</p></td>
         </tr>
         <tr>
           <td><p align="center">776722<br>772462</p></td>
           <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-data-buffer-rhdb-register">RHDB</a></p></td>
           <td><p align="center">R/W</p></td>
-          <td><p align="left">RP Data Buffer Register<br>MT Data Buffer Register</p></td>
+          <td><p align="left">Data Buffer Register</p></td>
         </tr>
       </tbody>
     </table>
   </div>
 </div>
+
+## Massbus Register Set
+
+The Massbus register are mapped at various locations in the RH11 address space.  In implementation, a ROM maps IO Bus addresses (Unibus) to
+Massbus addresses.
+
+The exact details of Massbus registers depend on the types of devices that are attached to the Massbus - the RH11 just passes the Massbus registers  through the RH11 interface.  Note: RPxx disk drives are different that RMxx disk drives; and tape drives are different than disk drives.
+
+The MASSBUS Register addresses are summarized below.
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="300">
+        <tr>
+          <td colspan="5"><p align="center"><strong>Massbus Register Address Cross Reference</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Reg # (octal)</strong></p></td>
+          <td><p align="center"><strong>RP Register Name</strong></p></td>
+          <td><p align="center"><strong>RM Register Name</strong></p></td>
+          <td><p align="center"><strong>TU Register Name</strong></p></td>
+          <td><p align="center"><strong>Comment</strong></p></td>
+        </tr>
+      </thead>
+      <tr>
+        <td><p align="center">0</p></td>
+        <td><p align="center">RPCS1</p></td>
+        <td><p align="center">RMCS1</p></td>
+        <td><p align="center">MTCS1</p></td>
+        <td>Compatible</td>
+      </tr>
+      <tr>
+        <td><p align="center">1</p></td>
+        <td><p align="center">RPDS</td>
+        <td><p align="center">RMDS</td>
+        <td><p align="center">MTDS</p></td>
+        <td>Compatible</td>
+      </tr>
+      <tr>
+        <td><p align="center">2</p></td>
+        <td><p align="center">RPER1</p></td>
+        <td><p align="center">RMER1</p></td>
+        <td><p align="center">MTER</p></td>
+        <td>Compatible</td>
+      </tr>
+      <tr>
+        <td><p align="center">3</p></td>
+        <td><p align="center">RPMR</p></td>
+        <td><p align="center">RMMR1</p></td>
+        <td><p align="center">MTMR</p></td>
+        <td>Compatible</td>
+      </tr>
+      <tr>
+        <td><p align="center">4</p></td>
+        <td><p align="center">RPAS</p></td>
+        <td><p align="center">RMAS</p></td>
+        <td><p align="center">-</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">5</p></td>
+        <td><p align="center">RPDA</p></td>
+        <td><p align="center">RMDA</p></td>
+        <td><p align="center">MTFC</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">6</p></td>
+        <td><p align="center">RPDT</p></td>
+        <td><p align="center">RMDT</p></td>
+        <td><p align="center">MTDT</p></td>
+        <td>Compatible</td>
+      </tr>
+      <tr>
+        <td><p align="center">7</p></td>
+        <td><p align="center">RPLA</p></td>
+        <td><p align="center">RMLA</p></td>
+        <td><p align="center">MTCC</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">10</p></td>
+        <td><p align="center">RPSN</p></td>
+        <td><p align="center">RMSN</p></td>
+        <td><p align="center">MTSN</p></td>
+        <td>Compatible</td>
+      </tr>
+      <tr>
+        <td><p align="center">11</p></td>
+        <td><p align="center">RPOF</p></td>
+        <td><p align="center">RMOF</p></td>
+        <td><p align="center">MTTC</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">12</p></td>
+        <td><p align="center">RPDC</p></td>
+        <td><p align="center">RMDC</p></td>
+        <td><p align="center">-</p></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><p align="center">13</p></td>
+        <td><p align="center">RPCC</p></td>
+        <td><p align="center">RMHR</p></td>
+        <td><p align="center">-</p></td>
+        <td>RMHR is read-write whereas RPCC is read-only.</td>
+       </tr>
+      <tr>
+        <td><p align="center">14</p></td>
+        <td><p align="center">RPER2</p></td>
+        <td><p align="center">RMMR2</p></td>
+        <td><p align="center">-</p></td>
+        <td>RPER2 and RMER2 are compatible since neither is implemented.</td>
+      </tr>
+      <tr>
+        <td><p align="center">15</p></td>
+        <td><p align="center">RPER3</p></td>
+        <td><p align="center">RMER2</p></td>
+        <td><p align="center">-</p></td>
+        <td>RPER3 and RMER2 are compatible since neither is implemented.  The RMER2 is read-only but maybe nobody will notice.</td>
+      </tr>
+      <tr>
+        <td><p align="center">16</p></td>
+        <td><p align="center">RPEC1</p></td>
+        <td><p align="center">RMEC1</p></td>
+        <td><p align="center">-</p></td>
+        <td></td>
+       </tr>
+      <tr>
+        <td><p align="center">17</p></td>
+        <td><p align="center">RPEC2</p></td>
+        <td><p align="center">RMEC2</p></td>
+        <td><p align="center">-</p></td>
+        <td></td>
+      </tr>
+    </table>
+  </div>
+
+
 
 ### RH11 Control and Status #1 (RHCS1) Register 
 
