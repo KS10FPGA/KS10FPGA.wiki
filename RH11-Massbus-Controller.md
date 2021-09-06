@@ -104,6 +104,12 @@ That controller state includes the following registers:
           <td><p align="left">Bus Address Register</p></td>
         </tr>
         <tr>
+          <td><p align="center">776706<br>772446</p></td>
+          <td><p align="center">Massbus Register 05</a></p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Massbus Register 05</p></td>
+        </tr>
+        <tr>
           <td><p align="center">776710<br>772450</p></td>
           <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-control-and-status-2-rhcs2-register">RHCS2</a></p></td>
           <td><p align="center">R/W</p></td>
