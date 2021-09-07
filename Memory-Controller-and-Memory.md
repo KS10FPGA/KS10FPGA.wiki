@@ -8,6 +8,33 @@ The DEC part number for the Memory Controller was M8618 and is designated as MMC
 on the schematics.  The DEC part number for the MOS Memory Array was M8629 and
 is designated as MMA on the schematics.
 
+# ADP Memory Modifications
+
+There were modifications made by ADP that provided 1 MW of memory instead of 512 KW of
+memory. This modification involved modifying the DEC Memory Controller and DEC Unibus
+Adapter by adding "white-wires". I'm guessing that these two boards did not provide all
+of the addressing that was required for a full memory configuration and that the
+modification to the UBA was to add an extra address line to the IO Pager circuit.
+
+Oddly enough, the CPU and Backplane properly properly implemented all of address wires.
+Even stranger, as pointed out by Michael Thompson, there must have been plans for the 
+M8629 memory board to support different memory configurations. Per the schematic, the
+M8629-AA supported 16K chips, the M8629-BA supported 64K chips, and the M8629-CA supported
+256K chips.  The M8629 even provides some jumper wires on the board to select the proper board
+capacity (see M8629 Sheet MMA1).  Apparently only the M8629-AA with 16K chips (64 KW) was
+ever manufactured by DEC.  If the M8629-CA had been manufactured, a single board would
+have provided 1MW of memory.
+ 
+Once the modifications were performed, the ADP system was populated with 4x of the
+original 64KW memory boards plus 3x new 256 KW memory boards.
+
+Note: Thanks to Michael Thompson for providing information detailed information
+about the ADP memory modifications.  For additional information about a KS10 with the ADP
+system modifications, see: 
+
+<a href="https://www.ricomputermuseum.org/collections-gallery/equipment/dec-pdp-10-ks10-4165">
+https://www.ricomputermuseum.org/collections-gallery/equipment/dec-pdp-10-ks10-4165</a>
+
 # Memory Controller Register Set
 
 The KS10 FPGA Memory Controller attempts to be fully compatible with the DEC KS10
