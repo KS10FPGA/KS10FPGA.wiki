@@ -1,4 +1,4 @@
-# TM02/TU45 (MT) Tape Simulator
+# TM03/TU45 (MT) Tape Simulator
 
 This page is very preliminary.  I have no idea how or if I will implement a TM02/TU45 Massbus Device.
 
