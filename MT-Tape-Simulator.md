@@ -8,14 +8,16 @@ Non-Return-to-Zero Inverted (NRZI) mode.
 
 The details of the 'bits-on-tape' is irrelevant to the FPGA implementation because I believe I will want to use
 the Console Processor to read and write standard SIMH ".tap" files and use console software to translate the data into a
-stream of bytes with some metadata on the side.  The FPGA would provide a bi-directional double-buffered or
+stream of bytes (or 36-bit words) with some metadata on the side.  The FPGA would provide a bi-directional double-buffered or
 FIFO-like interface for data and a control/status register interface for metadata. For the purpose of this discussion,
 metadata refers to tape objects like beginning-of-tape (BOT), end-of-tape (EOT), Tape Marks (TMs), and tape format - which
 SIMH stores in unique identifiable patterns in the byte stream. The goal is to read and write SIMH tapes without
 modification.
 
-I suspect that I will want the data interface to be 36-bits wide where software translates the tape data from a stream
-of bytes to 36-bit words - although this would preclude the KS10 from reading PDP-11 and PDP-15 tapes.  Not that I care.
+I suspect that I will want the data interface to be 36-bits wide where console software translates the tape data from a stream
+of bytes to 36-bit words - although this would preclude the KS10 from reading/writing PDP-11 and PDP-15 tapes.  Not that I care.
+
+Once the files are stored using the Console Processor's Linux filesystem, the .tap files can be stored anywhere on my network.
 
 This SIMH Tape Format is documented at <a href="http://simh.trailing-edge.com/docs/simh_magtape.pdf">http://simh.trailing-edge.com/docs/simh_magtape.pdf</a> although this doesn't describe how 36-bit data is managed by the tape drive.
 
