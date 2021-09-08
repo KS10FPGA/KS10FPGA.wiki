@@ -646,6 +646,9 @@ END PASS 1.
 
 # DSUBA Transcript With UBEs Attached
 
+Although there seems to be address definitions and interrupt definitions 12 Unibus Excercisers (UBEs),
+the DSUBA diagnostic probes for them in order and only uses the first four that are found - even if more are provided.
+
 <pre>
 SMMON CMD - DSUBA
 
