@@ -1707,7 +1707,11 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td rowspan="10"><p align="center">10-8</p></td>
           <td rowspan="10"><p align="center">DEN[2:0]</p></td>
           <td rowspan="10"><p align="center">R/W</p></td>
-          <td colspan="2"><p align="center"><strong>Density Select</strong></p></td>
+          <td colspan="2">
+             <p>Density Select</p>
+             <p>DEN is modified by writes.</p>
+             <p>DEN is <strong>NOT</strong> cleared by <em>IO Bridge Clear</em>, <em>Controller Clear</em>, or a <em>Drive Clear</em> command.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center"><strong>DEN[2:0]</strong></p></td>
@@ -1749,7 +1753,11 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td rowspan="8"><p align="center">7-4</p></td>
           <td rowspan="8"><p align="center">FMT[3:0]</p></td>
           <td rowspan="8"><p align="center">R/W</p></td>
-          <td colspan="2"><p align="center"><strong>Format Select</strong></p></td>
+          <td colspan="2">
+            <p>Format Select</p>
+             <p>FMT is modified by writes.</p>
+             <p>FMT is <strong>NOT</strong> cleared by <em>IO Bridge Clear</em>, <em>Controller Clear</em>, or a <em>Drive Clear</em> command.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center"><strong>FMT[3:0]<br>(decimal)</strong></p></td>
