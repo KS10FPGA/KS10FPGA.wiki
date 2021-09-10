@@ -809,11 +809,12 @@ This register may be written as a byte or a word.
           <td><p align="center">CLR</p></td>
           <td><p align="center">W</p></td>
           <td>
-            <p align="left">
-              Controller Clear<br>
-              Always read as zero.<br>
-              Writing to CLR resets many of the controller registers.<br>
-            </p>
+            <p>Controller Clear</p>
+            <p>Always read as zero.</p>
+            <p>Writing to CLR resets many of the controller registers.</p>
+            <p>For disk drives, CLR resets the selected RP/RM disk drive as defined.</p>
+            <p>For tape drives, CLR resets the selected TM02/TM03 as defined and resets the selected slave tape drive.
+               It does <strong>NOT</strong> reset unselected slave tape drives.</p>
           </td>
         </tr>
         <tr>

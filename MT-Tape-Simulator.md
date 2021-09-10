@@ -1,15 +1,34 @@
 # TM03/TU45 (MT) Tape Simulator
 
-This page is very preliminary.  I have no idea how or if I will implement a TM03/TU45 Massbus Device.
+This page is very preliminary.  I have no idea how or if I will implement a TM03/TU45 Massbus Tape Drive.
 
-I suspect I will want to use the Linux Filesystem to serve files to the device with some kind of interface between Linux and
-the FPGA-based controller.  The goal is to read and write standard 'SIMH' tapes without modification.
+The TM03/TU45 is a Massbus tape drive system, consisting of a TM03 Tape Controller/Formatter and one or more
+TU45 Tape Transports. A real TM03/TU45 system reads and writes data in the industry standard Phase Encoded (PE) or
+Non-Return-to-Zero Inverted (NRZI) mode.
+
+The details of the 'bits-on-tape' is irrelevant to the FPGA implementation because I believe I will want to use
+the Console Processor to read and write standard SIMH ".tap" files and use console software to translate the data into a
+stream of bytes (or 36-bit words) with some metadata on the side.  The FPGA would provide a bi-directional double-buffered or
+FIFO-like interface for data and a control/status register interface for metadata. For the purpose of this discussion,
+metadata refers to tape objects like beginning-of-tape (BOT), end-of-tape (EOT), Tape Marks (TMs), and tape format - which
+SIMH stores in unique identifiable patterns in the byte stream. The goal is to read and write SIMH tapes without
+modification.
+
+I suspect that I will want the data interface to be 36-bits wide where console software translates the tape data from a stream
+of bytes to 36-bit words - although this would preclude the KS10 from reading/writing PDP-11 and PDP-15 tapes.  Not that I care.
+
+Once the files are stored using the Console Processor's Linux filesystem, the .tap files can be stored anywhere on my network.
 
 This SIMH Tape Format is documented at <a href="http://simh.trailing-edge.com/docs/simh_magtape.pdf">http://simh.trailing-edge.com/docs/simh_magtape.pdf</a> although this doesn't describe how 36-bit data is managed by the tape drive.
 
+I should probably mention that I have a pair of Kennedy 9400s that have the same "Pertec" interface as the TU45 -
+if I wanted the full experience watching of spinning tapes.  Mercifully I don't have enough FPGA pins available
+on the DE-10 Nano to implement the Pertec interface without some kind of an IO expander because a Pertec interface
+requires a <em>LOT</em> of pins - standard Pertec interface has two 50-pin connectors.  It might be more
+interesting to think about designing a generic USB-to-Pertec adapter and just plugging <em>that</em> into KS10
+FPGA system.  It also could be used for other things.
 
-The TM03/TU45 is a Massbus tape drive system, consisting of a TM03 Tape Controller/Formatter and one or more TU45 Tape Transports. This
-system reads and writes data in the industry standard Phase Encoded (PE) or Non-Return-to-Zero Inverted (NRZI) mode.
+At 170 pounds each, this is not near the top of my list of things to think about.  
 
 ## Device Registers Summary
 
@@ -1688,7 +1707,11 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td rowspan="10"><p align="center">10-8</p></td>
           <td rowspan="10"><p align="center">DEN[2:0]</p></td>
           <td rowspan="10"><p align="center">R/W</p></td>
-          <td colspan="2"><p align="center"><strong>Density Select</strong></p></td>
+          <td colspan="2">
+             <p>Density Select</p>
+             <p>DEN is modified by writes.</p>
+             <p>DEN is <strong>NOT</strong> cleared by <em>IO Bridge Clear</em>, <em>Controller Clear</em>, or a <em>Drive Clear</em> command.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center"><strong>DEN[2:0]</strong></p></td>
@@ -1730,7 +1753,12 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td rowspan="8"><p align="center">7-4</p></td>
           <td rowspan="8"><p align="center">FMT[3:0]</p></td>
           <td rowspan="8"><p align="center">R/W</p></td>
-          <td colspan="2"><p align="center"><strong>Format Select</strong></p></td>
+          <td colspan="2">
+            <p>Format Select</p>
+             <p>FMT is modified by writes.</p>
+             <p>FMT is <strong>NOT</strong> cleared by <em>IO Bridge Clear</em>, <em>Controller Clear</em>, or a <em>Drive Clear</em> command.</p>
+             <p>For additional information on Tape Formats, see: "TM03 Magnetic Tape Formatter Technical Manual" - EK-0TM03-TM-002</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center"><strong>FMT[3:0]<br>(decimal)</strong></p></td>
@@ -1754,7 +1782,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td><p align="center">3</p></td>
           <td>
             <p>PDP-10 Normal</p>
-            <p>3x 6-bit characters.</p>
+            <p>4x 8-bit characters.</p>
           </td>
         </tr>
         <tr>
