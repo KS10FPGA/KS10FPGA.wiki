@@ -22,7 +22,7 @@ Unlike some of the other KS10 circuitry, the RH11 controller in the KS10 FPGA de
 
 Having said that, only the RP06 has received any testing at all.  The RMxx series disks will probably require a little tweaking.  I don't have any good diagnostics for the other disk drives.
 
-The RP06 Disk can be conditionally compiled in one of two modes: "fast and loose" and "slow but accurate". The "slow but accurate" mode is required to pass many of the DSRPA diagnostics. In this mode, the FPGA simulates head motion (seek times), disk rotation (search times), and data transfer rates. The "fast and loose" mode just uses the SD Card with very little external delays. That seems to be good enough for everything but everything except the diagnostics and is consistent with the SIMH implementation. 
+The RP06 Disk can be conditionally compiled in one of two modes: "fast and loose" and "slow but accurate". The "slow but accurate" mode is required to pass many of the DSRPA diagnostics. In this mode, the FPGA simulates head motion (seek times), disk rotation (search times), and data transfer rates. The "fast and loose" mode just uses the SD Card with very little external delays. That seems to be good enough for everything but everything except the diagnostics and is consistent with the SIMH implementation.
 
 ## Disk Parameters
 
@@ -118,7 +118,7 @@ The disk type is altered by modifying the 'condition compiles' in the Verilog co
 
 These disks use Cylinder, Track, and Sector addressing.   Because the disk selects the track by enabling the proper read/write head, this is roughly equivalent to the more commonly used (but later) Cylinder, Head, and Sector (CHS) addressing.
 
-As an example, the RP06 has 5 platters.  Each platter has 4 heads - which is a bit unusual in that each surface of the platter has two heads.  One of the heads is a dedicated servo track therefore there are only 19 tracks available for data storage.  
+As an example, the RP06 has 5 platters.  Each platter has 4 heads - which is a bit unusual in that each surface of the platter has two heads.  One of the heads is a dedicated servo track therefore there are only 19 tracks available for data storage.
 
 The RP06 has 20 sectors per track in an 18-bit mode and has 22 sectors per track in a 16-bit mode.  Currently, the KS10 FPGA can only read/write data in an 18-bit mode; the 16-bit mode is only partly implemented as required for the DSRPA diagnostics.
 
@@ -129,7 +129,7 @@ The RP06 has 815 cylinders, 19 tracks per cylinder, and 20 sectors per track.   
 
 ## Device Registers Summary
 
-Each of the individual disk drives maintains its own state.  In this context, that device state includes everything that would normally be associated with the physical disk drive.  That device state includes the following registers: 
+Each of the individual disk drives maintains its own state.  In this context, that device state includes everything that would normally be associated with the physical disk drive.  That device state includes the following registers:
 
 <div>
   <div align="center">
@@ -139,12 +139,14 @@ Each of the individual disk drives maintains its own state.  In this context, th
         <col width="100">
         <col width="100">
         <col width="100">
+        <col width="100">
         <col width="300">
         <tr>
-          <td colspan="5"><p align="center"><strong>RPxx Device Registers</strong></p></td>
+          <td colspan="6"><p align="center"><strong>RPxx Device Registers</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Unibus Address</strong></p></td>
+          <td><p align="center"><strong>Massbus Address<br>(Octal)</strong></p></td>
           <td><p align="center"><strong>RP Register Name</strong></p></td>
           <td><p align="center"><strong>RM Register Name</strong></p></td>
           <td><p align="center"><strong>R/W</strong></p></td>
@@ -153,83 +155,111 @@ Each of the individual disk drives maintains its own state.  In this context, th
       </thead>
       <tr>
         <td><p align="center">776700</p></td>
+        <td><p align="center">0</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-control-and-status-1-register-rpcs1">RPCS1</a></p></td>
-        <td><p align="center">RMCS1</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-control-and-status-1-register-rpcs1">RMCS1</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Control and Status Register #1</p></td>
       </tr>
       <tr>
+        <td><p align="center">776702</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-word-count-rhwc-register">RPWC</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-word-count-rhwc-register">RMWC</a></p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p align="left">Word Count Register</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">776704</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-bus-address-rhba-register">RPBA</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-bus-address-rhba-register">RMBA</a></p></td>
+        <td><p align="center">R/W</p></td>
+        <td><p align="left">Bus Address Register</p></td>
+      </tr>
+      <tr>
         <td><p align="center">776706</p></td>
+        <td><p align="center">5</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-disk-address-register-rpda">RPDA</a></p></td>
-        <td><p align="center">RMDA</td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-disk-address-register-rpda">RMDA</a></p></td>
         <td><p align="center">R/W</td>
         <td><p align="left">Disk Address Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776712</p></td>
+        <td><p align="center">1</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-drive-status-register-rpds">RPDS</a></p></td>
-        <td><p align="center">RMDS</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-drive-status-register-rpds">RMDS</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Drive Status Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776714</p></td>
+        <td><p align="center">2</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-1-register-rper1">RPER1</a></p></td>
-        <td><p align="center">RMER1</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-1-register-rper1">RMER1</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Error Register #1 Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776716</p></td>
+        <td><p align="center">4</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-attention-summary-register-rpas">RPAS</a></p></td>
-        <td><p align="center">RMAS</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-attention-summary-register-rpas">RMAS</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Attention Summary Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776720</p></td>
+        <td><p align="center">7</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-look-ahead-register-rpla">RPLA</a></p></td>
-        <td><p align="center">RMLA</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-look-ahead-register-rpla">RMLA</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Look Ahead Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776724</p></td>
+        <td><p align="center">3</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-maintenance-register-rpmr">RPMR</a></p></td>
-        <td><p align="center">RMMR</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-maintenance-register-rpmr">RMMR1</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Maintenance Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776726</p></td>
+        <td><p align="center">6</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-drive-type-register-rpdt">RPDT</a></p></td>
-        <td><p align="center">RMDT</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-drive-type-register-rpdt">RMDT</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Drive Type Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776730</p></td>
+        <td><p align="center">10</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-serial-number-register-rpsn">RPSN</a></p></td>
-        <td><p align="center">RMSN</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-serial-number-register-rpsn">RMSN</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Serial Number Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776732</p></td>
+        <td><p align="center">11</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-offset-register-rpof">RPOF</a></p></td>
-        <td><p align="center">RMOF</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-offset-register-rpof">RMOF</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Offset Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776734</p></td>
+        <td><p align="center">12</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-desired-cylinder-register-rpdc">RPDC</a></p></td>
-        <td><p align="center">RMDC</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-desired-cylinder-register-rpdc">RMDC</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Desired Cylinder Register</p></td>
       </tr>
       <tr>
         <td rowspan="2"><p align="center">776736</p></td>
+        <td rowspan="2"><p align="center">13</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-current-cylinder-register-rpcc">RPCC</a></p></td>
         <td><p align="center">-</p></td>
         <td><p align="center">R</p></td>
@@ -243,6 +273,7 @@ Each of the individual disk drives maintains its own state.  In this context, th
       </tr>
       <tr>
         <td rowspan="2"><p align="center">776740</p></td>
+        <td rowspan="2"><p align="center">14</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-status-2-register-rper2">RPER2</a></p></td>
         <td><p align="center">-</p></td>
         <td><p align="center">R/W</p></td>
@@ -256,6 +287,7 @@ Each of the individual disk drives maintains its own state.  In this context, th
       </tr>
       <tr>
         <td rowspan="2"><p align="center">776742</p></td>
+        <td rowspan="2"><p align="center">15</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-status-3-register-rper3">RPER3</a></p></td>
         <td><p align="center">-</p></td>
         <td><p align="center">R/W</p></td>
@@ -269,15 +301,17 @@ Each of the individual disk drives maintains its own state.  In this context, th
       </tr>
       <tr>
         <td><p align="center">776744</p></td>
+        <td><p align="center">16</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-position-register-rpec1">RPEC1</a></p></td>
-        <td><p align="center">RMEC1</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-position-register-rpec1">RMEC1</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">ECC Position Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776746</p></td>
+        <td><p align="center">17</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-pattern-register-rpec2">RPEC2</a></p></td>
-        <td><p align="center">RMEC2</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-pattern-register-rpec2">RMEC2</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">ECC Pattern Register</p></td>
       </tr>
@@ -294,7 +328,7 @@ Lastly, the disk simulator calculates a 32-bit Secure Digital (SD) Linear Sector
 
 ## Register Set
 
-### RPxx Control and Status #1 Register (RPCS1) 
+### RPxx Control and Status #1 Register (RPCS1)
 
 Some of the bits in the RPCS1 Register are implemented in the RH11 Controller and some bits are implemented in the RPxx Device.
 
@@ -398,7 +432,7 @@ Some of the bits in the RPCS1 Register are implemented in the RH11 Controller an
         </tr>
         <tr>
           <td><p align="center"><strong>Code<br>(octal)</strong></p></td>
-          <td><p align="center"><strong>Description</strong></b></p></td>  
+          <td><p align="center"><strong>Description</strong></b></p></td>
         </tr>
         <tr>
           <td><p align="center">00</p></td>
@@ -439,7 +473,7 @@ Some of the bits in the RPCS1 Register are implemented in the RH11 Controller an
         <tr>
           <td><p align="center">11</p></td>
           <td><p>Pack acknowledge</p></td>
-        ​</tr>  
+        ​</tr>
         <tr>
           <td><p align="center">12-13</p></td>
           <td><p>Illegal function(s)</p></td>
@@ -563,7 +597,7 @@ end
           <td>
             <p align="left">Track address.<br>
               Altered by writing.<br>
-              Cleared by Read-in Preset command.<br>  
+              Cleared by Read-in Preset command.<br>
               <em>This register is NOT reset by either the IO Bridge Clear or Controller Clear.</em><br>
               Note: The track address must be valid for the type of disk.  The number bits in this register
               field that are actually implemented will depend on the disk drive parameters.
@@ -577,7 +611,7 @@ end
           <td>
             <p align="left">Sector address.<br>
               Altered by writing.<br>
-              Cleared by Read-in Preset command.<br>  
+              Cleared by Read-in Preset command.<br>
               <em>This register is NOT reset by either the IO Bridge Clear or Controller Clear.</em><br>
               Note: The sector address must be valid for the type of disk.  The number bits in this register
               field that are actually implemented will depend on the disk drive parameters.
@@ -590,7 +624,7 @@ end
 </div>
 
 
-### RPxx Drive Status Register (RPDS) 
+### RPxx Drive Status Register (RPDS)
 
 This register reports the status of the disk drive
 
@@ -676,9 +710,9 @@ This register reports the status of the disk drive
              PIP is asserted when of the following “Positioning Commands” is active:
              <ol>
                 <li>Unload, or </li>
-                <li>Recalibrate or </li> 
-                <li>Seek or </li> 
-                <li>Offset or </li> 
+                <li>Recalibrate or </li>
+                <li>Seek or </li>
+                <li>Offset or </li>
                 <li>Return-to-Center operation.
              </ol>
              PIP is negated when the positioning command completes.<br>
@@ -709,7 +743,7 @@ This register reports the status of the disk drive
              Write Lock<br>
              On a 'real' disk drive, this would be controlled by a switch on the disk drive.
              In the KS10 FPGA, this is controlled by the RH11 Console Control Register which allows
-             the operator to write protect the disk drive. 
+             the operator to write protect the disk drive.
             </p>
         </tr>
         <tr>
@@ -744,7 +778,7 @@ This register reports the status of the disk drive
              Drive Present<br>
              On a 'real' disk drive, this would be controlled by the disk drive.
              In the KS10 FPGA, this is controlled by the RH11 Console Control Register which allows
-             the operator to take disk drive offline. 
+             the operator to take disk drive offline.
             </p>
           </td>
         </tr>
@@ -1419,7 +1453,7 @@ The Look Ahead Extension (RPLA[LAE]) field is incremented to 1 on the 127th cloc
               Writes ignored.
             </p>
           </td>
-        </tr> 
+        </tr>
        <tr>
           <td rowspan="6"><p align="center">5-4</p></td>
           <td rowspan="6"><p align="center">LAE</p></td>
@@ -1467,7 +1501,7 @@ The Look Ahead Extension (RPLA[LAE]) field is incremented to 1 on the 127th cloc
 
 ### RPxx Maintenance Register (RPMR)
 
-The maintenance register is implemented as much as is required to pass diagnostic tests.  
+The maintenance register is implemented as much as is required to pass diagnostic tests.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/mr.png"></p>
 <p align="center">RPxx Maintenance Register (RPMR)</p>
@@ -1929,7 +1963,7 @@ An RPxx drive has the ability to offset its heads off of the track centerline in
                  <li>Controller Clear, or</li>
                  <li>Executing a Return to Center command, or</li>
                  <li>Executing a Seek command, or</li>
-                 <li>Executing a command that has an associated implied Return to Center command such as:</li> 
+                 <li>Executing a command that has an associated implied Return to Center command such as:</li>
                  <ol>
                    <li>Write Command</li>
                    <li>Write Header Command</li>
@@ -1955,7 +1989,7 @@ An RPxx drive has the ability to offset its heads off of the track centerline in
                  <li>Controller Clear, or</li>
                  <li>Executing a Return to Center command, or</li>
                  <li>Executing a Seek command, or</li>
-                 <li>Executing a command that has an associated implied Return to Center command such as:</li> 
+                 <li>Executing a command that has an associated implied Return to Center command such as:</li>
                  <ol>
                    <li>Write Command</li>
                    <li>Write Header Command</li>
@@ -2008,7 +2042,7 @@ A seek operation, implied or otherwise, seeks to the cylinder that is specified 
           <td><p align="left">Desired Cylinder <br>
             Set by writing a '1' <br>
             Incremented following a read/write of the last sector of the last track of the cylinder. <br>
-            Cleared by: 
+            Cleared by:
             <ol>
               <li>Read-in Preset command</li>
               <li>Recalibrate command</li>
@@ -2458,12 +2492,12 @@ The RPER3 Register would normally report error status.   This register is read/w
             <p align="left">
               Seek Incomplete<br>
               Not implemented.<br>
-              Set by: 
+              Set by:
               <ol>
                 <li>Writing a '1' <\li>
                 <li>Set in Maintenace Mode if you attempt to seek off the edge of the disk.<\li>
               </ol>
-              Cleared by: 
+              Cleared by:
               <ol>
                 <li>Writing a '0'</li>
                 <li>IO Bridge Clear</li>
@@ -2499,7 +2533,7 @@ The RPER3 Register would normally report error status.   This register is read/w
             <p align="left">
               Unused.<br>
               Set by writing a '1'.<br>
-              Cleared by: 
+              Cleared by:
               <ol>
                 <li>Writing a '0'</li>
                 <li>IO Bridge Clear</li>
@@ -2518,7 +2552,7 @@ The RPER3 Register would normally report error status.   This register is read/w
               AC Low<br>
               Not implemented.<br>
               Set by writing a '1'.<br>
-              Cleared by: 
+              Cleared by:
               <ol>
                 <li>Writing a '0'</li>
                 <li>IO Bridge Clear</li>
@@ -2574,7 +2608,7 @@ The RPER3 Register would normally report error status.   This register is read/w
             <p align="left">
               Unused.<br>
               Set by writing a '1'.<br>
-              Cleared by: 
+              Cleared by:
               <ol>
                 <li>Writing a '0'</li>
                 <li>IO Bridge Clear</li>
@@ -2612,7 +2646,7 @@ The RPER3 Register would normally report error status.   This register is read/w
               DC Unsafe<br>
               Not implemented. <br>
               Set by writing a '1'.<br>
-              Cleared by: 
+              Cleared by:
               <ol>
                 <li>Writing a '0'</li>
                 <li>IO Bridge Clear</li>
