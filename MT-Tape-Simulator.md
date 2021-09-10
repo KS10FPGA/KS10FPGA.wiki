@@ -1494,9 +1494,16 @@ The information in the table below was extracted from the DSTUA diagnostic.
           </td>
         </tr>
         <tr>
-          <td rowspan="8"><p align="center">3-0</p></td>
-          <td rowspan="8"><p align="center">DT</p></td>
-          <td rowspan="8"><p align="center">R</p></td>
+          <td rowspan="10"><p align="center">3-0</p></td>
+          <td rowspan="10"><p align="center">DT</p></td>
+          <td rowspan="10"><p align="center">R</p></td>
+          <td colspan="2"><p>Drive Type</p>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>DT<br>(octal)</strong></td>
+          <td><p align="center"><strong>Tape Unit Type</strong></td>
+        </tr>
+        <tr>
           <td><p align="center">10</td>
           <td><p align="left">Unknown.</td>
         </tr>
