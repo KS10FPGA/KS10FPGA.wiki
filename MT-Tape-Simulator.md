@@ -28,11 +28,12 @@ requires a <em>LOT</em> of pins - standard Pertec interface has two 50-pin conne
 interesting to think about designing a generic USB-to-Pertec adapter and just plugging <em>that</em> into KS10
 FPGA system.  It also could be used for other things.
 
-At 170 pounds each, this is not near the top of my list of things to think about.  
+At 170 pounds each, this is not near the top of my list of things to think about.
 
 ## Device Registers Summary
 
-Each of the individual tape drives maintains its own state.  In this context, that device state includes everything that would normally be associated with the physical tape drive.  That device state includes the following registers:
+Each of the individual tape drives maintains its own state.  In this context, that device state includes everything
+that would normally be associated with the physical tape drive.  That device state includes the following registers:
 
 <div>
   <div align="center">
@@ -41,12 +42,14 @@ Each of the individual tape drives maintains its own state.  In this context, th
         <col width="100">
         <col width="100">
         <col width="100">
-        <col width="400">
+        <col width="100">
+        <col width="300">
         <tr>
           <td colspan="4"><p align="center"><strong>MT Device Registers</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Unibus Address</strong></p></td>
+          <td><p align="center"><strong>Massbus Address<br>(octal)</strong></p></td>
           <td><p align="center"><strong>TU Register Name</strong></p></td>
           <td><p align="center"><strong>R/W</strong></p></td>
           <td><p align="center"><strong>Register Description</strong></p></td>
@@ -54,84 +57,98 @@ Each of the individual tape drives maintains its own state.  In this context, th
       </thead>
       <tr>
         <td><p align="center">772440</p></td>
+        <td><p align="center">0</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-control-and-status-1-register-mtcs1">MTCS1</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Control and Status Register #1</p></td>
       </tr>
       <tr>
         <td><p align="center">772442</p></td>
+        <td><p align="center">-</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-word-count-rhwc-register">MTWC</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Word Count Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772444</p></td>
+        <td><p align="center">-</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-bus-address-rhba-register">MTBA</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Bus Address Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772446</p></td>
+        <td><p align="center">5</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-frame-count-register-mtfc">MTFC</a></p></td>
         <td><p align="center">R/W</td>
         <td><p align="left">Frame Count Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772450</p></td>
+        <td><p align="center">-</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-control-and-status-2-rhcs2-register">MTCS2</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Control and Status Register #2</p></td>
       </tr>
       <tr>
         <td><p align="center">772452</p></td>
+        <td><p align="center">1</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-drive-status-register-mtds">MTDS</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Drive Status Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772454</p></td>
+        <td><p align="center">2</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-error-register-mter">MTER</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Error Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772456</p></td>
+        <td><p align="center">4</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-attention-summary-register-mtas">MTAS</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Attention Summary Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772460</p></td>
+        <td><p align="center">7</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-character-check-register-mtcc">MTCC</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Check Character Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772462</p></td>
+        <td><p align="center">-</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-data-buffer-rhdb-register">MTDB</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Data Buffer Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772464</p></td>
+        <td><p align="center">3</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-maintenance-register-mtmr">MTMR</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Maintenance Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772466</p></td>
+        <td><p align="center">6</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-drive-type-register-mtdt">MTDT</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Drive Type Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772470</p></td>
+        <td><p align="center">10</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-serial-number-register-mtsn">MTSN</a></p></td>
         <td><p align="center">R</p></td>
         <td><p align="left">Serial Number Register</p></td>
       </tr>
       <tr>
         <td><p align="center">772472</p></td>
+        <td><p align="center">11</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-tape-control-register-mttc">MTTC</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Tape Control Register</p></td>
@@ -669,7 +686,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td>
             <p>Slowing Down</p>
             <p>SDWN is asserted when the tape motion stops.</p>
-            <p>Because the KS10 FPGA simulates the tape drive operation, the tape motion is simulated by a timer.  SDWN is asserted when 
+            <p>Because the KS10 FPGA simulates the tape drive operation, the tape motion is simulated by a timer.  SDWN is asserted when
                the timer expires.</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
           </td>
@@ -796,7 +813,7 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
               <li>Asserting IO Bridge Clear, or </li>
               <li>Asserting Controller Clear, or <\li>
               <li>Asserting Drive Clear.<\li>
-            </ol      
+            </ol
           </td>
         </tr>
         <tr>
@@ -840,7 +857,7 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <ol>
               <li>A write operation is issued on a write-protect transport (MTDR[WRL] = 1), or</li>
               <li>A space reverse, read reverse, or write check reverse is issued when the tape is at BOT, or</li>
-              <li>The Phase Encoder Status bit (MTDS[PES]) status bit mismatches the Density Select bits (MTTC[DEN]).  
+              <li>The Phase Encoder Status bit (MTDS[PES]) status bit mismatches the Density Select bits (MTTC[DEN]).
                   (ie., the MTTC[DEN] is configured for PE and the PES bit indicates NRZI - or vice versa), or
               <li>A space or write operation is issued when Frame Count Status is zero (MTTC[FCS] = 0), or</li>
               <li> A read or write operation is attempted with an NRZI format (MTTC[DEN] < 4)
@@ -1941,7 +1958,7 @@ The TM02/TM03/TU77 can execute the following commands:
               <li>then causes slave 0 to rewind.</li>
             </ol>
           </td>
-        </tr>      
+        </tr>
         <tr>
           <td><p align="center">12</p></td>
           <td><p align="center">Erase</p></td>
