@@ -1757,6 +1757,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
             <p>Format Select</p>
              <p>FMT is modified by writes.</p>
              <p>FMT is <strong>NOT</strong> cleared by <em>IO Bridge Clear</em>, <em>Controller Clear</em>, or a <em>Drive Clear</em> command.</p>
+             <p>For additional information on Tape Formats, see: "TM03 Magnetic Tape Formatter Technical Manual" - EK-0TM03-TM-002</p>
           </td>
         </tr>
         <tr>
@@ -1781,7 +1782,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td><p align="center">3</p></td>
           <td>
             <p>PDP-10 Normal</p>
-            <p>3x 6-bit characters.</p>
+            <p>4x 8-bit characters.</p>
           </td>
         </tr>
         <tr>
