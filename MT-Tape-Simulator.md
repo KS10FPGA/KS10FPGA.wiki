@@ -45,7 +45,7 @@ that would normally be associated with the physical tape drive.  That device sta
         <col width="100">
         <col width="300">
         <tr>
-          <td colspan="4"><p align="center"><strong>MT Device Registers</strong></p></td>
+          <td colspan="5"><p align="center"><strong>MT Device Registers</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Unibus Address</strong></p></td>
@@ -157,77 +157,6 @@ that would normally be associated with the physical tape drive.  That device sta
   </div>
 <div>
 
-The MASSBUS Register addresses are summarized below. This is provided for reference only. In this implementation, the MASSBUS registers are decoded directly from the IO Bus address.
-
-<div>
-  <div align="center">
-    <table border="1">
-      <thead>
-        <col width="100">
-        <col width="100">
-        <col width="200">
-        <tr>
-          <td colspan="3"><p align="center"><strong>Massbus Register Address Cross Reference</strong></p></td>
-        </tr>
-        <tr>
-          <td><p align="center"><strong>Reg # (decimal)</strong></p></td>
-          <td><p align="center"><strong>Reg # (octal)</strong></p></td>
-          <td><p align="center"><strong>TU Register Name</strong></p></td>
-        </tr>
-      </thead>
-      <tr>
-        <td><p align="center">0</p></td>
-        <td><p align="center">0</p></td>
-        <td><p align="center">MTCS1</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">1</p></td>
-        <td><p align="center">1</p></td>
-        <td><p align="center">MTDS</td>
-      </tr>
-      <tr>
-        <td><p align="center">2</p></td>
-        <td><p align="center">2</p></td>
-        <td><p align="center">MTER</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">3</p></td>
-        <td><p align="center">3</p></td>
-        <td><p align="center">MTMR</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">4</p></td>
-        <td><p align="center">4</p></td>
-        <td><p align="center">MTAS</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">5</p></td>
-        <td><p align="center">5</p></td>
-        <td><p align="center">MTFC</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">6</p></td>
-        <td><p align="center">6</p></td>
-        <td><p align="center">MTDT</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">7</p></td>
-        <td><p align="center">7</p></td>
-        <td><p align="center">MTCC</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">8</p></td>
-        <td><p align="center">10</p></td>
-        <td><p align="center">MTSN</p></td>
-      </tr>
-      <tr>
-        <td><p align="center">9</p></td>
-        <td><p align="center">11</p></td>
-        <td><p align="center">MTTC</p></td>
-      </tr>
-    </table>
-  </div>
-</div>
 
 ## Register Set
 
