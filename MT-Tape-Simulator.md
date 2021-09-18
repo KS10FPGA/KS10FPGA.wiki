@@ -1930,7 +1930,7 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">14</p></td>
           <td><p align="center">Space Reverse</p></td>
           <td>
-            <p>Moves the tape reverse(toward BOT) on the selected transport over the number
+            <p>Moves the tape reverse (toward BOT) on the selected transport over the number
                of records specified by the Frame Count register. This function aborts if a
                Tape Mark or Beginning-Of-Tape indication is detected prior to specified frame count.</p>
             <p>When completed, the Space Reverse function:</p>
