@@ -1395,7 +1395,7 @@ The Debug Instruction Trace Register is defined below:
           <td><p align="center">10-27</p></td>
           <td><p align="center">PC[18:35]</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left">Program Counter<br>Writes ignored.<br>The PC register contains the captured value Program Counter</p>/td>
+          <td><p align="left">Program Counter<br>Writes ignored.<br>The PC register contains the captured value Program Counter</p></td>
         </tr>
         <tr>
           <td><p align="center">28-63</p></td>
