@@ -186,6 +186,14 @@ Each of the individual disk drives maintains its own state.  In this context, th
         <td><p align="left">Disk Address Register</p></td>
       </tr>
       <tr>
+        <td><p align="center">776710</p></td>
+        <td><p align="center">-</p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-control-and-status-2-rhcs2-register">RHCS2</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-control-and-status-2-rhcs2-register">RMCS2</a></p></td>
+        <td><p align="center">R/W</td>
+        <td><p align="left">Control and Status Register #2</p></td>
+      </tr>
+      <tr>
         <td><p align="center">776712</p></td>
         <td><p align="center">1</p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-drive-status-register-rpds">RPDS</a></p></td>
