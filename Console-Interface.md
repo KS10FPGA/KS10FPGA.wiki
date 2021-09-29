@@ -1804,6 +1804,95 @@ If the <code>RUN</code> bit is asserted, the KS10 will continue to execute instr
 
 If the <code>RUN</code> bit is negated, the KS10 will re-enter the <code>HALT State</code> - essentially executing the single instruction in the Console Instruction Register (CIR).  
 
+# Console Communications Area
+
+The Console Communications Area is a region of KS10 memory that is accessible by both the KS10 and the Console Processor.   This memory is used to communicate between the two devices.   
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="325">
+        <col width="325">
+        <tr>
+          <td colspan="3"><p align="center"><strong>KS10/Console Communications Area</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Address</strong></p></td>
+          <td><p align="center"><strong>Summary</strong></p></td>
+          <td><p align="center"><strong>Detailed Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">000030</p></td>
+          <td><p align="left">Halt Switch</p></td>
+          <td><p align="left"></p></td>
+        </tr>
+        <tr>
+          <td><p align="center">000031</p></td>
+          <td><p align="left">Keep Alive</p></td>
+          <td><p align="left"></p></td>
+        </tr>
+        <tr>
+          <td><p align="center">000032</p></td>
+          <td><p align="left">CTY Input Word</p></td>
+          <td><p align="left"></p></td>
+        </tr>
+        <tr>
+          <td><p align="center">000033</p></td>
+          <td><p align="left">CTY Output Word</p></td>
+          <td><p align="left"></p></td>
+        </tr>
+        <tr>
+          <td><p align="center">000034</p></td>
+          <td><p align="left">KLINIK Input Word</p></td>
+          <td><p align="left"></p></td>
+        </tr>
+        <tr>
+          <td><p align="center">000035</p></td>
+          <td><p align="left">KLINIK Output Word</p></td>
+          <td><p align="left"></p></td>
+        </tr>
+        <tr>
+          <td><p align="center">000036</p></td>
+          <td><p align="left">RH11 Address</p></td>
+          <td><p align="left"></p></td>
+        </tr>
+        <tr>
+          <td><p align="center">000037</p></td>
+          <td><p align="left">Unit Number</p></td>
+          <td><p align="left"></p></td>
+        </tr>
+        <tr>
+          <td><p align="center">000040</p></td>
+          <td><p align="left">Magtape Parameters</p></td>
+          <td><p align="left"></p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+## Halt Switch (FE_SWITCH)
+
+## Keep Alive (FE_KEEPA)
+
+## CTY Input Word
+
+## CTY Output Word
+
+## KLINIK Input Word
+ 
+## KLINIK Output Word
+
+## RH11 Address (FE_RHBASE)
+
+## Unit Number (FE_UNIT)
+
+## Magtape Parameters (FE_MTFMT)
+
 # Status
 
 The Console Interface is stable with no known deficiencies.
