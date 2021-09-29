@@ -1893,6 +1893,140 @@ The Console Communications Area is a region of KS10 memory that is accessible by
 
 ## Magtape Parameters (FE_MTFMT)
 
+This 36-bit parameter gets copied (right justified) to a 16-bit Magtape Tape Control (MTTC) Register.  It allows the operator
+to set the Tape Format, Tape Density, and Tape Transport (Slave Unit).
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="350">
+        <tr>
+          <td colspan="4"><p align="center"><strong>Magtape Parameters</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0-24</p></td>
+          <td><p align="center">-</p></td>
+          <td colspan="2">
+            <p>Reserved</p>
+            <p>Ignored.</p>
+          </td>
+        </tr>
+        <tr>
+          <td rowspan="10"><p align="center">25-27</p></td>
+          <td rowspan="10"><p align="center">DEN[2:0]</p></td>
+          <td colspan="2"><p>Density Select</p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>DEN[2:0]</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p>Format Unknown.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p>800 BPI NRZ.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p>Format Unknown.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p>800 BPI NRZ.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p>1600 BPI PE.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p>Format Unknown.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p>Format Unknown.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p>Format Unknown.</p></td>
+        </tr>
+        <tr>
+          <td rowspan="8"><p align="center">28-31</p></td>
+          <td rowspan="8"><p align="center">FMT[3:0]</p></td>
+          <td colspan="2"><p>Format Select</p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>FMT[3:0]<br>(decimal)</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td>
+            <p>PDP-10 Core Dump</p>
+            <p>4x 8-bit characters plus 1x 4-bit character</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td>
+            <p>PDP-15 Core Dump</p>
+            <p>3x 6-bit characters.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td>
+            <p>PDP-10 Normal</p>
+            <p>4x 8-bit characters.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td>
+            <p>PDP-11 Normal</p>
+            <p>2x 8-bit characters.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td>
+            <p>PDP-11 Core Dump</p>
+            <p>4x 4-bit characters.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td>
+            <p>PDP-15 Normal</p>
+            <p>2x 8-bit characters.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">32</p></td>
+          <td><p align="center">-</p></td>
+          <td colspan="2">
+            <p>Reserved</p>
+            <p>Ignored.</p>
+          </td>
+        </tr>
+          <td><p align="center">33-35</p></td>
+          <td><p align="center">SS[2:0]</p></td>
+          <td colspan="2">
+            <p>Slave Select</p>
+            <p>Specifies the unit number of the tape transport.</p>
+          </td>
+        </tr>
+       </tbody>
+    </table>
+  </div>
+</div>
+
 # Status
 
 The Console Interface is stable with no known deficiencies.
