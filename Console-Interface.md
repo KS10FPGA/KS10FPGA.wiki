@@ -1827,48 +1827,48 @@ The Console Communications Area is a region of KS10 memory that is accessible by
       <tbody>
         <tr>
           <td><p align="center">000030</p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#halt-switch-fe_switch">Halt Switch</a></p></td>
           <td><p align="left">Halt Switch</p></td>
-          <td><p align="left"></p></td>
         </tr>
         <tr>
           <td><p align="center">000031</p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#keep-alive-fe_keepa">Keep Alive</a></p></td>
           <td><p align="left">Keep Alive</p></td>
-          <td><p align="left"></p></td>
         </tr>
         <tr>
           <td><p align="center">000032</p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#cty-input-word">CTY Input Word</a></p></td>
           <td><p align="left">CTY Input Word</p></td>
-          <td><p align="left"></p></td>
         </tr>
         <tr>
           <td><p align="center">000033</p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#cty-output-word">CTY Output Word</a></p></td>
           <td><p align="left">CTY Output Word</p></td>
-          <td><p align="left"></p></td>
         </tr>
         <tr>
           <td><p align="center">000034</p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#klinik-input-word">KLINK Input Word</a></p></td>
           <td><p align="left">KLINIK Input Word</p></td>
-          <td><p align="left"></p></td>
         </tr>
         <tr>
           <td><p align="center">000035</p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#klinik-output-word">KLINK Output Word</a></p></td>
           <td><p align="left">KLINIK Output Word</p></td>
-          <td><p align="left"></p></td>
         </tr>
         <tr>
           <td><p align="center">000036</p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rh11-address-fe_rhbase">RH11 Address</a></p></td>
           <td><p align="left">RH11 Address</p></td>
-          <td><p align="left"></p></td>
         </tr>
         <tr>
           <td><p align="center">000037</p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#unit-number-fe_unit">Unit Number</a></p></td>
           <td><p align="left">Unit Number</p></td>
-          <td><p align="left"></p></td>
         </tr>
         <tr>
           <td><p align="center">000040</p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#unit-number-fe_unit">Magtape Parameters</a></p></td>
           <td><p align="left">Magtape Parameters</p></td>
-          <td><p align="left"></p></td>
         </tr>
       </tbody>
     </table>
