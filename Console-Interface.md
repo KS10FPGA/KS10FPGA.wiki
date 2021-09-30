@@ -119,8 +119,8 @@ As noted previously, the KS10 implements a mix of 32-bit, 36-bit, and 64-bit AXI
         <tr>
           <td><p align="center">0x70</p></td>
           <td><p align="center">64</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rh11-debug-register">RHDEBUG</a></p></td>
-          <td><p align="left">RH11 Debug Register</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rh11-debug-register">RPDEBUG</a></p></td>
+          <td><p align="left">RP Debug Register</p></td>
         </tr>
         <tr>
           <td><p align="center">0x78</p></td>
@@ -829,9 +829,9 @@ a single TM03 Tape Control Unit (TCU, or formatter).  The signal TCU can support
   </div>
 </div>
  
-## RPXX Console Control Register (RPCCR)
+## RP Console Control Register (RPCCR)
 
-The RH11 Console Control Register controls the status of the various RP06 disk drives. Real RP06 disk drives provided controls are not emulated in the FPGA because of the SDHC media.  These are:
+The RP Console Control Register controls the status of the various RP06 disk drives. Real RP06 disk drives provided controls are not emulated in the FPGA because of the SDHC media.  These are:
 
 <div>
   <div align="center">
@@ -1648,14 +1648,14 @@ Sometimes it's nice just to know what is happening and what code is executing.  
   </div>
 </div>
 
-## RH11 Debug Register
+## RP Debug Register
 
-The RH11 Debug Register is a register that is not present on a DEC KS10.  It is present only to facilitate debugging the KS10 FPGA RH11 Disk Controller.  The FPGA design makes it difficult to probe inside the RH11 and RP06 controllers to get status.  This register also provides Disk Drive blinking lights.
+The RP Debug Register is a register that is not present on a DEC KS10.  It is present only to facilitate debugging the KS10 FPGA RP Disk Controller.  The FPGA design makes it difficult to probe inside the RP06 controllers to get status.  This register also provides Disk Drive blinking lights.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/rh11debug.png"/></p>
-<p align="center">RH11 Debug Register</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/rpdebug.png"/></p>
+<p align="center">RP Debug Register</p>
 
-The bit definitions of the RH11 Debug Register is defined below.
+The bit definitions of the RP Debug Register is defined below.
 
 <div>
   <div align="center">
@@ -1666,7 +1666,7 @@ The bit definitions of the RH11 Debug Register is defined below.
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>RH11 Debug Register Definitions</strong></p></td>
+          <td colspan="4"><p align="center"><strong>RP Debug Register Definitions</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
