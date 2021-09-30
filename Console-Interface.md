@@ -646,7 +646,188 @@ format unit or a digital (programmable) vertical format unit.
     </table>
   </div>
 </div>
+ 
+## Magtape Console Control Register (MTCCR)
 
+The Magtape Console Control Register controls the status of the various TU-45 tape drives. Normally, these controls would be present
+on the tape drive but need to be emulated in this application.
+
+Note: The format of this register is very similar to the RPCCR; but there are a few differences.   The KS10 FPGA supports only
+a single TM03 Tape Control Unit (TCU, or formatter).  The signal TCU can support 8 slave drives.
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="450">
+        <tr>
+          <td colspan="4"><p align="center"><strong>RPXX Console Control Register (RPCCR)</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-7</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Reserved<br>Unused.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="center">DPR[7]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 7 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">9</p></td>
+          <td><p align="center">DPR[6]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 6 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">DPR[5]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 5 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">DPR[4]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 4 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">DPR[3]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 3 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="center">DPR[2]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 2 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p align="center">DPR[1]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 1 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">15</p></td>
+          <td><p align="center">DPR[0]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 0 Present</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">16</p></td>
+          <td><p align="center">MOL[7]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 7 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">17</p></td>
+          <td><p align="center">MOL[6]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 6 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">18</p></td>
+          <td><p align="center">MOL[5]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 5 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">19</p></td>
+          <td><p align="center">MOL[4]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 4 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">20</p></td>
+          <td><p align="center">MOL[3]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 3 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">21</p></td>
+          <td><p align="center">MOL[2]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 2 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">22</p></td>
+          <td><p align="center">MOL[1]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 1 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">23</p></td>
+          <td><p align="center">MOL[0]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 0 Media On-line</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">24</p></td>
+          <td><p align="center">WRL[7]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 7 Write Locked</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">25</p></td>
+          <td><p align="center">WRL[6]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 6 Write Locked</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">26</p></td>
+          <td><p align="center">WRL[5]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 5 Write Locked</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">27</p></td>
+          <td><p align="center">WRL[4]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 4 Write Locked</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">28</p></td>
+          <td><p align="center">WRL[3]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 3 Write Locked</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">29</p></td>
+          <td><p align="center">WRL[2]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 2 Write Locked</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">30</p></td>
+          <td><p align="center">WRL[1]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 1 Write Locked</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">31</p></td>
+          <td><p align="center">WRL[0]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td><p align="left">Drive 0 Write Locked</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
  
 ## RPXX Console Control Register (RPCCR)
 
