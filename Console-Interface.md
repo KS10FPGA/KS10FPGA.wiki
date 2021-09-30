@@ -659,7 +659,7 @@ The Magtape Console Control Register controls the status of the various TU-45 ta
 on the tape drive but need to be emulated in this application.
 
 Note: The format of this register is very similar to the RPCCR; but there are a few differences.   The KS10 FPGA supports only
-a single TM03 Tape Control Unit (TCU, or formatter).  The signal TCU can support 8 slave drives.
+a single TM03 Tape Control Unit (TCU), or formatter which is Unit 0.  The single TCU can support 8 slave drives.
 
 <div>
   <div align="center">
@@ -670,7 +670,7 @@ a single TM03 Tape Control Unit (TCU, or formatter).  The signal TCU can support
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>RPXX Console Control Register (RPCCR)</strong></p></td>
+          <td colspan="4"><p align="center"><strong>MT Console Control Register (MTCCR)</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -848,7 +848,7 @@ The RP Console Control Register controls the status of the various RP06 disk dri
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>RPXX Console Control Register (RPCCR)</strong></p></td>
+          <td colspan="4"><p align="center"><strong>RP Console Control Register (RPCCR)</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
