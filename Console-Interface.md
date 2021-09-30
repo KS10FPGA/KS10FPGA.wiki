@@ -77,11 +77,17 @@ As noted previously, the KS10 implements a mix of 32-bit, 36-bit, and 64-bit AXI
         <tr>
           <td><p align="center">0x28</p></td>
           <td><p align="center">32</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#magtape-console-control-register-mtccr">MTCCR</a></p></td>
+          <td><p align="left">MT Console Control Register </p></td>
+        </tr>
+        <tr>
+          <td><p align="center">0x2c</p></td>
+          <td><p align="center">32</p></td>
           <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#dup11-console-control-register-dupccr">DUPCCR</a></p></td>
           <td><p align="left">DUP11 Console Control Register </p></td>
         </tr>
         <tr>
-          <td><p align="center">0x2c</p></td>
+          <td><p align="center">0x30</p></td>
           <td><p align="center">32</p></td>
           <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#kmc11-console-control-register-kmcccr">KMCCCR</a></p></td>
           <td><p align="left">KMC11 Console Control Register (not implemented yet)</p></td>
