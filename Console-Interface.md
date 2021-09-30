@@ -117,9 +117,16 @@ As noted previously, the KS10 implements a mix of 32-bit, 36-bit, and 64-bit AXI
           <td><p align="left">Debug PC and IR Registers</p></td>
         </tr>
         <tr>
+          <td><p align="center">0x68</p></td>
+          <td><p align="center">64</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#magtape-console-control-register-mtccr">MTDEBUG</a></p></td>
+          <td><p align="left">MT Debug Register</p></td>
+        </tr>
+
+        <tr>
           <td><p align="center">0x70</p></td>
           <td><p align="center">64</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rh11-debug-register">RPDEBUG</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rp-console-control-register-rpccrr">RPDEBUG</a></p></td>
           <td><p align="left">RP Debug Register</p></td>
         </tr>
         <tr>
