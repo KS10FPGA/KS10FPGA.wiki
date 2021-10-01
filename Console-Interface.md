@@ -2074,7 +2074,134 @@ The Console Communications Area is a region of KS10 memory that is accessible by
 
 ## CTY Input Word
 
+The CTY input protocol uses KS10 memory location 000032 to transfer the CTY character plus a 1-bit flag (Valid) from the Console Processor to the KS10.
+
+This is illustrated below:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ctyin.png"/></p>
+<p align="center">KS10 CTY Input Word (KS10 Memory Address 000032)</p>
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="150">
+        <col width="450">
+        <tr>
+          <td colspan="3"><p align="center"><strong>KS10 CTY Output Word (KS10 Memory Address 000032)</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-26</p></td>
+          <td><p align="center">Reserved</p></td>
+          <td><p align="left">Ignored for reads and writes.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">27</p></td>
+          <td><p align="center">VALID</p></td>
+          <td>
+            <p>Asserted by Console Processor when character is available for the KS10 to read.
+               Cleared by the KS10 after the character has been read.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">28-35</p></td>
+          <td><p align="center">CTY Character</p></td>
+          <td>
+            <p>ASCII Character.</p>
+            <p>Asserted by Console Processor when character is available for the KS10 to read.
+               Cleared by the KS10 after the character has been read.</p>
+           </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+The procedure from transferring a character from the Console Processor to the KS10 is as follows:
+<ol>
+  <li>The Console Processor verifies that there is no character already in the buffer to the KS10 by checking the VALID bit of location 000032.
+      If the VALID bit it is still set, the Console Processor should wait until later.</li>
+  <li>The Console Processor places a character with the VALID bit set in memory location 0000032.</li>
+  <li>The Console Processor Interrupts the KS10 by setting the KS10_INTR bit in the Console Control/Status Register.</li>
+</ol>
+
+The CTY Input Word should be initialized to zero by the Console Processor before starting the KS10.
+
 ## CTY Output Word
+
+The CTY output protocol uses KS10 memory location 000033 to transfer the CTY character plus a 1-bit flag (Valid) from the KS10 to the Console Processor.
+
+This is illustrated below:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ctyout.png"/></p>
+<p align="center">KS10 CTY Output Word (KS10 Memory Address 000033)</p>
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="150">
+        <col width="450">
+        <tr>
+          <td colspan="3"><p align="center"><strong>KS10 CTY Output Word (KS10 Memory Address 000032)</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-26</p></td>
+          <td><p align="center">Reserved</p></td>
+          <td><p align="left">Ignored for reads and writes.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">27</p></td>
+          <td><p align="center">VALID</p></td>
+          <td>
+            <p>Asserted by KS10 when character is available for the Console to read.
+               Cleared by the Console after the character has been read.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">28-35</p></td>
+          <td><p align="center">CTY Character</p></td>
+          <td>
+            <p>ASCII Character.</p>
+            <p>Asserted by KS10 when character is available for the Console to read.
+               Cleared by the Console after the character has been read.</p>
+           </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+The procedure for transferring a character from the KS10 to the Console is a follows:
+<ol>
+  <li>The KS10 places a character with the VALID bit set in memory location 0000032.</li>
+  <li>The KS10 interrupts the Console Processor.</li>
+  <li>The Console Processor is interrupted.</li>
+  <li>If the VALID bit is asserted, the Console Processor extracts the character from location 000032 bits 28-35
+      and outputs the character on the CTY serial output port. 
+      If the VALID bit is negated, the interrupt function should not process a character from the KS10.
+      Note: the interrupt may indicate that another character should be transferred to the KS10.</li>
+   <li>The Console Processor zeros location 000032.  This zeros the VALID bit.</li>
+   <li>The Console Processor Interrupts the KS10 by setting the KS10_INTR bit in the Console Control/Status Register.</li>
+</ol>
+
+The CTY Output Word should be initialized to zero by the Console Processor before starting the KS10.
 
 ## KLINIK Input Word
  
