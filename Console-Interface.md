@@ -2087,7 +2087,7 @@ This is illustrated below:
       <thead>
         <col width="100">
         <col width="150">
-        <col width="450">
+        <col width="400">
         <tr>
           <td colspan="3"><p align="center"><strong>KS10 CTY Output Word (KS10 Memory Address 000032)</strong></p></td>
         </tr>
@@ -2150,7 +2150,7 @@ This is illustrated below:
       <thead>
         <col width="100">
         <col width="150">
-        <col width="450">
+        <col width="400">
         <tr>
           <td colspan="3"><p align="center"><strong>KS10 CTY Output Word (KS10 Memory Address 000032)</strong></p></td>
         </tr>
@@ -2210,37 +2210,51 @@ The CTY Output Word should be initialized to zero by the Console Processor befor
     <table border="1">
       <thead>
         <col width="100">
-        <col width="150">
-        <col width="450">
+        <col width="100">
+        <col width="100">
+        <col width="350">
         <tr>
-          <td colspan="3"><p align="center"><strong>KS10 KLINIK Input Word (KS10 Memory Address 000034)</strong></p></td>
+          <td colspan="4"><p align="center"><strong>KS10 KLINIK Input Word (KS10 Memory Address 000034)</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
           <td><p align="center"><strong>Mnemonic</strong></p></td>
-          <td><p align="center"><strong>Description</strong></p></td>
+          <td colspan="2"><p align="center"><strong>Description</strong></p></td>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><p align="center">0-25</p></td>
           <td><p align="center">Reserved</p></td>
-          <td><p align="left">Ignored for reads and writes.</p></td>
+          <td colspan="2"><p align="left">Ignored for reads and writes.</p></td>
         </tr>
         <tr>
-          <td><p align="center">26-27</p></td>
-          <td><p align="center">KLCHR</p></td>
-          <td>
-            <p>0: Nothing</p>
-            <p>1: Character Available</p>
-            <p>2: KLINIK Initialized</p>
-            <p>3: Carrier Lost</p>
-          </td>
+          <td rowspan="6"><p align="center">26-27</p></td>
+          <td rowspan="6"><p align="center">KLCHR</p></td>
+          <td colspan="2"><p>Meaning:</p>
+        </tr>
+          <td><p align="center"><strong>KLCHR[1:0]</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="left">Nothing</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="left">Character Available</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="left">KLINIK Initialized</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="left">Carrier Lost</p></td>
         </tr>
         <tr>
           <td><p align="center">28-35</p></td>
           <td><p align="center">KLIICH</p></td>
-          <td><p>KLINIK character (ASCII).</p></td>
+          <td colspan="2"><p>KLINIK character (ASCII).</p></td>
         </tr>
       </tbody>
     </table>
@@ -2254,7 +2268,7 @@ The CTY Output Word should be initialized to zero by the Console Processor befor
     <table border="1">
       <thead>
         <col width="100">
-        <col width="150">
+        <col width="100">
         <col width="450">
         <tr>
           <td colspan="3"><p align="center"><strong>KS10 KLINIK Output Word (KS10 Memory Address 000035)</strong></p></td>
@@ -2291,16 +2305,14 @@ The CTY Output Word should be initialized to zero by the Console Processor befor
   </div>
 </div>
 
-
 ## RH11 Address (FE_RHBASE)
-
 
 <div>
   <div align="center">
     <table border="1">
       <thead>
         <col width="100">
-        <col width="150">
+        <col width="100">
         <col width="450">
         <tr>
           <td colspan="3"><p align="center"><strong>KS10 RH11 Address Word (KS10 Memory Address 000036)</strong></p></td>
@@ -2363,13 +2375,37 @@ The CTY Output Word should be initialized to zero by the Console Processor befor
           <td><p align="center"><strong>UNIT[2:0]</strong></p></td>
           <td><p align="center"><strong>Description</strong></p></td>
         </tr>
+        <tr>
           <td><p align="center">0</p></td>
           <td><p>Device 0.</p></td>
-          <td><p>Device 0.</p></td>
-          <td><p>Device 0.</p></td>
-          <td><p>Device 0.</p></td>
-          <td><p>Device 0.</p></td>
-          <td><p>Device 0.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p>Device 1.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p>Device 2.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p>Device 3.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p>Device 4.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p>Device 5.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p>Device 6.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p>Device 7.</p></td>
         </tr>
       </tbody>
     </table>
