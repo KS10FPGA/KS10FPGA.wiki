@@ -2040,12 +2040,12 @@ The Console Communications Area is a region of KS10 memory that is accessible by
         </tr>
         <tr>
           <td><p align="center">000034</p></td>
-          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#klinik-input-word">KLINK Input Word</a></p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#klinik-input-word">KLINIK Input Word</a></p></td>
           <td><p align="left">KLINIK Input Word</p></td>
         </tr>
         <tr>
           <td><p align="center">000035</p></td>
-          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#klinik-output-word">KLINK Output Word</a></p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#klinik-output-word">KLINIK Output Word</a></p></td>
           <td><p align="left">KLINIK Output Word</p></td>
         </tr>
         <tr>
@@ -2204,12 +2204,178 @@ The procedure for transferring a character from the KS10 to the Console is a fol
 The CTY Output Word should be initialized to zero by the Console Processor before starting the KS10.
 
 ## KLINIK Input Word
- 
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="150">
+        <col width="450">
+        <tr>
+          <td colspan="3"><p align="center"><strong>KS10 KLINIK Input Word (KS10 Memory Address 000034)</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-25</p></td>
+          <td><p align="center">Reserved</p></td>
+          <td><p align="left">Ignored for reads and writes.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">26-27</p></td>
+          <td><p align="center">KLCHR</p></td>
+          <td>
+            <p>0: Nothing</p>
+            <p>1: Character Available</p>
+            <p>2: KLINIK Initialized</p>
+            <p>3: Carrier Lost</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">28-35</p></td>
+          <td><p align="center">KLIICH</p></td>
+          <td><p>KLINIK character (ASCII).</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 ## KLINIK Output Word
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="150">
+        <col width="450">
+        <tr>
+          <td colspan="3"><p align="center"><strong>KS10 KLINIK Output Word (KS10 Memory Address 000035)</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-25</p></td>
+          <td><p align="center">Reserved</p></td>
+          <td><p align="left">Ignored for reads and writes.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">26</p></td>
+          <td><p align="center">KLHUP</p></td>
+          <td><p>KLINIK hang-up request</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">27</p></td>
+          <td><p align="center">VALID</p></td>
+          <td><p>KLINIK character available</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">28-35</p></td>
+          <td><p align="center">KLIICH</p></td>
+          <td><p>KLINIK character (ASCII).</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 
 ## RH11 Address (FE_RHBASE)
 
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="150">
+        <col width="450">
+        <tr>
+          <td colspan="3"><p align="center"><strong>KS10 RH11 Address Word (KS10 Memory Address 000036)</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-13</p></td>
+          <td><p align="center">Reserved</p></td>
+          <td><p align="left">Ignored for reads and writes.</p></td>
+        </tr>
+        <tr>
+          <td><p align="center">14-35</p></td>
+          <td><p align="center">ADDR</p></td>
+          <td><p>RH11 Base Address (including UBA).</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
 ## Unit Number (FE_UNIT)
+
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="350">
+        <tr>
+          <td colspan="4"><p align="center"><strong>KS10 KLINIK Input Word (KS10 Memory Address 000034)</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td colspan="2"><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-32</p></td>
+          <td><p align="center">Reserved</p></td>
+          <td colspan="2"><p>Ignored for reads and writes.</p></td>
+        </tr>
+        <tr>
+          <td rowspan="10"><p align="center">33-35</p></td>
+          <td rowspan="10"><p align="center">UNIT</p></td>
+          <td colspan="2"><p>Unit Select</p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>UNIT[2:0]</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+          <td><p align="center">0</p></td>
+          <td><p>Device 0.</p></td>
+          <td><p>Device 0.</p></td>
+          <td><p>Device 0.</p></td>
+          <td><p>Device 0.</p></td>
+          <td><p>Device 0.</p></td>
+          <td><p>Device 0.</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 
 ## Magtape Parameters (FE_MTFMT)
 
@@ -2225,7 +2391,7 @@ to set the Tape Format, Tape Density, and Tape Transport (Slave Unit).
         <col width="100">
         <col width="350">
         <tr>
-          <td colspan="4"><p align="center"><strong>Magtape Parameters</strong></p></td>
+          <td colspan="4"><p align="center"><strong>KS10 Boot Magtape Parameter Word (KS10 Memory Address 000040)</strong></p></td>
         </tr>
         <tr>
           <td><p align="center">0-24</p></td>
