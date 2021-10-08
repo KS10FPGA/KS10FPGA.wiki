@@ -1991,6 +1991,190 @@ The TM02/TM03/TU77 can execute the following commands:
   </div>
 </div>
 
+## MT Data Interface Register (MTDIR)
+
+The MTDIR is a KS10 FPGA register that allows the MT hardware to interact with the console processor.
+
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="100">
+        <col width="350">
+        <tr>
+          <td colspan="5"><p align="center"><strong>MT Tape Control Register (MTTC) – IO Address 772472</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>R/W</strong></p></td>
+          <td colspan="2"><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">READ</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Tape Read Mode</p>
+            <p>Read only.  Writes ignored.</p>
+            <p>When READ is asserted, the console processor will provide data to the FPGA via the DATA bits of this register.  When READ is asserted,
+               the DATA port is write-only from the console processor and the DATA port is read-only from the FPGA.</p>
+             <p>When READ is negated, the FPGA will provide data to the console processor via the DATA bits of this register.  When READ is negated,
+               the DATA port is read-only from the console processor and the DATA port is write-only from the FPGA.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">STB</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Strobe</p>
+            <p>When STB is asserted and READ is asserted, the console processor can write tape data to the DATA bits.</p>
+            <p>When STB is asserted and READ is negated, the console processor can read tape data from the DATA bits.</p>
+            <p>When STB is negated, the console processor should ignore the DATA bits.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="center">MOL</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Media On-line</p>
+            <p>When MOL is asserted, this indicates that the tape drive is on-line.</p>
+          </td>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="center">INIT</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Initialize</p>
+            <p>When INIT is asserted, the software should initialize.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">FCZ</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Frame Count is Zero</p>
+            <p>When FCZ is asserted, this indicates that the Frame Count Register is zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">5-7</p></td>
+          <td><p align="center">DEN[2:0]</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Density</p>
+            <p>The DEN bits mirror the settings in the MTTC register.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">8-11</p></td>
+          <td><p align="center">FMT[3:0]</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Format</p>
+            <p>The FMT bits mirror the settings in the MTTC register.</p>
+          </td>
+        </tr>
+       <tr>
+          <td><p align="center">12-16</p></td>
+          <td><p align="center">FUN[4:0]</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Function</p>
+            <p>The FUN bits mirror the settings in the MTCS1 register.</p>
+          </td>
+        </tr>
+      <tr>
+          <td><p align="center">17</p></td>
+          <td><p align="center">GO</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>GO</p>
+            <p>The GO bit mirrors the settings in the MTCS1 register.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">18-22</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Reserved</p>
+            <p>Always read as zero. Writes ignored.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">23</p></td>
+          <td><p align="center">EOT</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>End of Tape</p>
+            <p>The console processor indicates to the FPGA that the tape drive is at the end-of-tape position by asserting the EOT bit.</p>
+            <p>Always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">24</p></td>
+          <td><p align="center">BOT</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>Beginning of Tape</p>
+            <p>The console processor indicates to the FPGA that the tape drive is at beginning-of-tape position by asserting the BOT bit.</p>
+            <p>Always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">25</p></td>
+          <td><p align="center">TM</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>Tape Mark</p>
+            <p>The console processor indicates to the FPGA that the tape drive found a tape mark by asserting the TM bit.</p>
+            <p>Always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">26</p></td>
+          <td><p align="center">INCFC</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>Tape Mark</p>
+            <p>The console processor indicates to the FPGA that Frame Count should be incremented by asserting the INCFC bit.</p>
+            <p>Always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">27</p></td>
+          <td><p align="center">DRY</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>Drive Ready</p>
+            <p>The console processor indicates to the FPGA that Drive is ready by asserting the DRY bit.</p>
+            <p>Always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">28-63</p></td>
+          <td><p align="center">DATA[0:35]</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>DATA</p>
+            <p>The console processor and the FPGA exchange formatted data using this port.</p>
+          </td>
+        </tr>
+       </tbody>
+    </table>
+  </div>
+</div>
+
 ## Status
 
 <pre>
