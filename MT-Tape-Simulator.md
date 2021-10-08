@@ -2035,12 +2035,15 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
         <tr>
           <td><p align="center">1</p></td>
           <td><p align="center">STB</p></td>
-          <td><p align="center">R</p></td>
+          <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Strobe</p>
-            <p>When STB is asserted and READ is asserted, the console processor can write tape data to the DATA bits.</p>
-            <p>When STB is asserted and READ is negated, the console processor can read tape data from the DATA bits.</p>
+            <p>When STB is asserted and READ is asserted, the console processor can write tape data to the DATA bits. When the data is written,
+               the console processor should negate the STB bit.</p>
+            <p>When STB is asserted and READ is negated, the console processor can read tape data from the DATA bits. After the data is read,
+               the console processor should negate the STB bit.</p>
             <p>When STB is negated, the console processor should ignore the DATA bits.</p>
+            <p>Note: the console processor can only negate the STB bit.  It cannot assert the STB bit.</p>
           </td>
         </tr>
         <tr>
