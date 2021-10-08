@@ -1995,6 +1995,9 @@ The TM02/TM03/TU77 can execute the following commands:
 
 The MTDIR is a KS10 FPGA register that allows the MT hardware to interact with the console processor.
 
+In the KS10 FPGA, the MT implementation is almost a client/server arrangement where the console processor performs all of the tape formatting and performs all of the file IO.
+
+Tape formatting includes all of the conversion between bytes-in-a-file and 36-bit words.
 
 <div>
   <div align="center">
