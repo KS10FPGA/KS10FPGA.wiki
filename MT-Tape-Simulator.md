@@ -2152,7 +2152,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">INCFC</p></td>
           <td><p align="center">W</p></td>
           <td colspan="2">
-            <p>Tape Mark</p>
+            <p>Increment Frame Counter</p>
             <p>The console processor indicates to the FPGA that Frame Count should be incremented by asserting the INCFC bit.</p>
             <p>Always read as zero.</p>
           </td>
