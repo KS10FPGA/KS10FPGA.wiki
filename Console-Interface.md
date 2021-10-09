@@ -2020,12 +2020,12 @@ The Console Communications Area is a region of KS10 memory that is accessible by
       <tbody>
         <tr>
           <td><p align="center">000030</p></td>
-          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#halt-switch-fe_switch">Halt Switch</a></p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#halt-switch">Halt Switch</a></p></td>
           <td><p align="left">Halt Switch</p></td>
         </tr>
         <tr>
           <td><p align="center">000031</p></td>
-          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#keep-alive-fe_keepa">Keep Alive</a></p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#keep-alive">Keep Alive</a></p></td>
           <td><p align="left">Keep Alive</p></td>
         </tr>
         <tr>
@@ -2050,17 +2050,17 @@ The Console Communications Area is a region of KS10 memory that is accessible by
         </tr>
         <tr>
           <td><p align="center">000036</p></td>
-          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rh11-address-fe_rhbase">RH11 Address</a></p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rh11-address">RH11 Address</a></p></td>
           <td><p align="left">RH11 Address</p></td>
         </tr>
         <tr>
           <td><p align="center">000037</p></td>
-          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#unit-number-fe_unit">Unit Number</a></p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#unit-number">Unit Number</a></p></td>
           <td><p align="left">Unit Number</p></td>
         </tr>
         <tr>
           <td><p align="center">000040</p></td>
-          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#unit-number-fe_unit">Magtape Parameters</a></p></td>
+          <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#magtape-parameters">Magtape Parameters</a></p></td>
           <td><p align="left">Magtape Parameters</p></td>
         </tr>
       </tbody>
@@ -2068,9 +2068,44 @@ The Console Communications Area is a region of KS10 memory that is accessible by
   </div>
 </div>
 
-## Halt Switch (FE_SWITCH)
+## Halt Switch
 
-## Keep Alive (FE_KEEPA)
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="150">
+        <col width="400">
+        <tr>
+          <td colspan="3"><p align="center"><strong>Halt Switch (KS10 Memory Address 000030)</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-35</p></td>
+          <td><p align="center">HALT</p></td>
+          <td>
+            <p align="left">Halt Switch</p>
+            <p>This register is initialized to zero at startup. The console processor can request that
+               the monitor shut itself down by storing a non-zero value to this location.  If the value
+               written is the base address of the RH11 disk controller (01776700) the monitor will reboot.</p>
+          </td>
+        </tr>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+## Keep Alive
 
 The Keep Alive memory location is generally aligned on bytes because of the I8080 interface.
 
@@ -2092,7 +2127,7 @@ Bits 28-35 are the "why reload?" bits.
         <col width="150">
         <col width="400">
         <tr>
-          <td colspan="3"><p align="center"><strong>KS10 Keep Alive Word (KS10 Memory Address 000031)</strong></p></td>
+          <td colspan="3"><p align="center"><strong>Keep Alive Word (KS10 Memory Address 000031)</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -2505,7 +2540,7 @@ The CTY Output Word should be initialized to zero by the Console Processor befor
   </div>
 </div>
 
-## RH11 Address (FE_RHBASE)
+## RH11 Address
 
 <div>
   <div align="center">
@@ -2540,7 +2575,7 @@ The CTY Output Word should be initialized to zero by the Console Processor befor
 </div>
 
 
-## Unit Number (FE_UNIT)
+## Unit Number
 
 
 <div>
@@ -2612,8 +2647,7 @@ The CTY Output Word should be initialized to zero by the Console Processor befor
   </div>
 </div>
 
-
-## Magtape Parameters (FE_MTFMT)
+## Magtape Parameters
 
 This 36-bit parameter gets copied (right justified) to a 16-bit Magtape Tape Control (MTTC) Register.  It allows the operator
 to set the Tape Format, Tape Density, and Tape Transport (Slave Unit).
