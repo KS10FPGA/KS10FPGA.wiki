@@ -293,63 +293,63 @@ Some of the bits in the MTCS1 Register are implemented in the RH11 Controller an
           <td><p>Illegal function</p></td>
         ​</tr>
         <tr>
-          <td><p align="center">10</p></td>
+          <td><p align="center">010</p></td>
           <td><p>Read-in Preset</p></td>
         ​</tr>
         <tr>
-          <td><p align="center">11</p></td>
+          <td><p align="center">011</p></td>
           <td><p>Illegal function</p></td>
         ​</tr>
         <tr>
-          <td><p align="center">12</p></td>
+          <td><p align="center">012</p></td>
           <td><p>Erase</p></td>
         ​</tr>
         <tr>
-          <td><p align="center">13</p></td>
+          <td><p align="center">013</p></td>
           <td><p>Write tape mark</p></td>
         </tr>
         <tr>
-          <td><p align="center">14</p></td>
+          <td><p align="center">014</p></td>
           <td><p>Space forward</p></td>
         </tr>
         <tr>
-          <td><p align="center">15</p></td>
+          <td><p align="center">015</p></td>
           <td><p>Space Reverse</p></td>
         </tr>
         <tr>
-          <td><p align="center">16-23</p></td>
+          <td><p align="center">016-023</p></td>
           <td><p>Illegal function</p></td>
         </tr>
         <tr>
-          <td><p align="center">24</p></td>
+          <td><p align="center">024</p></td>
           <td><p>Write check forward</p></td>
         </tr>
         <tr>
-          <td><p align="center">25-26</p></td>
+          <td><p align="center">025-026</p></td>
           <td><p>Illegal function</p></td>
         </tr>
         <tr>
-          <td><p align="center">27</p></td>
+          <td><p align="center">027</p></td>
           <td><p>Write check reverse</p></td>
         </tr>
         <tr>
-          <td><p align="center">30</p></td>
+          <td><p align="center">030</p></td>
           <td><p>Write forward</p></td>
         </tr>
         <tr>
-          <td><p align="center">31-33</p></td>
+          <td><p align="center">031-033</p></td>
           <td><p>Illegal function</p></td>
         </tr>
         <tr>
-          <td><p align="center">34</p></td>
+          <td><p align="center">034</p></td>
           <td><p>Read forward</p></td>
         </tr>
         <tr>
-          <td><p align="center">35-36</p></td>
+          <td><p align="center">035-036</p></td>
           <td><p>Illegal function</p></td>
         </tr>
         <tr>
-          <td><p align="center">37</p></td>
+          <td><p align="center">037</p></td>
           <td><p>Read reverse</p></td>
         </tr>
         <tr>
@@ -1872,7 +1872,7 @@ The TM02/TM03/TU77 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">10</p></td>
+          <td><p align="center">010</p></td>
           <td><p align="center">Read-in Preset</p></td>
           <td>
             <p>The Read-In Preset function does the following:</p>
@@ -1889,7 +1889,7 @@ The TM02/TM03/TU77 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">12</p></td>
+          <td><p align="center">012</p></td>
           <td><p align="center">Erase</p></td>
           <td>
             <p>Erases approximately 3 inches of tape.</p>
@@ -1901,7 +1901,7 @@ The TM02/TM03/TU77 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">13</p></td>
+          <td><p align="center">013</p></td>
           <td><p align="center">Write Tape Mark</p></td>
           <td>
             <p>Writes a special tape mark on the selected transport.<p>
@@ -1913,7 +1913,7 @@ The TM02/TM03/TU77 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">14</p></td>
+          <td><p align="center">014</p></td>
           <td><p align="center">Space Forward</p></td>
           <td>
             <p>Moves the tape forward (toward EOT) on the selected transport over the number of records
@@ -1927,7 +1927,7 @@ The TM02/TM03/TU77 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">14</p></td>
+          <td><p align="center">015</p></td>
           <td><p align="center">Space Reverse</p></td>
           <td>
             <p>Moves the tape reverse (toward BOT) on the selected transport over the number
@@ -1941,7 +1941,7 @@ The TM02/TM03/TU77 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">24</p></td>
+          <td><p align="center">024</p></td>
           <td><p align="center">Write Check Forward</p></td>
           <td>
             <p>Does a word-by-word comparison of specified memory locations with the tape record
@@ -1950,7 +1950,7 @@ The TM02/TM03/TU77 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">27</p></td>
+          <td><p align="center">027</p></td>
           <td><p align="center">Write Check Reverse</p></td>
           <td>
             <p>Does a word-by-word comparison of specified memory locations with
@@ -1960,7 +1960,7 @@ The TM02/TM03/TU77 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">30</p></td>
+          <td><p align="center">030</p></td>
           <td><p align="center">Write Forward</p></td>
           <td>
             <p>Writes one tape record on the selected transport in the forward
@@ -1969,7 +1969,7 @@ The TM02/TM03/TU77 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">34</p></td>
+          <td><p align="center">034</p></td>
           <td><p align="center">Read Forward</p></td>
           <td>
             <p>Reads one tape record on the selected transport in the forward
@@ -1978,7 +1978,7 @@ The TM02/TM03/TU77 can execute the following commands:
           </td>
         </tr>
         <tr>
-          <td><p align="center">37</p></td>
+          <td><p align="center">037</p></td>
           <td><p align="center">Read Reverse</p></td>
           <td>
             <p>Reads one tape record from the selected transport in the reverse
@@ -2069,7 +2069,15 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">4</p></td>
+          <td><p align="center">17</p></td>
+          <td><p align="center">GO</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>GO</p>
+            <p>The GO bit mirrors the settings in the MTCS1 register.</p>
+          </td>
+        <tr>
+          <td><p align="center">5</p></td>
           <td><p align="center">FCZ</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
@@ -2078,7 +2086,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">5-7</p></td>
+          <td><p align="center">6-8</p></td>
           <td><p align="center">DEN[2:0]</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
@@ -2087,7 +2095,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">8-11</p></td>
+          <td><p align="center">9-12</p></td>
           <td><p align="center">FMT[3:0]</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
@@ -2096,7 +2104,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
        <tr>
-          <td><p align="center">12-16</p></td>
+          <td><p align="center">13-17</p></td>
           <td><p align="center">FUN[4:0]</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
@@ -2104,14 +2112,6 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
             <p>The FUN bits mirror the settings in the MTCS1 register.</p>
           </td>
         </tr>
-      <tr>
-          <td><p align="center">17</p></td>
-          <td><p align="center">GO</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="2">
-            <p>GO</p>
-            <p>The GO bit mirrors the settings in the MTCS1 register.</p>
-          </td>
         </tr>
         <tr>
           <td><p align="center">18-22</p></td>
