@@ -2223,7 +2223,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
             <p>The console processor should negate DRY when a command has been received from the tape controller.</p>
             <p>The console processor should assert DRY to notify the tape controller that it has competed with the operation
                and that is it ready to receive the next command.</p>
-            <p>The Tape Controller does not modify DRY</p>.
+            <p>The Tape Controller does not modify DRY.</p>
           </td>
         </tr>
         <tr>
