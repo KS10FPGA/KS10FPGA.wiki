@@ -2006,62 +2006,82 @@ The Console Communications Area is a region of KS10 memory that is accessible by
     <table border="1">
       <thead>
         <col width="100">
-        <col width="325">
-        <col width="325">
+        <col width="200">
+        <col width="350">
         <tr>
           <td colspan="3"><p align="center"><strong>KS10/Console Communications Area</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Address</strong></p></td>
           <td><p align="center"><strong>Summary</strong></p></td>
-          <td><p align="center"><strong>Detailed Description</strong></p></td>
+          <td><p align="center"><strong>Summary</strong></p></td>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><p align="center">000030</p></td>
           <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#halt-switch">Halt Switch</a></p></td>
-          <td><p align="left">Halt Switch</p></td>
+          <td>
+            <p>The Halt Switch memory location is used by the console processor to shutdown or restart the monitor program.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">000031</p></td>
           <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#keep-alive">Keep Alive</a></p></td>
-          <td><p align="left">Keep Alive</p></td>
+          <td>
+            <p>The Keep Alive memory location is used by the console processor to periodically check the status of the monitor program
+              executing in the KS10 and take action (reboot) if necessary. The console processor can also interact with the
+              monitor program at startup so that the reason for the reboot is captured in the log files.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">000032</p></td>
           <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#cty-input-word">CTY Input Word</a></p></td>
-          <td><p align="left">CTY Input Word</p></td>
+          <td>
+            <p>This memory location contains the CTY Input Word. This is used to send characters from the console processor to the KS10.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">000033</p></td>
           <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#cty-output-word">CTY Output Word</a></p></td>
-          <td><p align="left">CTY Output Word</p></td>
+          <td>
+            <p>This memory location contains the CTY Output Word.  This is used by the KS10 to send characters to the console processor.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">000034</p></td>
           <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#klinik-input-word">KLINIK Input Word</a></p></td>
-          <td><p align="left">KLINIK Input Word</p></td>
+          <td>
+            <p>KLINIK Input Word.  KLINIK is not implemented.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">000035</p></td>
           <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#klinik-output-word">KLINIK Output Word</a></p></td>
-          <td><p align="left">KLINIK Output Word</p></td>
+          <td>
+            <p>KLINIK Output Word.  KLINIK is not implemented.</p></td>
         </tr>
         <tr>
           <td><p align="center">000036</p></td>
           <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rh11-address">RH11 Address</a></p></td>
-          <td><p align="left">RH11 Address</p></td>
+          <td>
+            <p>The address contains to address of the RH11 Massbus Controller for the boot device. The RH11 address includes the UBA number.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">000037</p></td>
           <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#unit-number">Unit Number</a></p></td>
-          <td><p align="left">Unit Number</p></td>
+          <td>
+            <p>The address contains the unit number of the boot device.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">000040</p></td>
           <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#magtape-parameters">Magtape Parameters</a></p></td>
-          <td><p align="left">Magtape Parameters</p></td>
+          <td>
+            <p>This address contains the magtape parameters of the boot device.  This memory location is used to set the MT Tape Control Register
+               (MTTC) if the boot device is a magtape.  If the boot device is a disk drive, this is ignored.</p>
+          </td>
         </tr>
       </tbody>
     </table>
