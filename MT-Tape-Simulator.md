@@ -1995,7 +1995,8 @@ The TM02/TM03/TU77 can execute the following commands:
 
 The MTDIR is a KS10 FPGA register that allows the MT hardware to interact with the console processor.
 
-In the KS10 FPGA, the MT implementation is almost a client/server arrangement where the console processor performs all of the tape formatting and performs all of the file IO.  The FPGA implements all of the registers, performs DMA/NPR operations, and makes read/write requests of the console processor.  The FPGA is the master.  The console processor is slave.
+In the KS10 FPGA, the MT implementation is almost a client/server arrangement where the console processor performs all of the tape formatting and performs all of the file IO.  The tape controller is implemented in the FPGA and makes file read/write requests of the console processor.  The tape
+controller is the master.  The console processor is slave.
 
 Tape formatting includes all of the conversion between bytes-in-a-file and 36-bit words.
 
@@ -2026,10 +2027,12 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td colspan="2">
             <p>Tape Read Mode</p>
             <p>Read only.  Writes ignored.</p>
-            <p>When READ is asserted, the console processor will provide data to the FPGA via the DATA bits of this register.  When READ is asserted,
-               the DATA port is write-only from the console processor and the DATA port is read-only from the FPGA.</p>
-             <p>When READ is negated, the FPGA will provide data to the console processor via the DATA bits of this register.  When READ is negated,
-               the DATA port is read-only from the console processor and the DATA port is write-only from the FPGA.</p>
+            <p>When READ is asserted, the console processor will provide data to the tape controller via the DATA bits of this register.
+               When READ is asserted, the DATA port is write-only from the console processor and the DATA port is read-only from the tape
+               controller.</p>
+             <p>When READ is negated, the tape controller will provide data to the console processor via the DATA bits of this register.
+               When READ is negated, the DATA port is read-only from the console processor and the DATA port is write-only from the tape
+               controller.</p>
           </td>
         </tr>
         <tr>
@@ -2177,7 +2180,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>DATA</p>
-            <p>The console processor and the FPGA exchange formatted data using this port.</p>
+            <p>The console processor and the tape controller exchange formatted data using this port.</p>
           </td>
         </tr>
        </tbody>
