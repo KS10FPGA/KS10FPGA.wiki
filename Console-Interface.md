@@ -2065,22 +2065,23 @@ The Console Communications Area is a region of KS10 memory that is accessible by
           <td><p align="center">000036</p></td>
           <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rh11-address">RH11 Address</a></p></td>
           <td>
-            <p>The address contains to address of the RH11 Massbus Controller for the boot device. The RH11 address includes the UBA number.</p>
+            <p>This memory location contains to address of the RH11 Massbus Controller for the boot device. The RH11 address includes the UBA number.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">000037</p></td>
           <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#unit-number">Unit Number</a></p></td>
           <td>
-            <p>The address contains the unit number of the boot device.</p>
+            <p>This memory location contains the unit number of the boot device.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">000040</p></td>
           <td><p align="left"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#magtape-parameters">Magtape Parameters</a></p></td>
           <td>
-            <p>This address contains the magtape parameters of the boot device.  This memory location is used to set the MT Tape Control Register
-               (MTTC) if the boot device is a magtape.  If the boot device is a disk drive, this is ignored.</p>
+            <p>This memory location contains the magtape parameters of the boot device.  The contents of his memory location is
+                used to set the MT Tape Control Register (MTTC) if the boot device is a magtape.  If the boot device is a disk drive,
+                this parameter is ignored.</p>
           </td>
         </tr>
       </tbody>
