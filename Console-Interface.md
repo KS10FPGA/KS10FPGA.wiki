@@ -2072,6 +2072,206 @@ The Console Communications Area is a region of KS10 memory that is accessible by
 
 ## Keep Alive (FE_KEEPA)
 
+The Keep Alive memory location is generally aligned on bytes because of the I8080 interface.
+
+Bits 0-3 are not used.  The keep alive is accessed as a 32-bit register.
+
+Bits 4-11 have configuration bits.
+ 
+Bits 12-19 also have configuration bits.
+
+Bits 20-27 is the keep alive byte.
+
+Bits 28-35 are the "why reload?" bits.
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="150">
+        <col width="400">
+        <tr>
+          <td colspan="3"><p align="center"><strong>KS10 Keep Alive Word (KS10 Memory Address 000031)</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Bit(s)</strong></p></td>
+          <td><p align="center"><strong>Mnemonic</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0-3</p></td>
+          <td><p align="center">-</p></td>
+          <td>
+            <p align="left">Reserved</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">KSRLD</p></td>
+          <td>
+            <p align="left">Reload Request</p>
+            <p>The KS10 asserts this bit to ask the console processor to reload the KS10.</p>
+            <p>When this occurs, the console processor will:</p>
+            <ul>
+              <li>negate KSRLD, and</li>
+              <li>negate KPACT, and</li>
+              <li>negate KPALIV, and</li>
+              <li>negate bits 28-35, and</li>
+              <li>assert FORREL.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="center">KPACT</p></td>
+          <td>
+             <p align="left">Keep Alive Active</p>
+             <p>The console processor will reload the KS10 if this is asserted and KPALIV does not change.</p>
+             <p>The KS10 increments the KPALIV field every second and the console processor periodically checks the KPALIV bits.
+                If the console processor does not detect a change in the KPALIV field after 15 seconds, the console processor
+                will reboot the KS10.</p>
+             <p>When this occurs, the console processor will:</p>
+             <ul>
+              <li>negate bits 28-35, and</li>
+              <li>assert KEPFAL.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">KLACT</p></td>
+          <td>
+            <p align="left">KLINIK Active</p>
+            <p>KLINIK is not implemented.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">PAREN</p></td>
+          <td>
+            <p align="left">Memory Parity Error Detect Enabled</p>
+            <p>The console processor normally sets PAREN at startup. The KS10 FPGA doesn't implement parity so this has no effect.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">8</p></td>
+          <td><p align="center">CRMPAR</p></td>
+          <td>
+            <p align="left">CRAM Parity Error Detect Enabled</p>
+            <p>The console processor normally sets CRMPAR at startup. The KS10 FPGA doesn't implement parity so this has no effect.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">9</p></td>
+          <td><p align="center">DRMPAR</p></td>
+          <td>
+            <p align="left">DRAM Parity Error Detect Enabled</p>
+            <p>The console processor normally sets DRMPAR at startup. The KS10 FPGA doesn't implement parity so this has no effect.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">CASHEN</p></td>
+          <td>
+            <p align="left">Cache Enabled</p>
+            <p>The console processor normally sets CASHEN at startup.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">MILSEN</p></td>
+          <td>
+            <p align="left">1 Millisecond Timer Enabled</p>
+            <p>The console processor normally sets MILSEN at startup.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">12</p></td>
+          <td><p align="center">TRPENA</p></td>
+          <td>
+            <p align="left">Traps Enabled</p>
+            <p>The console processor normally sets TRPENA at startup.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">13</p></td>
+          <td><p align="center">MFGMOD</p></td>
+          <td>
+            <p align="left">Manufacturing Mode</p>
+            <p>The console processor always sets this to zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">14-19</p></td>
+          <td><p align="center">-</p></td>
+          <td>
+            <p align="left">Reserved</p>
+            <p>Reserved bits should be set to zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">20-27</p></td>
+          <td><p align="center">KPALIV</p></td>
+          <td>
+            <p align="left">Keep Alive</p>
+            <p>When operating properly, the KS10 increments KPALIV every second.  See description of KPACT above for more information.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">28-32</p></td>
+          <td><p align="center">-</p></td>
+          <td>
+            <p align="left">Reserved</p>
+            <p>Reserved bits should be set to zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">32</p></td>
+          <td><p align="center">AUTOBT</p></td>
+          <td>
+            <p align="left">Auto boot</p>
+            <p>AUTOBT is asserted by the console processor at startup or when the boot switch is activated.
+               The monitor uses this bit to log why the startup is occurring.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">33</p></td>
+          <td><p align="center">PWRFAL</p></td>
+          <td>
+            <p align="left">Power Fail Restart</p>
+            <p>PWRFAL is asserted by the console processor at startup after a power failure.
+               The monitor uses this bit to log why the startup is occurring.</p>
+            <p>The KS10 FPGA doesn't implement power fail so this is unlikely to be implemented.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">34</p></td>
+          <td><p align="center">FORREL</p></td>
+          <td>
+            <p align="left">Forced Reload</p>
+            <p>FORREL is asserted by the console processor at startup after the KS10 asserts a "Reload Request" (KSRLD).
+               The monitor uses this bit to log why the startup is occurring.</p>
+            <p>The misnomer "Forced Reload" is inconsistently applied to this bit</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">35</p></td>
+          <td><p align="center">KEPFAL</p></td>
+          <td>
+            <p align="left">Keep alive failure</p>
+            <p>KEPFAL is asserted by the console processor at startup caused by a keep-alive failure.
+               The monitor uses this bit to log why the startup is occurring.</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
 ## CTY Input Word
 
 The CTY input protocol uses KS10 memory location 000032 to transfer the CTY character plus a 1-bit flag (Valid) from the Console Processor to the KS10.
