@@ -2125,7 +2125,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>End of Tape</p>
-            <p>The console processor sets EOT to indicate and the end-of-tape condition to the Tape Controller.</p>
+            <p>The console processor sets EOT to indicate an end-of-tape condition to the Tape Controller.</p>
             <p>The Tape Controller does not modify EOT.
           </td>
         </tr>
@@ -2135,7 +2135,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Beginning of Tape</p>
-            <p>The console processor sets BOT to indicate and the beginning-of-tape condition to the Tape Controller.</p>
+            <p>The console processor assert BOT to indicate a beginning-of-tape condition to the Tape Controller.</p>
             <p>The Tape Controller does not modify BOT.
           </td>
         </tr>
@@ -2145,8 +2145,8 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Tape Mark</p>
-            <p>The console processor sets TM to indicate that a tape mark was found to the Tape Controller.</p>
-            <p>The Tape Controller does not modify TM.
+            <p>The console processor should assert TM to indicate that a tape mark was found to the Tape Controller.</p>
+            <p>The Tape Controller does not modify TM</p>.
           </td>
         </tr>
         <tr>
@@ -2155,18 +2155,20 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Increment Frame Counter</p>
-            <p>The console processor indicates to the FPGA that Frame Count should be incremented by asserting the INCFC bit.</p>
-            <p>Always read as zero.</p>
+            <p>The console processor should assert INCFC to notify the tape controller to increment the Frame Counter.</p>
+            <p>The tape controller automatically negates the INCFC bit when the Frame Counter has been incremented.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">27</p></td>
           <td><p align="center">DRY</p></td>
-          <td><p align="center">W</p></td>
+          <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Drive Ready</p>
-            <p>The console processor indicates to the FPGA that Drive is ready by asserting the DRY bit.</p>
-            <p>Always read as zero.</p>
+            <p>The console processor should negate DRY when a command has been received from the tape controller.</p>
+            <p>The console processor should assert DRY to notify the tape controller that it has competed with the operation
+               and that is it ready to receive the next command.</p>
+            <p>The Tape Controller does not modify DRY</p>.
           </td>
         </tr>
         <tr>
