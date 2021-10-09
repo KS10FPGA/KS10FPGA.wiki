@@ -2242,7 +2242,7 @@ Bits 28-35 are the "why reload?" bits.
           <td><p align="center">PWRFAL</p></td>
           <td>
             <p align="left">Power Fail Restart</p>
-            <p>PWRFAL is asserted by the console processor at startup after a power failure.
+            <p>PWRFAL is asserted by the console processor before a startup that was caused by a power failure.
                The monitor uses this bit to log why the startup is occurring.</p>
             <p>The KS10 FPGA doesn't implement power fail so this is unlikely to be implemented.</p>
           </td>
@@ -2252,7 +2252,7 @@ Bits 28-35 are the "why reload?" bits.
           <td><p align="center">FORREL</p></td>
           <td>
             <p align="left">Forced Reload</p>
-            <p>FORREL is asserted by the console processor at startup after the KS10 asserts a "Reload Request" (KSRLD).
+            <p>FORREL is asserted by the console processor before a startup that was caused by a reload request.
                The monitor uses this bit to log why the startup is occurring.</p>
             <p>The misnomer "Forced Reload" is inconsistently applied to this bit</p>
           </td>
@@ -2262,7 +2262,7 @@ Bits 28-35 are the "why reload?" bits.
           <td><p align="center">KEPFAL</p></td>
           <td>
             <p align="left">Keep alive failure</p>
-            <p>KEPFAL is asserted by the console processor at startup caused by a keep-alive failure.
+            <p>KEPFAL is asserted by the console processor before a startup that was caused by a keep-alive failure.
                The monitor uses this bit to log why the startup is occurring.</p>
           </td>
         </tr>
