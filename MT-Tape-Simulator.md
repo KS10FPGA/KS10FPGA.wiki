@@ -2057,10 +2057,12 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
         <tr>
           <td><p align="center">3</p></td>
           <td><p align="center">INIT</p></td>
-          <td><p align="center">R</p></td>
+          <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Initialize</p>
-            <p>When INIT is asserted, the software should initialize.</p>
+            <p>The tape controller asserts INIT to indicate to the console processor that it should initialize.</p>
+            <p>When the console software has completed initialization, it should clear negate INIT.  When INIT is
+               negated, the tape controller can continue.</p>
           </td>
         </tr>
         <tr>
@@ -2120,37 +2122,37 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
         <tr>
           <td><p align="center">23</p></td>
           <td><p align="center">EOT</p></td>
-          <td><p align="center">W</p></td>
+          <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>End of Tape</p>
-            <p>The console processor indicates to the FPGA that the tape drive is at the end-of-tape position by asserting the EOT bit.</p>
-            <p>Always read as zero.</p>
+            <p>The console processor sets EOT to indicate and the end-of-tape condition to the Tape Controller.</p>
+            <p>The Tape Controller does not modify EOT.
           </td>
         </tr>
         <tr>
           <td><p align="center">24</p></td>
           <td><p align="center">BOT</p></td>
-          <td><p align="center">W</p></td>
+          <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Beginning of Tape</p>
-            <p>The console processor indicates to the FPGA that the tape drive is at beginning-of-tape position by asserting the BOT bit.</p>
-            <p>Always read as zero.</p>
+            <p>The console processor sets BOT to indicate and the beginning-of-tape condition to the Tape Controller.</p>
+            <p>The Tape Controller does not modify BOT.
           </td>
         </tr>
         <tr>
           <td><p align="center">25</p></td>
           <td><p align="center">TM</p></td>
-          <td><p align="center">W</p></td>
+          <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Tape Mark</p>
-            <p>The console processor indicates to the FPGA that the tape drive found a tape mark by asserting the TM bit.</p>
-            <p>Always read as zero.</p>
+            <p>The console processor sets TM to indicate that a tape mark was found to the Tape Controller.</p>
+            <p>The Tape Controller does not modify TM.
           </td>
         </tr>
         <tr>
           <td><p align="center">26</p></td>
           <td><p align="center">INCFC</p></td>
-          <td><p align="center">W</p></td>
+          <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Increment Frame Counter</p>
             <p>The console processor indicates to the FPGA that Frame Count should be incremented by asserting the INCFC bit.</p>
