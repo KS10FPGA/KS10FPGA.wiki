@@ -979,8 +979,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
           <td>
             <p>Illegal Function</p>
             <p>ILF is asserted when and illegal function (RHCS2[FUN]) is selected and GO is asserted (RHCS1[GO]).
-            <p>The illegal functions are (octal, without "GO" bit):  02, 05, 06, 07, 11, 16, 17, 20, 21, 22, 23,
-               25, 26, 31, 32, 33, 35, and 36.</p>
+            <p>The illegal functions are (octal, without "GO" bit):  02, 05, 06, 07, 011, 016, 017, 020, 021, 022, 023,
+               025, 026, 031, 032, 033, 035, and 036.</p>
             <p>ILF is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
@@ -1279,19 +1279,19 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
            <td><p>Cripple Reception of OCC</p></td>
         </tr>
         <tr>
-           <td><p align="center">10</p></td>
+           <td><p align="center">010</p></td>
            <td><p>Suppress CRC check in NRZI mode.<br>Suppress detection of data in logical track 1 in PE mode.</p></td>
         </tr>
         <tr>
-           <td><p align="center">11</p></td>
+           <td><p align="center">011</p></td>
            <td><p>Set Bit-5 of tape date in NRZI mode.<br>Suppress detection of data in logical track 1 and 2 in PE mode.</p></td>
         </tr>
         <tr>
-           <td><p align="center">12</p></td>
+           <td><p align="center">012</p></td>
            <td><p>Maintenance Mode End of Record.</p></td>
         </tr>
         <tr>
-           <td><p align="center">13</p></td>
+           <td><p align="center">013</p></td>
            <td><p>Invert Bit-1 of preamble and postamble in PE mode.</p></td>
         </tr>
         <tr>
@@ -1450,35 +1450,35 @@ The information in the table below was extracted from the DSTUA diagnostic.
           <td><p align="center"><strong>Tape Unit Type</strong></td>
         </tr>
         <tr>
-          <td><p align="center">10</td>
+          <td><p align="center">010</td>
           <td><p align="left">Unknown.</td>
         </tr>
         <tr>
-          <td><p align="center">11</td>
+          <td><p align="center">011</td>
           <td><p align="left">TU16</td>
         </tr>
         <tr>
-          <td><p align="center">12</td>
+          <td><p align="center">012</td>
           <td><p align="left">TU45</td>
         </tr>
         <tr>
-          <td><p align="center">13</td>
+          <td><p align="center">013</td>
           <td><p align="left">TE16</td>
         </tr>
         <tr>
-          <td><p align="center">14</td>
+          <td><p align="center">014</td>
           <td><p align="left">TU77</td>
         </tr>
         <tr>
-          <td><p align="center">15</td>
+          <td><p align="center">015</td>
           <td><p align="left">Unknown</td>
         </tr>
         <tr>
-          <td><p align="center">16</td>
+          <td><p align="center">016</td>
           <td><p align="left">Unknown</td>
         </tr>
         <tr>
-          <td><p align="center">17</td>
+          <td><p align="center">017</td>
           <td><p align="left">Unknown</td>
         </tr>
       </tbody>
@@ -1703,9 +1703,9 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td><p>Format Unknown.</p></td>
         </tr>
         <tr>
-          <td rowspan="8"><p align="center">7-4</p></td>
-          <td rowspan="8"><p align="center">FMT[3:0]</p></td>
-          <td rowspan="8"><p align="center">R/W</p></td>
+          <td rowspan="17"><p align="center">7-4</p></td>
+          <td rowspan="17"><p align="center">FMT[3:0]</p></td>
+          <td rowspan="17"><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Format Select</p>
              <p>FMT is modified by writes.</p>
@@ -1714,7 +1714,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           </td>
         </tr>
         <tr>
-          <td><p align="center"><strong>FMT[3:0]<br>(decimal)</strong></p></td>
+          <td><p align="center"><strong>FMT[3:0]<br>(octal)</strong></p></td>
           <td><p align="center"><strong>Description</strong></p></td>
         </tr>
         <tr>
@@ -1739,25 +1739,77 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           </td>
         </tr>
         <tr>
-          <td><p align="center">12</p></td>
+          <td><p align="center">4</p></td>
+          <td>
+            <p>Reserved</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td>
+            <p>Reserved</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td>
+            <p>Reserved</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td>
+            <p>Reserved</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">010</p></td>
+          <td>
+            <p>Reserved</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">011</p></td>
+          <td>
+            <p>Reserved</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">012</p></td>
+          <td>
+            <p>Reserved</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">013</p></td>
+          <td>
+            <p>Reserved</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">014</p></td>
           <td>
             <p>PDP-11 Normal</p>
             <p>2x 8-bit characters.</p>
           </td>
         </tr>
         <tr>
-          <td><p align="center">13</p></td>
+          <td><p align="center">015</p></td>
           <td>
             <p>PDP-11 Core Dump</p>
             <p>4x 4-bit characters.</p>
           </td>
         </tr>
         <tr>
-          <td><p align="center">14</p></td>
+          <td><p align="center">016</p></td>
           <td>
             <p>PDP-15 Normal</p>
             <p>2x 8-bit characters.</p>
           </td>
+        </tr>
+        <tr>
+          <td><p align="center">017</p></td>
+          <td><p>Reserved</p></td>
         </tr>
         <tr>
           <td><p align="center">3</p></td>
