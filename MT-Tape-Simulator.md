@@ -604,7 +604,10 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Phase Encoder Status<p>
-            <p>PES is asserted when the selected slave is in PE mode; otherwise negated when the selected slave is in NRZI mode.</p>
+            <p>PES is asserted when the density is set to 1600 BPI PE (MTTC[DEN] = 4); otherwise PES is negated.</p>
+            <p>Note: Normally the PES setting would be determined by reading the tape.  However, in this implementation 
+               the NRZI/PE encoding is not part of the SIMH tape file format and has no meaning.  Therefore the PE bit
+               is derived from the density so that the PES bit is always correct regardless of the density setting.</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
           </td>
         </tr>
@@ -786,11 +789,13 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <ol>
               <li>A write operation is issued on a write-protect transport (MTDR[WRL] = 1), or</li>
               <li>A space reverse, read reverse, or write check reverse is issued when the tape is at BOT, or</li>
-              <li>The Phase Encoder Status bit (MTDS[PES]) status bit mismatches the Density Select bits (MTTC[DEN]).
-                  (ie., the MTTC[DEN] is configured for PE and the PES bit indicates NRZI - or vice versa), or
               <li>A space or write operation is issued when Frame Count Status is zero (MTTC[FCS] = 0), or</li>
-              <li> A read or write operation is attempted with an NRZI format (MTTC[DEN] < 4)
+              <li>A read or write operation is attempted with an NRZI format (MTTC[DEN] < 4)
                    and the initial value in the Frame Count Register (MTFC) is less than 13 (two's complement).</li>
+              <p>Note: a real TM03 would assert NEF if the Phase Encoder Status bit (MTDS[PES]) status bit
+                 mismatches the Density Select bits (MTTC[DEN]). This would occur if MTTC[DEN] is configured for 1600 BPI PE and
+                 the PES bit indicates 800 BPI NRZI - or vice versa.  This cannot occur in this implementation because
+                 the NRZI/PE physical coding is not part of the SIMH tape file format.</p>
             </ol>
             <p>NEF is negated under the following conditions:</p>
             <ol>
@@ -1590,12 +1595,10 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td colspan="2">
             <p>Acceleration</p>
             <p>Writes ignored.</p>
-            <p>When a command is initiated that requires tape motion, the<br>
-               ACCL bit is asserted when the command is initiated and is<br>
-               negated when transport is up to speed.  Similarly, ACCL is<br>
-               asserted upon the termination of the tape motion and<br>
-               negated after a delay. In the TM03, the negation is controlled<br>
-               by a timer.</p>
+            <p>When a command is initiated that requires tape motion, the ACCL bit is asserted when the command is initiated and is
+               negated when transport is up to speed.  Similarly, ACCL is asserted upon the termination of the tape motion and
+               negated after a delay.</p>
+            <p>In the TM03, the ACCL is negated after 16384 clock cycles the 800 BPI clock (60 KHz).  This is approximately 0.28 seconds.</p>
           </td>
         </tr>
         <tr>
@@ -1676,7 +1679,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
         </tr>
         <tr>
           <td><p align="center">1</p></td>
-          <td><p>800 BPI NRZ.</p></td>
+          <td><p>Format Unknown.</p></td>
         </tr>
         <tr>
           <td><p align="center">2</p></td>
@@ -1684,7 +1687,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
         </tr>
         <tr>
           <td><p align="center">3</p></td>
-          <td><p>800 BPI NRZ.</p></td>
+          <td><p>800 BPI NRZI.</p></td>
         </tr>
         <tr>
           <td><p align="center">4</p></td>
@@ -1934,7 +1937,7 @@ The TM02/TM03/TU77 can execute the following commands:
                   <li>Sets Slave Select to Unit 0 (MTTC[SS] = 0), and</li>
                   <li>Sets Odd Parity (MTTC[EVPAR] = 0), and</li>
                   <li>Sets the format select to PDP-10 core dump format (MTTC[FMT] = 0), and</li>
-                  <li>Sets the density to 800 BPI NRZI (MTTC[DEN] = 1); and</li>
+                  <li>Sets the density to 800 BPI NRZI (MTTC[DEN] = 3);</li>
                 </ol>
               <li>then causes slave 0 to rewind.</li>
             </ol>
@@ -2121,7 +2124,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">17</p></td>
+          <td><p align="center">4</p></td>
           <td><p align="center">GO</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
