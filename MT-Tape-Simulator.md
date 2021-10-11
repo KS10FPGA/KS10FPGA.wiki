@@ -2121,6 +2121,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
             <p>The tape controller asserts INIT to indicate to the console processor that it should initialize.</p>
             <p>When the console software has completed initialization, it should clear negate INIT.  When INIT is
                negated, the tape controller can continue.</p>
+            <p>Note: the console processor can only negate the INIT bit.  It cannot assert the INIT bit.</p>
           </td>
         </tr>
         <tr>
