@@ -1999,7 +1999,10 @@ If the <code>RUN</code> bit is negated, the KS10 will re-enter the <code>HALT St
 
 # Console Communications Area
 
-The Console Communications Area is a region of KS10 memory that is accessible by both the KS10 and the Console Processor.   This memory is used to communicate between the two devices.   
+The Console Communications Area is a region of KS10 memory that is accessible by both the KS10 and the Console Processor.   This memory is used to communicate between the two devices.
+
+Most of the information in this section is not very well documented.  It has mostly been obtained by reading the monitor source code
+and reading the I8080 "microcode".
 
 <div>
   <div align="center">
@@ -2300,7 +2303,10 @@ Bits 28-35 are the "why reload?" bits.
             <p align="left">Power Fail Restart</p>
             <p>PWRFAL is asserted by the console processor before a startup that was caused by a power failure.
                The monitor uses this bit to log why the startup is occurring.</p>
-            <p>The KS10 FPGA doesn't implement power fail so this is unlikely to be implemented.</p>
+            <p>The KS10 FPGA doesn't implement power fail.</p>
+            <p>It looks like the KS10 didn't support power fail either.  The comments for the Version 5.2 I8080 microcode states:</p>
+               <em>(5.2G) THIS CODE WAS FOR HANDLING POWER FAIL RESTART WITH BATTERY BACKUP.
+               SINCE THERE IS NO BATTERY BACKUP ANY MORE, IT IS TAKEN OUT.</em>
           </td>
         </tr>
         <tr>
