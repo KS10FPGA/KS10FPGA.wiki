@@ -2130,7 +2130,10 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>GO</p>
-            <p>The GO bit mirrors the settings in the MTCS1 register.</p>
+            <p>The Tape Controller in the FPGA asserts the GO bit to notify the console softwire to process a command.
+               When the console software has completed the command, it negates GO.
+            <p>Note: the console processor can only negate the GO bit.  It cannot assert the GO bit.</p>
+            <p>The MTCS1[GO] bit reflects the state of this bit.<p>
           </td>
         <tr>
           <td><p align="center">5</p></td>
@@ -2170,12 +2173,48 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
         </tr>
         </tr>
         <tr>
-          <td><p align="center">18-22</p></td>
+          <td><p align="center">18</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
             <p>Reserved</p>
             <p>Always read as zero. Writes ignored.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">19</p></td>
+          <td><p align="center">ACCL</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Acceleration</p>
+            <p>The Console Software controls this bit.  The state of this bit is reflected in MTTC[ACCL].</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">20</p></td>
+          <td><p align="center">SDWN</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Slowing Down</p>
+            <p>The Console Software controls this bit.  The state of this bit is reflected in MTDS[SDWN].</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">21</p></td>
+          <td><p align="center">SLA</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Slave Attention</p>
+            <p>The Console Software controls this bit.  The state of this bit is reflected in MTDS[SLA].</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">22</p></td>
+          <td><p align="center">SSC</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Slave Status Change</p>
+            <p>The Console Software controls this bit.  The state of this bit is reflected in MTDS[SSC].</p>
           </td>
         </tr>
         <tr>
@@ -2220,15 +2259,9 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
         </tr>
         <tr>
           <td><p align="center">27</p></td>
-          <td><p align="center">DRY</p></td>
-          <td><p align="center">R/W</p></td>
-          <td colspan="2">
-            <p>Drive Ready</p>
-            <p>The console processor should negate DRY when a command has been received from the tape controller.</p>
-            <p>The console processor should assert DRY to notify the tape controller that it has competed with the operation
-               and that is it ready to receive the next command.</p>
-            <p>The Tape Controller does not modify DRY.</p>
-          </td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">Rerserved</td>
         </tr>
         <tr>
           <td><p align="center">28-63</p></td>
