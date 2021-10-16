@@ -663,7 +663,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
             <p>Beginning of Tape</p>
             <p>BOT is asserted by passing BOT (Beginning of Tape) in the reverse direction.
             <p>BOT is negated by passing BOT (Beginning of Tape) in the forward direction.</p>
-            </p>Note: The SIMH tape format has a different mechanism for encoding BOT.</p>
+            <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
           </td>
         </tr>
         <tr>
