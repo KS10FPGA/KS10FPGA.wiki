@@ -1725,6 +1725,9 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td>
             <p>PDP-10 Core Dump</p>
             <p>4x 8-bit characters plus 1x 4-bit character</p>
+            <p>See <a href="http://www.bitsavers.org/pdf/dec/pdp10/TOPS10_softwareNotebooks/vol03/AA_L412A_Tape_Processing_Manual_Jul82.pdf">
+               TOPS-10 Tape Processing Manual</a>, AA-L412A-TB, July 1982, Section 6.1 entitled "DEC-Compatible Core Dump Mode (7- or 9-Track)
+               for tape formatting information.</p>
           </td>
         </tr>
         <tr>
