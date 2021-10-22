@@ -1601,6 +1601,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
                negated when transport is up to speed.  Similarly, ACCL is asserted upon the termination of the tape motion and
                negated after a delay.</p>
             <p>In the TM03, the ACCL is negated after 16384 clock cycles the 800 BPI clock (60 KHz).  This is approximately 0.28 seconds.</p>
+            <p>This bit reflects the state of mtDIR[ACCL].  Refer there for additional information.</p>
           </td>
         </tr>
         <tr>
@@ -2197,7 +2198,14 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Acceleration</p>
-            <p>The Console Software controls this bit.  The state of this bit is reflected in MTTC[ACCL].</p>
+            <ol>
+              <li>ACCL is asserted when a command that requires tape motion is decoded by the Tape Controller.
+                  This indicates that the tape transport is accelerating to speed.</li>
+              <li>After about 0.3 seconds, the software negates ACCL. This indicates that the tape transport is at speed.</li>
+              <li>About 0.3 second before the command is completed, the software asserts ACCL. 
+                  This indicate that the tape transport is decelerating.</li>
+              <li>ACCL is negated when the command completes. This indicates that the tape transport is stopped.</li>
+            </ol>
           </td>
         </tr>
         <tr>
