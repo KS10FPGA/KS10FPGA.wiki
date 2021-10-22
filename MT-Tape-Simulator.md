@@ -1848,6 +1848,11 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
   </div>
 </div>
 
+#### PDP-10 Core Dump Format:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/coredump_format.png"></p>
+<p align="center">PDP-10 Core Dump Format</p>
+
 # Functions
 
 The TM02/TM03/TU77 can execute the following commands:
