@@ -2201,8 +2201,8 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
             <ol>
               <li>ACCL is asserted when a command that requires tape motion is decoded by the Tape Controller.
                   This indicates that the tape transport is accelerating to speed.</li>
-              <li>After about 0.3 seconds, the software negates ACCL. This indicates that the tape transport is at speed.</li>
-              <li>About 0.3 second before the command is completed, the software asserts ACCL. 
+              <li>After about 0.3 seconds, the console software negates ACCL. This indicates that the tape transport is at speed.</li>
+              <li>About 0.3 second before the command is completed, the console software asserts ACCL. 
                   This indicate that the tape transport is decelerating.</li>
               <li>ACCL is negated when the command completes. This indicates that the tape transport is stopped.</li>
             </ol>
