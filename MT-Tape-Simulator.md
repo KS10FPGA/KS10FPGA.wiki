@@ -616,8 +616,10 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">SDWN</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p>Slowing Down</p>
-            <p>SDWN is asserted when the tape motion stops.</p>
+            <p>Settle Down</p>
+            <p>SDWN is asserted when the tape motion starts to slow.  SDWN is negated when the tape stops.</p>
+            <p>SDWN is used by the tape transport to delay commands that cause tape motion direction changes until after the tape stops and
+               avoid this delay if the second command is in the same direction as the previous command.</p>
             <p>Because the KS10 FPGA simulates the tape drive operation, the tape motion is simulated by a timer.  SDWN is asserted when
                the timer expires.</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
@@ -2203,7 +2205,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">SDWN</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
-            <p>Slowing Down</p>
+            <p>Settle Down</p>
             <p>The Console Software controls this bit.  The state of this bit is reflected in MTDS[SDWN].</p>
           </td>
         </tr>
