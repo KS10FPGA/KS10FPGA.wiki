@@ -2216,6 +2216,15 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
         </tr>
         <tr>
           <td><p align="center">40</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Reserved</p>
+            <p>Writes ignored. Always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">39</p></td>
           <td><p align="center">ACCL</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2232,7 +2241,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">39</p></td>
+          <td><p align="center">38</p></td>
           <td><p align="center">SDWN</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2243,7 +2252,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">38</p></td>
+          <td><p align="center">37</p></td>
           <td><p align="center">SLA</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2252,7 +2261,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">37</p></td>
+          <td><p align="center">36</p></td>
           <td><p align="center">SSC</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2261,7 +2270,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">36</p></td>
+          <td><p align="center">35</p></td>
           <td><p align="center">EOT</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2272,7 +2281,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">35</p></td>
+          <td><p align="center">34</p></td>
           <td><p align="center">BOT</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2283,7 +2292,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">34</p></td>
+          <td><p align="center">33</p></td>
           <td><p align="center">TM</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2294,7 +2303,14 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">33-0</p></td>
+          <td><p align="center">32</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Reserved</p>
+          </td>
+        <tr>
+          <td><p align="center">31-0</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
