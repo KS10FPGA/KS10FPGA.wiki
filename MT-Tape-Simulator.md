@@ -2147,6 +2147,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
             <p>Increment Frame Counter</p>
             <p>The console processor should assert INCFC to notify the tape controller to increment the Frame Counter.</p>
             <p>The tape controller automatically negates the INCFC bit when the Frame Counter has been incremented.</p>
+            <p>Note: the console processor can only assert the INCFC bit.  It cannot negate the INCFC bit.</p>
           </td>
         </tr>
         <tr>
