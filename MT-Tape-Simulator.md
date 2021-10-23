@@ -2174,7 +2174,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R</p></td>
           <td colspan="2">
             <p>Media On-line</p>
-            <p>When MOL is asserted, this indicates that the tape drive is on-line.</p>
+            <p>The MOL bit mirrors the contents of the MTDS[MOL] register.</p>
           </td>
         </tr>  
         <tr>
@@ -2183,7 +2183,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R</p></td>
           <td colspan="2">
             <p>Density</p>
-            <p>The DEN bits mirror the settings in the MTTC[DEN] register.</p>
+            <p>The DEN bits mirror the contents of the MTTC[DEN] register.</p>
           </td>
         </tr>
         <tr>
@@ -2192,7 +2192,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R</p></td>
           <td colspan="2">
             <p>Format</p>
-            <p>The FMT bits mirror the settings in the MTTC[FMT] register.</p>
+            <p>The FMT bits mirror the contents of the MTTC[FMT] register.</p>
           </td>
         </tr>
         <tr>
@@ -2201,7 +2201,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R</p></td>
           <td colspan="2">
             <p>Slave Select</p>
-            <p>The SS bits mirror the settings in the MTTC[SS] register.</p>
+            <p>The SS bits mirror the contents of the MTTC[SS] register.</p>
           </td>
         </tr>
         <tr>
@@ -2210,7 +2210,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R</p></td>
           <td colspan="2">
             <p>Function</p>
-            <p>The FUN bits mirror the settings in the MTCS1[FUN] register.</p>
+            <p>The FUN bits mirror the contents of the MTCS1[FUN] register.</p>
           </td>
         </tr>
         <tr>
@@ -2227,6 +2227,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
                   This indicate that the tape transport is decelerating.</li>
               <li>ACCL is negated when the command completes. This indicates that the tape transport is stopped.</li>
             </ol>
+            <p>The state of this bit is reflected in MTTC[ACCL].</p>
           </td>
         </tr>
         <tr>
@@ -2265,7 +2266,8 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td colspan="2">
             <p>End of Tape</p>
             <p>The console processor sets EOT to indicate an end-of-tape condition to the Tape Controller.</p>
-            <p>The Tape Controller does not modify EOT.
+            <p>The Tape Controller does not modify EOT.</p>
+            <p>The state of this bit is reflected in MTDS[EOT].</p>
           </td>
         </tr>
         <tr>
@@ -2275,7 +2277,8 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td colspan="2">
             <p>Beginning of Tape</p>
             <p>The console processor assert BOT to indicate a beginning-of-tape condition to the Tape Controller.</p>
-            <p>The Tape Controller does not modify BOT.
+            <p>The Tape Controller does not modify BOT.</p>
+            <p>The state of this bit is reflected in MTDS[BOT].</p>
           </td>
         </tr>
         <tr>
@@ -2286,6 +2289,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
             <p>Tape Mark</p>
             <p>The console processor should assert TM to indicate that a tape mark was found to the Tape Controller.</p>
             <p>The Tape Controller does not modify TM.</p>.
+            <p>The state of this bit is reflected in MTDS[TM].</p>
           </td>
         </tr>
         <tr>
