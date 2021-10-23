@@ -2185,11 +2185,12 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
         </tr>
         <tr>
           <td><p align="center">18</p></td>
-          <td><p align="center">-</p></td>
+          <td><p align="center">WCZ</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
-            <p>Reserved</p>
-            <p>Always read as zero. Writes ignored.</p>
+            <p>Word Count Zero</p>
+            <p>WCZ is asserted when the RHWC register contents are zero.  Otherwise WCZ is negated.</p>
+            <p>Writes ignored.</p>
           </td>
         </tr>
         <tr>
