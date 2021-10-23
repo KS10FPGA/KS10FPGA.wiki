@@ -2076,7 +2076,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
         <col width="100">
         <col width="350">
         <tr>
-          <td colspan="5"><p align="center"><strong>MT Tape Control Register (MTTC) – IO Address 772472</strong></p></td>
+          <td colspan="5"><p align="center"><strong>MT Data Interface Register (MTDIR)</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -2117,14 +2117,6 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
         </tr>
         <tr>
           <td><p align="center">2</p></td>
-          <td><p align="center">MOL</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="2">
-            <p>Media On-line</p>
-            <p>When MOL is asserted, this indicates that the tape drive is on-line.</p>
-          </td>
-        <tr>
-          <td><p align="center">3</p></td>
           <td><p align="center">INIT</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2136,7 +2128,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">4</p></td>
+          <td><p align="center">3</p></td>
           <td><p align="center">GO</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2146,6 +2138,17 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
             <p>Note: the console processor can only negate the GO bit.  It cannot assert the GO bit.</p>
             <p>The MTCS1[GO] bit reflects the state of this bit.<p>
           </td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">INCFC</p></td>
+          <td><p align="center">R/W</p></td>
+          <td colspan="2">
+            <p>Increment Frame Counter</p>
+            <p>The console processor should assert INCFC to notify the tape controller to increment the Frame Counter.</p>
+            <p>The tape controller automatically negates the INCFC bit when the Frame Counter has been incremented.</p>
+          </td>
+        </tr>
         <tr>
           <td><p align="center">5</p></td>
           <td><p align="center">FCZ</p></td>
@@ -2156,35 +2159,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">6-8</p></td>
-          <td><p align="center">DEN[2:0]</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="2">
-            <p>Density</p>
-            <p>The DEN bits mirror the settings in the MTTC register.</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">9-12</p></td>
-          <td><p align="center">FMT[3:0]</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="2">
-            <p>Format</p>
-            <p>The FMT bits mirror the settings in the MTTC register.</p>
-          </td>
-        </tr>
-       <tr>
-          <td><p align="center">13-17</p></td>
-          <td><p align="center">FUN[4:0]</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="2">
-            <p>Function</p>
-            <p>The FUN bits mirror the settings in the MTCS1 register.</p>
-          </td>
-        </tr>
-        </tr>
-        <tr>
-          <td><p align="center">18</p></td>
+          <td><p align="center">6</p></td>
           <td><p align="center">WCZ</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
@@ -2194,7 +2169,52 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">19</p></td>
+          <td><p align="center">7</p></td>
+          <td><p align="center">MOL</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Media On-line</p>
+            <p>When MOL is asserted, this indicates that the tape drive is on-line.</p>
+          </td>
+        </tr>  
+        <tr>
+          <td><p align="center">8-10</p></td>
+          <td><p align="center">DEN[2:0]</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Density</p>
+            <p>The DEN bits mirror the settings in the MTTC[DEN] register.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">11-14</p></td>
+          <td><p align="center">FMT[3:0]</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Format</p>
+            <p>The FMT bits mirror the settings in the MTTC[FMT] register.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">15-17</p></td>
+          <td><p align="center">SS[2:0]</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Slave Select</p>
+            <p>The SS bits mirror the settings in the MTTC[SS] register.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">18-22</p></td>
+          <td><p align="center">FUN[4:0]</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Function</p>
+            <p>The FUN bits mirror the settings in the MTCS1[FUN] register.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">23</p></td>
           <td><p align="center">ACCL</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2210,7 +2230,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">20</p></td>
+          <td><p align="center">24</p></td>
           <td><p align="center">SDWN</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2221,7 +2241,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">21</p></td>
+          <td><p align="center">25</p></td>
           <td><p align="center">SLA</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2230,7 +2250,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">22</p></td>
+          <td><p align="center">26</p></td>
           <td><p align="center">SSC</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2239,7 +2259,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">23</p></td>
+          <td><p align="center">27</p></td>
           <td><p align="center">EOT</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2249,7 +2269,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">24</p></td>
+          <td><p align="center">28</p></td>
           <td><p align="center">BOT</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2259,7 +2279,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">25</p></td>
+          <td><p align="center">29</p></td>
           <td><p align="center">TM</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
@@ -2269,29 +2289,10 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">26</p></td>
-          <td><p align="center">INCFC</p></td>
-          <td><p align="center">R/W</p></td>
-          <td colspan="2">
-            <p>Increment Frame Counter</p>
-            <p>The console processor should assert INCFC to notify the tape controller to increment the Frame Counter.</p>
-            <p>The tape controller automatically negates the INCFC bit when the Frame Counter has been incremented.</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">27</p></td>
+          <td><p align="center">30-31</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">Reserved</td>
-        </tr>
-        <tr>
-          <td><p align="center">28-63</p></td>
-          <td><p align="center">DATA[0:35]</p></td>
-          <td><p align="center">R/W</p></td>
-          <td colspan="2">
-            <p>DATA</p>
-            <p>The console processor and the tape controller exchange formatted data using this port.</p>
-          </td>
         </tr>
        </tbody>
     </table>
