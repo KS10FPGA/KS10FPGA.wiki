@@ -2179,7 +2179,16 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>  
         <tr>
-          <td><p align="center">55-53</p></td>
+          <td><p align="center">55</p></td>
+          <td><p align="center">-</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Reserved</p>
+            <p>Writes ignored. Always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">54-52</p></td>
           <td><p align="center">DEN[2:0]</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
@@ -2188,7 +2197,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">52-49</p></td>
+          <td><p align="center">51-48</p></td>
           <td><p align="center">FMT[3:0]</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
@@ -2197,7 +2206,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">48-46</p></td>
+          <td><p align="center">47-45</p></td>
           <td><p align="center">SS[2:0]</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
@@ -2206,21 +2215,12 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           </td>
         </tr>
         <tr>
-          <td><p align="center">45-41</p></td>
+          <td><p align="center">44-40</p></td>
           <td><p align="center">FUN[4:0]</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
             <p>Function</p>
             <p>The FUN bits mirror the contents of the MTCS1[FUN] register.</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">40</p></td>
-          <td><p align="center">-</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="2">
-            <p>Reserved</p>
-            <p>Writes ignored. Always read as zero.</p>
           </td>
         </tr>
         <tr>
