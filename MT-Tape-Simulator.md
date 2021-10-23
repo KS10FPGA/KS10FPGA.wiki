@@ -620,8 +620,8 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
             <p>SDWN is asserted when the tape motion starts to slow.  SDWN is negated when the tape stops.</p>
             <p>SDWN is used by the tape transport to delay commands that cause tape motion direction changes until after the tape stops and
                avoid this delay if the second command is in the same direction as the previous command.</p>
-            <p>Because the KS10 FPGA simulates the tape drive operation, the tape motion is simulated by a timer.  SDWN is asserted when
-               the timer expires.</p>
+            <p>This bit reflects the state of the mtDIR[SDWN] bit which is controlled by the console software.
+               Refer there for additional information.</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
           </td>
         </tr>
@@ -1601,7 +1601,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
                negated when transport is up to speed.  Similarly, ACCL is asserted upon the termination of the tape motion and
                negated after a delay.</p>
             <p>In the TM03, the ACCL is negated after 16384 clock cycles the 800 BPI clock (60 KHz).  This is approximately 0.28 seconds.</p>
-            <p>This bit reflects the state of mtDIR[ACCL].  Refer there for additional information.</p>
+            <p>This bit reflects the state of the mtDIR[ACCL] bit.  Refer there for additional information.</p>
           </td>
         </tr>
         <tr>
@@ -2214,6 +2214,8 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Settle Down</p>
+            <p>The SDWN bit is asserted about 0.3 seconds before the completion of a command.</p>
+            <p>The SDWN bit is negated at the completion of the command.</p>
             <p>The Console Software controls this bit.  The state of this bit is reflected in MTDS[SDWN].</p>
           </td>
         </tr>
