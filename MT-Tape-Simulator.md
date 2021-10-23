@@ -2265,7 +2265,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td colspan="2">
             <p>Tape Mark</p>
             <p>The console processor should assert TM to indicate that a tape mark was found to the Tape Controller.</p>
-            <p>The Tape Controller does not modify TM</p>.
+            <p>The Tape Controller does not modify TM.</p>.
           </td>
         </tr>
         <tr>
@@ -2282,7 +2282,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">27</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
-          <td colspan="2">Rerserved</td>
+          <td colspan="2">Reserved</td>
         </tr>
         <tr>
           <td><p align="center">28-63</p></td>
