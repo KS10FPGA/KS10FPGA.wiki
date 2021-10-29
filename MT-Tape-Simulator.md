@@ -903,7 +903,7 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
           <td><p align="center">DPAR</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p>Data Parity Error</p>
+            <p>Data Bus Parity Error</p>
             <p>Data parity is not implemented except as noted below.</p>
             <p>DPAR is asserted when performing a write operation when the Parity Test bit is asserted (RHCS2[PAT] = 1).
                This doesn't actually test parity but it does cause the diagnostics to work properly.</p>
@@ -932,14 +932,19 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
         </tr>
         <tr>
           <td><p align="center">3</p></td>
-          <td><p align="center">PAR<br>CPAR</p></td>
+          <td><p align="center">CPAR</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p>Parity Error or Controller Parity Error</p>
-            <p>Controller parity is not implemented except as noted below.</p>
-            <p>PAR is asserted when performing a write operation when the Parity Test bit is asserted (RHCS2[PAT] = 1).
-               This doesn't actually test parity but it does cause the diagnostics to work properly.</p>
-            <p>PAR is negated under the following conditions:</p>
+            <p>Control Bus Parity Error</p>
+            <p>PAR is asserted when Controller Parity bit is asserted (RHCS2[PAT] = 1) and a write occurs to one of the following registers:</p>
+            <ol>
+              <li>Control/Status Register #1 (MTCSR1)</li>
+              <li>Frame Count Register (MTFC)</li>
+              <li>Maintenance Register (MTMR)</li>
+              <li>Tape Control Register (MTTC)</li>
+            </ol>
+            <p>Parity is not implemented and this test doesn't actually test parity. This implementation does cause the diagnostics to work properly.</p>
+            <p>CPAR is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
               <li>Asserting Controller Clear, or <\li>
