@@ -1953,10 +1953,16 @@ The TM02/TM03/TU77 can execute the following commands:
                   <li>Sets Slave Select to Unit 0 (MTTC[SS] = 0), and</li>
                   <li>Sets Odd Parity (MTTC[EVPAR] = 0), and</li>
                   <li>Sets the format select to PDP-10 core dump format (MTTC[FMT] = 0), and</li>
-                  <li>Sets the density to 800 BPI NRZI (MTTC[DEN] = 3);</li>
+                  <li>Sets the density to 800 BPI NRZI (MTTC[DEN] = 2);</li>
                 </ol>
               <li>then causes slave 0 to rewind.</li>
             </ol>
+            <p>Note: The documentation that describes the density select initialization for this command is confusing and misleading.
+               The TM03 Users Guide says that read-in preset command should set the density to "800 bit/inch NRZI".
+               Table 2-7 in the TM03 Users Guide shows that the correct register setting for "800 bit/inch NRZI" is 3 (not 2 as described above). 
+               Initializing this register to 3 will cause DSTUA TST106 to fail.
+               Furthermore, the schematic M8905/MR6 clearly shows this register initialized to 2.
+               Somehow, these two settings must be equivalent to the Tape Transport.</p>
           </td>
         </tr>
         <tr>
