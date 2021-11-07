@@ -1602,11 +1602,16 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td colspan="2">
             <p>Acceleration</p>
             <p>Writes ignored.</p>
-            <p>When a command is initiated that requires tape motion, the ACCL bit is asserted when the command is initiated and is
-               negated when transport is up to speed.  Similarly, ACCL is asserted upon the termination of the tape motion and
-               negated after a delay.</p>
-            <p>In the TM03, the ACCL is negated after 16384 clock cycles the 800 BPI clock (60 KHz).  This is approximately 0.28 seconds.</p>
-            <p>This bit reflects the state of the mtDIR[ACCL] bit.  Refer there for additional information.</p>
+            <p>The ACCL bit is asserted when the tape transport is getting up to speed or not moving.</p>
+            <p>ACCL is negated under the following conditions:</p>
+            <ol>
+              <li>At the completion or a read or write command, or</li>
+              <li>Asserting <em>IO Bridge Clear</em>, or</li>
+              <li>Asserting <em>Controller Clear</em>, or</li>
+              <li>Asserting <em>Drive Clear</em>.</li>
+            </ol> 
+            <p>The ACCL bit is negated approximately 0.28 seconds after a read or write command is initiated.
+            <p>In the TM03, the ACCL is negated after 16384 clock cycles the 800 BPI clock (60 KHz).  
           </td>
         </tr>
         <tr>
