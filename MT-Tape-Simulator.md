@@ -1735,9 +1735,9 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td><p>Format Unknown.</p></td>
         </tr>
         <tr>
-          <td rowspan="17"><p align="center">7-4</p></td>
-          <td rowspan="17"><p align="center">FMT[3:0]</p></td>
-          <td rowspan="17"><p align="center">R/W</p></td>
+          <td rowspan="18"><p align="center">7-4</p></td>
+          <td rowspan="18"><p align="center">FMT[3:0]</p></td>
+          <td rowspan="18"><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Format Select</p>
              <p>FMT is modified by writes.</p>
@@ -1764,6 +1764,13 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td>
             <p>PDP-15 Core Dump</p>
             <p>3x 6-bit characters.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td>
+            <p>PDP-10 ASCII</p>
+            <p>Unknown.</p>
           </td>
         </tr>
         <tr>
