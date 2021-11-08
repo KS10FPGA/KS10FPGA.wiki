@@ -917,17 +917,33 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
         </tr>
         <tr>
           <td><p align="center">4</p></td>
-          <td><p align="center">FMT</p></td>
+          <td><p align="center">FMTE</p></td>
           <td><p align="center">R</p></td>
           <td>
             <p>Format Error</p>
-            <p>FMT is asserted when a data transfer function is issued with an unsupported format code (MTTC[FMT]).</p>
-            <p>FER is negated under the following conditions:</p>
+            <p>FMTE is asserted when a data transfer function is issued with an unsupported format code (MTTC[FMT]).</p>
+            <p>For a TM03, the only supported functions are (octal):</p>
+            <ol>
+              <li>  0 : PDP-10 Core Dump</li>
+              <li>  3 : PDP-10 Normal</li>
+              <li>014 : PDP-11 Normal</li>
+              <li>015 : PDP-15 Normal</li>
+            </ol>
+            <p>For a TM02, the only supported functions are (octal):</p>
+            <ol>
+              <li>  0 : PDP-10 Core Dump</li>
+              <li>  1 : PDP-10 7-track</li>
+              <li>  2 : PDP-10 ASCII</li>
+              <li>  3 : PDP-10 Compatible</li>
+            </ol>
+            <p>All other functions except those described above are unsupported and generate a Format Error.</p>
+            <p>FMTE is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
               <li>Asserting Controller Clear, or <\li>
               <li>Asserting Drive Clear.<\li>
             </ol>
+            <p>This is tested by DSTUA TST72.</p>
           </td>
         </tr>
         <tr>
@@ -1688,15 +1704,15 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
         </tr>
         <tr>
           <td><p align="center">0</p></td>
-          <td><p>Format Unknown.</p></td>
+          <td><p>200 BPI NRZ (TM02 only).</p></td>
         </tr>
         <tr>
           <td><p align="center">1</p></td>
-          <td><p>Format Unknown.</p></td>
+          <td><p>556 BPI NRZ (TM02 only).</p></td>
         </tr>
         <tr>
           <td><p align="center">2</p></td>
-          <td><p>Format Unknown.</p></td>
+          <td><p>800 BPI NRZ (TM02 only)</p></td>
         </tr>
         <tr>
           <td><p align="center">3</p></td>
