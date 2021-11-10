@@ -794,11 +794,11 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
               <li>A space or write operation is issued when Frame Count Status is zero (MTTC[FCS] = 0), or</li>
               <li>A read or write operation is attempted with an NRZI format (MTTC[DEN] < 4)
                    and the initial value in the Frame Count Register (MTFC) is less than 13 (two's complement).</li>
-              <p>Note: a real TM03 would assert NEF if the Phase Encoder Status bit (MTDS[PES]) status bit
-                 mismatches the Density Select bits (MTTC[DEN]). This would occur if MTTC[DEN] is configured for 1600 BPI PE and
-                 the PES bit indicates 800 BPI NRZI - or vice versa.  This cannot occur in this implementation because
-                 the NRZI/PE physical coding is not part of the SIMH tape file format.</p>
             </ol>
+            <p>Note: a real TM03 would assert NEF if the Phase Encoder Status bit (MTDS[PES]) status bit
+               mismatches the Density Select bits (MTTC[DEN]). This would occur if MTTC[DEN] is configured for 1600 BPI PE and
+               the PES bit indicates 800 BPI NRZI - or vice versa.  This cannot occur in this implementation because
+               the NRZI/PE physical coding is not part of the SIMH tape file format.</p>
             <p>NEF is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
