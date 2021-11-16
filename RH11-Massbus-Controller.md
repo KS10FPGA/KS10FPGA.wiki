@@ -938,8 +938,25 @@ RHDB is a SILO input/output so I don’t see how it could be byte addressable.
   </div>
 </div>
 
-
 ## RH11 Interrupts
+
+The RH11 Interrupt is a strange combination of edge-triggered and level-triggered conditions.
+
+The interrupt flip-flop is set under the following conditions:
+
+<ol>
+  <li>When controller transitions to ready (RHCSR1[RDY]) with interrupts enabled (RHCSR[IE]), or</li>
+  <li>When the Control Register #1 (RHCS1) is written and Interrupt Enable (RHCS1[IE]) and Data Ready(RHCS1[RDY]) both asserted.</li>
+</ol>
+
+The interrupt flip-flop is cleared on IO Bridge Clear, Controller Clear, or an Interrupt Acknowledge bus cycle that addresses the RH11.
+
+An interrupt request is generated under the following conditions:
+
+<ol>
+  <li>The interrupt flip-flop is set, or</li>
+  <li>Special Conditions (RHCSR1[SC]) and Ready (RHCS1[RDY]) are both set.</li>
+</ol>
 
 ## Status
 
