@@ -1742,7 +1742,11 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
             <p>Format Select</p>
              <p>FMT is modified by writes.</p>
              <p>FMT is <strong>NOT</strong> cleared by <em>IO Bridge Clear</em>, <em>Controller Clear</em>, or a <em>Drive Clear</em> command.</p>
-             <p>For additional information on Tape Formats, see: "TM03 Magnetic Tape Formatter Technical Manual" - EK-0TM03-TM-002</p>
+             <p>For additional information on Tape Formats, see:</p>
+             <p>TM03 Magnetic Tape Formatter Technical Manual - EK-0TM03-TM-002</p>
+             <p><a href="http://www.bitsavers.org/pdf/dec/pdp10/TOPS10_softwareNotebooks/vol03/AA_L412A_Tape_Processing_Manual_Jul82.pdf"><br>
+               TOPS-10 Tape Processing Manual</a>, AA-L412A-TB, July 1982, Section 6.1 entitled "DEC-Compatible Core Dump Mode (7- or 9-Track)
+               for tape formatting information.</p>
           </td>
         </tr>
         <tr>
@@ -1753,10 +1757,8 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td><p align="center">0</p></td>
           <td>
             <p>PDP-10 Core Dump</p>
-            <p>4x 8-bit characters plus 1x 4-bit character</p>
-            <p>See <a href="http://www.bitsavers.org/pdf/dec/pdp10/TOPS10_softwareNotebooks/vol03/AA_L412A_Tape_Processing_Manual_Jul82.pdf">
-               TOPS-10 Tape Processing Manual</a>, AA-L412A-TB, July 1982, Section 6.1 entitled "DEC-Compatible Core Dump Mode (7- or 9-Track)
-               for tape formatting information.</p>
+            <p>On a 9-track tape, the PDP-10 Core Dump mode stores one 36-bit word of data in five 8-bit bytes.
+               Note that the last frame is only half used (4-bits are always zero on reads and ignored on writes).</p>
           </td>
         </tr>
         <tr>
@@ -1770,7 +1772,10 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td><p align="center">2</p></td>
           <td>
             <p>PDP-10 ASCII</p>
-            <p>Unknown.</p>
+            <p>On a 9-track tape, the PDP-10 ASCII (8-bit) mode stores 32-bit data in four 8-bit bytes.</p>
+            <p>On reads, the contents of the 4 LSBs of 36-bit word are undefined. The 4 LSBs either contain zeroes or
+               copies of the parity bits depending on the tape drive and/or tape formatter.</p>
+            <p>On writes, the contents of the 4 LSBs of 36-bit word are ignored and are not written to tape.</p>
           </td>
         </tr>
         <tr>
