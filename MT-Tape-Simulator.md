@@ -2176,7 +2176,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">READY</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
-            <p>GO</p>
+            <p>READY</p>
             <p>The Tape Controller in the FPGA negates the READY bit to notify the console softwire to process a command.
                When the console software has completed the command, it asserts READY.
             <p>Note: the console processor can only assert the READY bit.  It cannot negate the READY bit.</p>
