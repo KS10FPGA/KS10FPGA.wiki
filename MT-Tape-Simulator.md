@@ -2173,14 +2173,15 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
         </tr>
         <tr>
           <td><p align="center">60</p></td>
-          <td><p align="center">GO</p></td>
+          <td><p align="center">READY</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>GO</p>
-            <p>The Tape Controller in the FPGA asserts the GO bit to notify the console softwire to process a command.
-               When the console software has completed the command, it negates GO.
-            <p>Note: the console processor can only negate the GO bit.  It cannot assert the GO bit.</p>
-            <p>The MTCS1[GO] bit reflects the state of this bit.<p>
+            <p>The Tape Controller in the FPGA negates the READY bit to notify the console softwire to process a command.
+               When the console software has completed the command, it asserts READY.
+            <p>Note: the console processor can only assert the READY bit.  It cannot negate the READY bit.</p>
+            <p>The MTDS[DRY] bit reflects the state of this bit.<p>
+            <p>The MTCS1[GO] bit reflects the negated state of this bit.<p>
           </td>
         </tr>
         <tr>
