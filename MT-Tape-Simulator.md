@@ -789,7 +789,7 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>Non-Executable Function</p>
             <p>NEF is asserted when:</p>
             <ol>
-              <li>A write operation is issued on a write-protect transport (MTDR[WRL] = 1), or</li>
+              <li>A write operation is issued on a write-protect transport (MTDS[WRL] = 1), or</li>
               <li>A space reverse, read reverse, or write check reverse is issued when the tape is at BOT, or</li>
               <li>A space or write operation is issued when Frame Count Status is zero (MTTC[FCS] = 0), or</li>
               <li>A read or write operation is attempted with an NRZI format (MTTC[DEN] < 4)
