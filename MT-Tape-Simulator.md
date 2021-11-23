@@ -2187,180 +2187,107 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
         <tr>
           <td><p align="center">59</p></td>
           <td><p align="center">INCFC</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">W</p></td>
           <td colspan="2">
             <p>Increment Frame Counter</p>
             <p>The console processor should assert INCFC to notify the tape controller to increment the Frame Counter.</p>
             <p>The tape controller automatically negates the INCFC bit when the Frame Counter has been incremented.</p>
-            <p>Note: the console processor can only assert the INCFC bit.  It cannot negate the INCFC bit.</p>
+            <p>Negating the INCFC bit has no effect.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
-          <td><p align="center">58</p></td>
-          <td><p align="center">FCZ</p></td>
+          <td><p align="center">58-56</p></td>
+          <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
-            <p>Frame Count is Zero</p>
-            <p>When FCZ is asserted, this indicates that the Frame Count Register is zero.</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">57</p></td>
-          <td><p align="center">WCZ</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="2">
-            <p>Word Count Zero</p>
-            <p>WCZ is asserted when the RHWC register contents are zero.  Otherwise WCZ is negated.</p>
+            <p>Reserved</p>
             <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
-        <tr>
-          <td><p align="center">56</p></td>
-          <td><p align="center">MOL</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="2">
-            <p>Media On-line</p>
-            <p>The MOL bit mirrors the contents of the MTDS[MOL] register.</p>
-          </td>
-        </tr>  
         <tr>
           <td><p align="center">55</p></td>
+          <td><p align="center">SETBOT</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>Assert Beginning-of-tape</p>
+            <p>When SETBOT is asserted, the Beginning-of-Tape indication (MTDS[BOT]) will be asserted.</p>
+            <p>Negating the SETBOT bit has no effect.</p>
+            <p>Always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">54</p></td>
+          <td><p align="center">CLRBOT</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>Negate Beginning-of-tape</p>
+            <p>When CLRBOT is asserted, the Beginning-of-Tape indication (MTDS[BOT]) will be negated.</p>
+            <p>Negating the CLRBOT bit has no effect.</p>
+            <p>Always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">53</p></td>
+          <td><p align="center">SETEOT</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>Assert End-of-tape</p>
+            <p>When SETEOT is asserted, the End-of-Tape indication (MTDS[EOT]) will be asserted.</p>
+            <p>Negating the SETEOT bit has no effect.</p>
+            <p>Always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">52</p></td>
+          <td><p align="center">CLREOT</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>Negate End-of-tape</p>
+            <p>When CLRBOT is asserted, the End-of-Tape indication (MTDS[BOT]) will be negated.</p>
+            <p>Negating the CLRBOT bit has no effect.</p>
+            <p>Always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">51</p></td>
+          <td><p align="center">SETTM</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>Assert Tape Mark</p>
+            <p>When SETTM is asserted, the Tape Mark indication (MTDS[MT]) will be asserted.</p>
+            <p>Negating the SETTM bit has no effect.</p>
+            <p>Always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">50</p></td>
+          <td><p align="center">CLRTM</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>Negate Tape Mark</p>
+            <p>When CLRTM is asserted, the Tape Mark indication (MTDS[TM]) will be negated.</p>
+            <p>Negating the CLTRM bit has no effect.</p>
+            <p>Always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">49-36</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
             <p>Reserved</p>
-            <p>Writes ignored. Always read as zero.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
-          <td><p align="center">54-52</p></td>
-          <td><p align="center">DEN[2:0]</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="2">
-            <p>Density</p>
-            <p>The DEN bits mirror the contents of the MTTC[DEN] register.</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">51-48</p></td>
-          <td><p align="center">FMT[3:0]</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="2">
-            <p>Format</p>
-            <p>The FMT bits mirror the contents of the MTTC[FMT] register.</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">47-45</p></td>
-          <td><p align="center">SS[2:0]</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="2">
-            <p>Slave Select</p>
-            <p>The SS bits mirror the contents of the MTTC[SS] register.</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">44-40</p></td>
-          <td><p align="center">FUN[4:0]</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="2">
-            <p>Function</p>
-            <p>The FUN bits mirror the contents of the MTCS1[FUN] register.</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">39</p></td>
-          <td><p align="center">ACCL</p></td>
+          <td><p align="center">35-0</p></td>
+          <td><p align="center">DATA[0:35]</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
-            <p>Acceleration</p>
-            <ol>
-              <li>ACCL is asserted when a command that requires tape motion is decoded by the Tape Controller.
-                  This indicates that the tape transport is accelerating to speed.</li>
-              <li>After about 0.3 seconds, the console software negates ACCL. This indicates that the tape transport is at speed.</li>
-              <li>About 0.3 second before the command is completed, the console software asserts ACCL. 
-                  This indicate that the tape transport is decelerating.</li>
-              <li>ACCL is negated when the command completes. This indicates that the tape transport is stopped.</li>
-            </ol>
-            <p>The state of this bit is reflected in MTTC[ACCL].</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">38</p></td>
-          <td><p align="center">SDWN</p></td>
-          <td><p align="center">R/W</p></td>
-          <td colspan="2">
-            <p>Settle Down</p>
-            <p>The SDWN bit is asserted about 0.3 seconds before the completion of a command.</p>
-            <p>The SDWN bit is negated at the completion of the command.</p>
-            <p>The Console Software controls this bit.  The state of this bit is reflected in MTDS[SDWN].</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">37</p></td>
-          <td><p align="center">SLA</p></td>
-          <td><p align="center">R/W</p></td>
-          <td colspan="2">
-            <p>Slave Attention</p>
-            <p>The Console Software controls this bit.  The state of this bit is reflected in MTDS[SLA].</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">36</p></td>
-          <td><p align="center">SSC</p></td>
-          <td><p align="center">R/W</p></td>
-          <td colspan="2">
-            <p>Slave Status Change</p>
-            <p>The Console Software controls this bit.  The state of this bit is reflected in MTDS[SSC].</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">35</p></td>
-          <td><p align="center">EOT</p></td>
-          <td><p align="center">R/W</p></td>
-          <td colspan="2">
-            <p>End of Tape</p>
-            <p>The console processor sets EOT to indicate an end-of-tape condition to the Tape Controller.</p>
-            <p>The Tape Controller does not modify EOT.</p>
-            <p>The state of this bit is reflected in MTDS[EOT].</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">34</p></td>
-          <td><p align="center">BOT</p></td>
-          <td><p align="center">R/W</p></td>
-          <td colspan="2">
-            <p>Beginning of Tape</p>
-            <p>The console processor assert BOT to indicate a beginning-of-tape condition to the Tape Controller.</p>
-            <p>The Tape Controller does not modify BOT.</p>
-            <p>The state of this bit is reflected in MTDS[BOT].</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">33</p></td>
-          <td><p align="center">TM</p></td>
-          <td><p align="center">R/W</p></td>
-          <td colspan="2">
-            <p>Tape Mark</p>
-            <p>The console processor should assert TM to indicate that a tape mark was found to the Tape Controller.</p>
-            <p>The Tape Controller does not modify TM.</p>.
-            <p>The state of this bit is reflected in MTDS[TM].</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">32</p></td>
-          <td><p align="center">-</p></td>
-          <td><p align="center">R/W</p></td>
-          <td colspan="2">
-            <p>Reserved</p>
-          </td>
-        <tr>
-          <td><p align="center">31-0</p></td>
-          <td><p align="center">-</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="2">
-            <p>Reserved</p>
-            <p>Writes ignored. Always read as zero.</p>
+            <p>Read/Write Data</p>
           </td>
         </tr>
       </tbody>
