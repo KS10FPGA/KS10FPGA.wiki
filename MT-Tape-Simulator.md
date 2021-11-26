@@ -1996,6 +1996,9 @@ The TM02/TM03/TU77 can execute the following commands:
                Initializing this register to 3 will cause DSTUA TST106 to fail.
                Furthermore, the schematic M8905/MR6 clearly shows this register initialized to 2.
                Somehow, these two settings must be equivalent to the Tape Transport.</p>
+            <p>Note also: Improper sequencing may cause spurious Unsafe indications (MTER[UNS]).  This will occur when a Preset command is
+               initiated which relies on the slave select change to slave 0 for the command to be valid.  In this case, the slave change
+               must occur before other errors are checked when the command is initiated.</p>
           </td>
         </tr>
         <tr>
