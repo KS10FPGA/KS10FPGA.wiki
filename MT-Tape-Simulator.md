@@ -1261,7 +1261,15 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
           <td><p align="center">15-7</p></td>
           <td><p align="center">MDF[8:0]</p></td>
           <td><p align="center">R/W</p></td>
-          <td colspan="2"><p>Maintenance Data Field</p></td>
+          <td colspan="2">
+            <p>Maintenance Data Field</p>
+            <p>MDF is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
+          </td>
         </tr>
         <tr>
           <td><p align="center">6</p></td>
@@ -1347,6 +1355,12 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Maintenance Mode</p>
+            <p>MM is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
           </td>
         </tr>
       </tbody>
