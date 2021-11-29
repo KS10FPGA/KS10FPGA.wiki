@@ -1285,16 +1285,32 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
         <tr>
           <td><p align="center">5</p></td>
           <td><p align="center">MC</p></td>
-          <td><p align="center">R</p></td>
+          <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Maintenance Clock</p>
+            <p>MC is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
          </td>
         </tr>
         <tr>
           <td rowspan="15"><p align="center">4-1</p></td>
           <td rowspan="15"><p align="center">MOP[3:0]</p></td>
           <td rowspan="15"><p align="center">R/W</p></td>
-          <td colspan="2"><p align="center"><strong>Maintenance Opcode</strong></p></td>
+          <td colspan="2">
+            <p>Maintenance Opcode</p>
+            <p>When the Tape Control Unit is in Maintenance Mode (MTMR[MM] = 1), this register controls the type of maintenance
+               action to be performed.</p>
+            <p>MOP is negated under the following conditions:</p>
+            <ol>
+              <li>Asserting IO Bridge Clear, or </li>
+              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Drive Clear.<\li>
+            </ol>
+          </td>
         </tr>
         <tr>
         <tr>
@@ -1355,6 +1371,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Maintenance Mode</p>
+            <p>When MM is asserted, the Tape Control Unit enters a maintenance mode.</p>
             <p>MM is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
