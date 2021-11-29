@@ -1494,7 +1494,7 @@ The information in the table below was extracted from the DSTUA diagnostic.
         </tr>
         <tr>
           <td><p align="center">010</td>
-          <td><p align="left">Unknown.</td>
+          <td><p align="left">Unselected slave</td>
         </tr>
         <tr>
           <td><p align="center">011</td>
