@@ -1168,6 +1168,10 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
 
 The check character register is a nine-bit, read-only register that permits the programmer to check the validity of a data transfer.
 
+In NRZI mode, this register contains the CRCC for the operation.
+
+In PE mode, at the end of a PE read operation, this register contains a "dead track" indication.
+
 This register is located on the M8905 Board and is on the schematic Sheet MR4.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/cc.png"></p>
