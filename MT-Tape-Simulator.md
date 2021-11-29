@@ -462,6 +462,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Attention Active</p>
+            <p>ATA is asserted by the Tape Control Unit (TCU)</p>
             <p>ATA is asserted under the following conditions:</p>
             <ol>
               <li>The selected transport is indicating that a Slave Status Change has occurred (RPDS[SSC] = 1), or</li>
@@ -489,7 +490,8 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Composite Error</p>
-            <p>ERR is asserted if any bits in MTER are set.  This bit is combinatorially
+            <p>ERR is asserted by the Tape Control Unit (TCU)</p>
+            <p>ERR is asserted if any bits in MTER are set.  This bit is combinatorially.
                derived from those registers – clearing that bit in that register will negate ERR.</p>
             <p>Because every bit in the Error Register (MTER) is reset by any of the following methods,
                the ERR bit is also negated by:</p>
@@ -506,7 +508,8 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">PIP</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p>Positioning in progress</p>
+            <p>Positioning in progress</p
+            <p>PIP is asserted by the Tape Control Unit (TCU) during a Space Operation and is asserted by the selected Tape Transport during a Rewind Operation.</p>
             <p>PIP is asserted when space command or rewind command is active.</p>
             <p>PIP is negated when the positioning command completes</p>
           </td>
@@ -516,6 +519,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Media On-line</p>
+            <p>MOL is asserted by the selected Tape Transport.</p>
             <p>MOL is asserted the selected slave is loaded and is on-line; otherwise negated.</p>
             <p>Note: I expect that there will be a KS10 console command to open the tape file and mark the interface as on-line</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
@@ -527,6 +531,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Write Lock</p>
+            <p>WRL is asserted by the selected Tape Transport.</p>
             <p>On a 'real' tape drive, this would be asserted when a reel of tape without a write enable ring is loaded on the selected slave.
                In the KS10 FPGA, this is controlled by the MT Console Control Register which allows the operator to write protect the tape drive.</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
@@ -537,6 +542,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>End of Tape</p>
+            <p>EOT is asserted by the selected Tape Transport.</p>
             <p>EOT is asserted when the EOT marker is recognized during forward tape motion.</p>
             <p>EOT is negated when the EOT marker is passed over during reverse tape motion.</p>
             <p>Note: Execution of a rewind command causes EOT to be cleared.</p>
@@ -559,6 +565,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Drive Present</p>
+            <p>DPR is asserted by the Tape Control Unit (TCU).</p>
             <p>On a 'real' tape drive, this would be controlled by physically attaching the tape drive to the Massbus.</p>
             <p>In the KS10 FPGA, this is controlled by the MT Console Control Register which allows
                the operator to remove the tape drive.</p>
@@ -570,6 +577,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Drive Ready</p>
+            <p>DRY is asserted by the selected Tape Control Unit (TCU).</p>
             <p>DRY is asserted at the completion of every command.</p>
             <p>DRY is negated at the start of every valid command.</p>
             <p>DRY is GO (RHCS1[GO]) negated.
@@ -581,6 +589,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Slave Status Change</p>
+            <p>SSC is asserted by the selected Tape Transport.</p>
             <p>SSC is asserted when any slave transport requires attention due to one of the following conditions:</p>
             <ol>
               <li>the completion of a rewind command, or</li>
@@ -604,6 +613,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Phase Encoder Status<p>
+            <p>PES is asserted by the selected Tape Transport.</p>
             <p>PES is asserted when the density is set to 1600 BPI PE (MTTC[DEN] = 4); otherwise PES is negated.</p>
             <p>Note: Normally the PES setting would be determined by reading the tape.  However, in this implementation 
                the NRZI/PE encoding is not part of the SIMH tape file format and has no meaning.  Therefore the PE bit
@@ -617,6 +627,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Settle Down</p>
+            <p>SDWN is asserted by the selected Tape Transport.</p>
             <p>SDWN is asserted when the tape motion starts to slow.  SDWN is negated when the tape stops.</p>
             <p>SDWN is used by the tape transport to delay commands that cause tape motion direction changes until after the tape stops and
                avoid this delay if the second command is in the same direction as the previous command.</p>
@@ -631,6 +642,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Identification Burst</p>
+            <p>IDB is asserted by the Tape Control Unit (TCU).</p>
             <p>Not implemented.</p>
             <p>IDB is negated by:</p>
             <ol>
@@ -647,6 +659,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Tape Mark</p>
+            <p>TM is asserted by the Tape Control Unit (TCU).</p>
             <p>TM is asserted when a tape mark is detected and remains set until the next tape motion operation is initiated.</p>
             <p>TM is negated by:</p>
             <ol>
@@ -663,6 +676,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Beginning of Tape</p>
+            <p>BOT is asserted by the selected Tape Transport.</p>
             <p>BOT is asserted by passing BOT (Beginning of Tape) in the reverse direction.
             <p>BOT is negated by passing BOT (Beginning of Tape) in the forward direction.</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
@@ -674,7 +688,8 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Slave Attention</p>
-            <p>Set by a selected slave which requires attention due to coming on-line.</p>
+            <p>SLA is asserted by the selected Tape Transport.</p>
+            <p>SLA is asserted by a selected slave which requires attention due to coming on-line.</p>
             <p>SLA is cleared by asserting <em>Drive Clear (RHCS1[CLR] / MTCS1[CLR])</em> or asserting <em>IO Bridge Clear (UBASR[INI])</em>.
           </td>
         </tr>
