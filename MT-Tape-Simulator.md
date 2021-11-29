@@ -2049,8 +2049,10 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">Space Forward</p></td>
           <td>
             <p>Moves the tape forward (toward EOT) on the selected transport over the number of records
-               specified by the Frame Count register. This function aborts if a Tape Mark or End-Of-Tape
-                indication is detected prior to specified frame count.</p>
+               specified by the Frame Count register. This function aborts if a Tape Mark (TM) or End-Of-Tape (EOT)
+               indication is detected prior to specified frame count.</p>
+            <p>When a TM or EOT is detected, the contents of the Frame Count Register indicates the number of
+               records that were spaced over.</p>
             <p>When completed, the Space Forward function:</p>
             <ol>
               <li>Sets Attention Active (MTDS[ATA]), and</li>
@@ -2064,7 +2066,9 @@ The TM02/TM03/TU77 can execute the following commands:
           <td>
             <p>Moves the tape reverse (toward BOT) on the selected transport over the number
                of records specified by the Frame Count register. This function aborts if a
-               Tape Mark or Beginning-Of-Tape indication is detected prior to specified frame count.</p>
+               Tape Mark (TM) or Beginning-Of-Tape (BOT) indication is detected prior to specified frame count.</p>
+            <p>When a TM or BOT is detected, the contents of the Frame Count Register indicates the number of
+               records that were spaced over.</p>
             <p>When completed, the Space Reverse function:</p>
             <ol>
               <li>Sets Attention Active (MTDS[ATA]), and</li>
