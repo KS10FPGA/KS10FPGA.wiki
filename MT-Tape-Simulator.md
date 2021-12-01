@@ -624,12 +624,14 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Settle Down</p>
-            <p>SDWN is asserted by the selected Tape Transport when the tape motion starts to slow. SDWN is negated when the tape stops.</p>
+            <p>SDWN is asserted for 14 milliseconds by the selected Tape Transport whenever a motion command (forward, reverse, or rewind)
+              is negated.</p>
             <p>SDWN is used by the tape transport to delay commands that cause tape motion direction changes until after the tape stops.  This
-               delay is elided if the second command is in the same direction as the previous command.</p>
-            <p>This bit reflects the state of the mtDIR[SDWN] bit which is controlled by the console software.
-               Refer there for additional information.</p>
+               delay is elided if the current command is in the same direction as the previous command.</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
+            <p>Note: The 14 millisecond period is defined (for the TU77) in the 
+               <a href="http://bitsavers.trailing-edge.com/pdf/dec/magtape/tu77/EK-2TU77-TM-002_TechJan84.pdf">TU77 Magnetic Tape Transport Technical 
+                Manual Volume 2 (EK-2TUJ77-TM-002)</a> on the bottom of Page 5-11.</p>
           </td>
         </tr>
         <tr>
