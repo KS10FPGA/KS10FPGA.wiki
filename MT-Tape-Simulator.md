@@ -462,8 +462,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Attention Active</p>
-            <p>ATA is asserted by the Tape Control Unit (TCU)</p>
-            <p>ATA is asserted under the following conditions:</p>
+            <p>ATA is asserted by the Tape Control Unit (TCU) under the following conditions:</p>
             <ol>
               <li>The selected transport is indicating that a Slave Status Change has occurred (RPDS[SSC] = 1), or</li>
               <li>The selected transport have become ready after a non-data transfer operation, or</li>
@@ -490,8 +489,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Composite Error</p>
-            <p>ERR is asserted by the Tape Control Unit (TCU)</p>
-            <p>ERR is asserted if any bits in MTER are set.  This bit is combinatorially.
+            <p>ERR is asserted by the Tape Control Unit (TCU)if any bits in MTER are set.  This bit is combinatorially.
                derived from those registers – clearing that bit in that register will negate ERR.</p>
             <p>Because every bit in the Error Register (MTER) is reset by any of the following methods,
                the ERR bit is also negated by:</p>
@@ -509,8 +507,8 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Positioning in progress</p
-            <p>PIP is asserted by the Tape Control Unit (TCU) during a Space Operation and is asserted by the selected Tape Transport during a Rewind Operation.</p>
-            <p>PIP is asserted when space command or rewind command is active.</p>
+            <p>PIP is asserted by the Tape Control Unit (TCU) during a Space Operation and is asserted by the selected Tape Transport
+               during a Rewind Operation.</p>
             <p>PIP is negated when the positioning command completes</p>
           </td>
         <tr>
@@ -589,8 +587,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Slave Status Change</p>
-            <p>SSC is asserted by the selected Tape Transport.</p>
-            <p>SSC is asserted when any slave transport requires attention due to one of the following conditions:</p>
+            <p>SSC is asserted when any Tape Transport, selected or not, requires attention due to one of the following conditions:</p>
             <ol>
               <li>the completion of a rewind command, or</li>
               <li>a power failure (not implemented), or</li>
@@ -627,10 +624,9 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Settle Down</p>
-            <p>SDWN is asserted by the selected Tape Transport.</p>
-            <p>SDWN is asserted when the tape motion starts to slow.  SDWN is negated when the tape stops.</p>
-            <p>SDWN is used by the tape transport to delay commands that cause tape motion direction changes until after the tape stops and
-               avoid this delay if the second command is in the same direction as the previous command.</p>
+            <p>SDWN is asserted by the selected Tape Transport when the tape motion starts to slow. SDWN is negated when the tape stops.</p>
+            <p>SDWN is used by the tape transport to delay commands that cause tape motion direction changes until after the tape stops.  This
+               delay is elided if the second command is in the same direction as the previous command.</p>
             <p>This bit reflects the state of the mtDIR[SDWN] bit which is controlled by the console software.
                Refer there for additional information.</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
@@ -676,9 +672,8 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Beginning of Tape</p>
-            <p>BOT is asserted by the selected Tape Transport.</p>
-            <p>BOT is asserted by passing BOT (Beginning of Tape) in the reverse direction.
-            <p>BOT is negated by passing BOT (Beginning of Tape) in the forward direction.</p>
+            <p>BOT is asserted by the selected Tape Transport when passing BOT (Beginning of Tape) in the reverse direction.
+            <p>BOT is negated by the selected Tape Transport when passing BOT (Beginning of Tape) in the forward direction.</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
           </td>
         </tr>
@@ -688,8 +683,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Slave Attention</p>
-            <p>SLA is asserted by the selected Tape Transport.</p>
-            <p>SLA is asserted by a selected slave which requires attention due to coming on-line.</p>
+            <p>SLA is asserted bythe selected Tape Transport which requires attention due to coming on-line.</p>
             <p>SLA is cleared by asserting <em>Drive Clear (RHCS1[CLR] / MTCS1[CLR])</em> or asserting <em>IO Bridge Clear (UBASR[INI])</em>.
           </td>
         </tr>
