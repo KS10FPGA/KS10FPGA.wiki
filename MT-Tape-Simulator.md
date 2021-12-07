@@ -2251,87 +2251,127 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
         </tr>
         <tr>
           <td><p align="center">58-56</p></td>
-          <td><p align="center">-</p></td>
+          <td><p align="center">SS[2:0]</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
-            <p>Reserved</p>
+            <p>Slave select</p>
             <p>Writes ignored.</p>
-            <p>Always read as zero.</p>
+            <p>SS reflects the contents of the MTTC[SS] register.</p>
           </td>
         </tr>
         <tr>
-          <td><p align="center">55</p></td>
+          <td><p align="center">55-53</p></td>
+          <td><p align="center">DEN[2:0]</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Density</p>
+            <p>Writes ignored.</p>
+            <p>DEN reflects the contents of the MTTC[DEN] register.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">52-48</p></td>
+          <td><p align="center">FUN[4:0]</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Function</p>
+            <p>Writes ignored.</p>
+            <p>FUN reflects the contents of the MTCS1[FUN] register.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">47-44</p></td>
+          <td><p align="center">FMT[3:0]</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Format</p>
+            <p>Writes ignored.</p>
+            <p>FMT reflects the contents of the MTTC[FMT] register.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">43</p></td>
+          <td><p align="center">WCZ</p></td>
+          <td><p align="center">R</p></td>
+          <td colspan="2">
+            <p>Word Count is Zero</p>
+            <p>Writes ignored.</p>
+            <p>WCZ is asserted when the contents of the Word Count Register is zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">42</p></td>
+          <td><p align="center">FCZ</p></td>
+          <td><p align="center">W</p></td>
+          <td colspan="2">
+            <p>Frame Count is Zero</p>
+            <p>Writes ignored.</p>
+            <p>FCZ is asserted when the contents of the Frame Count Register is zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">41</p></td>
           <td><p align="center">SETBOT</p></td>
           <td><p align="center">W</p></td>
           <td colspan="2">
-            <p>Assert Beginning-of-tape</p>
+            <p>Set Beginning-of-Tape</p>
             <p>When SETBOT is asserted, the Beginning-of-Tape indication (MTDS[BOT]) will be asserted.</p>
             <p>Negating the SETBOT bit has no effect.</p>
             <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
-          <td><p align="center">54</p></td>
+          <td><p align="center">40</p></td>
           <td><p align="center">CLRBOT</p></td>
           <td><p align="center">W</p></td>
           <td colspan="2">
-            <p>Negate Beginning-of-tape</p>
+            <p>Clear Beginning-of-Tape</p>
             <p>When CLRBOT is asserted, the Beginning-of-Tape indication (MTDS[BOT]) will be negated.</p>
             <p>Negating the CLRBOT bit has no effect.</p>
             <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
-          <td><p align="center">53</p></td>
+          <td><p align="center">39</p></td>
           <td><p align="center">SETEOT</p></td>
           <td><p align="center">W</p></td>
           <td colspan="2">
-            <p>Assert End-of-tape</p>
+            <p>Set End-of-Tape</p>
             <p>When SETEOT is asserted, the End-of-Tape indication (MTDS[EOT]) will be asserted.</p>
             <p>Negating the SETEOT bit has no effect.</p>
             <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
-          <td><p align="center">52</p></td>
+          <td><p align="center">38</p></td>
           <td><p align="center">CLREOT</p></td>
           <td><p align="center">W</p></td>
           <td colspan="2">
-            <p>Negate End-of-tape</p>
-            <p>When CLRBOT is asserted, the End-of-Tape indication (MTDS[BOT]) will be negated.</p>
-            <p>Negating the CLRBOT bit has no effect.</p>
+            <p>Clear End-of-Tape</p>
+            <p>When CLREOT is asserted, the End-of-Tape indication (MTDS[EOT]) will be negated.</p>
+            <p>Negating the CLREOT bit has no effect.</p>
             <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
-          <td><p align="center">51</p></td>
+          <td><p align="center">37</p></td>
           <td><p align="center">SETTM</p></td>
           <td><p align="center">W</p></td>
           <td colspan="2">
-            <p>Assert Tape Mark</p>
-            <p>When SETTM is asserted, the Tape Mark indication (MTDS[MT]) will be asserted.</p>
+            <p>Set Tape Mark</p>
+            <p>When SETTM is asserted, the Tape Mark indication (MTDS[TM]) will be asserted.</p>
             <p>Negating the SETTM bit has no effect.</p>
             <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
-          <td><p align="center">50</p></td>
+          <td><p align="center">36</p></td>
           <td><p align="center">CLRTM</p></td>
           <td><p align="center">W</p></td>
           <td colspan="2">
-            <p>Negate Tape Mark</p>
+            <p>Clear Tape Mark</p>
             <p>When CLRTM is asserted, the Tape Mark indication (MTDS[TM]) will be negated.</p>
-            <p>Negating the CLTRM bit has no effect.</p>
-            <p>Always read as zero.</p>
-          </td>
-        </tr>
-        <tr>
-          <td><p align="center">49-36</p></td>
-          <td><p align="center">-</p></td>
-          <td><p align="center">R</p></td>
-          <td colspan="2">
-            <p>Reserved</p>
-            <p>Writes ignored.</p>
+            <p>Negating the CLRTM bit has no effect.</p>
             <p>Always read as zero.</p>
           </td>
         </tr>
