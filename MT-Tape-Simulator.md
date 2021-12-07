@@ -2189,7 +2189,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R</p></td>
           <td colspan="2">
             <p>Tape Read Mode</p>
-            <p>Read only.  Writes ignored.</p>
+            <p>Read only. Writes ignored.</p>
             <p>When READ is asserted, the console processor will provide data to the tape controller via the DATA bits of this register.
                When READ is asserted, the DATA port is write-only from the console processor and the DATA port is read-only from the tape
                controller.</p>
@@ -2229,12 +2229,12 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">READY</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
-            <p>READY</p>
+            <p>Ready</p>
             <p>The Tape Controller in the FPGA negates the READY bit to notify the console softwire to process a command.
-               When the console software has completed the command, it asserts READY.
+               When the console software has completed the command, it asserts READY.</p>
             <p>Note: the console processor can only assert the READY bit.  It cannot negate the READY bit.</p>
-            <p>The MTDS[DRY] bit reflects the state of this bit.<p>
-            <p>The MTCS1[GO] bit reflects the negated state of this bit.<p>
+            <p>The MTDS[DRY] bit reflects the state of this bit.</p>
+            <p>The MTCS1[GO] bit reflects the negated state of this bit.</p>
           </td>
         </tr>
         <tr>
