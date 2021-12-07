@@ -2381,6 +2381,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Read/Write Data</p>
+            <p>Note: There is a weird endian swap in this registers</p>
           </td>
         </tr>
       </tbody>
