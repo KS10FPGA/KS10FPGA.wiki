@@ -2051,7 +2051,10 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">012</p></td>
           <td><p align="center">Erase</p></td>
           <td>
-            <p>Erases approximately 3 inches of tape.</p>
+            <p>The Erase Function erases approximately 3 inches of tape.</p>
+            <p>When 800 BPI density is selected, 2400 bytes of data is erased.  When 1600 BPI density is selected, 4800 bytes of data is erased.</p>
+            <p>Starting at the current position, erase the amount of tape indicated by the specified length and density as described above.
+               If the end of the gap overwrites an existing record, shorten that record appropriately. Position the tape after the gap.</p>
             <p>When completed, Erase does the following:</p>
             <ol>
               <li>Sets Attention Active (MTDS[ATA]), and</li>
