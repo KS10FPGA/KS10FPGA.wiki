@@ -2383,8 +2383,12 @@ This design eliminates the need for read/modify/write cycles and all the coheren
           <td><p align="center">DATA[0:35]</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
-            <p>Read/Write Data</p>
-            <p>Note: There is a weird endian swap in this registers</p>
+            <p>Tape Data</p>
+            <p>See operation of the STB bit above for a description of how to read and write to the DATA bits.</p>
+            <p>During read operations, DATA is write-only. During write operations, DATA is read-only.</p>
+            <p>The console processor performs all of the tape formatting which involves translating bytes on the tape into 36-bit PDP-10 words
+               and vice-versa.  The console processor supports the same formats that the DEC TM03 supports.</p>
+            <p>Note: There is an endian swap in this register.</p>
           </td>
         </tr>
       </tbody>
