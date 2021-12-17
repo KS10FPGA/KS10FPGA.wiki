@@ -18,6 +18,9 @@ Once the files are stored using the Console Processor's Linux filesystem, the ".
 This SIMH Tape Format is documented at <a href="http://simh.trailing-edge.com/docs/simh_magtape.pdf">http://simh.trailing-edge.com/docs/simh_magtape.pdf</a>.  The translation between bytes on the tape and 36-bit (or 32-bit) PDP-10 data is documented in the
 <a href="http://bitsavers.org/pdf/dec/magtape/tm03/TM03_UsersGuide.pdf">TM03 Magnetic Tape Formatter Users Guide (EK-0TM03-UG-003)</a>
 
+Although the DSTUA and DSTUB magtape diagnostics support the TM02 Tape Controller/Formatter and other tape transports besides the
+TU45, only the TM03 and the TU45 are supported currently.
+
 I should probably mention that I have a pair of Kennedy 9400s that have the same "Pertec" interface as the TU45 -
 if I wanted the full experience watching of spinning tapes.  Mercifully I don't have enough FPGA pins available
 on the DE-10 Nano to implement the Pertec interface without some kind of an IO expander because a Pertec interface
