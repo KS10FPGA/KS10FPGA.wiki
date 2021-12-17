@@ -15,7 +15,7 @@ extends this abstraction in a way such that tapes are always appear to be read a
 
 Once the files are stored using the Console Processor's Linux filesystem, the ".tap" files can be stored anywhere on my network.
 
-This SIMH Tape Format is documented at <a href="http://simh.trailing-edge.com/docs/simh_magtape.pdf">http://simh.trailing-edge.com/docs/simh_magtape.pdf</a>.  The translation between bytes and 36-bit (or 32-bit) PDP-10 data is documented in the
+This SIMH Tape Format is documented at <a href="http://simh.trailing-edge.com/docs/simh_magtape.pdf">http://simh.trailing-edge.com/docs/simh_magtape.pdf</a>.  The translation between bytes on the tape and 36-bit (or 32-bit) PDP-10 data is documented in the
 <a href="http://bitsavers.org/pdf/dec/magtape/tm03/TM03_UsersGuide.pdf">TM03 Magnetic Tape Formatter Users Guide (EK-0TM03-UG-003)</a>
 
 I should probably mention that I have a pair of Kennedy 9400s that have the same "Pertec" interface as the TU45 -
