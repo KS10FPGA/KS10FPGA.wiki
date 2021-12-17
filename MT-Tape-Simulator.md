@@ -2166,6 +2166,10 @@ controller is the master.  The console processor is slave.
 
 Tape formatting includes all of the conversion between bytes-in-a-file and 36-bit words.
 
+A general design rule, the bits in the MTDIR are either read-only or write-only.
+Some bits are listed as read/write but are really still exclusively read-only or write-only depending on the function being performed (or mode).
+This design eliminates the need for read/modify/write cycles and all the coherency issues that creates.
+
 <div>
   <div align="center">
     <table border="1">
@@ -2192,13 +2196,7 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R</p></td>
           <td colspan="2">
             <p>Tape Read Mode</p>
-            <p>Read only. Writes ignored.</p>
-            <p>When READ is asserted, the console processor will provide data to the tape controller via the DATA bits of this register.
-               When READ is asserted, the DATA port is write-only from the console processor and the DATA port is read-only from the tape
-               controller.</p>
-             <p>When READ is negated, the tape controller will provide data to the console processor via the DATA bits of this register.
-               When READ is negated, the DATA port is read-only from the console processor and the DATA port is write-only from the tape
-               controller.</p>
+            <p>READ is deprecated and should be ignored.</p>
           </td>
         </tr>
         <tr>
@@ -2207,24 +2205,26 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Strobe</p>
-            <p>When STB is asserted and READ is asserted, the console processor can write tape data to the DATA bits. When the data is written,
-               the console processor should negate the STB bit.</p>
-            <p>When STB is asserted and READ is negated, the console processor can read tape data from the DATA bits. After the data is read,
-               the console processor should negate the STB bit.</p>
-            <p>When STB is negated, the console processor should ignore the DATA bits.</p>
-            <p>Note: the console processor can only negate the STB bit.  It cannot assert the STB bit.</p>
+            <p>During read functions, the console processor will provide tape data from a file to the Tape Controller by
+               asserting data onto the DATA bits and then asserting STB. Alternately STB and DATA can be asserted simultaneously
+               in a single atomic 64-bit write operation, if that can be guaranteed.
+               In this case, the Tape Controller automatically negates the STB signal once the data has been read.
+               In read mode, the console processor cannot negate the STB signal once asserted.</p>
+            <p>Note: Read functions include Read Forward, Read Reverse, Write Check Forward, and Write Check Reverse.</p>
+            <p>During write functions, the Tape Controller will provide data to the console processor to write to a file, 
+               by asserting STB and asserting data on the DATA bits. When the console processor has read the data it should
+               negate the STB signal. DATA should be ignored if STB is negated.
+               In write mode, The console processor cannot assert STB.</p>
+             </p>Note: The only write function is Write Forward.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">61</p></td>
           <td><p align="center">INIT</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">R</p></td>
           <td colspan="2">
             <p>Initialize</p>
-            <p>The tape controller asserts INIT to indicate to the console processor that it should initialize.</p>
-            <p>When the console software has completed initialization, it should clear negate INIT.  When INIT is
-               negated, the tape controller can continue.</p>
-            <p>Note: the console processor can only negate the INIT bit.  It cannot assert the INIT bit.</p>
+            <p>INIT is deprecated and should be ignored.</p>
           </td>
         </tr>
         <tr>
@@ -2233,9 +2233,9 @@ Tape formatting includes all of the conversion between bytes-in-a-file and 36-bi
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Ready</p>
-            <p>The Tape Controller in the FPGA negates the READY bit to notify the console softwire to process a command.
+            <p>The Tape Controller in the FPGA negates the READY bit to notify the console software to process a command.
                When the console software has completed the command, it asserts READY.</p>
-            <p>Note: the console processor can only assert the READY bit.  It cannot negate the READY bit.</p>
+            <p>Note: the console processor can only assert the READY bit. It cannot negate the READY bit.</p>
             <p>The MTDS[DRY] bit reflects the state of this bit.</p>
             <p>The MTCS1[GO] bit reflects the negated state of this bit.</p>
           </td>
