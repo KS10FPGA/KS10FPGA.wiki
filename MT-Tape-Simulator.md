@@ -1,25 +1,22 @@
 # TM03/TU45 (MT) Tape Simulator
 
-This page is very preliminary.  I have no idea how or if I will implement a TM03/TU45 Massbus Tape Drive.
-
 The TM03/TU45 is a Massbus tape drive system, consisting of a TM03 Tape Controller/Formatter and one or more
-TU45 Tape Transports. A real TM03/TU45 system reads and writes data in the industry standard Phase Encoded (PE) or
+TU45 Tape Transports. A real TM03/TU45 system reads and writes tape data in the industry standard Phase Encoded (PE) or
 Non-Return-to-Zero Inverted (NRZI) mode.
 
-The details of the 'bits-on-tape' is irrelevant to the FPGA implementation because I believe I will want to use
-the Console Processor to read and write standard SIMH ".tap" files and use console software to translate the data into a
-stream of bytes (or 36-bit words) with some metadata on the side.  The FPGA would provide a bi-directional double-buffered or
-FIFO-like interface for data and a control/status register interface for metadata. For the purpose of this discussion,
-metadata refers to tape objects like beginning-of-tape (BOT), end-of-tape (EOT), Tape Marks (TMs), and tape format - which
-SIMH stores in unique identifiable patterns in the byte stream. The goal is to read and write SIMH tapes without
-modification.
+In this implementation, the tape system is similar to a client/server system where the FPGA-based tape controller (client)
+requests access to tape data (read and write) via a register interface.  The Console Processor (server) reads and writes
+standard SIMH ".tap" files, translates the data between a stream of bytes on the tape and 36-bit PDP-10 words
+(with some metadata on the side), and makes the data available to the FPGA-based tape controller.  In this case,
+metadata refers to tape objects like beginning-of-tape (BOT), end-of-tape (EOT), Tape Marks (TMs).
 
-I suspect that I will want the data interface to be 36-bits wide where console software translates the tape data from a stream
-of bytes to 36-bit words - although this would preclude the KS10 from reading/writing PDP-11 and PDP-15 tapes.  Not that I care.
+The SIMH ".tap" format doesn't really create a distinction between PE or NRZI tape formats.  The tape controller implementation
+extends this abstraction in a way such that tapes are always appear to be read and written in the proper format.
 
-Once the files are stored using the Console Processor's Linux filesystem, the .tap files can be stored anywhere on my network.
+Once the files are stored using the Console Processor's Linux filesystem, the ".tap" files can be stored anywhere on my network.
 
-This SIMH Tape Format is documented at <a href="http://simh.trailing-edge.com/docs/simh_magtape.pdf">http://simh.trailing-edge.com/docs/simh_magtape.pdf</a> although this doesn't describe how 36-bit data is managed by the tape drive.
+This SIMH Tape Format is documented at <a href="http://simh.trailing-edge.com/docs/simh_magtape.pdf">http://simh.trailing-edge.com/docs/simh_magtape.pdf</a>.  The translation between bytes and 36-bit (or 32-bit) PDP-10 data is documented in the
+<a href="http://bitsavers.org/pdf/dec/magtape/tm03/TM03_UsersGuide.pdf">TM03 Magnetic Tape Formatter Users Guide (EK-0TM03-UG-003)</a>
 
 I should probably mention that I have a pair of Kennedy 9400s that have the same "Pertec" interface as the TU45 -
 if I wanted the full experience watching of spinning tapes.  Mercifully I don't have enough FPGA pins available
