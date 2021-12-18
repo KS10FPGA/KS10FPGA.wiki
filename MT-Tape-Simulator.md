@@ -2161,13 +2161,16 @@ The TM02/TM03/TU77 can execute the following commands:
 
 The MTDIR is a KS10 FPGA register that allows the MT hardware to interact with the console processor.
 
-In the KS10 FPGA, the MT implementation is almost a client/server arrangement where the console processor performs all of the tape formatting and performs all of the file IO.  The tape controller is implemented in the FPGA and makes file read/write requests of the console processor.  The tape
+In the KS10 FPGA, the MT implementation is almost a client/server arrangement where the console
+processor performs all of the tape formatting and performs all of the file IO. The tape controller
+is implemented in the FPGA and makes file read/write requests of the console processor. The tape
 controller is the master.  The console processor is slave.
 
 Tape formatting includes all of the conversion between bytes-in-a-file and 36-bit words.
 
 A general design rule, the bits in the MTDIR are either read-only or write-only.
-Some bits are listed as read/write but are really still exclusively read-only or write-only depending on the function being performed (or mode).
+Some bits are listed as read/write but are really still exclusively read-only or write-only
+depending on the function being performed (or mode).
 This design eliminates the need for read/modify/write cycles and all the coherency issues that creates.
 
 <div>
@@ -2396,7 +2399,43 @@ This design eliminates the need for read/modify/write cycles and all the coheren
   </div>
 </div>
 
-## Status
+# Console Processor Software
+
+The console processor performs tape file IO operations for the FPGA-based Tape Controller in a manner
+that is compatible with the SIMH ".tap" file format.
+
+## Beginning of Tape (BOT)
+
+The tape is defined to be at BOT when the file pointer is at the beginning of file; or more
+technically the value returned by ftell() is zero.
+
+## End of Tape (EOT)
+
+The magtape has two notions of EOT: the logical EOT and the physical EOT.
+
+The logical EOT is a sequence two tape marks and is purely a PDP-10 operating system abstraction.
+As such, the logical EOT is not relevant to this FPGA hardware design.
+
+The physical EOT on a classic magtape drive is a length reflecting tape near the end of the
+tape that is sensed by the tape transport drive. In this system where the magtape is simulated
+using a file, the physical EOT is indicated on read forward operations at the end-of-file (EOF).
+When writes are performed, the end-of-file (and therefore physical EOT) can change without
+indication except when the file size becomes greater than 46,080,000 bytes (for tapes formatted
+at 1600 BPI) or 23,040,000 bytes (for tapes formatted at 800 BPI).  When this file size is
+exceeded, the physical EOT is indicated on both read and writes.
+
+Note: The file sizes above assume 2400 foot tapes, 12 inches per foot, and densities of either
+1600 bytes per inch or 800 bytes per inch.
+
+Write operations include Erase, Write Tape Mark, and Write Forward.
+Read forward operations include Space Forward, Write Check Forward, and Read Forward.
+
+When the ".tap" file is opened, the file is validated for correctness.
+This ensures that there is a logical EOT before the physical EOT - and therefore EOT is known.
+
+## Tape Formatting
+
+# Status
 
 <pre>
 Don't ask...
