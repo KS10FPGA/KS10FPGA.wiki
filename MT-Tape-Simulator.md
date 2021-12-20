@@ -1455,8 +1455,14 @@ The information in the table below was extracted from the DSTUA diagnostic.
           <td><p align="center">All</td>
           <td>
              <p>7 Channel</p>
+             <p>Generally tape controller like the TM02/TM03 supported both 7-track and 9-track tape transports - the
+                only significant difference between the two is the type of head. The tape transports indicates to the controller
+                the type of drive by asserting (or negating) the "7CH" wire which is indicated by this status bit.</p>
+             <p>This design only supports 9-track devices simply because the PDP-10 SIMH tape file format stores data in 8-bit bytes.
+                Vertical Odd Parity (the 9th bit) is not supported by SIMH because the tape file is assumed to be loss-less.
              <p>Writes Ignored.</p>
-             <p>Always read as 0 for a TU45.</p>
+             <p>7CH is read as 0.</p>
+             <p>I don't know if mixing 7-track and 9-track devices on a single controller was supported or not.
           </td>
         </tr>
         <tr>
@@ -1751,15 +1757,15 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
         </tr>
         <tr>
           <td><p align="center">0</p></td>
-          <td><p>200 BPI NRZ (TM02 only).</p></td>
+          <td><p>200 BPI NRZ (TM02/TE16/TU16 only).</p></td>
         </tr>
         <tr>
           <td><p align="center">1</p></td>
-          <td><p>556 BPI NRZ (TM02 only).</p></td>
+          <td><p>556 BPI NRZ (TM02/TE16/TU16 only).</p></td>
         </tr>
         <tr>
           <td><p align="center">2</p></td>
-          <td><p>800 BPI NRZ (TM02 only)</p></td>
+          <td><p>800 BPI NRZ (TM02/TE16/TU16 only)</p></td>
         </tr>
         <tr>
           <td><p align="center">3</p></td>
@@ -2098,11 +2104,12 @@ The TM02/TM03/TU77 can execute the following commands:
             <p>The Erase Function erases approximately 3 inches of tape.</p>
             <p>When 800 BPI density is selected, 2400 bytes of data is erased.  When 1600 BPI density is selected, 4800 bytes of data is erased.</p>
             <p>Starting at the current position, erase the amount of tape indicated by the specified length and density as described above.
-               If the end of the gap overwrites an existing record, shorten that record appropriately. Position the tape after the gap.</p>
+               If the gap that is written overwrites an existing record, the following record is shortened appropriately.
+               The tape is positioned after the gap.</p>
             <p>When completed, Erase does the following:</p>
             <ol>
-              <li>Sets Attention Active (MTDS[ATA]), and</li>
-              <li>Sets Drive Ready (MTDS[DRY]).</p>
+              <li>Asserts Attention Active (MTDS[ATA] = 1), and</li>
+              <li>Asserts Drive Ready (MTDS[DRY] = 1).</p>
             </ol>
           </td>
         </tr>
@@ -2110,11 +2117,11 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">013</p></td>
           <td><p align="center">Write Tape Mark</p></td>
           <td>
-            <p>Writes a special tape mark on the selected transport.<p>
+            <p>Writes a special tape mark meta-data character on the selected tape transport.<p>
             <p>When completed, Write Tape Mark does the following:</p>
             <ol>
-              <li>Sets Attention Active (MTDS[ATA]), and</li>
-              <li>Sets Drive Ready (MTDS[DRY]).</p>
+              <li>Asserts Attention Active (MTDS[ATA] = 1), and</li>
+              <li>Asserts Drive Ready (MTDS[DRY] = 1).</p>
             </ol>
           </td>
         </tr>
@@ -2129,8 +2136,8 @@ The TM02/TM03/TU77 can execute the following commands:
                records that were spaced over.</p>
             <p>When completed, the Space Forward function:</p>
             <ol>
-              <li>Sets Attention Active (MTDS[ATA]), and</li>
-              <li>Sets Drive Ready (MTDS[DRY]).</p>
+              <li>Asserts Attention Active (MTDS[ATA] = 1), and</li>
+              <li>Asserts Drive Ready (MTDS[DRY] = 1).</p>
             </ol>
           </td>
         </tr>
@@ -2145,8 +2152,8 @@ The TM02/TM03/TU77 can execute the following commands:
                records that were spaced over.</p>
             <p>When completed, the Space Reverse function:</p>
             <ol>
-              <li>Sets Attention Active (MTDS[ATA]), and</li>
-              <li>Sets Drive Ready (MTDS[DRY]).</p>
+              <li>Asserts Attention Active (MTDS[ATA] = 1), and</li>
+              <li>Asserts Drive Ready (MTDS[DRY] = 1).</p>
             </ol>
           </td>
         </tr>
@@ -2154,19 +2161,22 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">024</p></td>
           <td><p align="center">Write Check Forward</p></td>
           <td>
-            <p>Does a word-by-word comparison of specified memory locations with the tape record
+            <p>Does a word-by-word comparison of specified memory with the data
                read from tape in the forward direction. The Record Length is set by Frame Count register.</p>
-            <p>When completed, the Write Check Forward function sets MTDS[DRY].</p>
+            <p>If a mismatch is detected, the Write Check Error bit is asserted (MTCS2[WCE] = 1).</p>
+            <p>When completed, the Write Check Forward function asserts Drive Ready (MTDS[DRY] = 1).</p>
+            <p>Note: as far as the tape transport is concerned, a Write Check operation is identical to a Read operation.
           </td>
         </tr>
         <tr>
           <td><p align="center">027</p></td>
           <td><p align="center">Write Check Reverse</p></td>
           <td>
-            <p>Does a word-by-word comparison of specified memory locations with
-               the tape record read from tape in the reverse direction. The Record
-               Length is set by Frame Count register.</p>
-            <p>When completed, the Write Check Reverse function sets MTDS[DRY].</p>
+            <p>Does a word-by-word comparison of specified memory with the data
+               read from tape in the reverse direction. The Record Length is set by Frame Count register.</p>
+            <p>If a mismatch is detected, the Write Check Error bit is asserted (MTCS2[WCE] = 1).</p>
+            <p>When completed, the Write Check Reverse function asserts Drive Ready (MTDS[DRY] = 1).</p>
+            <p>Note: as far as the tape transport is concerned, a Write Check operation is identical to a Read operation.
           </td>
         </tr>
         <tr>
@@ -2175,7 +2185,7 @@ The TM02/TM03/TU77 can execute the following commands:
           <td>
             <p>Writes one tape record on the selected transport in the forward
                direction. The Record Length is set by Frame Count register.</p>
-            <p>When completed, the Write Forward function sets MTDS[DRY].</p>
+            <p>When completed, the Write Forward function asserts Drive Ready (MTDS[DRY] = 1).</p>
           </td>
         </tr>
         <tr>
@@ -2184,7 +2194,7 @@ The TM02/TM03/TU77 can execute the following commands:
           <td>
             <p>Reads one tape record on the selected transport in the forward
               direction. The Record Length is set by Frame Count register.</p>
-            <p>When completed, the Read Forward function sets MTDS[DRY].</p>
+            <p>When completed, the Read Forward function asserts Drive Ready (MTDS[DRY] = 1).</p>
           </td>
         </tr>
         <tr>
@@ -2193,7 +2203,7 @@ The TM02/TM03/TU77 can execute the following commands:
           <td>
             <p>Reads one tape record from the selected transport in the reverse
                direction. The Record Length is set by Frame Count register.</p>
-            <p>When completed, the Read Forward function sets MTDS[DRY].</p>
+            <p>When completed, the Read Read function asserts Drive Ready (MTDS[DRY] = 1).</p>
           </td>
         </tr>
       </tbody>
