@@ -958,7 +958,7 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>Control Bus Parity Error</p>
             <p>PAR is asserted when Controller Parity bit is asserted (RHCS2[PAT] = 1) and a write occurs to one of the following registers:</p>
             <ol>
-              <li>Control/Status Register #1 (MTCSR1)</li>
+              <li>Control/Status Register #1 (MTCS1)</li>
               <li>Frame Count Register (MTFC)</li>
               <li>Maintenance Register (MTMR)</li>
               <li>Tape Control Register (MTTC)</li>
@@ -1972,27 +1972,15 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">0</p></td>
           <td><p align="center">No Op</p></td>
           <td>
-            <p>No tape motion or status change occurs in the selected slave.</p>
-            <p>Executing a No Op does the following:</p>
-            <ol>
-              <li>Sets Drive Ready (MTDS[DRY]) immediately.</li>
-              <li>Clears GO (MTCSR1[GO]) immediately.</li>
-            </ol>
+            <p>Executing a No Op sets Drive Ready (MTDS[DRY]) immediately and has no other effect.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">01</p></td>
           <td><p align="center">Unload</p></td>
           <td>
-            <p>Initiates a rewind on selected transport, places it off-line, and unloads tape.</p>
-            <p>When initiated, the Unload function does the following:</p>
-            <ol>
-              <li>Sets Drive Ready (MTDS[DRY]), and</li>
-              <li>Sets Slave Attention (MTDS[SLA], and</li>
-              <li>Sets Slave Status Change (MDTS[SSC]), and</li>
-              <li>Sets Attention Active (MTDS[ATA]).</li>
-            </ol>
-            <p>Rewind clears GO (CSR1[GO]) when completed.</p>
+            <p>The unload function initiates a rewind on the selected transport, places it off-line, and unloads tape.</p>
+            <p>The rewind operation is detailed below and is not repeated here.</p>  
             <p>Note: Operator intervention is required to bring the slave back ONLINE.</p>
           </td>
         </tr>
@@ -2001,21 +1989,69 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">Rewind</p></td>
           <td>
             <p>Rewinds to the Beginning-of-Tape (BOT) marker on selected transport.</p>
-            <p>When the rewind function is initiated, the function:</p>
+            <p>The rewind function operates as follows:<p>
             <ol>
-              <li>Sets Data Ready (MTDS[DRY]), and</li>
-              <li>Sets Positioning in Progress (MTDS[PIP]), and</li>
-              <li>Sets Attention Active (MTDS[ATA])</li>
-            </ol>
-            <p>When the BOT marker is found, the function:</p>
-            <ol>
-              <li>Sets Slave Status Change (MDTS[SSC]), and</li>
-              <li>Clears Positioning in Progress (MTDS[PIP]).</li>
-            </ol>
-            <p>The Rewind function causes two interrupts:</p>
-            <ol>
-              <li>Rewind underway, and</li>
-              <li>Slave Status Change when BOT is found.</li>
+              <li>Before any motion begins, the TM03 checks the status of the settle-down (MTDS[SDWN]) status.
+                <ol>
+                  <li>If MTDS[SDWN] is negated, the transport begins rewinding immediately.</li>
+                  <li>If MTDS[SDWN] is asserted and the previous tape motion was in the reverse direction,
+                      the transport begins rewinding immediately.</li>
+                  <li>If MTDS[SDWN] is asserted and the previous tape motion was in the forward direction,
+                      the transport waits until MTDS[SDWN] is asserted before beginning to rewind.
+                      The settle-down period may be as long as 15 milliseconds.</li>
+                </ol>
+                <p>The MTDS[SDWN] logic described above allows the tape transport to transition between forward, stopped,
+                   and reverse tape motion with optimal timing.</p> 
+                <p>During this time, the status bits are set as follows:</p>
+                <ol>
+                  <li>Drive Ready negated (MTDS[DRY] = 0), and</li>
+                  <li>Attention Active negated (MTDS[ATA] = 0), and</li>
+                  <li>Slave Status Change negated (MTDS[SSC] = 0), and</li>
+                  <li>Slave Attention negated (MTDS[SLA] = 0), and</li>
+                  <li>Settle Down determined per above (MTDS[SDWN] = 0,1), and</li>
+                  <li>Positioning in Progress negated (MTDS[PIP] = 0).</li>
+                </ol>    
+              </li>
+              <li>When the tape transport recognizes the rewind command and if the tape transports is already at BOT, the TM03
+                  will respond as follows:
+                <ol>
+                  <li>Drive Ready asserted (MTDS[DRY] = 1), and</li>
+                  <li>Attention Active asserted (MTDS[ATA] = 1), and</li>
+                  <li>Slave Status Change asserted (MTDS[SSC] = 1), and</li>
+                  <li>Slave Attention negated (MTDS[SLA] = 0), and</li>
+                  <li>Settle Down negated (MTDS[SDWN] = 0), and</li>
+                  <li>Positioning in Progress negated (MTDS[PIP] = 0), and</li>
+                  <li>Beginning of Tape is asserted (MTDS[BOT] = 1).</li>
+                </ol>  
+              </li>
+              <li>When the tape transport recognizes the rewind command and if the tape transports is not at BOT,
+                   the tape transports will initiate the rewind operation and the TM03 will respond as follows:
+                <ol>
+                  <li>Drive Ready asserted (MTDS[DRY] = 1), and</li>
+                  <li>Attention Active asserted (MTDS[ATA] = 1), and<\li>
+                  <li>Slave Status Change negated (MTDS[SSC] = 0), and<\li>
+                  <li>Slave Attention negated (MTDS[SLA] = 0), and<\li>
+                  <li>Settle Down negated (MTDS[SDWN] = 0), and<\li>
+                  <li>Positioning in Progress asserted (MTDS[PIP] = 1), and<\li>
+                  <li>Beginning of Tape is negated (MTDS[BOT] = 0).</li>
+                </ol>
+                <p>If interrupts are enabled, the TM03 asserting Attention Active (MTDS[ATA]) will raise an interrupt.
+                   At this point the PDP-10 can clear Attention Active, switch to a different slave transport,
+                  and do other things while the first tape drive rewinds.<p>
+                <p>At the completion of the rewind, when the tape drive arrives at BOT, the TM03 will respond as follows:</p>
+                <ol>
+                  <li>Drive Ready asserted (MTDS[DRY] = 1), and</li>
+                  <li>Attention Active asserted (MTDS[ATA] = 1), and</li>
+                  <li>Slave Status Change asserted (MTDS[SSC] = 1), and</li>
+                  <li>Slave Attention negated (MTDS[SLA] = 0), and</li>
+                  <li>Settle Down negated (MTDS[SDWN] = 0), and</li>
+                  <li>Positioning in Progress asserted (MTDS[PIP] = 1), and</li>
+                  <li>Beginning of Tape is negated (MTDS[BOT] = 0).</li>
+                </ol>
+                <p>If interrupts are enabled, the TM03 asserting Slave Status Change (MTDS[SSC]) will raise an interrupt.
+                   At this point the PDP-10 is notified that the rewind is complete even if it has selected a different 
+                   tape drive.</p>
+              </li>
             </ol>
           </td>
         </tr>
@@ -2023,7 +2059,7 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">04</p></td>
           <td><p align="center">Drive Clear</p></td>
           <td>
-            <p>Resets all TMO2 and the selected transport devices only.
+            <p>Resets the TM03 and the selected transport devices only.
                This does not affect unselected transport devices.</p>
             <p>The Drive Clear function clears GO (CSR1[GO]) immediately.</p>
           </td>
@@ -2043,6 +2079,7 @@ The TM02/TM03/TU77 can execute the following commands:
                 </ol>
               <li>then causes slave 0 to rewind.</li>
             </ol>
+            <p>The rewind operation is detailed above and is not repeated here.</p>  
             <p>Note: The documentation that describes the density select initialization for this command is confusing and misleading.
                The TM03 Users Guide says that read-in preset command should set the density to "800 bit/inch NRZI".
                Table 2-7 in the TM03 Users Guide shows that the correct register setting for "800 bit/inch NRZI" is 3 (not 2 as described above). 
@@ -2065,7 +2102,7 @@ The TM02/TM03/TU77 can execute the following commands:
             <p>When completed, Erase does the following:</p>
             <ol>
               <li>Sets Attention Active (MTDS[ATA]), and</li>
-              <li>Clears GO (MTCSR1[GO]).</p>
+              <li>Sets Drive Ready (MTDS[DRY]).</p>
             </ol>
           </td>
         </tr>
@@ -2077,7 +2114,7 @@ The TM02/TM03/TU77 can execute the following commands:
             <p>When completed, Write Tape Mark does the following:</p>
             <ol>
               <li>Sets Attention Active (MTDS[ATA]), and</li>
-              <li>Clears GO (MTCSR1[GO]).</p>
+              <li>Sets Drive Ready (MTDS[DRY]).</p>
             </ol>
           </td>
         </tr>
@@ -2093,7 +2130,7 @@ The TM02/TM03/TU77 can execute the following commands:
             <p>When completed, the Space Forward function:</p>
             <ol>
               <li>Sets Attention Active (MTDS[ATA]), and</li>
-              <li>Clears GO (MTCSR1[GO]).</p>
+              <li>Sets Drive Ready (MTDS[DRY]).</p>
             </ol>
           </td>
         </tr>
@@ -2109,7 +2146,7 @@ The TM02/TM03/TU77 can execute the following commands:
             <p>When completed, the Space Reverse function:</p>
             <ol>
               <li>Sets Attention Active (MTDS[ATA]), and</li>
-              <li>Clears GO (MTCSR1[GO]).</p>
+              <li>Sets Drive Ready (MTDS[DRY]).</p>
             </ol>
           </td>
         </tr>
@@ -2119,7 +2156,7 @@ The TM02/TM03/TU77 can execute the following commands:
           <td>
             <p>Does a word-by-word comparison of specified memory locations with the tape record
                read from tape in the forward direction. The Record Length is set by Frame Count register.</p>
-            <p>When completed, the Write Check Forward function clears MTCSR1[GO].</p>
+            <p>When completed, the Write Check Forward function sets MTDS[DRY].</p>
           </td>
         </tr>
         <tr>
@@ -2129,7 +2166,7 @@ The TM02/TM03/TU77 can execute the following commands:
             <p>Does a word-by-word comparison of specified memory locations with
                the tape record read from tape in the reverse direction. The Record
                Length is set by Frame Count register.</p>
-            <p>When completed, the Write Check Reverse function clears MTCSR1[GO].</p>
+            <p>When completed, the Write Check Reverse function sets MTDS[DRY].</p>
           </td>
         </tr>
         <tr>
@@ -2138,7 +2175,7 @@ The TM02/TM03/TU77 can execute the following commands:
           <td>
             <p>Writes one tape record on the selected transport in the forward
                direction. The Record Length is set by Frame Count register.</p>
-            <p>When completed, the Write Forward function clears MTCSR1[GO].</p>
+            <p>When completed, the Write Forward function sets MTDS[DRY].</p>
           </td>
         </tr>
         <tr>
@@ -2147,7 +2184,7 @@ The TM02/TM03/TU77 can execute the following commands:
           <td>
             <p>Reads one tape record on the selected transport in the forward
               direction. The Record Length is set by Frame Count register.</p>
-            <p>When completed, the Read Forward function clears MTCSR1[GO].</p>
+            <p>When completed, the Read Forward function sets MTDS[DRY].</p>
           </td>
         </tr>
         <tr>
@@ -2156,7 +2193,7 @@ The TM02/TM03/TU77 can execute the following commands:
           <td>
             <p>Reads one tape record from the selected transport in the reverse
                direction. The Record Length is set by Frame Count register.</p>
-            <p>When completed, the Read Forward function clears MTCSR1[GO].</p>
+            <p>When completed, the Read Forward function sets MTDS[DRY].</p>
           </td>
         </tr>
       </tbody>
