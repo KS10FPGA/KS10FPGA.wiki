@@ -1,7 +1,7 @@
-# TM03/TU45 (MT) Tape Simulator
+# TM03/TU77 (MT) Tape Simulator
 
-The TM03/TU45 is a Massbus tape drive system, consisting of a TM03 Tape Controller/Formatter and one or more
-TU45 Tape Transports. A real TM03/TU45 system reads and writes tape data in the industry standard Phase Encoded (PE) or
+The TM03/TU77 is a Massbus tape drive system, consisting of a TM03 Tape Controller/Formatter and one or more
+TU77 Tape Transports. A real TM03/TU77 system reads and writes tape data in the industry standard Phase Encoded (PE) or
 Non-Return-to-Zero Inverted (NRZI) mode.
 
 In this implementation, the tape system is similar to a client/server system where the FPGA-based tape controller (client)
@@ -16,12 +16,12 @@ extends this abstraction in a way such that tapes are always appear to be read a
 Once the files are stored using the Console Processor's Linux filesystem, the ".tap" files can be stored anywhere on my network.
 
 This SIMH Tape Format is documented at <a href="http://simh.trailing-edge.com/docs/simh_magtape.pdf">http://simh.trailing-edge.com/docs/simh_magtape.pdf</a>.  The translation between bytes on the tape and 36-bit (or 32-bit) PDP-10 data is documented in the
-<a href="http://bitsavers.org/pdf/dec/magtape/tm03/TM03_UsersGuide.pdf">TM03 Magnetic Tape Formatter Users Guide (EK-0TM03-UG-003)</a>
+<a href="http://bitsavers.org/pdf/dec/magtape/tm03/TM03_UsersGuide.pdf">TM03 Magnetic Tape Formatter Users Guide (EK-0TM03-UG-003)</a>.
 
 Although the DSTUA and DSTUB magtape diagnostics support the TM02 Tape Controller/Formatter and other tape transports besides the
-TU45, only the TM03 and the TU45 are supported currently.
+TU77, only the TM03 and the TU77 are supported currently.
 
-I should probably mention that I have a pair of Kennedy 9400s that have the same "Pertec" interface as the TU45 -
+I should probably mention that I have a pair of Kennedy 9400s that have the same "Pertec" interface as the TU77 -
 if I wanted the full experience watching of spinning tapes.  Mercifully I don't have enough FPGA pins available
 on the DE-10 Nano to implement the Pertec interface without some kind of an IO expander because a Pertec interface
 requires a <em>LOT</em> of pins - standard Pertec interface has two 50-pin connectors.  It might be more
@@ -1262,13 +1262,21 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
         </tr>
         <tr>
           <td><p align="center">6</p></td>
-          <td><p align="center">BPICLK</p></td>
+          <td><p align="center">SWC2</p></td>
           <td><p align="center">R</p></td>
           <td colspan="2">
-            <p>200 BPI Clock</p>
+            <p>Selected Slave Clock</p>
             <p>Writes ignored</p>
-            <p>Note: The TU45 transport seems to write at 75<br>
-               inches per second.  This implies that the clock is 15 KHz.</p>
+            <p>The clock frequency depends on the transport tape speed:</p>
+            <ul>
+              <li>9000 Hz for 45 inch per second transports (TE16) at 200 bytes per inch</li>
+              <li>7500 Hz for 75 inch per second transports (TU45) at 200 bytes per inch (clock divided by 2).</li>
+              <li>6250 Hz for 125 inch per second transports (TU77) at 200 bytes per inch (clock divided by 4).</li>
+            </ul>
+            <p>The clock dividers listed above are illustrated in the
+               <a href=http://bitsavers.org/pdf/dec/magtape/tm03/TM03_TechnicalManual_Jul79.pdf">TM03 Technical Manual</a>,
+               in Figure 4-30.</p> 
+            <p>This is tested by DSTUA TST104. The clock frequencies listed above are consistent with the values there.</p>
           </td>
         </tr>
         <tr>
