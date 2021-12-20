@@ -935,17 +935,10 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>FMTE is asserted when a data transfer function is issued with an unsupported format code (MTTC[FMT]).</p>
             <p>For a TM03, the only supported functions are (octal):</p>
             <ol>
-              <li>  0 : PDP-10 Core Dump</li>
-              <li>  3 : PDP-10 Normal</li>
-              <li>014 : PDP-11 Normal</li>
-              <li>015 : PDP-15 Normal</li>
-            </ol>
-            <p>For a TM02, the only supported functions are (octal):</p>
-            <ol>
-              <li>  0 : PDP-10 Core Dump</li>
-              <li>  1 : PDP-10 7-track</li>
-              <li>  2 : PDP-10 ASCII</li>
-              <li>  3 : PDP-10 Compatible</li>
+              <li>  0 : PDP-10 Core Dump.  Requires M8915 or M8915-YA <em>Bit Fiddler</em> board.</li>
+              <li>  3 : PDP-10 Normal.  Requires M8915 or M8915-YA <em>Bit Fiddler</em> board.</li>
+              <li>014 : PDP-11 Normal.  Requires M8906 <em>Bit Fiddler</em> board.</li>
+              <li>016 : PDP-15 Normal.  Requires M8906 <em>Bit Fiddler</em> board.</li>
             </ol>
             <p>All other functions except those described above are unsupported and generate a Format Error.</p>
             <p>FMTE is negated under the following conditions:</p>
@@ -1770,15 +1763,15 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
         </tr>
         <tr>
           <td><p align="center">5</p></td>
-          <td><p>Format Unknown.</p></td>
+          <td><p>Unknown.</p></td>
         </tr>
         <tr>
           <td><p align="center">6</p></td>
-          <td><p>Format Unknown.</p></td>
+          <td><p>Unknown.</p></td>
         </tr>
         <tr>
           <td><p align="center">7</p></td>
-          <td><p>Format Unknown.</p></td>
+          <td><p>Unknown.</p></td>
         </tr>
         <tr>
           <td rowspan="18"><p align="center">7-4</p></td>
@@ -1788,10 +1781,13 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
             <p>Format Select</p>
              <p>FMT is modified by writes.</p>
              <p>FMT is <strong>NOT</strong> cleared by <em>IO Bridge Clear</em>, <em>Controller Clear</em>, or a <em>Drive Clear</em> command.</p>
+             <p>Apparently the TM02/TM03 supported multiple "Bit Fiddler" boards depending on the processor and tape transport.
+                This section describes the M8915-YA which was used with the PDP-10 and the TU-77 Tape Transport.</p>
              <p>For additional information on Tape Formats, see:</p>
-             <p>TM03 Magnetic Tape Formatter Technical Manual - EK-0TM03-TM-002</p>
-             <p><a href="http://www.bitsavers.org/pdf/dec/pdp10/TOPS10_softwareNotebooks/vol03/AA_L412A_Tape_Processing_Manual_Jul82.pdf"><br>
-               TOPS-10 Tape Processing Manual</a>, AA-L412A-TB, July 1982, Section 6.1 entitled "DEC-Compatible Core Dump Mode (7- or 9-Track)
+             <p><a href="http://bitsavers.org/pdf/dec/magtape/tm03/TM03_UsersGuide.pdf">
+                TM03 Magnetic Tape Formatter Technical Manual - EK-0TM03-TM-002</a> Revised July 1979.</p>
+             <p><a href="http://www.bitsavers.org/pdf/dec/pdp10/TOPS10_softwareNotebooks/vol03/AA_L412A_Tape_Processing_Manual_Jul82.pdf">
+               TOPS-10 Tape Processing Manual, AA-L412A-TB</a>, July 1982, Section 6.1 entitled "DEC-Compatible Core Dump Mode (7- or 9-Track)
                for tape formatting information.</p>
           </td>
         </tr>
@@ -1805,6 +1801,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
             <p>PDP-10 Core Dump</p>
             <p>On a 9-track tape, the PDP-10 Core Dump mode stores one 36-bit word of data in five 8-bit bytes.
                Note that the last frame is only half used (4-bits are always zero on reads and ignored on writes).</p>
+            <p>This format requires the M8915 or M8915-YA <em>Bit Fiddler</em> board.</p>
           </td>
         </tr>
         <tr>
@@ -1822,6 +1819,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
             <p>On reads, the contents of the 4 LSBs of 36-bit word are undefined. The 4 LSBs either contain zeroes or
                copies of the parity bits depending on the tape drive and/or tape formatter.</p>
             <p>On writes, the contents of the 4 LSBs of 36-bit word are ignored and are not written to tape.</p>
+            <p>This format requires the M8915 or M8915-YA <em>Bit Fiddler</em> board.</p>
           </td>
         </tr>
         <tr>
@@ -1884,6 +1882,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td>
             <p>PDP-11 Normal</p>
             <p>2x 8-bit characters.</p>
+            <p>This format requires the M8906 <em>Bit Fiddler</em> board.</p>
           </td>
         </tr>
         <tr>
@@ -1898,6 +1897,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td>
             <p>PDP-15 Normal</p>
             <p>2x 8-bit characters.</p>
+            <p>This format requires the M8906 <em>Bit Fiddler</em> board.</p>
           </td>
         </tr>
         <tr>
@@ -1934,11 +1934,6 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
     </table>
   </div>
 </div>
-
-#### PDP-10 Core Dump Format:
-
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/coredump_format.png"></p>
-<p align="center">PDP-10 Core Dump Format</p>
 
 # Functions
 
@@ -2434,6 +2429,13 @@ When the ".tap" file is opened, the file is validated for correctness.
 This ensures that there is a logical EOT before the physical EOT - and therefore EOT is known.
 
 ## Tape Formatting
+
+The console processor performs all of the formatting normally associated with the <em>Bit Fiddler</em> section of the TM03 formatter.
+
+### PDP-10 Core Dump Format:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/coredump_format.png"></p>
+<p align="center">PDP-10 Core Dump Format</p>
 
 # Status
 
