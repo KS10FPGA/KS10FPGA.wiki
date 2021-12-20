@@ -1809,24 +1809,25 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td>
             <p>PDP-15 Core Dump</p>
             <p>3x 6-bit characters.</p>
+            <p>Not supported.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">2</p></td>
           <td>
-            <p>PDP-10 ASCII</p>
-            <p>On a 9-track tape, the PDP-10 ASCII (8-bit) mode stores 32-bit data in four 8-bit bytes.</p>
-            <p>On reads, the contents of the 4 LSBs of 36-bit word are undefined. The 4 LSBs either contain zeroes or
-               copies of the parity bits depending on the tape drive and/or tape formatter.</p>
-            <p>On writes, the contents of the 4 LSBs of 36-bit word are ignored and are not written to tape.</p>
-            <p>This format requires the M8915 or M8915-YA <em>Bit Fiddler</em> board.</p>
+            <p>Reserved</p>
+            <p>Not supported.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">3</p></td>
           <td>
-            <p>PDP-10 Normal</p>
-            <p>4x 8-bit characters.</p>
+            <p>PDP-10 Compatibility</p>
+            <p>On a 9-track tape, the PDP-10 ASCII (8-bit) mode stores 32-bit data in four 8-bit bytes.</p>
+            <p>On reads, the contents of the 4 LSBs of 36-bit word are undefined. The 4 LSBs either contain zeroes or
+               copies of the parity bits depending on the tape drive and/or tape formatter.</p>
+            <p>On writes, the contents of the 4 LSBs of 36-bit word are ignored and are not written to tape.</p>
+            <p>This format requires the M8915 or M8915-YA <em>Bit Fiddler</em> board.</p>
           </td>
         </tr>
         <tr>
@@ -1883,6 +1884,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
             <p>PDP-11 Normal</p>
             <p>2x 8-bit characters.</p>
             <p>This format requires the M8906 <em>Bit Fiddler</em> board.</p>
+            <p>Not supported.</p>
           </td>
         </tr>
         <tr>
@@ -1890,6 +1892,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td>
             <p>PDP-11 Core Dump</p>
             <p>4x 4-bit characters.</p>
+            <p>Not supported.</p>
           </td>
         </tr>
         <tr>
@@ -1898,6 +1901,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
             <p>PDP-15 Normal</p>
             <p>2x 8-bit characters.</p>
             <p>This format requires the M8906 <em>Bit Fiddler</em> board.</p>
+            <p>Not supported.</p>
           </td>
         </tr>
         <tr>
