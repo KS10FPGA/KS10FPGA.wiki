@@ -358,11 +358,11 @@ Some of the bits in the MTCS1 Register are implemented in the RH11 Controller an
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p align="left">
-              Execute function specified in FUN field.<br>
-              Set by writing a 1 with Parity Test (RHCS2[PAT]) negated.<br>
-              Cleared when the command completes.<br>
-              <em>This register is NOT reset by either the IO Bridge Clear or Controller Clear.</em><br>
-              Note: The unit will not execute a command with incorrect parity.
+              <p>Execute function specified in FUN field.</p>
+              <p>GO is asserted by writing a 1 with proper parity (Parity Test (RHCS2[PAT]) negated).</p>
+              <p>GO is negated when the command completes.  Technically on read-back, GO is Drive Ready (MTDS[DRY]) negated.</p>
+              <p><em>This register is NOT reset by either the IO Bridge Clear or Controller Clear.</em></p>
+              <p>As noted above, the unit will not execute a command with incorrect parity.</p>
             </p>
           </td>
         </tr>
