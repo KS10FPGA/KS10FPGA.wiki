@@ -1,8 +1,9 @@
 # TM03/TU77 (MT) Tape Simulator
 
 The TM03/TU77 is a Massbus tape drive system, consisting of a TM03 Tape Controller/Formatter and one or more
-TU77 Tape Transports. A real TM03/TU77 system reads and writes tape data in the industry standard Phase Encoded (PE) or
-Non-Return-to-Zero Inverted (NRZI) mode.
+TU77 Tape Transports. A real TM03/TU77 system reads and writes tape data in the industry standard
+1600 BPI Phase Encoded (PE) or 800 BPI Non-Return-to-Zero Inverted (NRZI) mode.
+None of the tape controllers or transports supported by the KS10 supported 6250 BPI Group Code Recording (GCR) density.
 
 In this implementation, the tape system is similar to a client/server system where the FPGA-based tape controller (client)
 requests access to tape data (read and write) via a register interface.  The Console Processor (server) reads and writes
@@ -1742,9 +1743,9 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           </td>
         </tr>
         <tr>
-          <td rowspan="10"><p align="center">10-8</p></td>
-          <td rowspan="10"><p align="center">DEN[2:0]</p></td>
-          <td rowspan="10"><p align="center">R/W</p></td>
+          <td rowspan="11"><p align="center">10-8</p></td>
+          <td rowspan="11"><p align="center">DEN[2:0]</p></td>
+          <td rowspan="11"><p align="center">R/W</p></td>
           <td colspan="2">
              <p>Density Select</p>
              <p>DEN is modified by writes.</p>
@@ -1757,15 +1758,24 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
         </tr>
         <tr>
           <td><p align="center">0</p></td>
-          <td><p>200 BPI NRZ (TM02/TE16/TU16 only).</p></td>
+          <td>
+            <p>200 BPI NRZI (TM02/TE16/TU16).</p>
+            <p>800 BPI NRZI (TM03).</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">1</p></td>
-          <td><p>556 BPI NRZ (TM02/TE16/TU16 only).</p></td>
+          <td>
+            <p>556 BPI NRZI (TM02/TE16/TU16).</p>
+            <p>800 BPI NRZI (TM03).</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">2</p></td>
-          <td><p>800 BPI NRZ (TM02/TE16/TU16 only)</p></td>
+          <td>
+            <p>800 BPI NRZI (TM02/TE16/TU16).</p>
+            <p>800 BPI NRZI (TM03).</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">3</p></td>
@@ -1786,6 +1796,13 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
         <tr>
           <td><p align="center">7</p></td>
           <td><p>Unknown.</p></td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <p>It looks to me (I could be wrong...) that DEN[2] selects between 800 BPI NRZI and 1600 BPI PE density
+            with this configuration of boards - the two LSBs are ignored.
+            See notes regarding the description of the density initialization associated with the Preset function.</p>
+          </td>
         </tr>
         <tr>
           <td rowspan="18"><p align="center">7-4</p></td>
@@ -2161,9 +2178,24 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">024</p></td>
           <td><p align="center">Write Check Forward</p></td>
           <td>
-            <p>Does a word-by-word comparison of specified memory with the data
-               read from tape in the forward direction. The Record Length is set by Frame Count register.</p>
-            <p>If a mismatch is detected, the Write Check Error bit is asserted (MTCS2[WCE] = 1).</p>
+            <p>At the start of the Write Check Forward operation, the contents of the Frame Count Register is set to zero.</p>
+            <p>The Write Check Forward operation does a word-by-word comparison between the contents of memory and the data
+               read from tape when the tape is moving in the forward direction.
+               The status registers are updated during the operation as follows:</p>
+            <ul>
+               <li>The Frame Counter is incremented for every byte read from tape.</li>
+               <li>The Word Counter is incremented by two for every word read.</li>
+               <li>The Base Address is incremented by two for every word read.</li>
+            </ul>
+            <p>Note: the number of bytes per word varies depending on the selected tape format and is usually
+               either 4 bytes-per-word of 5 bytes-per-word.</p>
+            <p>The Write Check Forward operation terminates when any of the following conditions exist:</p>
+            <ol>
+               <li>A Tape Mark is detected. In that case, assert Tape Mark (MTDS[TM] = 1) and position the file past the tape mark, or</li>
+               <li>An end-of-file is detected.  In that case, assert End-of-Tape (MTDS[EOT] = 1) and position the file at the end-of-file, or</li>
+               <li>The Word Count Register (MTWC) increments to zero.</li>
+            </ol>
+            <p>If a mismatch is detected, a Write Check Error is asserted (MTCS2[WCE] = 1).</p>
             <p>When completed, the Write Check Forward function asserts Drive Ready (MTDS[DRY] = 1).</p>
             <p>Note: as far as the tape transport is concerned, a Write Check operation is identical to a Read operation.
           </td>
