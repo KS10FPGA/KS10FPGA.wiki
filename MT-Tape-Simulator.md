@@ -1274,7 +1274,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
               <li>6250 Hz for 125 inch per second transports (TU77) at 200 bytes per inch (clock divided by 4).</li>
             </ul>
             <p>The clock dividers listed above are illustrated in the
-               <a href=http://bitsavers.org/pdf/dec/magtape/tm03/TM03_TechnicalManual_Jul79.pdf">TM03 Technical Manual</a>,
+               <a href="http://bitsavers.org/pdf/dec/magtape/tm03/TM03_TechnicalManual_Jul79.pdf">TM03 Technical Manual</a>,
                in Figure 4-30.</p> 
             <p>This is tested by DSTUA TST104. The clock frequencies listed above are consistent with the values there.</p>
           </td>
