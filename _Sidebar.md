@@ -142,7 +142,33 @@
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#status">FPGA Status</a></li>
     </ol>
-    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tm03tu45-mt-tape-simulator">TM03/TU45 Tape Simulator</a></li>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tm03tu45-mt-tape-simulator">TM03/TU45 Tape Simulator</a>
+      <ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#device-registers-summary">Device Registers Summary</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#register-set">Register Set</a></li>
+        <ol>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-control-and-status-1-register-mtcs1">Control and Status Register #1 (MTCS1)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-word-count-rhwc-register">Word Count Register (MTWC)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-bus-address-rhba-register">Bus Address Register (MTBA)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-frame-count-register-mtfc">Frame Count Register (MTFC)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-control-and-status-2-rhcs2-register">Control and Status Register #2 (MTCS2)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-drive-status-register-mtds">Drive Status Register (MTDS)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-error-register-mter">Error Register (MTER)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-attention-summary-register-mtas">Attention Summary Register (MTAS)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-character-check-register-mtcc">Check Character Register (MTCC)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-data-buffer-rhdb-register">Data Buffer Register (MTDB)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-maintenance-register-mtmr">Maintenance Register (MTMR)</a></p></td
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-drive-type-register-mtdt">Drive Type Register (MTDT)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-serial-number-register-mtsn">Serial Number Register (MTSN)</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-tape-control-register-mttc">Tape Control Register (MTTC)</a></li>
+        </ol>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#functions">Functions</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-data-interface-register-mtdir">MT Data Interface Register (MTDIR)</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#timing-parameters">Timing Parameters</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#console-processor-software">Console Processor Software</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#status">Status</a></li>
+      </ol>
+    </li>
     <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP20-Printer-Controller">LP20 Printer Controller</a></li>
     <ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/LP26-Line-Printer">LP20 Registers</a></li>
