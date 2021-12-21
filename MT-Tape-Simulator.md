@@ -1463,7 +1463,8 @@ The information in the table below was extracted from the DSTUA diagnostic.
                 Vertical Odd Parity (the 9th bit) is not supported by SIMH because the tape file is assumed to be loss-less.
              <p>Writes Ignored.</p>
              <p>7CH is read as 0.</p>
-             <p>I don't know if mixing 7-track and 9-track devices on a single controller was supported or not.
+             <p>I don't know if mixing 7-track and 9-track devices on a single controller was supported or not.  Probably not.
+                You can mix TU16s and TE16s on the same salve bus; but, you cannot mix TU16s and TU45s on the same slave bus.</p>
           </td>
         </tr>
         <tr>
@@ -1545,7 +1546,7 @@ The information in the table below was extracted from the DSTUA diagnostic.
         </tr>
         <tr>
           <td><p align="center">013</td>
-          <td><p align="left">TE16</td>
+          <td><p align="left">TU16/TE16</td>
         </tr>
         <tr>
           <td><p align="center">014</td>
@@ -2482,8 +2483,62 @@ This design eliminates the need for read/modify/write cycles and all the coheren
         </tr>
       </tbody>
     </table>
+
   </div>
 </div>
+
+# Timing Parameters
+
+The following timing parameters are extracted from the DSTUA diagnostic.
+Where possible, the design behind the timing parameters is documented.
+
+## OPI on Write
+
+Tested by TST74.
+
+## OPI on Read
+
+Tested by TST74.
+
+## WTF AT BOT STARTUP DLY
+Tested by TST74.Tested by TST74.
+
+
+## WTF SHUTDWN DLY
+
+## RDF AT BOT STARTUP DLY
+
+## RDF SHUTDWN DLY
+
+## RDF STLDWN DLY
+
+## RDF NOT AT BOT STARTUP DLY
+
+## RDR STARTUP DLY 
+
+## RDR SHUTDWN DLY
+
+## WRT TM TIME
+
+## TURN AROUND DLY F-R
+
+## GAP SIZE-STOP HALF
+
+## GAP SIZE-START HALF
+
+## GAP SIZE-INTERRECORD
+
+## GAP CONSISTENCY
+
+## DATA TIME-200BPI
+
+## DATA TIME-556BPI
+
+## DATA TIME-800BPI
+
+## DATA TIME-1600BPI
+
+## AN INCH OF 800BPI SKEW TAPE 
 
 # Console Processor Software
 
