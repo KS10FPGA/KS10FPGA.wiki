@@ -142,7 +142,7 @@
       </ol>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#status">FPGA Status</a></li>
     </ol>
-    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tm03tu45-mt-tape-simulator">TM03/TU45 Tape Simulator</a>
+    <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tm03tu77-mt-tape-simulator">TM03/TU77 Tape Simulator</a>
       <ol>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#device-registers-summary">Device Registers Summary</a></li>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#register-set">Register Set</a></li>
