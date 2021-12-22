@@ -2043,7 +2043,7 @@ The TM02/TM03/TU77 can execute the following commands:
                 <p>The MTDS[SDWN] logic described above allows the tape transport to transition between forward,
                    stopped, and reverse tape motion with optimal timing.</p>
                 <p>During this time, the status bits are set as follows:</p>
-                <ol>
+                <ol type="a">
                   <li>Drive Ready negated (MTDS[DRY] = 0), and</li>
                   <li>Attention Active negated (MTDS[ATA] = 0), and</li>
                   <li>Slave Status Change negated (MTDS[SSC] = 0), and</li>
