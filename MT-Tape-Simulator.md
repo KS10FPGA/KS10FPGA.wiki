@@ -488,7 +488,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
               <li>Drive Clear command, or</li>
               <li>Writing a ‘1’ to the bit associated with this drive in the Attention Summary (MTAS) pseudo register, or</li>
               <li>Writing to MTCS1 under the following conditions:</li>
-              <ol>
+              <ol type="a">
                 <li>Go-bit (MTCS1[GO]) asserted, and
                 <li>No Parity Error (MTCS2[PAT] negated), and
                 <li>No Composite Error (MTDS[ERR] negated)
@@ -2054,7 +2054,7 @@ The TM02/TM03/TU77 can execute the following commands:
               </li>
               <li>When the tape transport recognizes the rewind command and if the tape transports is
                   already at BOT, the TM03 will respond as follows:
-                <ol>
+                <ol type="a">
                   <li>Drive Ready asserted (MTDS[DRY] = 1), and</li>
                   <li>Attention Active asserted (MTDS[ATA] = 1), and</li>
                   <li>Slave Status Change asserted (MTDS[SSC] = 1), and</li>
@@ -2066,7 +2066,7 @@ The TM02/TM03/TU77 can execute the following commands:
               </li>
               <li>When the tape transport recognizes the rewind command and if the tape transports is not at BOT,
                    the tape transports will initiate the rewind operation and the TM03 will respond as follows:
-                <ol>
+                <ol type="a">
                   <li>Drive Ready asserted (MTDS[DRY] = 1), and</li>
                   <li>Attention Active asserted (MTDS[ATA] = 1), and</li>
                   <li>Slave Status Change negated (MTDS[SSC] = 0), and</li>
@@ -2079,7 +2079,7 @@ The TM02/TM03/TU77 can execute the following commands:
                    At this point the PDP-10 can clear Attention Active, switch to a different slave transport,
                   and do other things while the first tape drive rewinds.<p>
                 <p>At the completion of the rewind, when the tape drive arrives at BOT, the TM03 will respond as follows:</p>
-                <ol>
+                <ol type="a">
                   <li>Drive Ready asserted (MTDS[DRY] = 1), and</li>
                   <li>Attention Active asserted (MTDS[ATA] = 1), and</li>
                   <li>Slave Status Change asserted (MTDS[SSC] = 1), and</li>
