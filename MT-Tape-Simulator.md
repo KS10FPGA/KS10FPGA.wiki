@@ -1,40 +1,48 @@
 # TM03/TU77 (MT) Tape Simulator
 
-The TM03/TU77 is a Massbus tape drive system, consisting of a TM03 Tape Controller/Formatter and one or more
-TU77 Tape Transports. A real TM03/TU77 system reads and writes tape data in the industry standard
-1600 BPI Phase Encoded (PE) or 800 BPI Non-Return-to-Zero Inverted (NRZI) mode.
-None of the tape controllers or transports supported by the KS10 supported 6250 BPI Group Code Recording (GCR) density.
+The TM03/TU77 is a Massbus tape drive system, consisting of a TM03 Tape Controller/Formatter and
+one or more TU77 Tape Transports. A real TM03/TU77 system reads and writes tape data in the
+industry standard 1600 BPI Phase Encoded (PE) or 800 BPI Non-Return-to-Zero Inverted (NRZI) mode.
+None of the tape controllers or transports supported by the KS10 supported 6250 BPI Group Code
+Recording (GCR) density.
 
-In this implementation, the tape system is similar to a client/server system where the FPGA-based tape controller (client)
-requests access to tape data (read and write) via a register interface.  The Console Processor (server) reads and writes
-standard SIMH ".tap" files, translates the data between a stream of bytes on the tape and 36-bit PDP-10 words
-(with some metadata on the side), and makes the data available to the FPGA-based tape controller.  In this case,
-metadata refers to tape objects like beginning-of-tape (BOT), end-of-tape (EOT), Tape Marks (TMs).
+In this implementation, the tape system is similar to a client/server system where the FPGA-based
+tape controller (client) requests access to tape data (read and write) via a register interface.
+The Console Processor (server) reads and writes standard SIMH ".tap" files, translates the data
+between a stream of bytes on the tape and 36-bit PDP-10 words (with some metadata on the side),
+and makes the data available to the FPGA-based tape controller.  In this case, metadata refers
+to tape objects like beginning-of-tape (BOT), end-of-tape (EOT), Tape Marks (TMs).
 
-The SIMH ".tap" format doesn't really create a distinction between PE or NRZI tape formats.  The tape controller implementation
-extends this abstraction in a way such that tapes are always appear to be read and written in the proper format.
+The SIMH ".tap" format doesn't really create a distinction between PE or NRZI tape formats.
+The tape controller implementation extends this abstraction in a way such that tapes are always
+appear to be read and written in the proper format.
 
-Once the files are stored using the Console Processor's Linux filesystem, the ".tap" files can be stored anywhere on my network.
+Once the files are stored using the Console Processor's Linux filesystem, the ".tap" files can
+be stored anywhere on my network.
 
-This SIMH Tape Format is documented at <a href="http://simh.trailing-edge.com/docs/simh_magtape.pdf">http://simh.trailing-edge.com/docs/simh_magtape.pdf</a>.  The translation between bytes on the tape and 36-bit (or 32-bit) PDP-10 data is documented in the
+This SIMH Tape Format is documented at
+<a href="http://simh.trailing-edge.com/docs/simh_magtape.pdf">http://simh.trailing-edge.com/docs/simh_magtape.pdf</a>.
+The translation between bytes on the tape and 36-bit (or 32-bit) PDP-10 data is documented in the
 <a href="http://bitsavers.org/pdf/dec/magtape/tm03/TM03_UsersGuide.pdf">TM03 Magnetic Tape Formatter Users Guide (EK-0TM03-UG-003)</a>.
 
-Although the DSTUA and DSTUB magtape diagnostics support the TM02 Tape Controller/Formatter and other tape transports besides the
-TU77, only the TM03 and the TU77 are supported currently.
+Although the DSTUA and DSTUB magtape diagnostics support the TM02 Tape Controller/Formatter and
+other tape transports besides the TU77, only the TM03 and the TU77 are supported currently.
 
-I should probably mention that I have a pair of Kennedy 9400s that have the same "Pertec" interface as the TU77 -
-if I wanted the full experience watching of spinning tapes.  Mercifully I don't have enough FPGA pins available
-on the DE-10 Nano to implement the Pertec interface without some kind of an IO expander because a Pertec interface
-requires a <em>LOT</em> of pins - standard Pertec interface has two 50-pin connectors.  It might be more
-interesting to think about designing a generic USB-to-Pertec adapter and just plugging <em>that</em> into KS10
-FPGA system.  It also could be used for other things.
+I should probably mention that I have a pair of Kennedy 9400s that have the same "Pertec" interface
+as the TU77 - if I wanted the full experience watching of spinning tapes.  Mercifully I don't
+have enough FPGA pins available on the DE-10 Nano to implement the Pertec interface without some
+kind of an IO expander because a Pertec interface requires a <em>LOT</em> of pins - standard Pertec
+interface has two 50-pin connectors.  It might be more interesting to think about designing a
+generic USB-to-Pertec adapter and just plugging <em>that</em> into KS10 FPGA system. It also
+could be used for other things.
 
 At 170 pounds each, this is not near the top of my list of things to think about.
 
 ## Device Registers Summary
 
-Each of the individual tape drives maintains its own state.  In this context, that device state includes everything
-that would normally be associated with the physical tape drive.  That device state includes the following registers:
+Each of the individual tape drives maintains some of its own state. In this context, that
+device state includes everything that would normally be associated with the physical tape drive.
+That device state includes the following registers:
 
 <div>
   <div align="center">
@@ -376,9 +384,12 @@ Some of the bits in the MTCS1 Register are implemented in the RH11 Controller an
 
 The Frame Count Register counts tape events.
 
-When writing to tapes, the Frame Count register is loaded with the two's complement of the number of frames to be written.  When the Frame Count register overflows to zero, the write operation terminates.
+When writing to tapes, the Frame Count register is loaded with the two's complement of the number of
+frames to be written.  When the Frame Count register overflows to zero, the write operation terminates.
 
-When reading or performing a write-check operation, the Frame Count need not be specified and is automatically reset to zero for those operation.  When the read or write-check operation is complete, the Frame Count register contains the number of frames read from tape.
+When reading or performing a write-check operation, the Frame Count need not be specified and is
+automatically reset to zero for those operation.  When the read or write-check operation is complete,
+the Frame Count register contains the number of frames read from tape.
 
 This register is located on the M8909 Board and is on Sheet MBI 8 of the schematic.
 
@@ -416,9 +427,10 @@ This register is located on the M8909 Board and is on Sheet MBI 8 of the schemat
                   time a tape character is transferred to or from the tape.</li>
               <li>During a space operation, this register is incremented each time a record is detected.</li>
             </ol>
-            <p> The Frame Count register output may be read by the controller at any time; but the
-                controller can only write into this register when the transport is not performing a
-                space or data transfer (GO negated).</p>
+            <p>The contents of the Frame Count register may be read by the controller at
+               any time; but the controller can only write into this register when the
+               transport is not performing a space operation or data transfer operation
+               (GO negated).</p>
             <p>Altered by writing.</p>
             <p>Cleared by TBD.</p>
             </p>
@@ -490,14 +502,15 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Composite Error</p>
-            <p>ERR is asserted by the Tape Control Unit (TCU)if any bits in MTER are set.  This bit is combinatorially.
-               derived from those registers – clearing that bit in that register will negate ERR.</p>
-            <p>Because every bit in the Error Register (MTER) is reset by any of the following methods,
-               the ERR bit is also negated by:</p>
+            <p>ERR is asserted by the Tape Control Unit (TCU)if any bits in MTER are set.
+               This bit is combinatorially derived from those registers – clearing that
+               bit in that register will negate ERR.</p>
+            <p>Because every bit in the Error Register (MTER) is reset by any of the
+               following methods, the ERR bit is also negated by:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol
             <p>When ERR is asserted , the only command that is accepted is the “Drive Clear” command.</p>
           </td>
@@ -508,8 +521,8 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Positioning in progress</p
-            <p>PIP is asserted by the Tape Control Unit (TCU) during a Space Operation and is asserted by the selected Tape Transport
-               during a Rewind Operation.</p>
+            <p>PIP is asserted by the Tape Control Unit (TCU) during a Space Operation
+               and is asserted by the selected Tape Transport during a Rewind Operation.</p>
             <p>PIP is negated when the positioning command completes</p>
           </td>
         <tr>
@@ -520,7 +533,8 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
             <p>Media On-line</p>
             <p>MOL is asserted by the selected Tape Transport.</p>
             <p>MOL is asserted the selected slave is loaded and is on-line; otherwise negated.</p>
-            <p>Note: I expect that there will be a KS10 console command to open the tape file and mark the interface as on-line</p>
+            <p>Note: I expect that there will be a KS10 console command to open the tape file
+               and mark the interface as on-line</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
           </td>
         </tr>
@@ -531,8 +545,9 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td>
             <p>Write Lock</p>
             <p>WRL is asserted by the selected Tape Transport.</p>
-            <p>On a 'real' tape drive, this would be asserted when a reel of tape without a write enable ring is loaded on the selected slave.
-               In the KS10 FPGA, this is controlled by the MT Console Control Register which allows the operator to write protect the tape drive.</p>
+            <p>On a 'real' tape drive, this would be asserted when a reel of tape without a write
+               enable ring is loaded on the selected slave. In the KS10 FPGA, this is controlled by
+               the MT Console Control Register which allows the operator to write protect the tape drive.</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
         </tr>
         <tr>
@@ -598,7 +613,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
             <p>Since SSC is a composite status of all slave devices, SSC is negated by:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
+              <li>Asserting Controller Clear, or </li>
               <li>Issuing a Drive Clear Commands to every slave device.</li>
             </ol>
             <p>Note: Issuing Drive Clear Command to the currently selected slave device will only negate SSC
@@ -613,7 +628,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
             <p>Phase Encoder Status<p>
             <p>PES is asserted by the selected Tape Transport.</p>
             <p>PES is asserted when the density is set to 1600 BPI PE (MTTC[DEN] = 4); otherwise PES is negated.</p>
-            <p>Note: Normally the PES setting would be determined by reading the tape.  However, in this implementation 
+            <p>Note: Normally the PES setting would be determined by reading the tape.  However, in this implementation
                the NRZI/PE encoding is not part of the SIMH tape file format and has no meaning.  Therefore the PE bit
                is derived from the density so that the PES bit is always correct regardless of the density setting.</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
@@ -625,13 +640,14 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Settle Down</p>
-            <p>SDWN is asserted for 14 milliseconds by the selected Tape Transport whenever a motion command (forward, reverse, or rewind)
-              is negated.</p>
-            <p>SDWN is used by the tape transport to delay commands that cause tape motion direction changes until after the tape stops.  This
-               delay is elided if the current command is in the same direction as the previous command.</p>
+            <p>SDWN is asserted for 14 milliseconds by the selected Tape Transport whenever
+               a motion command (forward, reverse, or rewind) is negated.</p>
+            <p>SDWN is used by the tape transport to delay commands that cause tape motion
+               direction changes until after the tape stops.  This delay is elided if the
+               current command is in the same direction as the previous command.</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
-            <p>Note: The 14 millisecond period is defined (for the TU77) in the 
-               <a href="http://bitsavers.trailing-edge.com/pdf/dec/magtape/tu77/EK-2TU77-TM-002_TechJan84.pdf">TU77 Magnetic Tape Transport Technical 
+            <p>Note: The 14 millisecond period is defined (for the TU77) in the
+               <a href="http://bitsavers.trailing-edge.com/pdf/dec/magtape/tu77/EK-2TU77-TM-002_TechJan84.pdf">TU77 Magnetic Tape Transport Technical
                 Manual Volume 2 (EK-2TUJ77-TM-002)</a> on the bottom of Page 5-11.</p>
           </td>
         </tr>
@@ -737,8 +753,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>COR/CRC is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol
           </td>
         </tr>
@@ -757,8 +773,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>UNS is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol
           </td>
         </tr>
@@ -777,8 +793,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>OPI is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
           </td>
         </tr>
@@ -814,8 +830,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>NEF is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
           </td>
         </tr>
@@ -835,8 +851,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>CS/ITM is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
           </td>
         </tr>
@@ -850,8 +866,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>FCE is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
           </td>
         </tr>
@@ -866,8 +882,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
               <p>NSG is negated under the following conditions:</p>
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
@@ -886,8 +902,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>PEF/LRC is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
           </td>
         </tr>
@@ -905,8 +921,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>WCF is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
           </td>
         </tr>
@@ -922,8 +938,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>DPAR is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
           </td>
         </tr>
@@ -945,8 +961,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>FMTE is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
             <p>This is tested by DSTUA TST72.</p>
           </td>
@@ -968,8 +984,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>CPAR is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
           </td>
         </tr>
@@ -985,8 +1001,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p> RMR is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
           </td>
         </tr>
@@ -1000,8 +1016,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>ILR is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
           </td>
         </tr>
@@ -1017,8 +1033,8 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>ILF is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
           </td>
         </tr>
@@ -1256,8 +1272,8 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
             <p>MDF is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
           </td>
         </tr>
@@ -1276,7 +1292,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
             </ul>
             <p>The clock dividers listed above are illustrated in the
                <a href="http://bitsavers.org/pdf/dec/magtape/tm03/TM03_TechnicalManual_Jul79.pdf">TM03 Technical Manual</a>,
-               in Figure 4-30.</p> 
+               in Figure 4-30.</p>
             <p>This is tested by DSTUA TST104. The clock frequencies listed above are consistent with the values in the <code>TIMSWC</code> table.</p>
           </td>
         </tr>
@@ -1289,8 +1305,8 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
             <p>MC is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
          </td>
         </tr>
@@ -1305,8 +1321,8 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
             <p>MOP is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
           </td>
         </tr>
@@ -1373,8 +1389,8 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
             <p>MM is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or <\li>
-              <li>Asserting Drive Clear.<\li>
+              <li>Asserting Controller Clear, or </li>
+              <li>Asserting Drive Clear.</li>
             </ol>
           </td>
         </tr>
@@ -1680,9 +1696,9 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
               <li>Asserting <em>Controller Clear</em>, or</li>
               <li>Asserting <em>Drive Clear</em>, or</li>
               <li>At the completion or a read or write command.</li>
-            </ol> 
+            </ol>
             <p>The ACCL bit is negated approximately 0.28 seconds after a read or write command is initiated.
-            <p>In the TM03, the ACCL is negated after 16384 clock cycles the 800 BPI clock (60 KHz).  
+            <p>In the TM03, the ACCL is negated after 16384 clock cycles the 800 BPI clock (60 KHz).
           </td>
         </tr>
         <tr>
@@ -1801,8 +1817,8 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
         <tr>
           <td colspan="2">
             <p>It looks to me (I could be wrong...) that DEN[2] selects between 800 BPI NRZI and 1600 BPI PE density
-            with this configuration of boards - the two LSBs are ignored.
-            See notes regarding the description of the density initialization associated with the Preset function.</p>
+               with this configuration of boards - the two LSBs (DEN[1:0]) are ignored.
+               See notes regarding the description of the density initialization associated with the Preset function.</p>
           </td>
         </tr>
         <tr>
@@ -1819,7 +1835,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
              <p><a href="http://bitsavers.org/pdf/dec/magtape/tm03/TM03_UsersGuide.pdf">
                 TM03 Magnetic Tape Formatter Technical Manual - EK-0TM03-TM-002</a> Revised July 1979.</p>
              <p><a href="http://www.bitsavers.org/pdf/dec/pdp10/TOPS10_softwareNotebooks/vol03/AA_L412A_Tape_Processing_Manual_Jul82.pdf">
-               TOPS-10 Tape Processing Manual, AA-L412A-TB</a>, July 1982, Section 6.1 entitled "DEC-Compatible Core Dump Mode (7- or 9-Track)
+               TOPS-10 Tape Processing Manual, AA-L412A-TB</a>, July 1982, Section 6.1 entitled "DEC-Compatible Core Dump Mode (7- or 9-Track)"
                for tape formatting information.</p>
           </td>
         </tr>
@@ -2004,7 +2020,7 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">Unload</p></td>
           <td>
             <p>The unload function initiates a rewind on the selected transport, places it off-line, and unloads tape.</p>
-            <p>The rewind operation is detailed below and is not repeated here.</p>  
+            <p>The rewind operation is detailed below and is not repeated here.</p>
             <p>Note: Operator intervention is required to bring the slave back ONLINE.</p>
           </td>
         </tr>
@@ -2016,7 +2032,7 @@ The TM02/TM03/TU77 can execute the following commands:
             <p>The rewind function operates as follows:<p>
             <ol>
               <li>Before any motion begins, the TM03 checks the status of the settle-down (MTDS[SDWN]) status.
-                <ol>
+                <ol type="a">
                   <li>If MTDS[SDWN] is negated, the transport begins rewinding immediately.</li>
                   <li>If MTDS[SDWN] is asserted and the previous tape motion was in the reverse direction,
                       the transport begins rewinding immediately.</li>
@@ -2024,8 +2040,8 @@ The TM02/TM03/TU77 can execute the following commands:
                       the transport waits until MTDS[SDWN] is asserted before beginning to rewind.
                       The settle-down period may be as long as 15 milliseconds.</li>
                 </ol>
-                <p>The MTDS[SDWN] logic described above allows the tape transport to transition between forward, stopped,
-                   and reverse tape motion with optimal timing.</p> 
+                <p>The MTDS[SDWN] logic described above allows the tape transport to transition between forward,
+                   stopped, and reverse tape motion with optimal timing.</p>
                 <p>During this time, the status bits are set as follows:</p>
                 <ol>
                   <li>Drive Ready negated (MTDS[DRY] = 0), and</li>
@@ -2034,10 +2050,10 @@ The TM02/TM03/TU77 can execute the following commands:
                   <li>Slave Attention negated (MTDS[SLA] = 0), and</li>
                   <li>Settle Down determined per above (MTDS[SDWN] = 0,1), and</li>
                   <li>Positioning in Progress negated (MTDS[PIP] = 0).</li>
-                </ol>    
+                </ol>
               </li>
-              <li>When the tape transport recognizes the rewind command and if the tape transports is already at BOT, the TM03
-                  will respond as follows:
+              <li>When the tape transport recognizes the rewind command and if the tape transports is
+                  already at BOT, the TM03 will respond as follows:
                 <ol>
                   <li>Drive Ready asserted (MTDS[DRY] = 1), and</li>
                   <li>Attention Active asserted (MTDS[ATA] = 1), and</li>
@@ -2046,17 +2062,17 @@ The TM02/TM03/TU77 can execute the following commands:
                   <li>Settle Down negated (MTDS[SDWN] = 0), and</li>
                   <li>Positioning in Progress negated (MTDS[PIP] = 0), and</li>
                   <li>Beginning of Tape is asserted (MTDS[BOT] = 1).</li>
-                </ol>  
+                </ol>
               </li>
               <li>When the tape transport recognizes the rewind command and if the tape transports is not at BOT,
                    the tape transports will initiate the rewind operation and the TM03 will respond as follows:
                 <ol>
                   <li>Drive Ready asserted (MTDS[DRY] = 1), and</li>
-                  <li>Attention Active asserted (MTDS[ATA] = 1), and<\li>
-                  <li>Slave Status Change negated (MTDS[SSC] = 0), and<\li>
-                  <li>Slave Attention negated (MTDS[SLA] = 0), and<\li>
-                  <li>Settle Down negated (MTDS[SDWN] = 0), and<\li>
-                  <li>Positioning in Progress asserted (MTDS[PIP] = 1), and<\li>
+                  <li>Attention Active asserted (MTDS[ATA] = 1), and</li>
+                  <li>Slave Status Change negated (MTDS[SSC] = 0), and</li>
+                  <li>Slave Attention negated (MTDS[SLA] = 0), and</li>
+                  <li>Settle Down negated (MTDS[SDWN] = 0), and</li>
+                  <li>Positioning in Progress asserted (MTDS[PIP] = 1), and</li>
                   <li>Beginning of Tape is negated (MTDS[BOT] = 0).</li>
                 </ol>
                 <p>If interrupts are enabled, the TM03 asserting Attention Active (MTDS[ATA]) will raise an interrupt.
@@ -2073,7 +2089,7 @@ The TM02/TM03/TU77 can execute the following commands:
                   <li>Beginning of Tape is negated (MTDS[BOT] = 0).</li>
                 </ol>
                 <p>If interrupts are enabled, the TM03 asserting Slave Status Change (MTDS[SSC]) will raise an interrupt.
-                   At this point the PDP-10 is notified that the rewind is complete even if it has selected a different 
+                   At this point the PDP-10 is notified that the rewind is complete even if it has selected a different
                    tape drive.</p>
               </li>
             </ol>
@@ -2103,15 +2119,19 @@ The TM02/TM03/TU77 can execute the following commands:
                 </ol>
               <li>then causes slave 0 to rewind.</li>
             </ol>
-            <p>The rewind operation is detailed above and is not repeated here.</p>  
-            <p>Note: The documentation that describes the density select initialization for this command is confusing and misleading.
-               The TM03 Users Guide says that read-in preset command should set the density to "800 bit/inch NRZI".
-               Table 2-7 in the TM03 Users Guide shows that the correct register setting for "800 bit/inch NRZI" is 3 (not 2 as described above). 
-               Initializing this register to 3 will cause DSTUA TST106 to fail.
+            <p>The rewind operation is detailed above and is not repeated here.</p>
+            <p>Note: The documentation that describes the density select initialization for this
+               command is confusing and misleading. The TM03 Users Guide says that read-in preset
+               command should set the density to "800 bit/inch NRZI". Table 2-7 in the TM03 Users
+               Guide shows that the correct register setting for "800 bit/inch NRZI" is 3 (not 2
+               as described above). Initializing this register to 3 will cause DSTUA TST106 to fail.
                Furthermore, the schematic M8905/MR6 clearly shows this register initialized to 2.
+               It looks to me (I could be wrong...) that DEN[2] selects between 800 BPI NRZI and
+               1600 BPI PE density - so a register setting of eiter 2 and 3 would select 800 BPI NRZI.
                Somehow, these two settings must be equivalent to the Tape Transport.</p>
-            <p>Note also: Improper sequencing may cause spurious Unsafe indications (MTER[UNS]).  This will occur when a Preset command is
-               initiated which relies on the slave select change to slave 0 for the command to be valid.  In this case, the slave change
+            <p>Note also: Improper sequencing may cause spurious Unsafe indications (MTER[UNS]).
+               This will occur when a Preset command is initiated which relies on the slave select
+               change to slave 0 for the command to be valid.  In this case, the slave change
                must occur before other errors are checked when the command is initiated.</p>
           </td>
         </tr>
@@ -2120,9 +2140,11 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">Erase</p></td>
           <td>
             <p>The Erase Function erases approximately 3 inches of tape.</p>
-            <p>When 800 BPI density is selected, 2400 bytes of data is erased.  When 1600 BPI density is selected, 4800 bytes of data is erased.</p>
-            <p>Starting at the current position, erase the amount of tape indicated by the specified length and density as described above.
-               If the gap that is written overwrites an existing record, the following record is shortened appropriately.
+            <p>When 800 BPI density is selected, 2400 bytes of data is erased.  When 1600 BPI
+               density is selected, 4800 bytes of data is erased.</p>
+            <p>Starting at the current position, erase the amount of tape indicated by the
+               specified length and density as described above. If the gap that is written
+               overwrites an existing record, the following record is shortened appropriately.
                The tape is positioned after the gap.</p>
             <p>When completed, Erase does the following:</p>
             <ol>
@@ -2147,11 +2169,19 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">014</p></td>
           <td><p align="center">Space Forward</p></td>
           <td>
-            <p>Moves the tape forward (toward EOT) on the selected transport over the number of records
-               specified by the Frame Count register. This function aborts if a Tape Mark (TM) or End-Of-Tape (EOT)
-               indication is detected prior to specified frame count.</p>
-            <p>When a TM or EOT is detected, the contents of the Frame Count Register indicates the number of
-               records that were spaced over.</p>
+            <p>Moves the tape forward (toward EOT) on the selected transport over the number
+               of records specified by the Frame Count register. Each time a new record is
+               detected, the Frame Counter is incremented.  The Space Forward function
+               terminates when any of the following condtions exist:</p>
+              <ol>
+                <li>A Tape Mark (TM) is detected. In that case, assert Tape Mark (MTDS[TM] = 1)
+                    and the file is positioned just after the tape mark, or</li>
+                <li>An end-of-file is detected. In that case, assert End-of-Tape (MTDS[EOT] = 1)
+                    and the file is positioned at the end-of-file, or</li>
+                <li>The contents of the Frame Counter register is incremented to zero.</li>
+              </ol>
+            <p>When a TM or EOT is detected, the contents of the Frame Count Register
+               indicates the number of records that were spaced over.</p>
             <p>When completed, the Space Forward function:</p>
             <ol>
               <li>Asserts Attention Active (MTDS[ATA] = 1), and</li>
@@ -2164,8 +2194,16 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">Space Reverse</p></td>
           <td>
             <p>Moves the tape reverse (toward BOT) on the selected transport over the number
-               of records specified by the Frame Count register. This function aborts if a
-               Tape Mark (TM) or Beginning-Of-Tape (BOT) indication is detected prior to specified frame count.</p>
+               of records specified by the Frame Count register. Each time a new record is
+               detected, the Frame Counter is incremented. The Space Reverse function
+               terminates when any of the following condtions exist:</p>
+              <ol>
+                <li>A Tape Mark (TM) is detected. In that case, assert Tape Mark (MTDS[TM] = 1)
+                    and the file is positioned just before the tape mark, or</li>
+                <li>An beginning-of-file is detected. In that case, assert Beginning-of-Tape (MTDS[BOT] = 1)
+                    and the file is postioned at the beginning-of-file, or</li>
+                <li>The contents of the Frame Counter register is incremented to zero.</li>
+              </ol>
             <p>When a TM or BOT is detected, the contents of the Frame Count Register indicates the number of
                records that were spaced over.</p>
             <p>When completed, the Space Reverse function:</p>
@@ -2179,21 +2217,26 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">024</p></td>
           <td><p align="center">Write Check Forward</p></td>
           <td>
-            <p>At the start of the Write Check Forward operation, the contents of the Frame Count Register is set to zero.</p>
-            <p>The Write Check Forward operation does a word-by-word comparison between the contents of memory and the data
-               read from tape when the tape is moving in the forward direction.
-               The status registers are updated during the operation as follows:</p>
+            <p>At the start of the Write Check Forward operation, the contents of the Frame
+               Count Register is set to zero.</p>
+            <p>The Write Check Forward operation does a word-by-word comparison between the
+               contents of memory and the data read from tape when the tape is moving in
+               the forward direction (towards EOT). The status registers are updated during
+               the operation as follows:</p>
             <ul>
                <li>The Frame Counter is incremented for every byte read from tape.</li>
                <li>The Word Counter is incremented by two for every word read.</li>
                <li>The Base Address is incremented by two for every word read.</li>
             </ul>
-            <p>Note: the number of bytes per word varies depending on the selected tape format and is usually
-               either 4 bytes-per-word of 5 bytes-per-word.</p>
-            <p>The Write Check Forward operation terminates when any of the following conditions exist:</p>
+            <p>Note: the number of bytes per word varies depending on the selected tape
+               format and is usually either 4 bytes-per-word of 5 bytes-per-word.</p>
+            <p>The Write Check Forward operation terminates when any of the following
+               conditions exist:</p>
             <ol>
-               <li>A Tape Mark is detected. In that case, assert Tape Mark (MTDS[TM] = 1) and position the file past the tape mark, or</li>
-               <li>An end-of-file is detected.  In that case, assert End-of-Tape (MTDS[EOT] = 1) and position the file at the end-of-file, or</li>
+               <li>A Tape Mark is detected. In that case, assert Tape Mark (MTDS[TM] = 1)
+                   and position the file just after the tape mark, or</li>
+               <li>An end-of-file is detected.  In that case, assert End-of-Tape (MTDS[EOT] = 1)
+                   and position the file at the end-of-file, or</li>
                <li>The Word Count Register (MTWC) increments to zero.</li>
             </ol>
             <p>If a mismatch is detected, a Write Check Error is asserted (MTCS2[WCE] = 1).</p>
@@ -2225,8 +2268,23 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">034</p></td>
           <td><p align="center">Read Forward</p></td>
           <td>
-            <p>Reads one tape record on the selected transport in the forward
-              direction. The Record Length is set by Frame Count register.</p>
+            <p>At the start of the Read Forward operation, the contents of the Frame Count Register is set to zero.</p>
+            <p>The Read Forward operation reads data from the Tape File and transfers the data to memory while moving
+               the tape in the forward direction (towards EOT).
+               The status registers are updated during the operation as follows:</p>
+            <ul>
+               <li>The Frame Counter is incremented for every byte read from tape.</li>
+               <li>The Word Counter is incremented by two for every word read.</li>
+               <li>The Base Address is incremented by two for every word read.</li>
+            </ul>
+            <p>Note: the number of bytes per word varies depending on the selected tape format and is usually
+               either 4 bytes-per-word of 5 bytes-per-word.</p>
+            <p>The Read Forward operation terminates when any of the following conditions exist:</p>
+            <ol>
+               <li>A Tape Mark is detected. In that case, assert Tape Mark (MTDS[TM] = 1) and position the file just after the tape mark, or</li>
+               <li>An end-of-file is detected.  In that case, assert End-of-Tape (MTDS[EOT] = 1) and position the file at the end-of-file, or</li>
+               <li>The Word Count Register (MTWC) increments to zero.</li>
+            </ol>
             <p>When completed, the Read Forward function asserts Drive Ready (MTDS[DRY] = 1).</p>
           </td>
         </tr>
@@ -2234,9 +2292,25 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">037</p></td>
           <td><p align="center">Read Reverse</p></td>
           <td>
-            <p>Reads one tape record from the selected transport in the reverse
-               direction. The Record Length is set by Frame Count register.</p>
-            <p>When completed, the Read Read function asserts Drive Ready (MTDS[DRY] = 1).</p>
+            <p>At the start of the Read Read operation, the contents of the Frame Count Register is set to zero.</p>
+            <p>The Read Reverse operation reads data from the Tape File and transfers the data to memory while moving
+               the tape in the reverse direction (toward BOT).
+               The status registers are updated during the operation as follows:</p>
+            <ul>
+               <li>The Frame Counter is incremented for every byte read from tape.</li>
+               <li>The Word Counter is incremented by two for every word read.</li>
+               <li>The Base Address is deccremented by two for every word read.</li>
+            </ul>
+            <p>Note: the number of bytes per word varies depending on the selected tape format and is usually
+               either 4 bytes-per-word of 5 bytes-per-word.</p>
+            <p>The Read Reverse operation terminates when any of the following conditions exist:</p>
+            <ol>
+               <li>A Tape Mark is detected. In that case, assert Tape Mark (MTDS[TM] = 1) and position the file just before the tape mark, or</li>
+               <li>A beginning-of-file is detected.  In that case, assert Beginning-of-Tape (MTDS[BOT] = 1) and position the file at
+                   the beginning-of-file, or</li>
+               <li>The Word Count Register (MTWC) increments to zero.</li>
+            </ol>
+            <p>When completed, the Read Reverse function asserts Drive Ready (MTDS[DRY] = 1).</p>
           </td>
         </tr>
       </tbody>
@@ -2301,7 +2375,7 @@ This design eliminates the need for read/modify/write cycles and all the coheren
                In this case, the Tape Controller automatically negates the STB signal once the data has been read.
                In read mode, the console processor cannot negate the STB signal once asserted.</p>
             <p>Note: Read functions include Read Forward, Read Reverse, Write Check Forward, and Write Check Reverse.</p>
-            <p>During write functions, the Tape Controller will provide data to the console processor to write to a file, 
+            <p>During write functions, the Tape Controller will provide data to the console processor to write to a file,
                by asserting STB and asserting data on the DATA bits. When the console processor has read the data it should
                negate the STB signal. DATA should be ignored if STB is negated.
                In write mode, The console processor cannot assert STB.</p>
@@ -2514,7 +2588,7 @@ Tested by TST74.Tested by TST74.
 
 ## RDF NOT AT BOT STARTUP DLY
 
-## RDR STARTUP DLY 
+## RDR STARTUP DLY
 
 ## RDR SHUTDWN DLY
 
@@ -2538,7 +2612,7 @@ Tested by TST74.Tested by TST74.
 
 ## DATA TIME-1600BPI
 
-## AN INCH OF 800BPI SKEW TAPE 
+## AN INCH OF 800BPI SKEW TAPE
 
 # Console Processor Software
 
