@@ -10,7 +10,7 @@ In this implementation, the tape system is similar to a client/server system whe
 tape controller (client) requests access to tape data (read and write) via a register interface.
 The Console Processor (server) reads and writes standard SIMH ".tap" files, translates the data
 between a stream of bytes on the tape and 36-bit PDP-10 words (with some metadata on the side),
-and makes the data available to the FPGA-based tape controller.  In this case, metadata refers
+and makes the data available to the FPGA-based tape controller. In this case, metadata refers
 to tape objects like beginning-of-tape (BOT), end-of-tape (EOT), Tape Marks (TMs).
 
 The SIMH ".tap" format doesn't really create a distinction between PE or NRZI tape formats.
@@ -29,10 +29,10 @@ Although the DSTUA and DSTUB magtape diagnostics support the TM02 Tape Controlle
 other tape transports besides the TU77, only the TM03 and the TU77 are supported currently.
 
 I should probably mention that I have a pair of Kennedy 9400s that have the same "Pertec" interface
-as the TU77 - if I wanted the full experience watching of spinning tapes.  Mercifully I don't
+as the TU77 - if I wanted the full experience watching of spinning tapes. Mercifully I don't
 have enough FPGA pins available on the DE-10 Nano to implement the Pertec interface without some
 kind of an IO expander because a Pertec interface requires a <em>LOT</em> of pins - standard Pertec
-interface has two 50-pin connectors.  It might be more interesting to think about designing a
+interface has two 50-pin connectors. It might be more interesting to think about designing a
 generic USB-to-Pertec adapter and just plugging <em>that</em> into KS10 FPGA system. It also
 could be used for other things.
 
@@ -369,7 +369,7 @@ Some of the bits in the MTCS1 Register are implemented in the RH11 Controller an
             <p align="left">
               <p>Execute function specified in FUN field.</p>
               <p>GO is asserted by writing a 1 with proper parity (Parity Test (RHCS2[PAT]) negated).</p>
-              <p>GO is negated when the command completes.  Technically on read-back, GO is Drive Ready (MTDS[DRY]) negated.</p>
+              <p>GO is negated when the command completes. Technically on read-back, GO is Drive Ready (MTDS[DRY]) negated.</p>
               <p><em>This register is NOT reset by either the IO Bridge Clear or Controller Clear.</em></p>
               <p>As noted above, the unit will not execute a command with incorrect parity.</p>
             </p>
@@ -385,10 +385,10 @@ Some of the bits in the MTCS1 Register are implemented in the RH11 Controller an
 The Frame Count Register counts tape events.
 
 When writing to tapes, the Frame Count register is loaded with the two's complement of the number of
-frames to be written.  When the Frame Count register overflows to zero, the write operation terminates.
+frames to be written. When the Frame Count register overflows to zero, the write operation terminates.
 
 When reading or performing a write-check operation, the Frame Count need not be specified and is
-automatically reset to zero for those operation.  When the read or write-check operation is complete,
+automatically reset to zero for those operation. When the read or write-check operation is complete,
 the Frame Count register contains the number of frames read from tape.
 
 This register is located on the M8909 Board and is on Sheet MBI 8 of the schematic.
@@ -628,8 +628,8 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
             <p>Phase Encoder Status<p>
             <p>PES is asserted by the selected Tape Transport.</p>
             <p>PES is asserted when the density is set to 1600 BPI PE (MTTC[DEN] = 4); otherwise PES is negated.</p>
-            <p>Note: Normally the PES setting would be determined by reading the tape.  However, in this implementation
-               the NRZI/PE encoding is not part of the SIMH tape file format and has no meaning.  Therefore the PE bit
+            <p>Note: Normally the PES setting would be determined by reading the tape. However, in this implementation
+               the NRZI/PE encoding is not part of the SIMH tape file format and has no meaning. Therefore the PE bit
                is derived from the density so that the PES bit is always correct regardless of the density setting.</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
           </td>
@@ -643,7 +643,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
             <p>SDWN is asserted for 14 milliseconds by the selected Tape Transport whenever
                a motion command (forward, reverse, or rewind) is negated.</p>
             <p>SDWN is used by the tape transport to delay commands that cause tape motion
-               direction changes until after the tape stops.  This delay is elided if the
+               direction changes until after the tape stops. This delay is elided if the
                current command is in the same direction as the previous command.</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
             <p>Note: The 14 millisecond period is defined (for the TU77) in the
@@ -825,7 +825,7 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             </ol>
             <p>Note: a real TM03 would assert NEF if the Phase Encoder Status bit (MTDS[PES]) status bit
                mismatches the Density Select bits (MTTC[DEN]). This would occur if MTTC[DEN] is configured for 1600 BPI PE and
-               the PES bit indicates 800 BPI NRZI - or vice versa.  This cannot occur in this implementation because
+               the PES bit indicates 800 BPI NRZI - or vice versa. This cannot occur in this implementation because
                the NRZI/PE physical coding is not part of the SIMH tape file format.</p>
             <p>NEF is negated under the following conditions:</p>
             <ol>
@@ -952,10 +952,10 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>FMTE is asserted when a data transfer function is issued with an unsupported format code (MTTC[FMT]).</p>
             <p>For a TM03, the only supported functions are (octal):</p>
             <ol>
-              <li>  0 : PDP-10 Core Dump.  Requires M8915 or M8915-YA <em>Bit Fiddler</em> board.</li>
-              <li>  3 : PDP-10 Normal.  Requires M8915 or M8915-YA <em>Bit Fiddler</em> board.</li>
-              <li>014 : PDP-11 Normal.  Requires M8906 <em>Bit Fiddler</em> board.</li>
-              <li>016 : PDP-15 Normal.  Requires M8906 <em>Bit Fiddler</em> board.</li>
+              <li>  0 : PDP-10 Core Dump. Requires M8915 or M8915-YA <em>Bit Fiddler</em> board.</li>
+              <li>  3 : PDP-10 Normal. Requires M8915 or M8915-YA <em>Bit Fiddler</em> board.</li>
+              <li>014 : PDP-11 Normal. Requires M8906 <em>Bit Fiddler</em> board.</li>
+              <li>016 : PDP-15 Normal. Requires M8906 <em>Bit Fiddler</em> board.</li>
             </ol>
             <p>All other functions except those described above are unsupported and generate a Format Error.</p>
             <p>FMTE is negated under the following conditions:</p>
@@ -1284,7 +1284,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
           <td colspan="2">
             <p>Selected Slave Clock</p>
             <p>Writes ignored</p>
-            <p>The SWC2 clock is generated by the tape transport and depends on the tape speed.  The clock rate of the SWC2 bit is:</p>
+            <p>The SWC2 clock is generated by the tape transport and depends on the tape speed. The clock rate of the SWC2 bit is:</p>
             <ul>
               <li>9000 Hz for 45 inch per second transports (TE16) at 200 bytes per inch</li>
               <li>7500 Hz for 75 inch per second transports (TU45) at 200 bytes per inch (clock divided by 2).</li>
@@ -1479,7 +1479,7 @@ The information in the table below was extracted from the DSTUA diagnostic.
                 Vertical Odd Parity (the 9th bit) is not supported by SIMH because the tape file is assumed to be loss-less.
              <p>Writes Ignored.</p>
              <p>7CH is read as 0.</p>
-             <p>I don't know if mixing 7-track and 9-track devices on a single controller was supported or not.  Probably not.
+             <p>I don't know if mixing 7-track and 9-track devices on a single controller was supported or not. Probably not.
                 You can mix TU16s and TE16s on the same salve bus; but, you cannot mix TU16s and TU45s on the same slave bus.</p>
           </td>
         </tr>
@@ -1587,7 +1587,7 @@ The information in the table below was extracted from the DSTUA diagnostic.
 
 ### MT Serial Number Register (MTSN)
 
-The MTSN register reports the Serial Number of the tape drive.  The Serial Number is hardwired to the tape drive number. The values implemented in the FPGA are the same values that SIMH uses.
+The MTSN register reports the Serial Number of the tape drive. The Serial Number is hardwired to the tape drive number. The values implemented in the FPGA are the same values that SIMH uses.
 
 This register is located on the M8908 Board (single sheet).
 
@@ -2127,11 +2127,11 @@ The TM02/TM03/TU77 can execute the following commands:
                as described above). Initializing this register to 3 will cause DSTUA TST106 to fail.
                Furthermore, the schematic M8905/MR6 clearly shows this register initialized to 2.</p>
             <p>It looks to me (I could be wrong...) that only DEN[2] selects between 800 BPI NRZI and
-               1600 BPI PE density with this configuration of boards.  The two LSBs (DEN[1:0]) are
-               ignored.  Therefore a register setting of eiter 2 and 3 would select 800 BPI NRZI.</p>
+               1600 BPI PE density with this configuration of boards. The two LSBs (DEN[1:0]) are
+               ignored. Therefore a register setting of eiter 2 and 3 would select 800 BPI NRZI.</p>
             <p>Note also: Improper sequencing may cause spurious Unsafe indications (MTER[UNS]).
                This will occur when a Preset command is initiated which relies on the slave select
-               change to slave 0 for the command to be valid.  In this case, the slave change
+               change to slave 0 for the command to be valid. In this case, the slave change
                must occur before other errors are checked when the command is initiated.</p>
           </td>
         </tr>
@@ -2140,7 +2140,7 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">Erase</p></td>
           <td>
             <p>The Erase Function erases approximately 3 inches of tape.</p>
-            <p>When 800 BPI density is selected, 2400 bytes of data is erased.  When 1600 BPI
+            <p>When 800 BPI density is selected, 2400 bytes of data is erased. When 1600 BPI
                density is selected, 4800 bytes of data is erased.</p>
             <p>Starting at the current position, erase the amount of tape indicated by the
                specified length and density as described above. If the gap that is written
@@ -2225,8 +2225,8 @@ The TM02/TM03/TU77 can execute the following commands:
                the operation as follows:</p>
             <ul>
                <li>The Frame Counter is incremented for every byte read from tape.</li>
-               <li>The Word Counter is incremented by two for every word read.</li>
-               <li>The Base Address is incremented by two for every word read.</li>
+               <li>The Word Counter is incremented by two for every word compared with memory.</li>
+               <li>The Base Address is incremented by two for every word compared with memory.</li>
             </ul>
             <p>Note: the number of bytes per word varies depending on the selected tape
                format and is usually either 4 bytes-per-word of 5 bytes-per-word.</p>
@@ -2235,38 +2235,81 @@ The TM02/TM03/TU77 can execute the following commands:
             <ol>
                <li>A Tape Mark is detected. In that case, assert Tape Mark (MTDS[TM] = 1)
                    and position the file just after the tape mark, or</li>
-               <li>An end-of-file is detected.  In that case, assert End-of-Tape (MTDS[EOT] = 1)
+               <li>An end-of-file is detected. In that case, assert End-of-Tape (MTDS[EOT] = 1)
                    and position the file at the end-of-file, or</li>
                <li>The Frame Count Register (MTFC) increments to zero, or</li>
                <li>The Word Count Register (MTWC) increments to zero.</li>
             </ol>
-            <p>If a mismatch is detected, a Write Check Error is asserted (MTCS2[WCE] = 1).</p>
             <p>When completed, the Write Check Forward function asserts Drive Ready (MTDS[DRY] = 1)
                and the Frame Count Register contains the number of bytes (frames) read from the tape.</p>
-            <p>Note: as far as the tape transport is concerned, a Write Check operation is identical
-               to a Read operation.
+            <p>If a mismatch is detected, a Write Check Error is asserted (MTCS2[WCE] = 1).</p>
+            <p>Note: as far as the tape transport is concerned, a Write Check Forward operation
+               is identical to a Read Forward operation.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">027</p></td>
           <td><p align="center">Write Check Reverse</p></td>
           <td>
-            <p>Does a word-by-word comparison of specified memory with the data
-               read from tape in the reverse direction. The Record Length is set by Frame Count register.</p>
-            <p>If a mismatch is detected, the Write Check Error bit is asserted (MTCS2[WCE] = 1).</p>
+            <p>At the start of the Write Check Reverse operation, the contents of the Frame
+               Count Register is set to zero.</p>
+            <p>The Write Check Reverse operation does a word-by-word comparison between the
+               contents of memory and the data read from tape when the tape is moving in
+               the backward direction (towards BOT). The status registers are updated during
+               the operation as follows:</p>
+            <ul>
+               <li>The Frame Counter is incremented for every byte read from tape.</li>
+               <li>The Word Counter is incremented by two for every word compared with memory.</li>
+               <li>The Base Address is decremented by two for every word compared with memory.</li>
+            </ul>
+            <p>Note: the number of bytes per word varies depending on the selected tape
+               format and is usually either 4 bytes-per-word of 5 bytes-per-word.</p>
+            <p>The Write Check Reverse operation terminates when any of the following
+               conditions exist:</p>
+            <ol>
+               <li>A Tape Mark is detected. In that case, assert Tape Mark (MTDS[TM] = 1)
+                   and position the file just before the tape mark, or</li>
+               <li>An beginning-of-file is detected. In that case, assert Beginning-of-Tape
+                   (MTDS[BOT] = 1) and position the file at the beginning-of-file, or</li>
+               <li>The Frame Count Register (MTFC) increments to zero, or</li>
+               <li>The Word Count Register (MTWC) increments to zero.</li>
+            </ol>
             <p>When completed, the Write Check Reverse function asserts Drive Ready (MTDS[DRY] = 1)
                and the Frame Count Register contains the number of bytes (frames) read from the tape.</p>
-            <p>Note: as far as the tape transport is concerned, a Write Check operation is identical
-               to a Read operation.
+            <p>If a mismatch is detected, a Write Check Error is asserted (MTCS2[WCE] = 1).</p>
+            <p>Note: as far as the tape transport is concerned, a Write Check Reverse operation
+               is identical to a Read Reverse operation.
           </td>
         </tr>
         <tr>
           <td><p align="center">030</p></td>
           <td><p align="center">Write Forward</p></td>
           <td>
-            <p>Writes one tape record on the selected transport in the forward
-               direction. The Record Length is set by Frame Count register.</p>
+            <p>The Write Forward operation reads data from memory and transfers the data to the Tape File
+               while moving the tape in the forward direction (towards EOT).
+               The status registers are updated during the operation as follows:</p>
+            <ul>
+               <li>The Frame Counter is incremented for every byte written from tape.</li>
+               <li>The Word Counter is incremented by two for every word written to memory.</li>
+               <li>The Base Address is incremented by two for every word written to memory.</li>
+            </ul>
+            <p>Note: the number of bytes per word varies depending on the selected tape format and is usually
+               either 4 bytes-per-word of 5 bytes-per-word.</p>
+            <p>The Read Forward operation terminates when any of the following conditions exist:</p>
+            <ol>
+               <li>A Tape Mark is detected. In that case, assert Tape Mark (MTDS[TM] = 1) and position the file just after the tape mark, or</li>
+               <li>An end-of-file is detected. In that case, assert End-of-Tape (MTDS[EOT] = 1) and position the file at the end-of-file, or</li>
+               <li>The Frame Count Register (MTFC) increments to zero, or</li>
+               <li>The Word Count Register (MTWC) increments to zero.</li>
+            </ol>
             <p>When completed, the Write Forward function asserts Drive Ready (MTDS[DRY] = 1).</p>
+
+
+
+
+
+
+
           </td>
         </tr>
         <tr>
@@ -2279,16 +2322,15 @@ The TM02/TM03/TU77 can execute the following commands:
                The status registers are updated during the operation as follows:</p>
             <ul>
                <li>The Frame Counter is incremented for every byte read from tape.</li>
-               <li>The Word Counter is incremented by two for every word read.</li>
-               <li>The Base Address is incremented by two for every word read.</li>
+               <li>The Word Counter is incremented by two for every word written to memory.</li>
+               <li>The Base Address is incremented by two for every word written to memory.</li>
             </ul>
             <p>Note: the number of bytes per word varies depending on the selected tape format and is usually
                either 4 bytes-per-word of 5 bytes-per-word.</p>
             <p>The Read Forward operation terminates when any of the following conditions exist:</p>
             <ol>
                <li>A Tape Mark is detected. In that case, assert Tape Mark (MTDS[TM] = 1) and position the file just after the tape mark, or</li>
-               <li>An end-of-file is detected.  In that case, assert End-of-Tape (MTDS[EOT] = 1) and position the file at the end-of-file, or</li>
-               <li>The Frame Count Register (MTFC) increments to zero, or</li>
+               <li>An end-of-file is detected. In that case, assert End-of-Tape (MTDS[EOT] = 1) and position the file at the end-of-file, or</li>
                <li>The Word Count Register (MTWC) increments to zero.</li>
             </ol>
             <p>When completed, the Read Forward function asserts Drive Ready (MTDS[DRY] = 1)
@@ -2313,9 +2355,8 @@ The TM02/TM03/TU77 can execute the following commands:
             <p>The Read Reverse operation terminates when any of the following conditions exist:</p>
             <ol>
                <li>A Tape Mark is detected. In that case, assert Tape Mark (MTDS[TM] = 1) and position the file just before the tape mark, or</li>
-               <li>A beginning-of-file is detected.  In that case, assert Beginning-of-Tape (MTDS[BOT] = 1) and position the file at
+               <li>A beginning-of-file is detected. In that case, assert Beginning-of-Tape (MTDS[BOT] = 1) and position the file at
                    the beginning-of-file, or</li>
-               <li>The Frame Count Register (MTFC) increments to zero, or</li>
                <li>The Word Count Register (MTWC) increments to zero.</li>
             </ol>
             <p>When completed, the Read Reverse function asserts Drive Ready (MTDS[DRY] = 1)
@@ -2334,7 +2375,7 @@ The MTDIR is a KS10 FPGA register that allows the MT hardware to interact with t
 In the KS10 FPGA, the MT implementation is almost a client/server arrangement where the console
 processor performs all of the tape formatting and performs all of the file IO. The tape controller
 is implemented in the FPGA and makes file read/write requests of the console processor. The tape
-controller is the master.  The console processor is slave.
+controller is the master. The console processor is slave.
 
 Tape formatting includes all of the conversion between bytes-in-a-file and 36-bit words.
 
@@ -2560,7 +2601,7 @@ This design eliminates the need for read/modify/write cycles and all the coheren
             <p>See operation of the STB bit above for a description of how to read and write to the DATA bits.</p>
             <p>During read operations, DATA is write-only. During write operations, DATA is read-only.</p>
             <p>The console processor performs all of the tape formatting which involves translating bytes on the tape into 36-bit PDP-10 words
-               and vice-versa.  The console processor supports the same formats that the DEC TM03 supports.</p>
+               and vice-versa. The console processor supports the same formats that the DEC TM03 supports.</p>
             <p>Note: There is an endian swap in this register.</p>
           </td>
         </tr>
@@ -2645,7 +2686,7 @@ tape that is sensed by the tape transport drive. In this system where the magtap
 using a file, the physical EOT is indicated on read forward operations at the end-of-file (EOF).
 When writes are performed, the end-of-file (and therefore physical EOT) can change without
 indication except when the file size becomes greater than 46,080,000 bytes (for tapes formatted
-at 1600 BPI) or 23,040,000 bytes (for tapes formatted at 800 BPI).  When this file size is
+at 1600 BPI) or 23,040,000 bytes (for tapes formatted at 800 BPI). When this file size is
 exceeded, the physical EOT is indicated on both read and writes.
 
 Note: The file sizes above assume 2400 foot tapes, 12 inches per foot, and densities of either
