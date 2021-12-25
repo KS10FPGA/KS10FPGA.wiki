@@ -1816,7 +1816,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
         </tr>
         <tr>
           <td colspan="2">
-            <p>It looks to me (I could be wrong...) that DEN[2] selects between 800 BPI NRZI and 1600 BPI PE density
+            <p>It looks to me (I could be wrong...) that only DEN[2] selects between 800 BPI NRZI and 1600 BPI PE density
                with this configuration of boards - the two LSBs (DEN[1:0]) are ignored.
                See notes regarding the description of the density initialization associated with the Preset function.</p>
           </td>
@@ -2111,13 +2111,13 @@ The TM02/TM03/TU77 can execute the following commands:
             <p>The Read-In Preset function does the following:</p>
             <ol>
               <li>Modifies the Tape Control register (MTTC) as follows:</li>
-                <ol>
+                <ol type="a">
                   <li>Sets Slave Select to Unit 0 (MTTC[SS] = 0), and</li>
                   <li>Sets Odd Parity (MTTC[EVPAR] = 0), and</li>
                   <li>Sets the format select to PDP-10 core dump format (MTTC[FMT] = 0), and</li>
-                  <li>Sets the density to 800 BPI NRZI (MTTC[DEN] = 2);</li>
+                  <li>Sets the density to 800 BPI NRZI (MTTC[DEN] = 2); and then</li>
                 </ol>
-              <li>then causes slave 0 to rewind.</li>
+              <li>Causes slave 0 to rewind.</li>
             </ol>
             <p>The rewind operation is detailed above and is not repeated here.</p>
             <p>Note: The documentation that describes the density select initialization for this
@@ -2125,10 +2125,10 @@ The TM02/TM03/TU77 can execute the following commands:
                command should set the density to "800 bit/inch NRZI". Table 2-7 in the TM03 Users
                Guide shows that the correct register setting for "800 bit/inch NRZI" is 3 (not 2
                as described above). Initializing this register to 3 will cause DSTUA TST106 to fail.
-               Furthermore, the schematic M8905/MR6 clearly shows this register initialized to 2.
-               It looks to me (I could be wrong...) that DEN[2] selects between 800 BPI NRZI and
-               1600 BPI PE density - so a register setting of eiter 2 and 3 would select 800 BPI NRZI.
-               Somehow, these two settings must be equivalent to the Tape Transport.</p>
+               Furthermore, the schematic M8905/MR6 clearly shows this register initialized to 2.</p>
+            <p>It looks to me (I could be wrong...) that only DEN[2] selects between 800 BPI NRZI and
+               1600 BPI PE density with this configuration of boards.  The two LSBs (DEN[1:0]) are
+               ignored.  Therefore a register setting of eiter 2 and 3 would select 800 BPI NRZI.</p>
             <p>Note also: Improper sequencing may cause spurious Unsafe indications (MTER[UNS]).
                This will occur when a Preset command is initiated which relies on the slave select
                change to slave 0 for the command to be valid.  In this case, the slave change
@@ -2169,15 +2169,15 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">014</p></td>
           <td><p align="center">Space Forward</p></td>
           <td>
-            <p>Moves the tape forward (toward EOT) on the selected transport over the number
-               of records specified by the Frame Count register. Each time a new record is
-               detected, the Frame Counter is incremented.  The Space Forward function
-               terminates when any of the following condtions exist:</p>
+            <p>The Space Forward command moves the tape forward (toward EOT) on the selected
+               transport over the number of records specified by the Frame Count register.
+               Each time a new record is detected, the Frame Counter is incremented.
+               The Space Forward function terminates when any of the following condtions exist:</p>
               <ol>
                 <li>A Tape Mark (TM) is detected. In that case, assert Tape Mark (MTDS[TM] = 1)
-                    and the file is positioned just after the tape mark, or</li>
+                    and position the file just after the tape mark, or</li>
                 <li>An end-of-file is detected. In that case, assert End-of-Tape (MTDS[EOT] = 1)
-                    and the file is positioned at the end-of-file, or</li>
+                    and position the file at the end-of-file, or</li>
                 <li>The contents of the Frame Counter register is incremented to zero.</li>
               </ol>
             <p>When a TM or EOT is detected, the contents of the Frame Count Register
@@ -2237,11 +2237,14 @@ The TM02/TM03/TU77 can execute the following commands:
                    and position the file just after the tape mark, or</li>
                <li>An end-of-file is detected.  In that case, assert End-of-Tape (MTDS[EOT] = 1)
                    and position the file at the end-of-file, or</li>
+               <li>The Frame Count Register (MTFC) increments to zero, or</li>
                <li>The Word Count Register (MTWC) increments to zero.</li>
             </ol>
             <p>If a mismatch is detected, a Write Check Error is asserted (MTCS2[WCE] = 1).</p>
-            <p>When completed, the Write Check Forward function asserts Drive Ready (MTDS[DRY] = 1).</p>
-            <p>Note: as far as the tape transport is concerned, a Write Check operation is identical to a Read operation.
+            <p>When completed, the Write Check Forward function asserts Drive Ready (MTDS[DRY] = 1)
+               and the Frame Count Register contains the number of bytes (frames) read from the tape.</p>
+            <p>Note: as far as the tape transport is concerned, a Write Check operation is identical
+               to a Read operation.
           </td>
         </tr>
         <tr>
@@ -2251,8 +2254,10 @@ The TM02/TM03/TU77 can execute the following commands:
             <p>Does a word-by-word comparison of specified memory with the data
                read from tape in the reverse direction. The Record Length is set by Frame Count register.</p>
             <p>If a mismatch is detected, the Write Check Error bit is asserted (MTCS2[WCE] = 1).</p>
-            <p>When completed, the Write Check Reverse function asserts Drive Ready (MTDS[DRY] = 1).</p>
-            <p>Note: as far as the tape transport is concerned, a Write Check operation is identical to a Read operation.
+            <p>When completed, the Write Check Reverse function asserts Drive Ready (MTDS[DRY] = 1)
+               and the Frame Count Register contains the number of bytes (frames) read from the tape.</p>
+            <p>Note: as far as the tape transport is concerned, a Write Check operation is identical
+               to a Read operation.
           </td>
         </tr>
         <tr>
@@ -2283,9 +2288,11 @@ The TM02/TM03/TU77 can execute the following commands:
             <ol>
                <li>A Tape Mark is detected. In that case, assert Tape Mark (MTDS[TM] = 1) and position the file just after the tape mark, or</li>
                <li>An end-of-file is detected.  In that case, assert End-of-Tape (MTDS[EOT] = 1) and position the file at the end-of-file, or</li>
+               <li>The Frame Count Register (MTFC) increments to zero, or</li>
                <li>The Word Count Register (MTWC) increments to zero.</li>
             </ol>
-            <p>When completed, the Read Forward function asserts Drive Ready (MTDS[DRY] = 1).</p>
+            <p>When completed, the Read Forward function asserts Drive Ready (MTDS[DRY] = 1)
+               and the Frame Count Register contains the number of bytes (frames) read from the tape.</p>
           </td>
         </tr>
         <tr>
@@ -2308,9 +2315,11 @@ The TM02/TM03/TU77 can execute the following commands:
                <li>A Tape Mark is detected. In that case, assert Tape Mark (MTDS[TM] = 1) and position the file just before the tape mark, or</li>
                <li>A beginning-of-file is detected.  In that case, assert Beginning-of-Tape (MTDS[BOT] = 1) and position the file at
                    the beginning-of-file, or</li>
+               <li>The Frame Count Register (MTFC) increments to zero, or</li>
                <li>The Word Count Register (MTWC) increments to zero.</li>
             </ol>
-            <p>When completed, the Read Reverse function asserts Drive Ready (MTDS[DRY] = 1).</p>
+            <p>When completed, the Read Reverse function asserts Drive Ready (MTDS[DRY] = 1)
+               and the Frame Count Register contains the number of bytes (frames) read from the tape.</p>
           </td>
         </tr>
       </tbody>
