@@ -2303,13 +2303,6 @@ The TM02/TM03/TU77 can execute the following commands:
                <li>The Word Count Register (MTWC) increments to zero.</li>
             </ol>
             <p>When completed, the Write Forward function asserts Drive Ready (MTDS[DRY] = 1).</p>
-
-
-
-
-
-
-
           </td>
         </tr>
         <tr>
