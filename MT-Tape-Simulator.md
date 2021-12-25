@@ -2340,16 +2340,16 @@ The TM02/TM03/TU77 can execute the following commands:
                The status registers are updated during the operation as follows:</p>
             <ul>
                <li>The Frame Counter is incremented for every byte read from tape.</li>
-               <li>The Word Counter is incremented by two for every word read.</li>
-               <li>The Base Address is deccremented by two for every word read.</li>
+               <li>The Word Counter is incremented by two for every word written to memory.</li>
+               <li>The Base Address is decremented by two for every word written to memory.</li>
             </ul>
             <p>Note: the number of bytes per word varies depending on the selected tape format and is usually
                either 4 bytes-per-word of 5 bytes-per-word.</p>
             <p>The Read Reverse operation terminates when any of the following conditions exist:</p>
             <ol>
                <li>A Tape Mark is detected. In that case, assert Tape Mark (MTDS[TM] = 1) and position the file just before the tape mark, or</li>
-               <li>A beginning-of-file is detected. In that case, assert Beginning-of-Tape (MTDS[BOT] = 1) and position the file at
-                   the beginning-of-file, or</li>
+               <li>A beginning-of-file is detected. In that case, assert Beginning-of-Tape (MTDS[BOT] = 1)
+                   and position the file at the beginning-of-file, or</li>
                <li>The Word Count Register (MTWC) increments to zero.</li>
             </ol>
             <p>When completed, the Read Reverse function asserts Drive Ready (MTDS[DRY] = 1)
