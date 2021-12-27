@@ -2128,7 +2128,7 @@ The TM02/TM03/TU77 can execute the following commands:
                Furthermore, the schematic M8905/MR6 clearly shows this register initialized to 2.</p>
             <p>It looks to me (I could be wrong...) that only DEN[2] selects between 800 BPI NRZI and
                1600 BPI PE density with this configuration of boards. The two LSBs (DEN[1:0]) are
-               ignored. Therefore a register setting of eiter 2 and 3 would select 800 BPI NRZI.</p>
+               ignored. Therefore a register setting of either 2 and 3 would select 800 BPI NRZI.</p>
             <p>Note also: Improper sequencing may cause spurious Unsafe indications (MTER[UNS]).
                This will occur when a Preset command is initiated which relies on the slave select
                change to slave 0 for the command to be valid. In this case, the slave change
