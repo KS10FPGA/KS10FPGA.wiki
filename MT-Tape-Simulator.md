@@ -2157,7 +2157,8 @@ The TM02/TM03/TU77 can execute the following commands:
           <td><p align="center">013</p></td>
           <td><p align="center">Write Tape Mark</p></td>
           <td>
-            <p>Writes a special tape mark meta-data character on the selected tape transport.<p>
+            <p>Writes a special tape mark meta-data character on the selected tape transport and
+               positions the file just after the new tape mark.<p>
             <p>When completed, Write Tape Mark does the following:</p>
             <ol>
               <li>Asserts Attention Active (MTDS[ATA] = 1), and</li>
@@ -2196,12 +2197,12 @@ The TM02/TM03/TU77 can execute the following commands:
             <p>Moves the tape reverse (toward BOT) on the selected transport over the number
                of records specified by the Frame Count register. Each time a new record is
                detected, the Frame Counter is incremented. The Space Reverse function
-               terminates when any of the following condtions exist:</p>
+               terminates when any of the following conditions exist:</p>
               <ol>
                 <li>A Tape Mark (TM) is detected. In that case, assert Tape Mark (MTDS[TM] = 1)
                     and the file is positioned just before the tape mark, or</li>
                 <li>An beginning-of-file is detected. In that case, assert Beginning-of-Tape (MTDS[BOT] = 1)
-                    and the file is postioned at the beginning-of-file, or</li>
+                    and the file is postitioned at the beginning-of-file, or</li>
                 <li>The contents of the Frame Counter register is incremented to zero.</li>
               </ol>
             <p>When a TM or BOT is detected, the contents of the Frame Count Register indicates the number of
