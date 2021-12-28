@@ -702,8 +702,9 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Slave Attention</p>
-            <p>SLA is asserted bythe selected Tape Transport which requires attention due to coming on-line.</p>
-            <p>SLA is cleared by asserting <em>Drive Clear (RHCS1[CLR] / MTCS1[CLR])</em> or asserting <em>IO Bridge Clear (UBASR[INI])</em>.
+            <p>SLA is asserted when the selected Tape Transport transitions from off-line to on-line.</p>
+            <p>If interrupts are enabled, this raises an interrupt; since SLA asserts ATA, and ATA raises an interrupt.</p>
+            <p>SLA is cleared by asserting <em>Drive Clear (RHCS1[CLR] / MTCS1[CLR])</em> or asserting <em>IO Bridge Clear (UBASR[INI])</em></p>.
           </td>
         </tr>
       </tbody>
