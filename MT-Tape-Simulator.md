@@ -1503,7 +1503,8 @@ The information in the table below was extracted from the DSTUA diagnostic.
           <td>
              <p>Slave Present</p>
              <p>Writes Ignored.</p>
-             <p>SPR is asserted after the transport is powered-up and the selection code has been written to the MTCC register; otherwise negated.</p>
+             <p>SPR is asserted after the transport is powered-up and the selection code has been
+                written to the Tape Control Register (MTTC[SS]) register; otherwise negated.</p>
           </td>
         </tr>
         <tr>
