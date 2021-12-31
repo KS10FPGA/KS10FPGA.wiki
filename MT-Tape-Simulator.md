@@ -1942,6 +1942,7 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td>
             <p>PDP-11 Core Dump</p>
             <p>4x 4-bit characters.</p>
+            <p>This format requires the M8906 <em>Bit Fiddler</em> board.</p>
             <p>Not supported.</p>
           </td>
         </tr>
