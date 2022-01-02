@@ -1859,13 +1859,15 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td>
             <p>PDP-15 Core Dump</p>
             <p>3x 6-bit characters.</p>
+            <p>This is also described at PDP-10 "7TRK" in some documents.</p>
             <p>Not supported.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">2</p></td>
           <td>
-            <p>Reserved</p>
+            <p>PDP-10 ASCII</p>
+            <p>This mode is documented in the DSTUA diagnostics and appears to be supported by the TM02.</p>
             <p>Not supported.</p>
           </td>
         </tr>
