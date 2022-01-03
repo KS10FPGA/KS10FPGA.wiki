@@ -1270,12 +1270,15 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Maintenance Data Field</p>
+            <p>Contains the Longitudinal Redundancy Check Character (LRCC) of the last record after NRZI transfers.<p>
+            <p>Buffers the data generated during wraparound operations.<p>
             <p>MDF is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
               <li>Asserting Controller Clear, or </li>
               <li>Asserting Drive Clear.</li>
             </ol>
+            <p>Note: The LRCC parity is reported in the low order bit of this register (MDF[0]).<p>
           </td>
         </tr>
         <tr>
