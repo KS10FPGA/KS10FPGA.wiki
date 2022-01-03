@@ -1834,6 +1834,8 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
              <p>Apparently the TM02/TM03 supported multiple "Bit Fiddler" boards depending on the processor and tape transport.
                 This section describes the M8915-YA which was used with the PDP-10 and the TU-77 Tape Transport.</p>
              <p>For additional information on Tape Formats, see:</p>
+             <p><a href="http://www.bitsavers.org/pdf/dec/magtape/tu16/EK-TU16-MM-002_TU16_TM02_Tape_Drive_System_Maintenance_Manual.pdf">
+                TU16/TM02 Tape Drive System Maintenance Manual - EK-TU16-MM-002</a></p>
              <p><a href="http://bitsavers.org/pdf/dec/magtape/tm03/TM03_UsersGuide.pdf">
                 TM03 Magnetic Tape Formatter Technical Manual - EK-0TM03-TM-002</a> Revised July 1979.</p>
              <p><a href="http://www.bitsavers.org/pdf/dec/pdp10/TOPS10_softwareNotebooks/vol03/AA_L412A_Tape_Processing_Manual_Jul82.pdf">
@@ -1848,38 +1850,42 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
         <tr>
           <td><p align="center">0</p></td>
           <td>
-            <p>PDP-10 Core Dump</p>
+            <p>PDP-10 Core Dump (TM02/TM03)</p>
             <p>On a 9-track tape, the PDP-10 Core Dump mode stores one 36-bit word of data in five 8-bit bytes.
                Note that the last frame is only half used (4-bits are always zero on reads and ignored on writes).</p>
-            <p>This format requires the M8915 or M8915-YA <em>Bit Fiddler</em> board.</p>
+            <p>In the TM02, this format requires the M-TBD <em>Bit Fiddler</em> board.</p>
+            <p>In the TM03, this format requires the M8915 or M8915-YA <em>Bit Fiddler</em> board.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">1</p></td>
           <td>
-            <p>PDP-15 Core Dump</p>
-            <p>3x 6-bit characters.</p>
-            <p>This is also described at PDP-10 "7TRK" in some documents.</p>
-            <p>Not supported.</p>
+            <p>PDP-10 Seven Track (TM02 only)</p>
+            <p>6x 6-bit characters.</p>
+            <p>In the TM02, this format requires the M8914 <em>Bit Fiddler</em> board.</p>
+            <p>In the TM03, this format is not supported.</p>
+            <p>Because the KS10 FPGA does only supports the TM03, this format is not supported.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">2</p></td>
           <td>
-            <p>PDP-10 ASCII</p>
-            <p>This mode is documented in the DSTUA diagnostics and appears to be supported by the TM02.</p>
-            <p>Not supported.</p>
+            <p>PDP-10 ASCII (TM02 only)</p>
+            <p>In the TM02, this format requires the M8914 <em>Bit Fiddler</em> board.</p>
+            <p>In the TM03, this format is not supported.</p>
+            <p>Because the KS10 FPGA does only supports the TM03, this format is not supported.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">3</p></td>
           <td>
-            <p>PDP-10 Compatibility</p>
+            <p>PDP-10 Compatibility (TM02/TM03)</p>
             <p>On a 9-track tape, the PDP-10 ASCII (8-bit) mode stores 32-bit data in four 8-bit bytes.</p>
             <p>On reads, the contents of the 4 LSBs of 36-bit word are undefined. The 4 LSBs either contain zeroes or
                copies of the parity bits depending on the tape drive and/or tape formatter.</p>
             <p>On writes, the contents of the 4 LSBs of 36-bit word are ignored and are not written to tape.</p>
-            <p>This format requires the M8915 or M8915-YA <em>Bit Fiddler</em> board.</p>
+            <p>In the TM02, this format requires the M8914 <em>Bit Fiddler</em> board.</p>
+            <p>In the TM03, this format requires the M8915 or M8915-YA <em>Bit Fiddler</em> board.</p>
           </td>
         </tr>
         <tr>
@@ -1935,8 +1941,10 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td>
             <p>PDP-11 Normal</p>
             <p>2x 8-bit characters.</p>
-            <p>This format requires the M8906 <em>Bit Fiddler</em> board.</p>
-            <p>Not supported.</p>
+            <p>In the TM02, this format is not supported.</p>
+            <p>In the TM03, this format requires the M8906 <em>Bit Fiddler</em> board.</p>
+            <p>In PDP-10 applications, this mode is not supported although it does not raise a Format Error (MTER[FMTE]) when selected.
+               The Format Error is tested by DSTUA TST72.</p>
           </td>
         </tr>
         <tr>
@@ -1944,7 +1952,6 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
           <td>
             <p>PDP-11 Core Dump</p>
             <p>4x 4-bit characters.</p>
-            <p>This format requires the M8906 <em>Bit Fiddler</em> board.</p>
             <p>Not supported.</p>
           </td>
         </tr>
@@ -1954,7 +1961,8 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
             <p>PDP-15 Normal</p>
             <p>2x 8-bit characters.</p>
             <p>This format requires the M8906 <em>Bit Fiddler</em> board.</p>
-            <p>Not supported.</p>
+            <p>In PDP-10 applications, this mode is not supported although it does not raise a Format Error (MTER[FMTE]) when selected.
+               The Format Error is tested by DSTUA TST72.</p>
           </td>
         </tr>
         <tr>
