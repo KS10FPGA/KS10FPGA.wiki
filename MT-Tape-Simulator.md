@@ -2717,8 +2717,126 @@ The console processor performs all of the formatting normally associated with th
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/coredump_format.png"></p>
 <p align="center">PDP-10 Core Dump Format</p>
 
-# Status
+# RH11/TM03/TU45 Status
+
+## Diagnostic Transcripts
+
+This section summarizes the results of executing the relevant diagnostic programs.
+
+### DSTUA Basic Device Diagnostic Results
 
 <pre>
-Don't ask...
+DECSYSTEM 2020 RH11-TM02/03-TU45/TU77 BASIC DEVICE DIAGNOSTIC (DSTUA)
+VERSION 0.3, SV=0.3, CPU#=2020, MCV=130, MCO=470, HO=0, KASW=003740 000000
+
+TTY SWITCH CONTROL ? - 0,S OR Y <CR> - y
+
+LH SWITCHES <# OR ?> - 0
+RH SWITCHES <# OR ?> - 400000
+SWITCHES = 000000 400000
+
+MEMORY MAP =
+FROM     TO          SIZE/K
+00000000 03777777       1024
+
+SPECIFY TM (3=TM03,2=TM02,CR WILL TEST ALL ON-LINE DRIVES)
+
+CONFIGURATION:
+RH11#  3772440
+TM03#0  TU77 #'S:  0
+
+NOTE: ANY TAPES MOUNTED WRITE-ENABLED MAY BE WRITTEN ON.
+
+WHAT TEST (H<CR> FOR HELP):
+
+BASIC TEST
+
+BASIC TEST PART 1
+TAPE: Got GO. FUN was "Rewind" (003), DEN was "200 BPI NRZI" (000), FMT was "PDP-10 Core Dump" (000), SLV was 0.
+TST1
+TST2
+
+NOW TESTING TM03#0 USING TU77 SLAVE #0 ***********
+TST3
+TST4
+TST5
+TST6
+TST7
+TST10
+TST11
+TST12
+TST13
+TST13A
+TST13B
+TST13C
+TST13D
+TST13E
+</pre>
+
+### DSTUB Reliability Diagnostic Results
+
+<pre>
+DECSYSTEM 2020 RH11-TM02/03-TU16/TU45/TU77 RELIABILITY DIAGNOSTIC(DSTUB)
+VERSION 0.5, SV=0.3, CPU#=2020, MCV=130, MCO=470, HO=0, KASW=003740 000000
+
+TTY SWITCH CONTROL ? - 0,S OR Y <CR> - y
+
+LH SWITCHES <# OR ?> - 0
+RH SWITCHES <# OR ?> - 400000
+SWITCHES = 000000 400000
+
+MEMORY MAP =
+FROM     TO          SIZE/K
+00000000 03777777       1024
+
+SPECIFY TM (3=TM03,2=TM02,CR WILL TEST ALL ON-LINE DRIVES)
+
+CONFIGURATION:
+RH11#  3772440
+TM03#0  TU77 #'S:  0
+   SN= 0018.
+
+
+NOTE: ANY TAPES MOUNTED WRITE-ENABLED MAY BE WRITTEN ON.
+
+WHAT TEST (H<CR> FOR HELP):
+TYPE NUMBER OF PROGRAM PASSES (DECIMAL) (CR=INFINITE):  1
+TST2
+1600BPI RELIABILITY TEST
+TM03/TU77 0/0   SN= 0018.
+
+TST3
+800BPI RELIABILITY TEST
+
+CURRENT TEST= 3;  CURRENT BUNCH= 1.;  STATISTICS:
+
+TM03/TU77 0/0 IN 1600BPI MODE
+        RECORDS*        SERS*   HERS*   BS/DERS NR OF WDS*
+WRITE:  3.              0.      0.      0.      64.
+RD FWD: 1.              0.      0.      0.      64.
+RD REV: 1.              0.      0.      0.      64.
+NO DEAD TRKS
+
+TM03/TU77 0/0 IN NRZI MODE
+        RECORDS*        SERS*   HERS*   BS/DERS NR OF WDS*
+WRITE:  2585.           0.      0.      0.      5121560.
+RD FWD: 2583.           0.      0.      0.      5121560.
+RD REV: 2583.           0.      0.      0.      5121560.
+
+SMMON CMD -
+
+</pre>
+
+# RH11/TM03/TU45 (MT) Status Summary
+
+The MT system is a work in progress.
+
+The diagnostic status is summarized below:
+
+<pre>
+                                   DIAGNOSTIC                                  Result
+------------------------------------------------------------------------------ ------
+DECSYSTEM 2020 RH11-TM02/03-TU45/TU77 BASIC DEVICE DIAGNOSTIC (DSTUA)            <strong>Fail</strong>
+DECSYSTEM 2020 RH11-TM02/03-TU16/TU45/TU77 RELIABILITY DIAGNOSTIC(DSTUB)       Pass  
+
 </pre>
