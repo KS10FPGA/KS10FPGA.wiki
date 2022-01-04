@@ -2812,9 +2812,9 @@ CURRENT TEST= 3;  CURRENT BUNCH= 1.;  STATISTICS:
 
 TM03/TU77 0/0 IN 1600BPI MODE
         RECORDS*        SERS*   HERS*   BS/DERS NR OF WDS*
-WRITE:  3.              0.      0.      0.      64.
-RD FWD: 1.              0.      0.      0.      64.
-RD REV: 1.              0.      0.      0.      64.
+WRITE:  5106.           0.      0.      0.      10238195.
+RD FWD: 5104.           0.      0.      0.      10238195.
+RD REV: 5104.           0.      0.      0.      10238195.
 NO DEAD TRKS
 
 TM03/TU77 0/0 IN NRZI MODE
