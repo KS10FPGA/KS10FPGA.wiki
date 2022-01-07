@@ -625,13 +625,16 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">PES</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p>Phase Encoder Status<p>
+            <p>Phase Encoded Status<p>
             <p>PES is asserted by the selected Tape Transport.</p>
-            <p>PES is asserted when the density is set to 1600 BPI PE (MTTC[DEN] = 4); otherwise PES is negated.</p>
-            <p>Note: Normally the PES setting would be determined by reading the tape. However, in this implementation
-               the NRZI/PE encoding is not part of the SIMH tape file format and has no meaning. Therefore the PE bit
-               is derived from the density so that the PES bit is always correct regardless of the density setting.</p>
-            <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
+            <p>PES emulates the PE/NRZI formatting state off the tape. Unlike a real tape, this state is only semi-persistent
+               because it is not written on the tape. PES, however, is not affect  by the Drive Clear command or the the
+               Massbus Init signal which is good enough to pass the diagnostics.</p>
+            <p>PES is negated when the tape transport is taken off-line (or unloaded), or the tape transport is written
+               in NRZI mode (MTTC[DEN] != 4) at BOT.</p>
+            <p>PES is asserted when the tape transport is written in PE mode (MTTC[DEN] == 4) at BOT.</p>
+            <p>PES is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
+            <p>Note: Writing to the tape would create incompatabilities with the SIMH which is undesirable.</p>
           </td>
         </tr>
         <tr>
@@ -647,8 +650,8 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
                current command is in the same direction as the previous command.</p>
             <p>This bit is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
             <p>Note: The 14 millisecond period is defined (for the TU77) in the
-               <a href="http://bitsavers.trailing-edge.com/pdf/dec/magtape/tu77/EK-2TU77-TM-002_TechJan84.pdf">TU77 Magnetic Tape Transport Technical
-                Manual Volume 2 (EK-2TUJ77-TM-002)</a> on the bottom of Page 5-11.</p>
+               <a href="http://bitsavers.trailing-edge.com/pdf/dec/magtape/tu77/EK-2TU77-TM-002_TechJan84.pdf">
+               TU77 Magnetic Tape Transport Technical Manual Volume 2 (EK-2TUJ77-TM-002)</a> on the bottom of Page 5-11.</p>
           </td>
         </tr>
         <tr>
@@ -657,11 +660,12 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
           <td><p align="center">R</p></td>
           <td>
             <p>Identification Burst</p>
-            <p>IDB is asserted by the Tape Control Unit (TCU).</p>
-            <p>Not implemented.</p>
+            <p>IDB is asserted by the selected Tape Transport.</p>
+            <p>On a tape that is formatted for PE (see the PES bit), IDB is asserted during any Read Forward,
+               Write Forward or Space Forward operation that begins at BOT.</p>
             <p>IDB is negated by:</p>
             <ol>
-              <li>Any another command is issued, or</li>
+              <li>Any another command is issued (not at BOT), or</li>
               <li>Asserting IO Bridge Clear, or </li>
               <li>Asserting Controller Clear, or </li>
               <li>Issuing a Drive Clear Commands to every slave device.</li>
@@ -822,18 +826,17 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
               <li>A space reverse, read reverse, or write check reverse is issued when the tape is at BOT, or</li>
               <li>A space or write operation is issued when Frame Count Status is zero (MTTC[FCS] = 0), or</li>
               <li>A read or write operation is attempted with an NRZI format (MTTC[DEN] < 4)
-                   and the initial value in the Frame Count Register (MTFC) is less than 13 (two's complement).</li>
+                  and the initial value in the Frame Count Register (MTFC) is less than 13 (two's complement).</li>
+              <li>A write operation in NRZI format is issued on a PE formatted tape (MTDS[PE] = 1) when not at the beginning of tape (MTDS[BOT]).</li>
+              <li>A write operation in PE format is issued on a NRZI formatted tape (MTDS[PE] = 0) when not at the beginning of tape (MTDS[BOT]).</li>
             </ol>
-            <p>Note: a real TM03 would assert NEF if the Phase Encoder Status bit (MTDS[PES]) status bit
-               mismatches the Density Select bits (MTTC[DEN]). This would occur if MTTC[DEN] is configured for 1600 BPI PE and
-               the PES bit indicates 800 BPI NRZI - or vice versa. This cannot occur in this implementation because
-               the NRZI/PE physical coding is not part of the SIMH tape file format.</p>
             <p>NEF is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
               <li>Asserting Controller Clear, or </li>
               <li>Asserting Drive Clear.</li>
             </ol>
+            <p>Any conditions that create a Non-Executable Function Error causes cause the function to not execute.</p>
           </td>
         </tr>
         <tr>
@@ -950,15 +953,16 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
           <td><p align="center">R</p></td>
           <td>
             <p>Format Error</p>
-            <p>FMTE is asserted when a data transfer function is issued with an unsupported format code (MTTC[FMT]).</p>
-            <p>For a TM03, the only supported functions are (octal):</p>
+            <p>FMTE is asserted when a data transfer function is issued with an unsupported format code (MTTC[FMT]).
+               Any conditions that create a Format Error causes cause the transfer function to not execute.</p>
+            <p>For a TM03, the only supported formats are (octal):</p>
             <ol>
-              <li>  0 : PDP-10 Core Dump. Requires M8915 or M8915-YA <em>Bit Fiddler</em> board.</li>
-              <li>  3 : PDP-10 Normal. Requires M8915 or M8915-YA <em>Bit Fiddler</em> board.</li>
+              <li>000 : PDP-10 Core Dump. Requires M8915 or M8915-YA <em>Bit Fiddler</em> board.</li>
+              <li>003 : PDP-10 Normal. Requires M8915 or M8915-YA <em>Bit Fiddler</em> board.</li>
               <li>014 : PDP-11 Normal. Requires M8906 <em>Bit Fiddler</em> board.</li>
               <li>016 : PDP-15 Normal. Requires M8906 <em>Bit Fiddler</em> board.</li>
             </ol>
-            <p>All other functions except those described above are unsupported and generate a Format Error.</p>
+            <p>All other formats except those described above are unsupported and generate a Format Error.</p>
             <p>FMTE is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
@@ -2837,6 +2841,6 @@ The diagnostic status is summarized below:
                                    DIAGNOSTIC                                  Result
 ------------------------------------------------------------------------------ ------
 DECSYSTEM 2020 RH11-TM02/03-TU45/TU77 BASIC DEVICE DIAGNOSTIC (DSTUA)            <strong>Fail</strong>
-DECSYSTEM 2020 RH11-TM02/03-TU16/TU45/TU77 RELIABILITY DIAGNOSTIC(DSTUB)       Pass  
+DECSYSTEM 2020 RH11-TM02/03-TU16/TU45/TU77 RELIABILITY DIAGNOSTIC(DSTUB)       Pass
 
 </pre>
