@@ -634,7 +634,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
                in NRZI mode (MTTC[DEN] != 4) at BOT.</p>
             <p>PES is asserted when the tape transport is written in PE mode (MTTC[DEN] == 4) at BOT.</p>
             <p>PES is <strong>NOT</strong> affected by Bridge Clear, Controller Clear, or Drive Clear.</p>
-            <p>Note: Writing to the tape would create incompatabilities with the SIMH which is undesirable.</p>
+            <p>Note: Writing to the tape file would create incompatabilities with the SIMH which is undesirable.</p>
           </td>
         </tr>
         <tr>
@@ -917,17 +917,25 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
           <td><p align="center">R</p></td>
           <td>
             <p>In-correctable Data / Vertical Parity Error</p>
+            <p>INC/VPE is asserted during an PE read operation when an incorrectlabe error has occurred. (Not implemented)</p>
             <p>INC/VPE is asserted during an NRZI read operation when:
             <ol>
               <li>a vertical parity error occurs, or </li>
-              <li>the data has occurs after the skew delay is over.</li>
+              <li>a frame containing all zeros and with even parity is written to the tape, or </li>
+              <li>the data has occurs after the skew delay is over (not implemented).</li>
             </ol>
-            <p>WCF is negated under the following conditions:</p>
+            <p>Note: A frame containing all zeros and with even parity has no flux changes on any channel and
+              is indistinguishable from a gap on the tape. The tape transport 'fixes' this condtion by flipping
+              a data bit and applying even parity (i.e., two bits are set).</p>
+            <p>INC/VPE is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
               <li>Asserting Controller Clear, or </li>
               <li>Asserting Drive Clear.</li>
             </ol>
+            <p>The SIMH tape format does not include parity and writing parity to the tape file would
+               create incompatabilities with the SIMH which is undesirable.</p>
+	    <p>This feature is tested by DSTUA TST163.</p>
           </td>
         </tr>
         <tr>
@@ -936,15 +944,10 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
           <td><p align="center">R</p></td>
           <td>
             <p>Data Bus Parity Error</p>
-            <p>Data parity is not implemented except as noted below.</p>
-            <p>DPAR is asserted when performing a write operation when the Parity Test bit is asserted (RHCS2[PAT] = 1).
-               This doesn't actually test parity but it does cause the diagnostics to work properly.</p>
-            <p>DPAR is negated under the following conditions:</p>
-            <ol>
-              <li>Asserting IO Bridge Clear, or </li>
-              <li>Asserting Controller Clear, or </li>
-              <li>Asserting Drive Clear.</li>
-            </ol>
+            <p>DPAR is not implemented because it is not testable. DPAR is not tested by the DSTUA
+               diagnostics when attached to an RH11. See note in DSTUA TST67.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as 0.</p>
           </td>
         </tr>
         <tr>
@@ -978,20 +981,23 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
           <td><p align="center">R</p></td>
           <td>
             <p>Control Bus Parity Error</p>
-            <p>PAR is asserted when Controller Parity bit is asserted (RHCS2[PAT] = 1) and a write occurs to one of the following registers:</p>
+            <p>CPAR is asserted when massbus device detects a parity error on the control bus.</p>
+            <p>The KS10 FPGA does not implement parity on massbus; but the massbus devices do have a means to perform parity tests.
+               In the KS10 FPGA, instead of this testing parity, this test mode simply forces parity errors.</p>
+            <p>CPAR is asserted by asserting Parity Test on the RH11 (RHCS2[PAT]) and writing to one of the following registers:</p>
             <ol>
               <li>Control/Status Register #1 (MTCS1)</li>
               <li>Frame Count Register (MTFC)</li>
               <li>Maintenance Register (MTMR)</li>
               <li>Tape Control Register (MTTC)</li>
             </ol>
-            <p>Parity is not implemented and this test doesn't actually test parity. This implementation does cause the diagnostics to work properly.</p>
             <p>CPAR is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
               <li>Asserting Controller Clear, or </li>
               <li>Asserting Drive Clear.</li>
             </ol>
+            <p>This is tested by DSTUA TST6.</p>
           </td>
         </tr>
         <tr>
@@ -1978,17 +1984,17 @@ This register is located on the M8905 Board and is on the schematic Sheet MR6.
         </tr>
         <tr>
           <td><p align="center">3</p></td>
-          <td><p align="center">EV PAR</p></td>
+          <td><p align="center">EVPAR</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
-            <p>Even Parity</p>
+            <p>Tape Parity</p>
             <p>When asserted in NRZI mode, even parity will be written<br>
                on tape and even parity is expected on read-back.</p>
             <p>When negated in NRZI mode, odd parity will be written<br>
                on tape and odd parity is expected on read-back.</p>
             <p>Odd parity is always used in PE mode.</p>
-            <p>EV PAR is modified by writing.</p>
-            <p>EV PAR is negated by TBD.</p>
+            <p>EVPAR is modified by writing.</p>
+            <p>EVPAR is negated by TBD.</p>
           </td>
         </tr>
           <td><p align="center">2-0</p></td>

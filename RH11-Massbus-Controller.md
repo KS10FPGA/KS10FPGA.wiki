@@ -357,7 +357,7 @@ This register may be accessed as a byte or a word.
           <td>
             <p>Controller Bus Parity Error</p>
             <p>CPE is asserted by a massbus device that is sending incorrect parity on the control bus to the RH11.</p>
-            <p>The KS10 FPGA does not implement parity on massbus; but the massbus devices do have a means to implement parity tests.
+            <p>The KS10 FPGA does not implement parity on massbus; but the massbus devices do have a means to perform parity tests.
                In the KS10 FPGA, instead of this testing parity, this test mode simply forces parity errors.</p>
             <p>For example, CPE is asserted when a TM02/TM03 Maintenance Register is configured for even parity (MTMR[MM] = 1)
                and (MTMR[MOP] = 2) and a massbus register is read.</p>
@@ -771,7 +771,7 @@ This register may be written as a byte or a word.
           <td>
             <p>Data Bus Parity Error</p>
             <p>DPE is asserted by a massbus device that is sending incorrect parity on the data bus to the RH11.</p>
-            <p>The KS10 FPGA does not implement parity on massbus; but the massbus devices do have a means to implement parity tests.
+            <p>The KS10 FPGA does not implement parity on massbus; but the massbus devices do have a means to perform parity tests.
                In the KS10 FPGA, instead of this testing parity, this test mode simply forces parity errors.</p>
             <p>For example, DPE is asserted when a TM02/TM03 Maintenance Register is configuresd for even parity (MTMR[MM] = 1)
                and (MTMR[MOP] = 2) and a tape read operation is performed.</p>
@@ -840,10 +840,12 @@ This register may be written as a byte or a word.
           <td><p align="center">PAT</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Parity Test<br>
-              PAT is only implemented as required to pass certain diagnostic tests.<br>
-              PAT is asserted by writing a '1' to PAT.<br>
+            <p>Parity Test</p>
+            <p>PAT is asserted to a massbus device to verify that the massbus device can detect parity errors.</p>
+            <p>The KS10 FPGA does not implement parity on massbus; but asserting this signal wil force a parity error to be detected.</p>
+            <p>For example, asserting PAT and performing a write to a massbus register will cause MTER[CPAR] or RPER1[CPAR] depending
+               on the massbus device.</p>
+            <p>PAT is asserted by writing a '1' to PAT.</p>
               PAT is negated by:
               <ol>
                 <li>Writing a '0' to PAT, or</li>
@@ -851,6 +853,7 @@ This register may be written as a byte or a word.
                 <li>Controller Clear, or</li>
                 <li>Error Clear</li>
               </ol>
+              <p>Control bus parity testing on a TM02/TM02 is performed by DSTUA TST6.</p>
             </p>
           </td>
         </tr>
