@@ -1,5 +1,7 @@
 
-The KS10 FPGA includes one or more RH11 Massbus Controllers.  Typically one Massbus Controller attached to UBA1 interfaces to a Disk Controller.  The other Massbus Controller is attached to UBA3 and interfaces to a Tape Controller.  In the KS10 FPGA, the Tape Controller is not implemented.
+The KS10 FPGA includes one or more RH11 Massbus Controllers.  Typically one Massbus Controller
+attached to UBA1 interfaces to a Disk Controller.  The other Massbus Controller is attached to
+UBA3 and interfaces to a Tape Controller.  In the KS10 FPGA, the Tape Controller is not implemented.
 
 The RH11 FPGA implementation is fully parameterized and may be configured as follows:
 
@@ -63,8 +65,8 @@ disk drives or tape drives on the device side of the Massbus cabling.  This hier
 although the Massbus cabling is more a logical concept than a physical implementation.
 
 The RH11 Massbus Controller maintains state and reports status that is applicable to the entire Massbus system.
-For example the Controller RPCS2 register has 3 bits which select which of the 8 disk/tape devices is addressed to receive commands or report status. 
-That controller state includes the following registers: 
+For example the Controller RPCS2 register has 3 bits which select which of the 8 disk/tape devices is addressed to receive commands or report status.
+That controller state includes the following registers:
 
 <div>
   <div align="center">
@@ -272,7 +274,7 @@ The MASSBUS Register addresses are summarized below.
 
 
 
-### RH11 Control and Status #1 (RHCS1) Register 
+### RH11 Control and Status #1 (RHCS1) Register
 
 This register provides high level control and status of the disk/tape system.
 
@@ -353,11 +355,19 @@ This register may be accessed as a byte or a word.
           <td><p align="center">CPE</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Controller Bus Parity Error<br>
-              Not implemented.<br>
-              Writes ignored. Always read as zero.<br>
-            </p>
+            <p>Controller Bus Parity Error</p>
+            <p>CPE is asserted by a massbus device that is sending incorrect parity on the control bus to the RH11.</p>
+            <p>The KS10 FPGA does not implement parity on massbus; but the massbus devices do have a means to implement parity tests.
+               In the KS10 FPGA, instead of this testing parity, this test mode simply forces parity errors.</p>
+            <p>For example, CPE is asserted when a TM02/TM03 Maintenance Register is configured for even parity (MTMR[MM] = 1)
+               and (MTMR[MOP] = 2) and a massbus register is read.</p>
+            <p>CPE is negated by:</p>
+            <ol>
+              <li>IO Bridge Clear, or</li>
+              <li>Controller Clear</li>
+            </ol>
+            <p>Writes ignored.</p>
+            <p>This is tested by DSTUA TST10.</p>
           </td>
         </tr>
         <tr>
@@ -426,7 +436,7 @@ This register may be accessed as a byte or a word.
             <p align="left">
               Ready<br>
               RDY is negated when a command is starts execution.<br>
-              RDY is asserted:
+              RDY is asserted when:
               <ol>
                 <li>When the command has completed, or </li>
                 <li>By an IO Bridge Clear, or </li>
@@ -486,7 +496,7 @@ This register may be accessed as a byte or a word.
 
 The program loads the RPWC Register with the two-complement number of the words to be read from or written to the disk/tape drive.
 
-Each time a 36-bit word is transferred, the word count is incremented by two. 
+Each time a 36-bit word is transferred, the word count is incremented by two.
 
 Disks always read and write full sectors. On writes, partial sectors are filled with zero.
 
@@ -759,11 +769,19 @@ This register may be written as a byte or a word.
           <td><p align="center">DPE</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Data Parity Error<br>
-              Write ignored.<br>
-              Always read as zero.<br>
-            </p>
+            <p>Data Bus Parity Error</p>
+            <p>DPE is asserted by a massbus device that is sending incorrect parity on the data bus to the RH11.</p>
+            <p>The KS10 FPGA does not implement parity on massbus; but the massbus devices do have a means to implement parity tests.
+               In the KS10 FPGA, instead of this testing parity, this test mode simply forces parity errors.</p>
+            <p>For example, DPE is asserted when a TM02/TM03 Maintenance Register is configuresd for even parity (MTMR[MM] = 1)
+               and (MTMR[MOP] = 2) and a tape read operation is performed.</p>
+            <p>DPE is negated by:</p>
+            <ol>
+              <li>IO Bridge Clear, or</li>
+              <li>Controller Clear</li>
+            </ol>
+            <p>Writes ignored.</p>
+            <p>This is tested by DSTUA TST165.</p>
           </td>
         </tr>
         <tr>
