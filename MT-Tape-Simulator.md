@@ -368,7 +368,7 @@ Some of the bits in the MTCS1 Register are implemented in the RH11 Controller an
           <td colspan="2">
             <p align="left">
               <p>Execute function specified in FUN field.</p>
-              <p>GO is asserted by writing a 1 with proper parity (Parity Test (RHCS2[PAT]) negated).</p>
+              <p>GO is asserted by writing a 1 with proper parity (Parity Test (MTCS2[PAT]) negated).</p>
               <p>GO is negated when the command completes. Technically on read-back, GO is Drive Ready (MTDS[DRY]) negated.</p>
               <p><em>This register is NOT reset by either the IO Bridge Clear or Controller Clear.</em></p>
               <p>As noted above, the unit will not execute a command with incorrect parity.</p>
@@ -594,7 +594,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
             <p>DRY is asserted by the selected Tape Control Unit (TCU).</p>
             <p>DRY is asserted at the completion of every command.</p>
             <p>DRY is negated at the start of every valid command.</p>
-            <p>DRY is GO (RHCS1[GO]) negated.
+            <p>DRY is GO (MTCS1[GO]) negated.
           </td>
         </tr>
         <tr>
@@ -708,7 +708,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
             <p>Slave Attention</p>
             <p>SLA is asserted when the selected Tape Transport transitions from off-line to on-line.</p>
             <p>If interrupts are enabled, this raises an interrupt; since SLA asserts ATA, and ATA raises an interrupt.</p>
-            <p>SLA is cleared by asserting <em>Drive Clear (RHCS1[CLR] / MTCS1[CLR])</em> or asserting <em>IO Bridge Clear (UBASR[INI])</em></p>.
+            <p>SLA is cleared by asserting <em>Drive Clear (MTCS1[CLR] / MTCS1[CLR])</em> or asserting <em>IO Bridge Clear (UBASR[INI])</em></p>.
           </td>
         </tr>
       </tbody>
@@ -772,7 +772,7 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>UNS is asserted when:</p>
             <ol>
               <li>MOL bit negated (MTDS[MOL] = 0), and</li>
-              <li>any command code other than Drive Clear (RHCS2[FUN] = 4) is selected, and</li>
+              <li>any command code other than Drive Clear (MTCS2[FUN] = 4) is selected, and</li>
               <li>the GO bit is asserted (MTCS1[GO] = 1).</li>
             </ol>
             <p>UNS is negated under the following conditions:</p>
@@ -984,7 +984,7 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
             <p>CPAR is asserted when massbus device detects a parity error on the control bus.</p>
             <p>The KS10 FPGA does not implement parity on massbus; but the massbus devices do have a means to perform parity tests.
                In the KS10 FPGA, instead of this testing parity, this test mode simply forces parity errors.</p>
-            <p>CPAR is asserted by asserting Parity Test on the RH11 (RHCS2[PAT]) and writing to one of the following registers:</p>
+            <p>CPAR is asserted by asserting Parity Test on the RH11 (MTCS2[PAT]) and writing to one of the following registers:</p>
             <ol>
               <li>Control/Status Register #1 (MTCS1)</li>
               <li>Frame Count Register (MTFC)</li>
@@ -1038,7 +1038,7 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
           <td><p align="center">R</p></td>
           <td>
             <p>Illegal Function</p>
-            <p>ILF is asserted when and illegal function (RHCS2[FUN]) is selected and GO is asserted (RHCS1[GO]).
+            <p>ILF is asserted when and illegal function (MTCS2[FUN]) is selected and GO is asserted (MTCS1[GO]).
             <p>The illegal functions are (octal, without "GO" bit):  02, 05, 06, 07, 011, 016, 017, 020, 021, 022, 023,
                025, 026, 031, 032, 033, 035, and 036.</p>
             <p>ILF is negated under the following conditions:</p>
