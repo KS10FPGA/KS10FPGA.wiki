@@ -113,23 +113,6 @@
           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#status">FPGA Status</a></li>
         </ul>
       </li>
-<!--  FPGA/DZ11 -->
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer">DZ11 Terminal Multiplexer</a>
-        <ul style="list-style: none;">
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-register-set">Register Set</a>
-            <ul style="list-style: none;">
-              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-control-and-status-register-csr">Control/Status Register (CSR)</a></li>
-              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-receiver-buffer-register-rbuf">Receiver Buffer Register (RBUF)</a></li>
-              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-line-parameter-register-lpr">Line Parameter Register (LPR)</a></li>
-              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-transmit-control-register-tcr">Transmit Control Register (TCR)</a></li>
-              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-modem-status-register-msr">Modem Status Register (MSR)</a></li>
-              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-transmit-data-register-tdr">Transmit Data Register (TDR)</a></li>
-            </ul>
-          </li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-interrupts">DZ11 Interrupts</a></li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-status">FPGA Status</a></li>
-        </ul>
-      </li>
 <!--  FPGA/RH11 -->
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller">RH11 Massbus Controller</a>
         <ul style="list-style: none;">
@@ -199,6 +182,23 @@
           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#timing-parameters">Timing Parameters</a></li>
           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#console-processor-software">Console Processor Software</a></li>
           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#status">Status</a></li>
+        </ul>
+      </li>
+<!--  FPGA/DZ11 -->
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer">DZ11 Terminal Multiplexer</a>
+        <ul style="list-style: none;">
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-register-set">Register Set</a>
+            <ul style="list-style: none;">
+              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-control-and-status-register-csr">Control/Status Register (CSR)</a></li>
+              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-receiver-buffer-register-rbuf">Receiver Buffer Register (RBUF)</a></li>
+              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-line-parameter-register-lpr">Line Parameter Register (LPR)</a></li>
+              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-transmit-control-register-tcr">Transmit Control Register (TCR)</a></li>
+              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-modem-status-register-msr">Modem Status Register (MSR)</a></li>
+              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-transmit-data-register-tdr">Transmit Data Register (TDR)</a></li>
+            </ul>
+          </li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-interrupts">DZ11 Interrupts</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DZ11-Terminal-Multiplexer#dz11-status">FPGA Status</a></li>
         </ul>
       </li>
 <!-- FPGA/LP20 -->
