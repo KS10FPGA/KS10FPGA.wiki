@@ -43,7 +43,7 @@ The Bus Arbiter Operations are summarized below:
       </tr>
       <tr>
         <td><p align="center">Console</p></td>
-        <td><p align="center">YES</p></td>
+        <td><p align="center">Yes</p></td>
         <td><p align="center">Yes</p></td>
         <td><p align="center">Middle</p></td>
       </tr>
@@ -55,13 +55,19 @@ The Bus Arbiter Operations are summarized below:
       </tr>
       <tr>
         <td><p align="center">IO Bridge #1</p></td>
-        <td><p align="center">Memory Only</p></td>
+        <td><p align="center">Yes</p></td>
         <td><p align="center">Yes</p></td>
         <td><p align="center">Highest</p></td>
       </tr>
       <tr>
         <td><p align="center">IO Bridge #3</p></td>
-        <td><p align="center">Memory Only</p></td>
+        <td><p align="center">Yes</p></td>
+        <td><p align="center">Yes</p></td>
+        <td><p align="center">Highest</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">IO Bridge #4</p></td>
+        <td><p align="center">Yes</p></td>
         <td><p align="center">Yes</p></td>
         <td><p align="center">Highest</p></td>
       </tr>
