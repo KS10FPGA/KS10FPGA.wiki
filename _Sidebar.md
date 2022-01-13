@@ -181,6 +181,17 @@
           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#mt-data-interface-register-mtdir">MT Data Interface Register (MTDIR)</a></li>
           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#timing-parameters">Timing Parameters</a></li>
           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#console-processor-software">Console Processor Software</a></li>
+          <ul style="list-style: none;">
+            <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#beginning-of-tape-bot">Beginning of Tape (BOT)</a></li>
+            <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#end-of-tape-eot">End of Tape (EOT)</a></li>
+            <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#tape-formatting">PDP-10 Tape Formatting</a></li>
+            <ul style="list-style: none;">
+              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#pdp-10-core-dump-format">PDP-10 Core Dump Format</a></li>
+              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#pdp-10-seven-track-format">PDP-10 Seven Track Format</a></li>
+              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#pdp-10-ascii-format">PDP-10 ASCII Format</a></li>
+              <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#pdp-10-compatible-format">PDP-10 Compatible Format</a></li>
+            </ul>
+          </ul>
           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/MT-Tape-Simulator#status">Status</a></li>
         </ul>
       </li>
