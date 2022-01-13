@@ -173,7 +173,7 @@ That device state includes the following registers:
 
 Some of the bits in the MTCS1 Register are implemented in the RH11 Controller and some bits are implemented in the MT Device.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/cs1.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/cs1.png"></p>
 <p align="center">MT Control and Status Register #1 (MTCS1)</p>
 
 <div>
@@ -393,7 +393,7 @@ the Frame Count register contains the number of frames read from tape.
 
 This register is located on the M8909 Board and is on Sheet MBI 8 of the schematic.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/fc.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/fc.png"></p>
 <p align="center">MT Frame Register (MTFC)</p>
 
 <div>
@@ -447,7 +447,7 @@ This register reports the status of the tape drive.
 
 This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/ds.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/ds.png"></p>
 <p align="center">MT Drive Status Register (MTDS)</p>
 
 <div>
@@ -722,7 +722,7 @@ This register contains the error status of the addressed drive.
 
 This register is located on the M8909 Board and is on the schematic Sheet MBI 10 and Sheet MBI 11.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/er.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/er.png"></p>
 <p align="center">MT Error Register (MTER)</p>
 
 <div>
@@ -1058,7 +1058,7 @@ This register is located on the M8909 Board and is on the schematic Sheet MBI 10
 
 The Attention Summary Pseudo Register allows the program to examine or modify the status of all tape drives in a single operation.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/as.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/as.png"></p>
 <p align="center">MT Attention Summary Register (MTAS)</p>
 
 <div>
@@ -1191,7 +1191,7 @@ In PE mode, at the end of a PE read operation, this register contains a "dead tr
 
 This register is located on the M8905 Board and is on the schematic Sheet MR4.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/cc.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/cc.png"></p>
 <p align="center">MT Character Check (MTCC)</p>
 
 <div>
@@ -1251,7 +1251,7 @@ The maintenance register is implemented as much as is required to pass diagnosti
 
 This register is located on the M8905 Board and is on the schematic Sheet MR5.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/mr.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/mr.png"></p>
 <p align="center">MT Maintenance Register (MTMR)</p>
 
 <div>
@@ -1422,7 +1422,7 @@ This register is located on the M8933 Board and is on the schematic Sheet TCCM7.
 
 The information in the table below was extracted from the DSTUA diagnostic.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/dt.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/dt.png"></p>
 <p align="center">MT Drive Type Register (MTDT)</p>
 
 <div>
@@ -1606,7 +1606,7 @@ The MTSN register reports the Serial Number of the tape drive. The Serial Number
 
 This register is located on the M8908 Board (single sheet).
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/sn.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/sn.png"></p>
 <p align="center">MT Serial Number Register (MTSN)</p>
 
 <div>
@@ -1674,7 +1674,7 @@ This register is located on the M8908 Board (single sheet).
 
 This register is located on the M8905 Board and is on the schematic Sheet MR6.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/tc.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/tc.png"></p>
 <p align="center">MT Tape Control Register (MTTC)</p>
 
 <div>
@@ -2725,28 +2725,28 @@ The following PDP-10 tape formats are supported by the TM02 and TM03.
 
 ### PDP-10 Core Dump Format
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/coredump_format.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/coredump_format.png"></p>
 <p align="center">PDP-10 Core Dump Format</p>
 
 ### PDP-10 Seven Track Format
 
 This format is only supported by the TM02.  The KS10 FPGA only implements the TM03 and therefore this format is not implemented.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/7trk_format.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/7trk_format.png"></p>
 <p align="center">PDP-10 Seven Track Format</p>
 
 ### PDP-10 ASCII Format
 
 This format is only supported by the TM02.  The KS10 FPGA only implements the TM03 and therefore this format is not implemented.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/ascii_format.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/ascii_format.png"></p>
 <p align="center">PDP-10 ASCII Format</p>
 
 ### PDP-10 Compatible Format
 
 This format is also sometimes called "compatibility" or "normal" format.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/compat_format.png"></p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/compat_format.png"></p>
 <p align="center">PDP-10 Compatible Format</p>
 
 # RH11/TM03/TU45 Status
