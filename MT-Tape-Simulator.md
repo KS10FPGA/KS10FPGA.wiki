@@ -2721,11 +2721,33 @@ This ensures that there is a logical EOT before the physical EOT - and therefore
 ## Tape Formatting
 
 The console processor performs all of the formatting normally associated with the <em>Bit Fiddler</em> section of the TM03 formatter.
+The following PDP-10 tape formats are supported by the TM02 and TM03.
 
-### PDP-10 Core Dump Format:
+### PDP-10 Core Dump Format
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/coredump_format.png"></p>
 <p align="center">PDP-10 Core Dump Format</p>
+
+### PDP-10 Seven Track Format
+
+This format is only supported by the TM02.  The KS10 FPGA only implements the TM03 and therefore this format is not implemented.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/7trk_format.png"></p>
+<p align="center">PDP-10 Seven Track Format</p>
+
+### PDP-10 ASCII Format
+
+This format is only supported by the TM02.  The KS10 FPGA only implements the TM03 and therefore this format is not implemented.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/ascii_format.png"></p>
+<p align="center">PDP-10 ASCII Format</p>
+
+### PDP-10 Compatible Format
+
+This format is also sometimes called "compatibility" or "normal" format.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/tuxx/compat_format.png"></p>
+<p align="center">PDP-10 Compatible Format</p>
 
 # RH11/TM03/TU45 Status
 
