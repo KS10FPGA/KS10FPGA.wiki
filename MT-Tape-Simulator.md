@@ -2780,8 +2780,8 @@ Where possible, the design behind the timing parameters is documented.
           </td>
         </tr>
         <tr>
-          <td><p align="center">TIM</p></td>
           <td><p align="center">TSTDFR</p></td>
+          <td><p align="center">TST130</p></td>
           <td>
             <p>Forward to Reverse Turn Around Time</p>
             <p>When a Read Reverse command follows a Write Forward command, the
@@ -2792,7 +2792,7 @@ Where possible, the design behind the timing parameters is documented.
         </tr>
         <tr>
           <td><p align="center">TIMDRF</p></td>
-          <td><p align="center">TST130</p></td>
+          <td><p align="center">TST131</p></td>
           <td>
             <p>Reverse to forward Turn Around Time</p>
             <p>When a Read Forward command follows a Read Reverse command, the
