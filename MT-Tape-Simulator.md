@@ -2627,62 +2627,184 @@ This design eliminates the need for read/modify/write cycles and all the coheren
         </tr>
       </tbody>
     </table>
-
   </div>
 </div>
 
 # Timing Parameters
 
-The following timing parameters are extracted from the DSTUA diagnostic.
+The following timing parameters are extracted from the DSTUA diagnostic and apply to the TM03 attached to a TU77 only.
 Where possible, the design behind the timing parameters is documented.
 
-## OPI on Write
-
-Tested by TST74.
-
-## OPI on Read
-
-Tested by TST74.
-
-## WTF AT BOT STARTUP DLY
-Tested by TST74.Tested by TST74.
-
-
-## WTF SHUTDWN DLY
-
-## RDF AT BOT STARTUP DLY
-
-## RDF SHUTDWN DLY
-
-## RDF STLDWN DLY
-
-## RDF NOT AT BOT STARTUP DLY
-
-## RDR STARTUP DLY
-
-## RDR SHUTDWN DLY
-
-## WRT TM TIME
-
-## TURN AROUND DLY F-R
-
-## GAP SIZE-STOP HALF
-
-## GAP SIZE-START HALF
-
-## GAP SIZE-INTERRECORD
-
-## GAP CONSISTENCY
-
-## DATA TIME-200BPI
-
-## DATA TIME-556BPI
-
-## DATA TIME-800BPI
-
-## DATA TIME-1600BPI
-
-## AN INCH OF 800BPI SKEW TAPE
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="550">
+        <tr>
+          <td colspan="3"><p align="center"><strong>MT Timing Parameters</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Parameter</strong></p></td>
+          <td><p align="center"><strong>Tested<br>By<br>DSTUA</strong></p></td>
+          <td colspan="2"><p align="center"><strong>Requirement</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">TIMOPW</p></td>
+          <td><p align="center">TST74</p></td>
+          <td>
+            <p>OPI on write</p>
+            <p>... shall be greater than 7 seconds and less than 9 seconds (8 seconds nominal)</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">TIMOPR</p></td>
+          <td><p align="center">TST74</p></td>
+          <td>
+            <p>OPI on write</p>
+            <p>... shall be greater than 7 seconds and less than 9 seconds (8 seconds nominal)</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">TIMWAB</p></td>
+          <td><p align="center">TST123</p></td>
+          <td>
+            <p>Write Forward Startup Delay at BOT</p>
+            <p>At BOT and when a Write Forward command is issued, the time
+               between GO asserting and ACCL negating shall be greater than
+              49.3 ms and less than 55.6 ms (52.5 ms nominal).</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">TIMWU</p></td>
+          <td><p align="center">TST123</p></td>
+          <td>
+            <p>Write Forward Shutdown Time at BOT</p>
+            <p>At BOT and when a Write Forward command is issued, the time
+               between the Frame Counter overflow and SDWN asserted shall be
+               greater than 1.97 ms and less than 2.33 ms (2.15 ms nominal).</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">TIMWE</p></td>
+          <td><p align="center">TST123</p></td>
+          <td>
+            <p>Write Forward Settledown Time at BOT</p>
+            <p>At BOT and when a Write Forward command is issued, the time
+               between the SDWN is asserted until  SDWN is negated shall be
+               greater than 8.93 ms and less than 18.8 ms (13.9 ms nominal).</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">TIMWAN</p></td>
+          <td><p align="center">TST124</p></td>
+          <td>
+            <p>Write Forward Startup Delay not at BOT</p>
+            <p>When not at BOT and when a Write Forward command is issued, the
+               time between GO asserted and ACCL negating shall be greater
+               than 2.96 ms and less than 3.44 ms (3.2 ms nominal).</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">TIMRAB</p></td>
+          <td><p align="center">TST125</p></td>
+          <td>
+            <p>Read Forward Startup Delay at BOT</p>
+            <p>At BOT and when a Read Forward command is issued, the time
+               between GO asserted and ACCL negating shall be greater than
+               5.66 ms and less than 7.34 ms (6.5 ms nominal).</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">TIMRFU</p></td>
+          <td><p align="center">TST125</p></td>
+          <td>
+            <p>Read Forward Shutdown Time at BOT</p>
+            <p>At BOT and when a Read Forward command is issued, the time
+               between GO asserted and ACCL negating shall be greater
+               than 474 us and less than 800 us (636 us nominal).</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">TIMRFE</p></td>
+          <td><p align="center">TST125</p></td>
+          <td>
+            <p>Read Forward Settledown Time at BOT</p>
+            <p>At BOT and when a Read Forward command is issued, the time
+               between the SDWN is asserted until SDWN is negated shall be
+              greater than 8.10 ms and less than 18.9 ms (13.5 ms nominal).</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">TIMRAN</p></td>
+          <td><p align="center">TST126</p></td>
+          <td>
+            <p>Read Forward Startup Delay not at BOT</p>
+            <p>When not at BOT and when a Read Forward command is issued, the
+               time between asserting GO and ACCL negating shall be greater
+               than 475 us and less than 775 us (625 us nominal).</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">TIMRRA</p></td>
+          <td><p align="center">TST127</p></td>
+          <td>
+            <p>Read Reverse Startup Delay not at BOT</p>
+            <p>When not at BOT and when a Read Reverse command is issued, the
+               time between asserting GO and ACCL negating shall be greater
+               than 475 us and less than 775 us (625 us nominal).</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">TIMRRU</p></td>
+          <td><p align="center">TST127</p></td>
+          <td>
+            <p>Read Reverse Shutdown Time not at BOT</p>
+            <p>When not at BOT and when a Read Reverse command is issued, the
+               time between when the final Frame Counter value is reached and
+               when SDWN is asserted shall be greater than 427 us and less than
+               703 us (565 us nominal).</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">TIMRRE</p></td>
+          <td><p align="center">TST127</p></td>
+          <td>
+            <p>Read Forward Settledown Time not at BOT</p>
+            <p>When not at BOT and when a Read Reverse command is issued, the
+               time between the SDWN is asserted until  SDWN is negated shall
+               be greater than 8.1 ms and less than 18.9 ms (13.5 ms nominal).</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">TIM</p></td>
+          <td><p align="center">TSTDFR</p></td>
+          <td>
+            <p>Forward to Reverse Turn Around Time</p>
+            <p>When a Read Reverse command follows a Write Forward command, the
+               time between the Write Forward command asserting DRY and the Read
+               Reverse command negating ACCL shall be greater than 9.47 ms and
+               less than 19.4 ms (14.4 ms nominal).</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">TIMDRF</p></td>
+          <td><p align="center">TST130</p></td>
+          <td>
+            <p>Reverse to forward Turn Around Time</p>
+            <p>When a Read Forward command follows a Read Reverse command, the
+               time between the Read Reverse command asserting DRY and the Read
+               Forward command negating ACCL shall be greater than 9.57 ms and
+               less than 19.4 ms (14.5 ms nominal).</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 # Console Processor Software
 
@@ -2730,14 +2852,16 @@ The following PDP-10 tape formats are supported by the TM02 and TM03.
 
 ### PDP-10 Seven Track Format
 
-This format is only supported by the TM02.  The KS10 FPGA only implements the TM03 and therefore this format is not implemented.
+This format is only supported by the TM02 tape control unit. The KS10 FPGA only implements 9 track tape transports
+and only implements the TM03 tape control unit and therefore this format is not implemented.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/7trk_format.png"></p>
 <p align="center">PDP-10 Seven Track Format</p>
 
 ### PDP-10 ASCII Format
 
-This format is only supported by the TM02.  The KS10 FPGA only implements the TM03 and therefore this format is not implemented.
+This format is only supported by the TM02 tape control unit.  The KS10 FPGA only implements the TM03 and
+therefore this format is not implemented.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/ascii_format.png"></p>
 <p align="center">PDP-10 ASCII Format</p>
