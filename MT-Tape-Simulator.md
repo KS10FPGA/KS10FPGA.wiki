@@ -1307,7 +1307,8 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
             <p>The clock dividers listed above are illustrated in the
                <a href="http://bitsavers.org/pdf/dec/magtape/tm03/TM03_TechnicalManual_Jul79.pdf">TM03 Technical Manual</a>,
                in Figure 4-30.</p>
-            <p>This is tested by DSTUA TST104. The clock frequencies listed above are consistent with the values in the <code>TIMSWC</code> table.</p>
+            <p>This is tested by DSTUA TST104. The clock frequencies listed above are consistent
+               with the values in the <code>TIMSWC</code> table.</p>
           </td>
         </tr>
         <tr>
@@ -1316,6 +1317,15 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
           <td><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Maintenance Clock</p>
+            <p>If the GO bit is asserted and the Maintenance Opcode is one of the following:</p>
+            <ol>
+              <li>WRP1 (MTMR[MOP] = 04), or</li>
+              <li>WRP2 (MTMR[MOP] = 05), or</li>
+              <li>WRP3 (MTMR[MOP] = 06); then
+            </ol>
+            <p>the MC bit toggles each time a write to the Maintenance Register (MTMR) is executed.</p>
+            <p>Else, if the GO bit is asserted and the Maintenance Opcode is WRP0 (MTMR[MOP] = 03),
+               the MC bit changes state after each read strobe occurs.</p>
             <p>MC is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
@@ -1330,8 +1340,8 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
           <td rowspan="15"><p align="center">R/W</p></td>
           <td colspan="2">
             <p>Maintenance Opcode</p>
-            <p>When the Tape Control Unit is in Maintenance Mode (MTMR[MM] = 1), this register controls the type of maintenance
-               action to be performed.</p>
+            <p>When the Tape Control Unit is in Maintenance Mode (MTMR[MM] = 1), this register
+               controls the type of maintenance action to be performed.</p>
             <p>MOP is negated under the following conditions:</p>
             <ol>
               <li>Asserting IO Bridge Clear, or </li>
@@ -1342,56 +1352,102 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
         </tr>
         <tr>
         <tr>
-           <td><p align="center"><strong>Op Code<br>(Octal)</strong></p></td>
+           <td><p align="center"><strong>Opcode<br>(Octal)</strong></p></td>
            <td><p align="center"><strong>Remarks</strong></p></td>
         </tr>
         <tr>
            <td><p align="center">00</p></td>
-           <td><p>No OP</p></td>
+           <td>
+             <p>No OP</p>
+             <p>Executing this opcode has no effect on the system.</p>
+           </td>
         </tr>
         <tr>
            <td><p align="center">01</p></td>
-           <td><p>Interchange Read</p></td>
+           <td>
+             <p>IRD</p>
+             <p>Interchange Read</p>
+           </td>
         </tr>
         <tr>
            <td><p align="center">02</p></td>
-           <td><p>Even Parity</p></td>
+           <td>
+             <p>MREP</p>
+             <p>Even Parity</p>
+             <p>When this bit is set and data is sent from the Tape Controller
+                to the RH11, the RH11 will indicate Massbus Data Bus Parity
+                Errors (MTCS2[DPE] = 1) on all data bus (NPR) transfers and/or
+                will indicate Massbus Control Bus Parity Errors (MTCS1[CPE] = 1)
+                on all control bus transfers (register reads).</p>
+             <p> Note: The KS10 FPGA does not implement parity. Merely setting this bit
+                causes CPE and DPE failures under the conditions described above.
+                This is sufficient to pass the DSTUA parity tests.</p>
+           </td>
         </tr>
         <tr>
            <td><p align="center">03</p></td>
-           <td><p>Data Wraparound, Global</p></td>
+           <td>
+             <p>WRP0</p>
+             <p>Data Wraparound, Global.</p>
+           </td>
         </tr>
         <tr>
            <td><p align="center">04</p></td>
-           <td><p>Data Wraparound, Partial</p></td>
+           <td>
+             <p>WRP1</p>
+             <p>Data Wraparound, Partial.</p>
+           </td>
         </tr>
         <tr>
            <td><p align="center">05</p></td>
-           <td><p>Data Wraparound, Formatter Write</p></td>
+           <td>
+             <p>WRP2</p>
+             <p>Data Wraparound, Formatter Write</p>
+           </td>
         </tr>
         <tr>
            <td><p align="center">06</p></td>
-           <td><p>Data Wraparound, Formatter Read</p></td>
+           <td>
+             <p>WRP3</p>
+             <p>Data Wraparound, Formatter Read</p>
+           </td>
         </tr>
         <tr>
            <td><p align="center">07</p></td>
-           <td><p>Cripple Reception of OCC</p></td>
+           <td>
+             <p>CROCC</p>
+             <p>Cripple Reception of OCC</p>
+           </td>
         </tr>
         <tr>
            <td><p align="center">010</p></td>
-           <td><p>Suppress CRC check in NRZI mode.<br>Suppress detection of data in logical track 1 in PE mode.</p></td>
+           <td>
+             <p>ILCC1</p>
+             <p>In NRZI mode, suppress CRC check.</p>
+             <p>In PE mode, suppress detection of data in logical track 1.</p>
+           </td>
         </tr>
         <tr>
            <td><p align="center">011</p></td>
-           <td><p>Set Bit-5 of tape date in NRZI mode.<br>Suppress detection of data in logical track 1 and 2 in PE mode.</p></td>
+           <td>
+             <p>ITM12</p>
+             <p>In NRZI mode, set Bit-5 of tape data.</p>
+             <p>In PE mode, suppress detection of data in logical track 1 and 2.</p>
+           </td>
         </tr>
         <tr>
            <td><p align="center">012</p></td>
-           <td><p>Maintenance Mode End of Record.</p></td>
+           <td>
+             <p>MMEOR</p>
+             <p>Maintenance Mode End of Record.</p>
+           </td>
         </tr>
         <tr>
            <td><p align="center">013</p></td>
-           <td><p>Invert Bit-1 of preamble and postamble in PE mode.</p></td>
+           <td>
+             <p>INCPRE</p>
+             <p>Invert Bit-1 of preamble and postamble in PE mode.</p>
+           </td>
         </tr>
         <tr>
           <td><p align="center">0</p></td>
