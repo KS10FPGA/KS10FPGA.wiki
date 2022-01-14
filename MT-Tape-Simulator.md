@@ -2845,20 +2845,43 @@ This ensures that there is a logical EOT before the physical EOT - and therefore
 The console processor performs all of the formatting normally associated with the <em>Bit Fiddler</em> section of the TM03 formatter.
 The following PDP-10 tape formats are supported by the TM02 and TM03.
 
+For now (and maybe forever...), only the TM03 functionality is implmented in the KS10 FPGA.
+
 ### PDP-10 Core Dump Format
+
+On a 9-track tape transport, the PDP-10 core dump format stores one 36-bit word of data in five
+8-bit frames (8 bit of data plus one bit of parity).
+
+On writes, the 4 low-order bits of the last frame are set to zero. On reads, the 4 low-order
+bits of the last frame are ignored.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/coredump_format.png"></p>
 <p align="center">PDP-10 Core Dump Format</p>
 
 ### PDP-10 Seven Track Format
 
-This format is only supported by the TM02 tape control unit. The KS10 FPGA only implements 9 track tape transports
-and only implements the TM03 tape control unit and therefore this format is not implemented.
+On a 7-track tape transport, the PDP-10 core dump format stores one 36-bit word of data in six
+frames where each frame stores a 6 bits of data (plus one bit of parity). This format only
+supported when the tape control unit is attached to a 7-track tape transport.
+
+This format is only supported by the TM02 tape control unit. The KS10 FPGA only implements 9 track
+tape transports and only implements the TM03 tape control unit and therefore this format is not
+implemented.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/7trk_format.png"></p>
 <p align="center">PDP-10 Seven Track Format</p>
 
 ### PDP-10 ASCII Format
+
+This format was used for ANSI compliant ASCII interchange between the PDP-10 and 8-bit byte-oriented
+machines.
+
+This format stores one 7-bit ASCII "byte" in each frame of the tape.
+
+Bit 35 must be zero to conform to ANSI standards. Bit 35 (in a non-standard compliant use) is written
+into the high-order bit of the last frame of each word. The other high-order bits are set to zero on
+write operations. When the tape is read, all five high-order bits are ORed, and the result is stored
+in bit 35.
 
 This format is only supported by the TM02 tape control unit.  The KS10 FPGA only implements the TM03 and
 therefore this format is not implemented.
@@ -2868,7 +2891,16 @@ therefore this format is not implemented.
 
 ### PDP-10 Compatible Format
 
-This format is also sometimes called "compatibility" or "normal" format.
+This format is also sometimes called "compatibility", "compat", "normal", or "eight-bit" format
+depending on the reference.
+
+This format is compatible with any machine that reads and writes 8-bit bytes and I beleve generally
+replaced the PDP-10 ASCII mode format described above.  The format transfers 32-bit words.
+
+When a read operation is performed, four 8-bit frames are read into each 36-bit word (left justified)
+with the remaining four low-order bits of the word set to zero.
+When a write operation is performed, the 32 high-order bits of the 36-bit word are written into four
+8-bit frames (plus parity). The four low-order bits are ignored.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/compat_format.png"></p>
 <p align="center">PDP-10 Compatible Format</p>
