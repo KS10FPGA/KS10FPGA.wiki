@@ -26,10 +26,19 @@ The DEC KS10 consisted of the following circuit boards:
 * Console based on Intel 8080 microprocessor
 * Memory Controller
 * 8 Memory boards (64K x 36 with ECC)
-* 2 Unibus Adapters
-* Unibus-based Disk IO (RH11)
-* Unibus-based TTY IO (DZ11)
+* 2 (or more) Unibus Adapters
+* Disk IO (RH11/RP)
+* TTY IO (DZ11)
+* Tape Unit (RH11/TM03/TU)
 * Power Supply
+
+In addition to implementing these basic functions, the KS10 FPGA implements:
+
+* Synchronous COM Unit (DUP11)
+* General Purpose Processor (KMC11)
+* Printer controller and printer (LP20/LP26)
+* 3rd Unibus Adapter (UBA4)
+* Unibus Exercisers
 
 The CPU, Console, Memory Controller, and Unibus Adapters boards are all
 interconnected by the KS10 backplane bus.
@@ -38,7 +47,7 @@ interconnected by the KS10 backplane bus.
 
 The Console Processor and the entire KS10 Central Processing Unit (CPU) is
 implemented in a single Intel Cyclone 5 System on a Chip (SoC) Field
-Programmable Gate Array (FPGA). In addtion to the FPGA, this SoC includes a
+Programmable Gate Array (FPGA). In addition to the FPGA, this SoC includes a
 dual core ARM processor which provides the platform for the Console Processor
 and provides capabilities for modern networking. The FPGA is firmware is
 written in Verilog and currently consists of about 33,000 lines of code plus comments.
@@ -46,7 +55,7 @@ The Console Software is multi-threaded Linux application that is written in C++.
 
 The KS10 FPGA peripherals are significantly different than the legacy DEC KS10
 peripherals. Modern peripherals like Secure Digital High-Capacity (SDHC)
-solid-state disk drives replace the Moving Head RP06 disk drives and TU45
+solid-state disk drives replace the Moving Head RP06 disk drives and TU77
 9-track magtape drives. Even though the physical devices are different, the
 original hardware interfaces have been retained. The disk drives use the same
 bits-on-disk formatting as the SIMH simulator so that files and disk images may
