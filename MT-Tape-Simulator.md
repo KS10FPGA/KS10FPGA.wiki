@@ -2867,28 +2867,33 @@ Where possible, the design behind the timing parameters is documented.
 The console processor performs tape file IO operations for the FPGA-based Tape Controller in a manner
 that is compatible with the SIMH ".tap" file format.
 
+There are some fundamental differences between how a tape drive stores information and how a tape file
+stores information on disk drive. The SIMH "*.tap" file format attempts to minimize those differences
+but some still exist.  Some of these differences are described in the following sections.
+
 ## Beginning of Tape (BOT)
 
-The tape is defined to be at BOT when the file pointer is at the beginning of file; or more
-technically the value returned by ftell() is zero.
+The tape is defined to be at BOT when the file pointer is at the beginning of file; or when
+the value returned by ftell() is zero.
 
 ## End of Tape (EOT)
 
 The magtape has two notions of EOT: the logical EOT and the physical EOT.
 
-The logical EOT is a sequence two tape marks and is purely a PDP-10 operating system abstraction.
+The logical EOT is a sequence two tape marks and is purely a magtape storage convention.
 As such, the logical EOT is not relevant to this FPGA hardware design.
 
 The physical EOT on a classic magtape drive is a length reflecting tape near the end of the
 tape that is sensed by the tape transport drive. In this system where the magtape is simulated
 using a file, the physical EOT is indicated on read forward operations at the end-of-file (EOF).
 When writes are performed, the end-of-file (and therefore physical EOT) can change without
-indication except when the file size becomes greater than 46,080,000 bytes (for tapes formatted
-at 1600 BPI) or 23,040,000 bytes (for tapes formatted at 800 BPI). When this file size is
-exceeded, the physical EOT is indicated on both read and writes.
+indication except when the file size becomes greater than the number of bytes that the tape can store.
+When this file size is exceeded, the physical EOT is indicated on both read and writes.
 
-Note: The file sizes above assume 2400 foot tapes, 12 inches per foot, and densities of either
-1600 bytes per inch or 800 bytes per inch.
+The number of bytes that the tape can store (bytes per tape) is a function of the length of
+the tape (in feet) and the recording density (in bytes per inch).  Common tape lengths were 800 feet,
+2400 feet, and 3600 feet. This system supports recording density of 800 bytes per inch and 1600
+bytes per inch.  For example, a 2400 foot tape formatted at 1600 BPI can store 46,080,000 bytes.
 
 Write operations include Erase, Write Tape Mark, and Write Forward.
 Read forward operations include Space Forward, Write Check Forward, and Read Forward.
