@@ -11,23 +11,23 @@ Thanks Peter.
 Download and unzip the RED PACK tape image and help file from
 pdp-10.trailing-edge.com as follows:
 
-<pre> 
+<pre><b>
 $ wget http://pdp-10.trailing-edge.com/tapes/red405a2.tap.bz2 red405a2.tap.bz2
 $ wget http://pdp-10.trailing-edge.com/red405a2/11/red/red20.hlp red20.hlp
 $ bunzip2 red405a2.tap.bz2
-</pre>
+</b></pre>
 
 Use your favorite editor to create a command script for SIMH.
 I use the following script:
 
-<pre>
+<pre><b>
 $ cat red405a2.cmd
 set rp0 rp06
 att rp0 red405a2.rp06
 set tu0 format=e11
 set tu0 locked
 att tu0 ./red405a2.tap
-</pre>
+</b></pre>
 
 Start SIMH as follows:
 
@@ -36,7 +36,7 @@ $ <b>./pdp10 red405a2.cmd</b>
 </pre>
  
 PDP-10 simulator V4.0-0 Beta        git commit id: 8204a203<br>
-sim> boot tu0
+sim> <b>boot tu0</b><br>
 
 The RED405A2 tape is a KS10 boot tape.  The first file on a bootable tape is the
 microcode for the KS10 console processor. The SIMH does not make
