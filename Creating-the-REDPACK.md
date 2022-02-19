@@ -1,5 +1,3 @@
-#
-
 The Reliability Exerciser and Diagnostic Pack (RED PACK) is a very useful
 diagnostic tool that DEC provided to its Field Service Engineers to help
 maintain and repair the KS10.
