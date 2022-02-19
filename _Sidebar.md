@@ -323,6 +323,7 @@
   <li>Software:
     <ul style="list-style: none;">
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Benchmarks">Benchmarks</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Creating-the-REDPACK">Creating the REDPACK</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Exploring-the-REDPACK">Exploring the REDPACK</a></li>
     </ul>
   </li>
