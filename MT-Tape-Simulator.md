@@ -3023,6 +3023,9 @@ TST13E
 
 ### DSTUB Reliability Diagnostic Results
 
+The DSTUB diagnostics will run until it finds an EOT.  I often shorten this test by
+loading a shorter tape; i.e., a tape this is shorter than 2400 feet.
+
 <pre>
 DECSYSTEM 2020 RH11-TM02/03-TU16/TU45/TU77 RELIABILITY DIAGNOSTIC(DSTUB)
 VERSION 0.5, SV=0.3, CPU#=2020, MCV=130, MCO=470, HO=0, KASW=003740 000000
