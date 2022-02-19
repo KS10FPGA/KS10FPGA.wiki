@@ -1,3 +1,4 @@
+
 The Reliability Exerciser and Diagnostic Pack (RED PACK) is a very useful
 diagnostic tool that DEC provided to its Field Service Engineers to help
 maintain and repair the KS10.
@@ -48,7 +49,8 @@ sim> <b>boot tu0</b><br>
 
 MTBOOT ><b>/L</b>
 
-The /G143 is used to load the initial monitor.  Note: the parameters are set per the instructions in “red20.hlp” file that was downloaded.
+The /G143 is used to load the initial monitor.  Note: the parameters are
+set per the instructions in “red20.hlp” file that was downloaded.
 
 MTBOOT ><b>/G143</b>
 <br>
@@ -172,63 +174,63 @@ DONE.<br>
 DLUSER>EXIT<br>
 $RU MTA0:<br>
 DUMPER>TAPE MTA0:<br>
-DUMPER>REST <*>*.*<br>
+DUMPER>REST <\*>\*.\*<br>
 <br>
 <br>
 DUMPER TAPE # 1, RED405-ORIGINAL :<DIAGNOSTICS>, FRIDAY,  7-AUG-81 2139<br>
 LOADING FILE(S) INTO PS:<DIAGNOSTICS><br>
 <br>
 END OF SAVESET<br>
-DUMPER>REST <*>*.*<br>
+DUMPER>REST <\*>\*.\*<br>
 <br>
 <br>
 DUMPER TAPE # 1, RED405-ORIGINAL :<F-S>, FRIDAY,  7-AUG-81 2142<br>
 LOADING FILE(S) INTO PS:<F-S><br>
 <br>
 END OF SAVESET<br>
-DUMPER>REST <*>*.*<br>
+DUMPER>REST <\*>\*.\*<br>
 <br>
 <br>
 DUMPER TAPE # 1, RED405-ORIGINAL :<RED>, FRIDAY,  7-AUG-81 2142<br>
 LOADING FILE(S) INTO PS:<RED><br>
 <br>
 END OF SAVESET<br>
-DUMPER>REST <*>*.*<br>
+DUMPER>REST <\*>\*.\*<br>
 <br>
 <br>
 DUMPER TAPE # 1, RED405-ORIGINAL :<SUBSYS>, FRIDAY,  7-AUG-81 2143<br>
 LOADING FILE(S) INTO PS:<SUBSYS><br>
 <br>
 END OF SAVESET<br>
-DUMPER>REST <*>*.*<br>
+DUMPER>REST <\*>\*.\*<br>
 <br>
 <br>
 DUMPER TAPE # 1, RED405-ORIGINAL :<SYSTEM>, FRIDAY,  7-AUG-81 2148<br>
 LOADING FILE(S) INTO PS:<SYSTEM><br>
 <br>
 END OF SAVESET<br>
-DUMPER>REST <*>*.*<br>
+DUMPER>REST <\*>\*.\*<br>
 <br>
 <br>
 DUMPER TAPE # 1, RED405-ORIGINAL :<UETP.LIB>, FRIDAY,  7-AUG-81 2149<br>
 LOADING FILE(S) INTO PS:<UETP.LIB><br>
 <br>
 END OF SAVESET<br>
-DUMPER>REST <*>*.*<br>
+DUMPER>REST <\*>\*.\*<br>
 <br>
 <br>
 DUMPER TAPE # 1, RED405-ORIGINAL :<UETP.LIB>, FRIDAY,  7-AUG-81 2153<br>
 LOADING FILE(S) INTO PS:<REL><br>
 <br>
 END OF SAVESET<br>
-DUMPER>REST <*>*.*<br>
+DUMPER>REST <\*>\*.\*<br>
 <br>
 <br>
 DUMPER TAPE # 1, RED405-ORIGINAL :<UETP.MIC>, FRIDAY,  7-AUG-81 2153<br>
 LOADING FILE(S) INTO PS:<UETP.MIC><br>
 <br>
 END OF SAVESET<br>
-DUMPER>REST <*>*.*<br>
+DUMPER>REST <\*>\*.\*<br>
 <br>
 <br>
 DUMPER TAPE # 1, RED405-ORIGINAL :<UNSUPPORTED>, FRIDAY,  7-AUG-81 2153<br>
@@ -239,23 +241,23 @@ DUMPER>REW<br>
 DUMPER>EXIT<br>
 $TV<br>
 <br>
-*;Y$$<br>
+\*;Y$$<br>
 INPUT FILE: <OPERATOR>SERIAL<br>
 6 CHARS<br>
-*BJ$1XZ$$<br>
-*<br>
+\*BJ$1XZ$$<br>
+\*<br>
 ;Y$$<br>
 INPUT FILE: <UETP.LIB>PS-MICRO.MIC<br>
 1315 CHARS<br>
-*SSERIAL $K$GZ$$<br>
-*<br>
+\*SSERIAL $K$GZ$$<br>
+\*<br>
 ;U$$<br>
 OUTPUT FILE: <UETP.LIB>PS-MICRO.MIC<br>
-*;Y$$<br>
+\*;Y$$<br>
 INPUT FILE: <UETP.LIB>RED-MICRO.MIC<br>
 1362 CHARS<br>
-*SSERIAL $K$GZ$$<br>
-*<br>
+\*SSERIAL $K$GZ$$<br>
+\*<br>
 ;X$$<br>
 OUTPUT FILE: <UETP.LIB>RED-MICRO.MIC<br>
 <br>
