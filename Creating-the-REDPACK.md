@@ -3,7 +3,7 @@ The Reliability Exerciser and Diagnostic Pack (RED PACK) is a very useful
 diagnostic tool that DEC provided to its Field Service Engineers to help
 maintain and repair the KS10.
 
-The procedure for creating the RED PACK is described in the REDPACK help file which is available from:
+The procedure for creating the RED PACK is described in the RED PACK help file which is available from:
 [http://pdp-10.trailing-edge.com/red405a2/11/red/red20.hlp](http://pdp-10.trailing-edge.com/red405a2/11/red/red20.hlp)
 
 Some work-arounds for the SIMH simulator was provided by Peter Hettkamp as a response to my query on the alt.sys.pdp10 newsgroup. Thanks Peter.
@@ -42,7 +42,7 @@ sim> <b><u>boot tua0</u></b><br>
 
 The RED405A2 tape is a KS10 boot tape. The first file on a bootable tape is the
 microcode for the KS10 console processor. SIMH does not understand the microcode file.
-Interrupt SIMH by typing ^E.  Then boot again from tu0. This time, the tape is
+Interrupt SIMH by typing ^E.  Then boot again from tua0. This time, the tape is
 positioned at the second file on the tape, which is MTBOOT:
 
 <b><u>^E</u></b><br>
