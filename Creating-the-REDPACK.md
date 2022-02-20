@@ -21,12 +21,14 @@ I use the following script:
 
 <pre><b>
 $ cat red405a2.cmd
-set rp0 rp06
-att rp0 red405a2.rp06
-set tu0 format=e11
-set tu0 locked
-att tu0 ./red405a2.tap
+set rpa0 rp06
+att rpa0 red405a2.rp06
+set tua0 format=e11
+set tua0 locked
+att tua0 ./red405a2.tap
 </b></pre>
+
+In the transcript below, responses that must by provided by the users are shown in <b><u>bold and are underscored</u></b>.
 
 Start SIMH as follows:
 
@@ -35,7 +37,7 @@ $ <b>./pdp10 red405a2.cmd</b>
 </pre>
  
 PDP-10 simulator V4.0-0 Beta        git commit id: 8204a203<br>
-sim> <b>boot tu0</b><br>
+sim> <b><u>boot tua0</u></b><br>
 
 The RED405A2 tape is a KS10 boot tape.  The first file on a bootable tape is the
 microcode for the KS10 console processor. The SIMH does not make
@@ -43,26 +45,26 @@ complete sense out of it.  Interrupt SIMH by typing ^E.  Then boot again
 from tu0. This time, the tape is positioned at the second file on the tape,
 which is MTBOOT:
 
-<b>^E</b>
+<b><u>^E</u></b><br>
 Simulation stopped, PC: 775451<br>
-sim> <b>boot tu0</b><br>
-
-MTBOOT ><b>/L</b>
+sim> <b><u>boot tua0</u></b><br>
+<br>
+MTBOOT ><b><u>/L</l></b>
 
 The /G143 is used to load the initial monitor.  Note: the parameters are
 set per the instructions in “red20.hlp” file that was downloaded.
 
-MTBOOT ><b>/G143</b>
+MTBOOT ><b><u>/G143</u></b>
 <br>
 [FOR ADDITIONAL INFORMATION TYPE "?" TO ANY OF THE FOLLOWING QUESTIONS.]<br>
 <br>
-DO YOU WANT TO REPLACE THE FILE SYSTEM ON THE PUBLIC STRUCTURE? <b>Y</b><br>
+DO YOU WANT TO REPLACE THE FILE SYSTEM ON THE PUBLIC STRUCTURE? <b><u>Y</u></b><br>
 <br>
-DO YOU WANT TO DEFINE THE PUBLIC STRUCTURE? <b>Y</b><br>
+DO YOU WANT TO DEFINE THE PUBLIC STRUCTURE? <b><u>Y</u></b><br>
 <br>
-HOW MANY PACKS ARE IN THIS STRUCTURE: <b>1</b><br>
+HOW MANY PACKS ARE IN THIS STRUCTURE: <b><u>1</u></b><br>
 <br>
-ON WHICH "CHANNEL,UNIT" IS LOGICAL PACK # 0 MOUNTED: ?<br>
+ON WHICH "CHANNEL,UNIT" IS LOGICAL PACK # 0 MOUNTED: <b><u>?</u></b><br>
 [ENTER A PAIR OF NUMBERS SEPARATED BY A COMMA THAT SPECIFY THE<br>
  CHANNEL AND UNIT UPON WHICH THE APPROPRIATE PACK IS MOUNTED.<br>
  THE FOLLOWING IS A LIST OF VALID CHANNEL,UNIT PAIRS:<br>
@@ -76,19 +78,19 @@ ON WHICH "CHANNEL,UNIT" IS LOGICAL PACK # 0 MOUNTED: ?<br>
 0,7 ;TYPE=RP06,OFFLINE<br>
 ]<br>
 <br>
-ON WHICH "CHANNEL,UNIT" IS LOGICAL PACK # 0 MOUNTED: <b>0,0</b><br>
+ON WHICH "CHANNEL,UNIT" IS LOGICAL PACK # 0 MOUNTED: <b><u>0,0</u></b><br>
 <br>
-DO YOU WANT THE DEFAULT SWAPPING SPACE? <b>N</b><br>
+DO YOU WANT THE DEFAULT SWAPPING SPACE? <b><u>N</u></b><br>
 <br>
-HOW MANY PAGES FOR SWAPPING? <b>5000</b><br>
+HOW MANY PAGES FOR SWAPPING? <b><u>5000</b><br>
 <br>
-DO YOU WANT THE DEFAULT SIZE FRONT END FILE SYSTEM? <b>N</b><br>
+DO YOU WANT THE DEFAULT SIZE FRONT END FILE SYSTEM? <b><u>N</u></b><br>
 <br>
-HOW MANY PAGES FOR THE FRONT END FILE SYSTEM? <b>0</b><br>
+HOW MANY PAGES FOR THE FRONT END FILE SYSTEM? <b><u>0</u></b><br>
 <br>
-DO YOU WANT THE DEFAULT SIZE BOOTSTRAP AREA? <b>N</b><br>
+DO YOU WANT THE DEFAULT SIZE BOOTSTRAP AREA? <b><u>N</u></b><br>
 <br>
-HOW MANY PAGES FOR THE BOOTSTRAP FILE? <b>100</b><br>
+HOW MANY PAGES FOR THE BOOTSTRAP FILE? <b><u>100</u></b><br>
 <br>
 [STRUCTURE "PS" SUCCESSFULLY DEFINED]<br>
 <br>
@@ -97,11 +99,11 @@ HOW MANY PAGES FOR THE BOOTSTRAP FILE? <b>100</b><br>
 %%NO SETSPD<br>
 <br>
 System restarting, wait...<br>
-ENTER CURRENT DATE AND TIME: <b>23-NOV-2015 21:24</b><br>
+ENTER CURRENT DATE AND TIME: <b><u>23-NOV-2015 21:24</u></b><br>
 <br>
 YOU HAVE ENTERED MONDAY, 23-NOVEMBER-2015 9:24PM,<br>
- IS THIS CORRECT (Y,N) <b>Y</b><br>
-WHY RELOAD? <b>RED 405 BUILD</b>
+ IS THIS CORRECT (Y,N) <b><u>Y</u></b><br>
+WHY RELOAD? <b><u>RED 405 BUILD</u></b>
 <br>
 <SYSTEM>ACCOUNTS-TABLE.BIN NOT FOUND - ACCOUNT VALIDATION IS DISABLED
 <br>
@@ -118,20 +120,22 @@ the "ET FILE "... The error message at this point is expected, the tape
 drive needs to space past the current file mark. We repeat the GET FILE
 command.
 
-<b>^C</b><br>
-MX><b>G</b>ET FILE <b>MTA0:</b><br>
+<b><u>^C</u></b><br>
+MX><b><u>G</u></b>ET FILE <b><u>MTA0:</u></b><br>
 <br>
 INTERRUPT AT 0<br>
-MX><b>G</b>ET FILE <b>MTA0:</b><br>
+MX><b><u>G</u></b>ET FILE <b><u>MTA0:</u></b><br>
 <br>
 This loaded the TOPS-20 EXEC. To start TOPS-20, enter an "S", the mini-exec
 completes the START command.
 
-MX><b>S</b>TART
+MX><b><u>S</u></b>TART
 
  TOPS-20 Command processor 4(560)<br>
+<br>
 Enable capabilities.<br>
-<b>@ENABLE</b>
+<br>
+<b><u>@ENABLE</u></b>
 
 At this point, we have an empty public structure file system on the RP06,
 and a running TOP-20 EXEC. Up to this point, this followed the usual
@@ -143,20 +147,21 @@ embedded in the KS10 microcode that would be downloaded into the KS10 - if
 this was a real KS10.  Since the KS10 FPGA microcode is in ROM, this
 doesn't do anything.  
 
-<b>$COPY TTY: SERIAL</b>
+<b><u>$COPY TTY: SERIAL</u></b><br>
  TTY: => SERIAL..1<br>
 
-<b>4097</b><br>
-<b>^Z</b>
+<b><u>4097</u></b><br>
+<b><u>^Z</u></b>
 
 Copy the installer command script from MTA0:
 
-$<b>COPY MTA0: INSTALL.CMD</b><br>
+$<b><u>COPY MTA0: INSTALL.CMD</b></u><br>
  MTA0: => INSTALL.CMD.1 [OK]<br>
 
-Execute the installer command script.  Everything runs automatically.
+Execute the installer command script.  Everything runs automatically.  You'll see a $ prompt.  Don't type at the $ prompt.
+The script is running in the background.  Please be patient.  This will take about 10 minutes.
 
-$<b>TAKE INSTALL.CMD</b><br>
+$<b><u>TAKE INSTALL.CMD</u></b><br>
  <SUBSYS>MIC.EXE.1 SAVED<br>
  MTA0: => RESTORE.MIC.1 [OK]<br>
  END OF INSTALL.CMD.1<br>
@@ -350,10 +355,14 @@ $DISABLE<br>
 [MICEMF - END OF MIC FILE: RESTORE.MIC.1 ]<br>
 @KMIC<br>
 @<br>
+
+At this point, the REDPACK disk has been created.  Type ^E to get back to SIMH.
+
+<b><u>^E</u></b><br>
 Simulation stopped, PC: 000003 (SOJG 2,3)<br>
 
-At this point, the REDPACK has been created and SIMH has halted. Exit SIMH.
+Exit SIMH.
 
-sim> <b>QUIT</b><br>
+sim> <b><u>quit</u></b><br>
 Goodbye
 
