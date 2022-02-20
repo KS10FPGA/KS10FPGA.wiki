@@ -3,9 +3,10 @@ The Reliability Exerciser and Diagnostic Pack (RED PACK) is a very useful
 diagnostic tool that DEC provided to its Field Service Engineers to help
 maintain and repair the KS10.
 
-The procedure for creating the RED PACK using the SIMH simulator was provided 
-by Peter Hettkamp as a response to my query on the alt.sys.pdp10 newsgroup.
-Thanks Peter.
+The procedure for creating the RED PACK is described in the REDPACK help file which is available from:
+[http://pdp-10.trailing-edge.com/red405a2/11/red/red20.hlp](http://pdp-10.trailing-edge.com/red405a2/11/red/red20.hlp)
+
+Some work-arounds for the SIMH simulator was provided by Peter Hettkamp as a response to my query on the alt.sys.pdp10 newsgroup. Thanks Peter.
 
 Download and unzip the RED PACK tape image and help file from
 pdp-10.trailing-edge.com as follows:
