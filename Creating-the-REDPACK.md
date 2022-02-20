@@ -33,17 +33,16 @@ In the transcript below, responses that must by provided by the users are shown 
 Start SIMH as follows:
 
 <pre>
-$ <b>./pdp10 red405a2.cmd</b>
+$ <b><u>./pdp10 red405a2.cmd</u></b>
 </pre>
  
 PDP-10 simulator V4.0-0 Beta        git commit id: 8204a203<br>
 sim> <b><u>boot tua0</u></b><br>
 
-The RED405A2 tape is a KS10 boot tape.  The first file on a bootable tape is the
-microcode for the KS10 console processor. The SIMH does not make
-complete sense out of it.  Interrupt SIMH by typing ^E.  Then boot again
-from tu0. This time, the tape is positioned at the second file on the tape,
-which is MTBOOT:
+The RED405A2 tape is a KS10 boot tape. The first file on a bootable tape is the
+microcode for the KS10 console processor. SIMH does not understand the microcode file.
+Interrupt SIMH by typing ^E.  Then boot again from tu0. This time, the tape is
+positioned at the second file on the tape, which is MTBOOT:
 
 <b><u>^E</u></b><br>
 Simulation stopped, PC: 775451<br>
