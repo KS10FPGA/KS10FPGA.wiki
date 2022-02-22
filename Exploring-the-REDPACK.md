@@ -1,22 +1,22 @@
-
-    CPU : Console alive.
-    CPU : Device identifier is 0x10040203.
-    NET : MAC Address is 01:1a:b6:00:64:00
-    NET : Successfully started telnet task.
-    NET : Telnet started.
-    FPGA: Programming with firmware. . . . . . .
-    FPGA: Programmed successfully.
-    CPU : EPI interface initialized.
-    FPGA: Firmware is REV 00.07
-    FPGA: Registers tested completed successfully.
-    SDHC: Card inserted.
-    SDHC: Card initialized successfully.
-    SDHC: FAT filesystem successfully mounted on SD media.
+    KS10: Console started.
+    KS10: Copyright 2012-2021 (c) Rob Doyle.  All rights reserved.
+    KS10: FPGA Firmware is REV 00.36
+    KS10: Console Interface Register test completed successfully.
+    KS10: Halt Status thread started.
+    KS10: Tape thread started.
+    KS10: CTY thread started.
+    TAPE: Successfully opened tape file: "red405a2.tap" (28589419 bytes).
+    KS10: Booting KS10.
+    KS10: Running.
     KS10: Halted.
+    TAPE: Tape file is valid.
+    KS10: RP06 successfully initialized SDHC media.
     KS10: Halt Cause: Microcode Startup. (PC=000000)
-    KS10> go diag/dskaa.sav 20000
-    Wrote CIR
-    Patched code
+    KS10> rp boot
+    KS10: Reading Home Block.
+    KS10: Reading FE File Page.
+    KS10: Reading Monitor Pre-Boot Page.
+    KS10: Booting from address 0001000.
     KS10: Running.
     
     * SMMON [DSQDC] - DECSYSTEM 2020 DIAGNOSTIC MONITOR - VER 0.3 * 
