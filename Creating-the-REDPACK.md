@@ -3,10 +3,12 @@ The Reliability Exerciser and Diagnostic Pack (RED PACK) is a very useful
 diagnostic tool that DEC provided to its Field Service Engineers to help
 maintain and repair the KS10.
 
-The procedure for creating the RED PACK is described in the RED PACK help file which is available from:
+The procedure for creating the RED PACK is described in the RED PACK help
+file which is available from:
 [http://pdp-10.trailing-edge.com/red405a2/11/red/red20.hlp](http://pdp-10.trailing-edge.com/red405a2/11/red/red20.hlp)
 
-Some work-arounds for the SIMH simulator was provided by Peter Hettkamp as a response to my query on the alt.sys.pdp10 newsgroup. Thanks Peter.
+Some work-arounds for the SIMH simulator was provided by Peter Hettkamp
+as a response to my query on the alt.sys.pdp10 newsgroup. Thanks Peter.
 
 Download and unzip the RED PACK tape image and help file from
 pdp-10.trailing-edge.com as follows:
@@ -29,7 +31,8 @@ set tua0 locked
 att tua0 ./red405a2.tap
 </b></pre>
 
-In the transcript below, responses that must by provided by the users are shown in <b><u>bold and are underscored</u></b>.
+In the transcript below, responses that must by provided by the users are shown
+in <b><u>bold and are underscored</u></b>.
 
 Start SIMH as follows:
 
@@ -95,6 +98,8 @@ HOW MANY PAGES FOR THE BOOTSTRAP FILE? <b><u>100</u></b><br>
 [STRUCTURE "PS" SUCCESSFULLY DEFINED]<br>
 <br>
 [PS MOUNTED]<br>
+?PS UNIT 0 HAS NO BAT BLOCKS.<br>
+DO YOU WANT TO WRITE A SET OF PROTOTYPE BAT BLOCKS? <b><u>Y</u></b><br>
 <br>
 %%NO SETSPD<br>
 <br>
@@ -142,10 +147,15 @@ and a running TOP-20 EXEC. Up to this point, this followed the usual
 procedure to install TOPS-20.
 
 Create a file named SERIAL which contains the serial number of this KS10.
-The serial number used by SIMH is hardwired to be 4097. This serial number is
-embedded in the KS10 microcode that would be downloaded into the KS10 - if
-this was a real KS10.  Since the KS10 FPGA microcode is in ROM, this
-doesn't do anything.  
+The script below edits the microcode to embed the serial number from this
+file into the microcode. At boot time on a real KS10, the console process
+would load the microcode into the KS10 microcode CRAM.
+
+The serial number used by SIMH is hardwired to be 4097. We'll just set
+the serial number to 4097 in the procedure below.
+
+Since the KS10 FPGA microcode is stored in ROM and is created when the
+FPGA is synthesized, this doesn't do anything for the KS10 FPGA either.
 
 <b><u>$COPY TTY: SERIAL</u></b><br>
  TTY: => SERIAL..1<br>
@@ -158,8 +168,9 @@ Copy the installer command script from MTA0:
 $<b><u>COPY MTA0: INSTALL.CMD</b></u><br>
  MTA0: => INSTALL.CMD.1 [OK]<br>
 
-Execute the installer command script.  Everything runs automatically.  You'll see a $ prompt.  Don't type at the $ prompt.
-The script is running in the background.  Please be patient.  This will take about 10 minutes.
+Execute the installer command script.  Everything runs automatically.
+You'll see a $ prompt.  Don't type at the $ prompt. The script is running
+in the background.  Please be patient.  This will take about 10 minutes.
 
 $<b><u>TAKE INSTALL.CMD</u></b><br>
  <SUBSYS>MIC.EXE.1 SAVED<br>
@@ -356,7 +367,7 @@ $DISABLE<br>
 @KMIC<br>
 @<br>
 
-At this point, the REDPACK disk has been created.  Type ^E to get back to SIMH.
+At this point, the RED PACK RP06 disk has been created. Type ^E to get back to SIMH.
 
 <b><u>^E</u></b><br>
 Simulation stopped, PC: 000003 (SOJG 2,3)<br>
