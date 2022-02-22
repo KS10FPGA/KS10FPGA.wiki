@@ -259,27 +259,6 @@
     SMMON PASS 8 
     
     CMD'S REQUIRED 
-    
-    SMMON CMD - T 
-    
-    NAME    PASSES  RH SWS  ITERATIONS 
-    DSKAC   10      0       1 
-    ^Z
-    
-    DSKAC. 
-    
-    SMMON PASS 1 
-    DSKAC.
-     
-    KS10> Halted. 
-    KS10: Halt Cause: Halt Instruction. (PC=032003) 
-      PC  is 000000032003     HR  is 702300000100 
-      MAG is 377777777777     ONE is 000000000001 
-      AR  is 000000000100     ARX is 000000000001 
-      BR  is 000000376000     BRX is 065657752603 
-      EBR is 000020000000     UBR is 100000000000 
-      MSK is 777777777777     FLG is 020000000000 
-      PI  is 000000000000     X1  is 000001000001 
-      TO  is 045201776700     T1  is 000000000002 
-      VMA is 140000032003
+    SMMON CMD - 
+
     
