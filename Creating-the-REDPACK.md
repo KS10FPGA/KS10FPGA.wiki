@@ -372,6 +372,14 @@ At this point, the RED PACK RP06 disk has been created. Type ^E to get back to S
 <b><u>^E</u></b><br>
 Simulation stopped, PC: 000003 (SOJG 2,3)<br>
 
+Ask TOPS-20 to shut down.
+
+sim> <b><u>set cty stop</b><br>
+sim> <b><u>c</b><br>
+\*\*HALTED\*\*
+
+HALT instruction, PC: 010612 (JSR 0,5210)
+
 Exit SIMH.
 
 sim> <b><u>quit</u></b><br>
