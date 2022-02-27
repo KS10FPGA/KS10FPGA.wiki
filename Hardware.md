@@ -68,9 +68,9 @@ A document that provides schematics, PWB layout information, Bill of Material, a
 A zip file containing ExpressPCB Schematic and PWB Layout files is also available from: 
 <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04-order.zip">https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04-order.zip</a>
  
-## My Hardware and Target Configuration
+## My Target Configuration
 
-My development hardware/software/firmware configuration may be a little unique but is illustrated below for your amusement.
+My KS10 development target configuration may be a little unique but is illustrated below for your amusement.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hardware.png"></p>
 <p align="center">KS10 Hardware Configuration</p>
@@ -145,6 +145,68 @@ You can pick your favorite MAC address for your DE10-Nano.
 
 I used a [MiSTer USB Hub](https://github.com/MiSTer-devel/Main_MiSTer/wiki/USB-Hub-daughter-board)
 for all the USB connections. There are a lot of USB connections.
+
+## Host Software
+
+My preferred software development platform of choice has been Cygwin on a windows computer - mostly
+because that's what I use at work.  More recently, I've been slowly transitioning to the Windows
+Subsystem for Linux (WSL) as a software development platform.
+
+### Software Development Tools
+
+While native compilers are available for the DE10-Nano, a much faster option is to cross compile
+the target software on a Host PC and then '[scp](https://en.wikipedia.org/wiki/Secure_copy_protocol)'
+the executable into the KS10 target.
+
+The cross compiled executables are statically linked. I've given up trying to synchronize the
+DE10-Nano-hosted shared libraries with the libraries that the cross compiled executables require.
+
+#### Cross Compiler compatible with Cygwin
+
+I'm currently using the [gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf](
+https://developer.arm.com/-/media/Files/downloads/gnu-a/10.3-2021.07/binrel/gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf.tar.xz) cross compiler for Cygwin.
+
+#### Cross Compiler for WSL
+
+I'm transitioning to the [gcc-arm-10.3-2021.07-x86_64-arm-none-linux-gnueabihf](
+https://developer.arm.com/-/media/Files/downloads/gnu-a/10.3-2021.07/binrel/gcc-arm-10.3-2021.07-x86_64-arm-none-linux-gnueabihf.tar.xz) cross compiler for WSL.
+
+As this transition occurs, the older build systems (Cygwin) will probably become unsupported.
+
+### Firmware Development Tools
+
+Like the software build process, the FPGA synthesis process (using Quartus) is automated using makefiles.
+
+Building the FPGA firmware and loading it into the target is as simple as typing:
+
+<pre>
+  $ make pgm
+</pre>
+
+For now, the FPGA firmware is volatile - it is not stored in the Target Flash Memory and must be programmed each
+time the DE10-Nano is reset.  This keeps the development platform in a factory default configuration during
+development.  I have a tool that is close to complete that will will allow the KS10 software to load its own
+firmware into the FPGA at startup. Right now, it will load the FPGA firmware after the Quartus tool has loaded
+the FPGA firmware once.  I suspect that there is a register that is uninitialized in my programming software.
+
+Or we can program the Target Flash Memory when things are stable enough.
+
+Although the older tools were supported on Windows, Intel has migrated the the modern Quartus toolset away from
+Windows to WSL.
+
+#### Quartus Tools for Windows
+
+#### Quartus Tools for WSL
+
+### JTAG Programmer Tools (OpenOCD)
+
+Although the Quartus Tools comes with a JTAG programmer for the FPGA, it has some limitations.
+
+One major irritation is that it cannot reset a reset a running (or hung) processor. I have to physically
+touch the unit to reset the device.
+
+I'm hoping that OpenOCD can support the Cyclone 5 device and does not have that limitation.  Reset should
+be in the JTAG string.
 
 ## Hardware Status
 
