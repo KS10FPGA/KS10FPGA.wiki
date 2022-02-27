@@ -68,6 +68,85 @@ A document that provides schematics, PWB layout information, Bill of Material, a
 A zip file containing ExpressPCB Schematic and PWB Layout files is also available from: 
 <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04-order.zip">https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04-order.zip</a>
  
+## My Hardware and Target Configuration
+
+My development hardware/software/firmware configuration may be a little unique but is illustrated below for your amusement.
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hardware.png"></p>
+<p align="center">KS10 Hardware Configuration</p>
+
+### WiFi
+
+It is nice to give the DE10-Nano a connection to the internet.  The DE10-Nano does not have a
+built-in real-time clock and the DE10-Nano is just plain stupid when it does not have access
+to a Network Time Server. Simple things like <i>'make'</i> don't work because the file modification
+times are random. It is also nice to grab KS10 software directly from
+[GitHub](https://github.com/KS10FPGA/KS10FPGA/tree/master/code) on occasions.
+
+There <i>are</i> a few [supported USB/WiFi devices](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1027)
+that can be connected to the DE10-Nano's [USB-OTG](https://en.wikipedia.org/wiki/USB_On-The-Go) port.
+I have one. I couldn't find a lot of documentation on how to configure the DE10-Nano to use it.
+I couldn't make it work.  Even if it did work, you give up the Ethernet over USB
+[Remote Network Driver Interface Specification (RNDIS)](https://en.wikipedia.org/wiki/RNDIS)
+connection between the Host PC and and the KS10. In the end, I decided it was not the preferred solution.
+
+For a WIFI connection, I selected an [IOGEAR Universal Wi-Fi N Transmitter - Ethernet to Wi-Fi N 300Mbps (MPN GWU637)](https://www.iogear.com/product/GWU637/) Ethernet to WiFi adapter.  I selected this device because it had decent
+reviews but mostly because Amazon Prime could deliver it on the same day that I ordered it. The low-level technical
+documentation is a little thin (users are dummies), but the little device is smart enough to forward
+DHCP from the WiFi to the Ethernet and forward the DE10-Nano MAC address from the Ethernet to the WiFi.
+
+I had one little problem that took some time to sort. The device is configured via a on-board http server.
+The configuration process would malfunction when selecting the WiFi SSID and password.  Apparently
+the firmware as delivered does not work with Chrome or Mozilla. It does work with Internet Explorer.
+Who uses that anymore? There is a [firmware update](https://www.iogear.com/support/dm/driver/GWU637)
+that fixes the browser compatibility issues.
+
+#### Other Issues that needed to be solved.
+
+By default, the Ethernet interface is configured for DHCP.  That is the correct setting.
+My Ethernet configuration is:
+
+<pre>
+$ <b>cat /var/lib/connman/ethernet_000000000000_cable/settings</b>
+[ethernet_000000000000_cable]
+Name=Wired
+AutoConnect=true
+Modified=2022-02-26T07:46:13.860356Z
+IPv4.method=dhcp
+IPv6.method=auto
+IPv6.privacy=disabled
+IPv4.DHCP.LastAddress=192.168.0.108
+$
+</pre>
+
+I wanted my router to assign the same IP address (192.168.0.13) to the DE10-Nano always.  My
+router provides an Address Reservation feature.  When the router sees a DHCP request, it
+examines the MAC address, and if that MAC address is in the Address Reservation table,
+it assigns the device the IP address from the Address Reservation table. Address reservation
+allows devices to have a consistent IP addresses without having to configure the devices to
+do static IP.
+
+However, by default, U-Boot assigns random MAC addresses to the Ethernet MAC. This defeats
+the Address Reservation function of the router. For this to work, U-Boot must be reconfigured
+to provide the same MAC address always. This is accomplished as follows:
+
+When you see the "Hit any key to stop autoboot:" message a bootup, hit the 'any' key.
+You should see the U-Boot prompt.  Type the following commands.
+
+<pre>
+    => setenv ethaddr 00:11:22:33:44:55 (for example)
+    => saveenv
+    => boot
+</pre>
+
+You can pick your favorite MAC address for your DE10-Nano.
+
+### USB Hub
+
+I used a [MiSTer USB Hub](https://github.com/MiSTer-devel/Main_MiSTer/wiki/USB-Hub-daughter-board)
+for all the USB connections. There are a lot of USB connections.
+
 ## Hardware Status
 
-The KS10 Daughter Board is fully debugged: the 1MW x 36 Synchronous Static RAM works, the Secure Digital (SDHC) card slot works, and the two FTDI FT4232 Mini Modules work.
+The KS10 Daughter Board is fully debugged: the 1MW x 36 Synchronous Static RAM works, the Secure
+Digital (SDHC) card slot works, and the two FTDI FT4232 Mini Modules work.
