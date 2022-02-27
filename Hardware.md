@@ -163,6 +163,7 @@ the executable into the KS10 target.
 
 The cross compiled executables are statically linked. I've given up trying to synchronize the
 DE10-Nano-hosted shared libraries with the libraries that the cross compiled executables require.
+The executables are larger but this is much simpler than the alternative.
 
 #### Cross Compiler compatible with Cygwin
 
