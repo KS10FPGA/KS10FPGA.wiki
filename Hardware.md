@@ -225,8 +225,8 @@ That is what I am using today.
 
 Although the Quartus Tools comes with a JTAG programmer for the FPGA, it has some limitations.
 
-One major irritation is that it cannot reset a reset a running (or hung) processor. I have to physically
-touch the unit to reset the device.
+One major irritation of the Quartus programming tool is that it cannot reset a reset a running
+(or hung) processor. I have to physically touch the target unit to reset the device.
 
 I'm hoping that OpenOCD can support the Cyclone 5 device and does not have that limitation.  Reset should
 be in the JTAG string.
