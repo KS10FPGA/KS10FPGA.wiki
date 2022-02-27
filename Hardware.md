@@ -130,10 +130,11 @@ do static IP.
 
 However, by default, U-Boot assigns random MAC addresses to the Ethernet MAC. This defeats
 the Address Reservation function of the router. For this to work, U-Boot must be reconfigured
-to provide the same MAC address always. This is accomplished as follows:
+to provide the same MAC address always. You can program the Ethernet MAC address in
+U-Boot as follows:
 
 When you see the "Hit any key to stop autoboot:" message a bootup, hit the 'any' key.
-You should see the U-Boot prompt.  Type the following commands.
+You should see the U-Boot prompt. Type the following commands.
 
 <pre>
     => setenv ethaddr 00:11:22:33:44:55 (for example)
