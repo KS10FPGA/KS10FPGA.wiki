@@ -164,14 +164,29 @@ DE10-Nano-hosted shared libraries with the libraries that the cross compiled exe
 #### Cross Compiler compatible with Cygwin
 
 I'm currently using the [gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf](
-https://developer.arm.com/-/media/Files/downloads/gnu-a/10.3-2021.07/binrel/gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf.tar.xz) cross compiler for Cygwin.
+https://developer.arm.com/-/media/Files/downloads/gnu-a/10.3-2021.07/binrel/gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf.tar.xz) cross compiler for Cygwin.  This tool chain is installed in the:<br>
+<pre>
+/usr/local/gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf/
+</pre>
+directory. If you install the tool chain somewhere else, you will need to change your $PATH environment variable or edit the Makefile.
 
 #### Cross Compiler for WSL
 
-I'm transitioning to the [gcc-arm-10.3-2021.07-x86_64-arm-none-linux-gnueabihf](
-https://developer.arm.com/-/media/Files/downloads/gnu-a/10.3-2021.07/binrel/gcc-arm-10.3-2021.07-x86_64-arm-none-linux-gnueabihf.tar.xz) cross compiler for WSL.
+The DE10-Nano compatible cross compiler is installed using the normal Ubuntu [Advanced Packaging Tool (APT)](
+http://ubuntu.com/server/docs/package-management) per below:
 
-As this transition occurs, the older build systems (Cygwin) will probably become unsupported.
+<pre>
+$ sudo apt-get install gcc-arm-linux-gnueabihf
+$ sudo apt-get install binutils-arm-linux-gnueabihf
+
+$ arm-linux-gnueabihf-gcc --version
+arm-linux-gnueabihf-gcc (Ubuntu 9.3.0-17ubuntu1~20.04) 9.3.0
+Copyright (C) 2019 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+</pre>
+
+As this transition occurs, the older build systems (Cygwin) may become unsupported.
 
 ### Firmware Development Tools
 
