@@ -67,6 +67,8 @@ A document that provides schematics, PWB layout information, Bill of Material, a
 
 A zip file containing ExpressPCB Schematic and PWB Layout files is also available from: 
 <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04-order.zip">https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04-order.zip</a>
+
+I have an <b>untested</b> version of the Schematic and PWB layout that was captured in KICAD.  If you are interest in that, please contact me.
  
 ## My Target Configuration
 
