@@ -196,6 +196,10 @@ Windows to WSL.
 
 #### Quartus Tools for Windows
 
+The final version of Quartus Prime Lite for Windows was version 18.1.0 from 2018.
+
+That is what I am using today.
+
 #### Quartus Tools for WSL
 
 ### JTAG Programmer Tools (OpenOCD)
