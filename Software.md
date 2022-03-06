@@ -106,6 +106,11 @@ The following table enumerates the Console Commands.
         <td><p align="left">Continue execution after halt.</p></td>
       </tr>
       <tr>
+        <td><p align="center">cp</p></td>
+        <td><p align="center">CPU</p></td>
+        <td><p align="left">Configure the CPU.</p></td>
+      </tr>
+      <tr>
         <td><p align="center">da</p></td>
         <td><p align="center">Disassemble</p></td>
         <td><p align="left">Disassemble memory.</p></td>
