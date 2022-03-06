@@ -108,7 +108,7 @@ The following table enumerates the Console Commands.
       <tr>
         <td><p align="center">cp</p></td>
         <td><p align="center">CPU</p></td>
-        <td><p align="left">Configure the CPU.</p></td>
+        <td><p align="left">Configure/control the CPU.</p></td>
       </tr>
       <tr>
         <td><p align="center">da</p></td>
