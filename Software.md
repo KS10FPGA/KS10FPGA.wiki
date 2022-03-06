@@ -20,41 +20,34 @@ The console boot sequence to the Diagnostic Monitor is as follows:
 
 <pre>
 KS10: Console started.
-KS10: Copyright 2012-2020 (c) Rob Doyle.  All rights reserved.
-KS10: FPGA Firmware is REV 00.20
+KS10: Copyright 2012-2022 (c) Rob Doyle.  All rights reserved.
+KS10: FPGA Firmware is REV 00.37
 KS10: Console Interface Register test completed successfully.
-KS10: Status thread started.
-KS10: Booting...
+KS10: Halt Status thread started.
+KS10: Tape thread started.
+KS10: CTY thread started.
+TAPE: Successfully opened tape file: "red405a2.tap" (28589419 bytes).
+KS10: Booting KS10.
 KS10: Running.
 KS10: Halted.
-KS10: RH11 failed to initialize SDHC media.
-KS10: RH11 status is 0x0100000000000000
-  State  = 1
-  ErrNum = 0
-  ErrVal = 0
-  WrCnt  = 0
-  RdCnt  = 0
-  Res1   = 0x00
-  Res2   = 0x00
-  Res3   = 0x00
+TAPE: Tape file is valid.
+KS10: RP06 successfully initialized SDHC media.
 KS10: Halt Cause: Microcode Startup. (PC=000000)
-  Halt Status Block Address is 376000
-  PC  is 000000000000     HR  is 702300000100
-  MAG is 377777777777     ONE is 000000000001
-  AR  is 000000000100     ARX is 000000000001
-  BR  is 000000376000     BRX is 000373000420
-  EBR is 000000000000     UBR is 000000000000
-  MSK is 777777777777     FLG is 000000000000
-  PI  is 000000000000     X1  is 000001000001
-  TO  is 000000000000     T1  is 000000000002
-  VMA is 140000000000
-KS10> DS UNIT=2
-KS10> BT 1
+KS10> <b>rp boot</b>
+KS10: Reading Home Block.
+KS10: Reading FE File Page.
+KS10: Reading Monitor Pre-Boot Page.
+KS10: Booting from address 0001000.
+KS10: Running.
+
+* SMMON [DSQDC] - DECSYSTEM 2020 DIAGNOSTIC MONITOR - VER 0.3 *
+
+SMMON CMD -
 </pre>
 
 ## Console Commands
 
-The KS10 FPGA implementation is quite a bit different than the original DEC KS10.  Commands to manipulate magtape parameters, microcode RAM contents, start/stop/single-step clocks, KLINK mode, 8080 microprocessor register and memory have been deleted and will not be implemented.
+The KS10 FPGA Console interface does not even intend to replicate the DEC KS10 Console Interface.
 
 The following table enumerates the details and status of the Console Commands.
 
