@@ -117,7 +117,7 @@ The following table enumerates the Console Commands.
       </tr>
       <tr>
         <td><p align="center">dz</p></td>
-        <td><p align="center">dz11</p></td>
+        <td><p align="center">DZ11</p></td>
         <td><p align="left">DZ11 Interface.</p></td>
       </tr>
       <tr>
@@ -142,7 +142,7 @@ The following table enumerates the Console Commands.
       </tr>
       <tr>
         <td><p align="center">lp</p></td>
-        <td><p align="center">lp20</p></td>
+        <td><p align="center">LP20</p></td>
         <td><p align="left"> lp (line printer) interface.</p></td>
       </tr>
       <tr>
@@ -167,7 +167,7 @@ The following table enumerates the Console Commands.
       </tr>
       <tr>
         <td><p align="center">rp</p></td>
-        <td><p align="center">rp</p></td>
+        <td><p align="center">RP</p></td>
         <td><p align="left">rp (disk) interface.</p></td>
       </tr>
       <tr>
