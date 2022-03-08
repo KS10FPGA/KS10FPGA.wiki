@@ -112,7 +112,7 @@ The following table enumerates the Console Commands.
       </tr>
       <tr>
         <td><p align="center">da</p></td>
-        <td><p align="center">Disassemble</p></td>
+        <td><p align="center">DASM</p></td>
         <td><p align="left">Disassemble memory.</p></td>
       </tr>
       <tr>
