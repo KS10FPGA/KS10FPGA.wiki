@@ -1,14 +1,22 @@
 # RPxx Disk Simulator
 
-This disk controller 'front-ends' a single Secure Digital High-Capacity (SDHC) disk card interface that emulates an array of 8 Disk Drives.
+This disk controller 'front-ends' a single Secure Digital High-Capacity (SDHC)
+disk card interface that emulates an array of 8 Disk Drives.
 
-A block diagram of the RH11 Disk Controller and the RP06 Disk Drive emulator is illustrated below.
+A block diagram of the RH11 Disk Controller and the RP06 Disk Drive emulator is
+illustrated below.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/RH11.png"></p>
 
-Although this picture above shows RP06 drives, the disk controller can control any type of supported disk drives.
+Although this picture above shows RP06 drives, the disk controller can control
+any type of supported disk drives.
 
-Unlike some of the other KS10 circuitry, the RH11 controller in the KS10 FPGA deviates significantly from the DEC RH11 design.  The design uses modern inexpensive solid state Secure Digital High Capacity (SDHC) media for the disk drives.  The design is fully parameterized to support the implementation of varying sized (and geometry) of disk drives.  It can be conditionally compiled to support the the following disk drive types:
+Unlike some of the other KS10 circuitry, the RH11 controller in the KS10 FPGA
+deviates significantly from the DEC RH11 design.  The design uses modern
+inexpensive solid state Secure Digital High Capacity (SDHC) media for the disk
+drives.  The design is fully parameterized to support the implementation of
+varying sized (and geometry) of disk drives.  It can be conditionally compiled
+to support the the following disk drive types:
 
 <ul>
    <li>RP04</li>
@@ -20,9 +28,9 @@ Unlike some of the other KS10 circuitry, the RH11 controller in the KS10 FPGA de
    <li>RM80</li>
 </ul>
 
-Having said that, only the RP06 has received any testing at all.  The RMxx series disks will probably require a little tweaking.  I don't have any good diagnostics for the other disk drives.
-
-The RP06 Disk can be conditionally compiled in one of two modes: "fast and loose" and "slow but accurate". The "slow but accurate" mode is required to pass many of the DSRPA diagnostics. In this mode, the FPGA simulates head motion (seek times), disk rotation (search times), and data transfer rates. The "fast and loose" mode just uses the SD Card with very little external delays. That seems to be good enough for everything but everything except the diagnostics and is consistent with the SIMH implementation.
+Having said that, only the RP06 has received any testing at all.  The RMxx
+series disks will probably require a little tweaking.  I don't have any good
+diagnostics for the other disk drives.
 
 ## Disk Parameters
 
@@ -112,24 +120,114 @@ These disk geometries are summarized as follows:
 
 See <a href="https://groups.google.com/forum/#!msg/alt.sys.pdp10/PmbYHKCUqmY/TRIFBkROulsJ">this discussion</a> regarding TOPS-10 and Tops-20 support of the RP07.
 
-The disk type is altered by modifying the 'condition compiles' in the Verilog code.  Right now, only the RP06 has received any testing at all.  The other disk types will be tested at a later time.
+The disk type is altered by modifying the 'condition compiles' in the Verilog
+code. Right now, only the RP06 has received any testing at all.  The other disk
+types will be tested at a later time.
 
-## Disk Addressing
+## Compatibility between Massbus Disk Drives and the SD Card
 
-These disks use Cylinder, Track, and Sector addressing.   Because the disk selects the track by enabling the proper read/write head, this is roughly equivalent to the more commonly used (but later) Cylinder, Head, and Sector (CHS) addressing.
+The SD Card is actually a pretty good match to the Massbus disk drives of the
+day. Compatibility issues between the disk drives and SD Card storage will be
+discussed in the following sections.
 
-As an example, the RP06 has 5 platters.  Each platter has 4 heads - which is a bit unusual in that each surface of the platter has two heads.  One of the heads is a dedicated servo track therefore there are only 19 tracks available for data storage.
+### Sector Size
 
-The RP06 has 20 sectors per track in an 18-bit mode and has 22 sectors per track in a 16-bit mode.  Currently, the KS10 FPGA can only read/write data in an 18-bit mode; the 16-bit mode is only partly implemented as required for the DSRPA diagnostics.
+As background, the DEC PDP-10 Massbus disks all used 128 36-bit words per sector.
+The SD Card, by default, supports a 512-byte sector size. The mapping between the
+two different types of storage media is important to understand.
 
-The RP06 has 815 cylinders, 19 tracks per cylinder, and 20 sectors per track.   The last 5 cylinders are dedicated to maintenance and are not used by the operating systems.
+As with SIMH, the KS10 FPGA stores the 36-bit data in an 64-bit (8-byte) data
+word. It is a simple calculation to show that a sector of PDP-10 disk storage
+requires exactly 1024 bytes of SD Card storage. Therefore each sector of the
+Massbus disk requires exactly two sectors of SD storage.
+
+Thus the mapping between disk sectors and SD Card sectors is straight forward.
+
+### Sector Addressing
+
+Massbus disks used Cylinder, Track, and Sector addressing. Because the disk
+selects the track by enabling the proper read/write head, this is roughly
+equivalent to the more commonly used (but later)
+<a href="https://en.wikipedia.org/wiki/Cylinder-head-sector">Cylinder, Head, and Sector addressing</a>
+used on early personal computers.
+
+The SD Card supports a 32-bit Linear Sector Address. The Massbus Disk
+controller in the FPGA simply calculates a Linear Sector Address based
+on the Cylinder, Track, and Sector address using the following equation:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/linear_sector_address.png"></p>
+
+Note, in the case of the RP06, the constant NH is 19 and the constant NS is 20.
+The multiplication by these two constants is troublesome but not impossible.
+The KS10 FPGA implements this algorithm using a state machine and repeated
+additions. Because this Disk Simulator simulates disk motion, there are a lot
+of clock cycles available to perform repeated additions to implement this
+equation.
+
+### Data Transfer Rates
+
+The RP06 disk drive spins at 3600 RPM (or 60 rotations per second).
+
+In 18-bit mode, a track of data contains 20 sectors. Each sector contains 672
+bytes of header plus data. Therefore the data transfer rate of the RP06 in
+18-bit mode can be calculated to be 806,400 bytes per second.
+
+In 16-bit mode, a track of data contains 22 sectors. Each sector contains 608
+bytes of header plus data. Therefore the data transfer rate of the RP06 in
+16-bit mode is calculated to be 802,560 bytes per second.
+
+These calculations are consistent with the advertised data transfer rate
+of 806,000 bytes per second that is documented in the
+<a href="http://www.bitsavers.org/www.computer.museum.uq.edu.au/pdf/Memorex%20677-01%20DEC%20and%20677-51%20DEC%20Disc%20Storage%20Drives%20Technical%20Manual.pdf">
+Memorex 677 Disc Storage Device Technical Manual</a> in Section 1.1.1.
+
+The SD Card interface is clocked at a rate that is relatively consistent
+with the transfer rate of the disk drive.
+
+### Seak time and Search Time
+
+The SD Card has no inherent seek time or search time (rotational latency).
+These delays are emulated (added) in the FPGA firmware.
+
+The Massbus Disk Controller can be conditionally compiled in one of two modes:
+"fast and loose" or "slow but accurate". The "slow but accurate" mode is
+required to pass many of the DSRPA diagnostics. In this mode, the FPGA simulates
+head motion (seek times), disk rotation (search times), and data transfer rates.
+The "fast and loose" mode just uses the SD Card with very little external delays.
+That seems to be good enough for everything but everything except the diagnostics
+and is consistent with the SIMH implementation.
+
+### Partial Reads and Writes
+
+A Massbus disk drive always reads full sectors. On writes, a Massbus disk drive
+may be presented a partial sector of data. In that case, the remainder of the
+sector is filled with zero. The FPGA firmware fills the SD Card with zeros on
+partial writes as appropriate.
+
+### The RP06 Disk in Detail
+
+As an example, the RP06 has 5 platters.  Each platter has 4 heads - which is a
+bit unusual in that each surface of the platter has two heads.  One of the
+heads is a dedicated servo track therefore there are only 19 tracks available
+for data storage.
+
+The RP06 has 20 sectors per track in an 18-bit mode and has 22 sectors per
+track in a 16-bit mode.  Currently, the KS10 FPGA can only read/write data in
+an 18-bit mode; the 16-bit mode is only partly implemented as required for the
+DSRPA diagnostics.
+
+The RP06 has 815 cylinders, 19 tracks per cylinder, and 20 sectors per track.
+The last 5 cylinders are dedicated to maintenance and are not used by the
+operating systems.
 
 <p align="center">Massbus Disk Addressing</p>
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/disk_addresssing.png"></p>
 
 ## Device Registers Summary
 
-Each of the individual disk drives maintains its own state.  In this context, that device state includes everything that would normally be associated with the physical disk drive.  That device state includes the following registers:
+Each of the individual disk drives maintains its own state.  In this context,
+that device state includes everything that would normally be associated with
+the physical disk drive.  That device state includes the following registers:
 
 <div>
   <div align="center">
@@ -553,9 +651,11 @@ Some of the bits in the RPCS1 Register are implemented in the RH11 Controller an
 
 This register addresses the sector and track of the selected unit.
 
-The Sector Address is used by the "search command" - either implied or otherwise.   The Track Address selects the disk head.
+The Sector Address is used by the "search command" - either implied or otherwise.
+The Track Address selects the disk head.
 
-The disk address is incremented after the sector has been transferred to the controller.
+The disk address is incremented after the sector has been transferred to the
+controller.
 
 The address increment is accomplished as follows:
 
@@ -1026,7 +1126,7 @@ This register contains the error status of the addressed drive.
                 <li>OPI is asserted in Diagnostic Mode (RPMR[DMD] asserted) when a sector
                     pulse is created (RPMR[DIND] asserted) during a data transfer.
               </ol>
-              DTEis negated under the following conditions:
+              DTE is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
                 <li>Asserting Controller Clear, or <\li>
@@ -1042,7 +1142,7 @@ This register contains the error status of the addressed drive.
           <td>
             <p align="left">
               Write Lock Error<br>
-              WLE is assserted by executing a Write Command on a write protected drive.
+              WLE is asserted by executing a Write Command on a write protected drive.
               OPI is asserted under the following conditions:
               OPI is negated under the following conditions:
               <ol>
@@ -1270,7 +1370,8 @@ This register contains the error status of the addressed drive.
 
 ### RPxx Attention Summary Register (RPAS)
 
-The Attention Summary Pseudo Register allows the program to examine or modify the status of all disk drives in a single operation.
+The Attention Summary Pseudo Register allows the program to examine or modify
+the status of all disk drives in a single operation.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/as.png"></p>
 <p align="center">RPxx Attention Summary Register (RPAS</p>
@@ -1403,21 +1504,47 @@ The Attention Summary Pseudo Register allows the program to examine or modify th
 
 ### RPxx Look Ahead Register (RPLA)
 
-This register would normally report the sector “under the head”.  Highly optimized software could look at the current sector and optimally access data based on the actual sector position.  This is not really necessary for Secure Digital (SDHC) media as it has no rotational latency.
+This register would normally report the sector “under the head”.  Highly
+optimized software could look at the current sector and optimally access data
+based on the actual sector position.  This is not really necessary for Secure
+Digital (SDHC) media as it has no rotational latency.
 
 HOWEVER –
 
-Some DSRPA diagnostics expect that the bit fields in the RPLA register change in a sensible manner - i.e., the disk rotates at 3600 RPM and the sectors change accordingly.  Also some diagnostics expect that when a search command completes, the contents of the RPLA register are consistent with the sector specified in the RPDA register.
+Some DSRPA diagnostics expect that the bit fields in the RPLA register change
+in a sensible manner - i.e., the disk rotates at 3600 RPM and the sectors
+change accordingly.  Also some diagnostics expect that when a search command
+completes, the contents of the RPLA register are consistent with the sector
+specified in the RPDA register.
 
-The RPXX has special Diagnostic Mode hardware that allows the sector addressing to be tested via the Maintenance Mode Register (RPMR) and the Look Ahead Register (RPLA).   This is enabled when the unit is in Diagnostic Mode (RPMR[DMD] asserted).
+The RPXX has special Diagnostic Mode hardware that allows the sector addressing
+to be tested via the Maintenance Mode Register (RPMR) and the Look Ahead
+Register (RPLA). This is enabled when the unit is in Diagnostic Mode (RPMR[DMD]
+asserted).
 
-In 18-bit mode (RPMR[FMT22] negated), there are 20 sectors per track.  There are 672 bytes per sector and therefore 13440 bytes per track.  Of the 672 bytes of data per sector, 576 bytes are payload and 96 bytes are pre-header, header, header gap, ECC, data gap, and tolerance gap.
+In 18-bit mode (RPMR[FMT22] negated), there are 20 sectors per track. There are
+672 bytes per sector and therefore 13440 bytes per track.  Of the 672 bytes of
+data per sector, 576 bytes are payload and 96 bytes are pre-header, header,
+header gap, ECC, data gap, and tolerance gap.
 
-In 16-bit mode, (RPMR[FMT22] asserted), there are 22 sectors per track. There are 608 bytes per sector and therefore 13376 bytes per track. Of the 608 bytes of data per sector, 512 bytes are payload and 96 bytes are pre-header, header, header gap, ECC, data gap, and tolerance gap.
+In 16-bit mode, (RPMR[FMT22] asserted), there are 22 sectors per track. There
+are 608 bytes per sector and therefore 13376 bytes per track. Of the 608 bytes
+of data per sector, 512 bytes are payload and 96 bytes are pre-header, header,
+header gap, ECC, data gap, and tolerance gap.
 
-The sector byte counter can be reset by simulating an index pulse by setting then clearing the Diagnostic Index Pulse bit of the Maintenance Register (RPMR[DIND]).  Thereafter, the sector byte counter can be incremented by bit-banging the Diagnostic Sector Clock (RPMR[DSCK]) bit.  The result can be observed via the Look Ahead Register.
+The sector byte counter can be reset by simulating an index pulse by setting
+then clearing the Diagnostic Index Pulse bit of the Maintenance Register
+(RPMR[DIND]). Thereafter, the sector byte counter can be incremented by
+bit-banging the Diagnostic Sector Clock (RPMR[DSCK]) bit.  The result can be
+observed via the Look Ahead Register.
 
-The Look Ahead Extension (RPLA[LAE]) field is incremented to 1 on the 127th clock pulse, incremented to 2 on the 255th clock pulse, and incremented to 3 on the 511th clock pulse.  In 18-bit mode (RPMR[FMT22] negated), the Look Ahead Extension field is incremented back to 0 and the Look Ahead Sector (RLPA[LAS]) field is incremented on the 672nd clock pulse. In 16-bit mode, (RPMR[FMT22] asserted), the Look Ahead Extension field is incremented back to 0 and the Look Ahead Sector field is incremented on the 609th clock pulse.
+The Look Ahead Extension (RPLA[LAE]) field is incremented to 1 on the 127th
+clock pulse, incremented to 2 on the 255th clock pulse, and incremented to 3
+on the 511th clock pulse.  In 18-bit mode (RPMR[FMT22] negated), the Look Ahead
+Extension field is incremented back to 0 and the Look Ahead Sector (RLPA[LAS])
+field is incremented on the 672nd clock pulse. In 16-bit mode, (RPMR[FMT22]
+asserted), the Look Ahead Extension field is incremented back to 0 and the Look
+Ahead Sector field is incremented on the 609th clock pulse.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/la.png"></p>
 <p align="center">RPxx Look Ahead Register (RPLA)</p>
@@ -1467,7 +1594,7 @@ The Look Ahead Extension (RPLA[LAE]) field is incremented to 1 on the 127th cloc
           <td rowspan="6"><p align="center">LAE</p></td>
           <td rowspan="6"><p align="center">R</p></td>
           <td colspan="3">
-            <p align="left">Look Ahead Extention</p>
+            <p align="left">Look Ahead Extension</p>
           </td>
         </tr>
        <tr>
@@ -1778,7 +1905,9 @@ This register indicates the type of disk drive or tape drive that is connected t
 
 ### RPxx Serial Number Register (RPSN)
 
-The RPSN register reports the Serial Number of the disk drive.  The Serial Number is hardwired to the disk drive number. The values implemented in the FPGA are the same values that SIMH uses.
+The RPSN register reports the Serial Number of the disk drive.  The Serial
+Number is hardwired to the disk drive number. The values implemented in the
+FPGA are the same values that SIMH uses.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/sn.png"></p>
 <p align="center">RPxx Serial Number Register (RPSN)</p>
@@ -1846,7 +1975,9 @@ The RPSN register reports the Serial Number of the disk drive.  The Serial Numbe
 
 ### RPxx Offset Register (RPOF)
 
-An RPxx drive has the ability to offset its heads off of the track centerline in either direction.  This would have been useful to read data of a disk drive where the head position was uncalibrated or where the disk had become damaged.
+An RPxx drive has the ability to offset its heads off of the track centerline in
+either direction.  This would have been useful to read data of a disk drive
+where the head position was uncalibrated or where the disk had become damaged.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/of.png"></p>
 <p align="center">RPxx Offset Register (RPOF)</p>
@@ -2135,7 +2266,9 @@ This register contains the current head position.
 
 ### RPxx Error Status #2 Register (RPER2)
 
-The RPER2 Register would normally report disk hardware status.   This register is read/write but is never modified by the disk controller.   This is tested by the DSRPA diagnostics.
+The RPER2 Register would normally report disk hardware status. This register is
+read/write but is never modified by the disk controller.   This is tested by the
+DSRPA diagnostics.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er2.png"></p>
 <p align="center">RPxx Error Status #2 (RPER2)</p>
@@ -2450,7 +2583,8 @@ The RPER2 Register would normally report disk hardware status.   This register i
 
 ### RPxx Error Status #3 Register (RPER3)
 
-The RPER3 Register would normally report error status.   This register is read/write but is never modified by the disk controller.   This is tested by the DSRPA diagnostics.
+The RPER3 Register would normally report error status. This register is
+read/write but is never modified by the disk controller. This is tested by the DSRPA diagnostics.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er3.png"></p>
 <p align="center">RPxx Error Status #3 (RPER3)</p>
@@ -2503,7 +2637,7 @@ The RPER3 Register would normally report error status.   This register is read/w
               Set by:
               <ol>
                 <li>Writing a '1' <\li>
-                <li>Set in Maintenace Mode if you attempt to seek off the edge of the disk.<\li>
+                <li>Set in Maintenance Mode if you attempt to seek off the edge of the disk.<\li>
               </ol>
               Cleared by:
               <ol>
@@ -2675,7 +2809,10 @@ The ECC in the RP06 disk is a “Fire Code” with the following generator polyn
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/fire_poly.png"></p>
 
-The RPEC1 Register reports the error position.  The ECC (Fire Code) in the RP06 is only useful with a record length of 4644 bits or less. This is a valid assumption because the maximum RP06 record length in 18-bit mode is 4608 bits – which is 128 36-bit words. The record length is smaller in 16-bit mode.
+The RPEC1 Register reports the error position.  The ECC (Fire Code) in the RP06
+is only useful with a record length of 4644 bits or less. This is a valid
+assumption because the maximum RP06 record length in 18-bit mode is 4608 bits –
+which is 128 36-bit words. The record length is smaller in 16-bit mode.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ec1.png"></p>
 <p align="center">RPxx Error Position Register (RPEC1)</p>
@@ -2729,7 +2866,8 @@ The RPEC1 Register reports the error position.  The ECC (Fire Code) in the RP06 
 
 ### RPxx Error Pattern Register (RPEC2)
 
-The RPEC2 Register reports error correction data. The ECC (Fire Code) in the RP06 can only correct burst errors with a length of 11 bits or less.
+The RPEC2 Register reports error correction data. The ECC (Fire Code) in the
+RP06 can only correct burst errors with a length of 11 bits or less.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ec2.png"></p>
 <p align="center">RPxx Error Pattern Register (RPEC2)</p>
@@ -2782,7 +2920,10 @@ The RPEC2 Register reports error correction data. The ECC (Fire Code) in the RP0
 
 ## Status
 
-The RH11 Massbus Controller and RP06 Disk array appears to be working. I built an RP06 Reliability Exerciser and Diagnostic Pack (RED Pack) from the tape image in SIMH and copied the disk image to the Secure Digital (SDHC) Card. To my complete surprise, I can actually navigate around the Tops-20 RP06 Red Pack disk and successfully execute many of the tests successfully. The RED Pack was used to “demonstrate to the customer, the forty-eight hour Hardware Reliability portion of System Acceptance” – so it is a very useful hardware debugging aid. A transcript from the TTY has been captured in the document entitled Exploring the REDPACK which is available at <a href="http://www.techtravels.org/KS10FPGA/Exploring%20the%20REDPACK%20rd00.pdf">http://www.techtravels.org/KS10FPGA/Exploring%20the%20REDPACK%20rd00.pdf</a>.
+The RH11 Massbus Controller and RP06 Disk array appears to be working.
+
+There may be minor issues with interrupts as this is probably not tested by the
+DSRPA diagnostics.
 
 The diagnostic status of the RH11 and RP06 is summarized below:
 
@@ -2793,7 +2934,10 @@ DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  *Pass
 DSRMB0  DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC *Pass
 </pre>
 
-\* Includes expected failures because the RP06 Diagnostic Mode is not implemented. The RP06 Diagnostic Mode is only used by the diagnostic program and is not required for any of the Monitor programs. See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/8">DSRPA DECSYSTEM 2020 RP06-RH11 Basic Drive Diagnostic Failure (Issue #8)</a>
+\* This includes expected failures because the RP06 Diagnostic Mode is not
+implemented. The RP06 Diagnostic Mode is only used by the diagnostic program
+and is not required for any of the Monitor programs.
+See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/8">DSRPA DECSYSTEM 2020 RP06-RH11 Basic Drive Diagnostic Failure (Issue #8)</a>
 
 ## Emulated Disk Benchmarks
 
