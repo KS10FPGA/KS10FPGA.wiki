@@ -164,6 +164,8 @@ additions. Because this Disk Simulator simulates disk motion, there are a lot
 of clock cycles available to perform repeated additions to implement this
 equation.
 
+Again, this mapping exactly matches the mapping in SIMH.
+
 ### Data Transfer Rates
 
 The RP06 disk drive spins at 3600 RPM (or 60 rotations per second).
