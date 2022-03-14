@@ -1,6 +1,6 @@
-# TM03/TU77 (MT) Tape Simulator
+# Massbus Tape Controller (MT)
 
-The TM03/TU77 is a Massbus tape drive system, consisting of a TM03 Tape Controller/Formatter and
+The Massbus Tape Controller is a tape system consisting of a TM03 Tape Controller/Formatter and
 one or more TU77 Tape Transports. A real TM03/TU77 system reads and writes tape data in the
 industry standard 1600 BPI Phase Encoded (PE) or 800 BPI Non-Return-to-Zero Inverted (NRZI) mode.
 None of the tape controllers or transports supported by the KS10 supported 6250 BPI Group Code
