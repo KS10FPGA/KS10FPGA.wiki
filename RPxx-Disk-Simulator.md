@@ -562,17 +562,17 @@ The address increment is accomplished as follows:
 <pre>
 if (sector == last_sector)
   begin
-    sector <= 0;
+    sector &lt;= 0;
     if (track == last_track)
       begin
-        track <= 0
-        cylinder <= cylinder + 1
+        track &lt;= 0
+        cylinder &lt;= cylinder + 1
       end
     else
-      track <= track + 1
+      track &lt;= track + 1
   end
 else
-  sector <= sector + 1
+  sector &lt;= sector + 1
 end
 </pre>
 
