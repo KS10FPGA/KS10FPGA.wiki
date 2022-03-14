@@ -1,22 +1,39 @@
-# RPxx Disk Simulator
+# Massbus Disk Controller (RP)
 
-This disk controller 'front-ends' a single Secure Digital High-Capacity (SDHC)
-disk card interface that emulates an array of 8 Disk Drives.
+This Massbus Disk Controller provides an Massbus interface to 8 Disk Drives. A
+block diagram of the RH11 Massbus Interface and the Massbus Disk Controller is
+illustrated below:
 
-A block diagram of the RH11 Disk Controller and the RP06 Disk Drive emulator is
-illustrated below.
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/Massbus_disk_controller.png"></p>
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/RH11.png"></p>
+Unlike a genuine DEC Massbus-based system whereas each disk drive has an
+independant Massbus interface and has independant rotating storage media; the
+implementation in the KS10 FPGA shares the Massbus interface and uses a single
+modern inexpensive solid state Secure Digital High Capacity (SDHC) as the
+storage media for all 8 disk drives.
 
-Although this picture above shows RP06 drives, the disk controller can control
-any type of supported disk drives.
+Although the term "Massbus" is used above, the Massbus implemention in
+the KS10 FPGA barely resembles a DEC Massbus implementation although it
+serves exactly the same purpose. The Massbus interface differs in the
+following areas:
 
-Unlike some of the other KS10 circuitry, the RH11 controller in the KS10 FPGA
-deviates significantly from the DEC RH11 design.  The design uses modern
-inexpensive solid state Secure Digital High Capacity (SDHC) media for the disk
-drives.  The design is fully parameterized to support the implementation of
-varying sized (and geometry) of disk drives.  It can be conditionally compiled
-to support the the following disk drive types:
+<ul>
+  <li>Data paths in the KS10 FPGA are not tristate or bi-directional and are
+      36-bits wide. There is a seperate data path for data going to the
+      Massbus device and for data coming from the Massbus device.</li>
+  <li>The interface is fully synchronous and operates at the CPU clock speed.
+      It is much faster than Massbus.</li>
+  <li>Massbus register addressing is retained.</li>
+  <li>Control bus and data bus parity is not implemented.</li>
+</ul>
+
+While the picture above shows RP06 drives, the disk controller is fully
+parameterized to support the implementation of varying sized (and geometry) disk
+drives and <em>can</em> control any type of supported disk drives. Having said
+that, only the RP06 has received any testing at all.
+
+Massbus Disk Controller can be conditionally compiled to support the following
+disk drive types:
 
 <ul>
    <li>RP04</li>
@@ -28,9 +45,35 @@ to support the the following disk drive types:
    <li>RM80</li>
 </ul>
 
-Having said that, only the RP06 has received any testing at all.  The RMxx
-series disks will probably require a little tweaking.  I don't have any good
-diagnostics for the other disk drives.
+Note: the RMxx series disks will probably require some design changes to fully
+support and I'm only aware of diagnostics for the RP06 and the RM03.
+
+## Massbus Disk Controller Implementation
+
+In the block diagram above, the Massbus Controller Interface provides the
+interface to the Massbus. The interface selects one of the disk drives and it
+multiplexes status responses and data from the selected disk drive back onto
+the massbus.
+
+Each disk drive simulates rotational latency and seek timing. Each disk drive
+maintains a notion of the current ‘head position’ and will simulate a delay
+that would appropriate for a disk drive as the heads are moved to different
+tracks or sectors based on the command inputs. This can be accomplished with
+varying degrees of precision: it goes without saying that the Secure Digital
+(SD) disk chip has zero seek delay and zero rotational latency. This is done
+strictly for compatibility with the original disk systems. Some experimentation
+will be required to determine if this simulation fidelity is required, or not.
+When a command is issued, the disk drive determines if the command requires
+access to the SD Card storage media. If access to the SD Card is required,
+the disk drive calculates a 32-bit Linear Sector Address for the SD Card
+based on the Cylinder, Head, and Sector. Lastly the disk issues a request
+to access the SD Card after the seek and search timing delays have expired.
+
+The Disk Completion Monitor arbitrates between the various requests to
+access the SD Card.
+
+The SD Card Interface State Machine configures the SD Card and peforms
+read, write, and write-check operations.
 
 ## Disk Parameters
 
@@ -145,26 +188,25 @@ Thus the mapping between disk sectors and SD Card sectors is straight forward.
 
 ### Sector Addressing
 
-Massbus disks used Cylinder, Track, and Sector addressing. Because the disk
-selects the track by enabling the proper read/write head, this is roughly
-equivalent to the more commonly used (but later)
-<a href="https://en.wikipedia.org/wiki/Cylinder-head-sector">Cylinder, Head, and Sector addressing</a>
-used on early personal computers.
+Massbus disks used Cylinder, Track, and Sector addressing while the SD Card
+uses a 32-bit Linear Sector Address.
 
-The SD Card supports a 32-bit Linear Sector Address. The Massbus Disk
-controller in the FPGA simply calculates a Linear Sector Address based
-on the Cylinder, Track, and Sector address using the following equation:
+The Massbus Disk controller in the FPGA simply calculates the Linear Sector
+Address based on the Cylinder, Track, and Sector address using the following
+equation:
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/linear_sector_address.png"></p>
 
-Note, in the case of the RP06, the constant NH is 19 and the constant NS is 20.
-The multiplication by these two constants is troublesome but not impossible.
-The KS10 FPGA implements this algorithm using a state machine and repeated
-additions. Because this Disk Simulator simulates disk motion, there are a lot
-of clock cycles available to perform repeated additions to implement this
-equation.
+Note, in the case of the RP06, the constant N<sub>H</sub> is 19 and the
+constant N<sub>S</sub> is 20. The multiplication by these two constants is
+troublesome but not impossible. The KS10 FPGA implements this algorithm
+using a state machine and repeated additions. Because the Massbus Disk
+Controller simulates disk motion, there are a lot of clock cycles available
+to perform repeated additions to implement this equation.
 
-Again, this mapping exactly matches the mapping in SIMH.
+The linear sector addressing used by the KS10 FPGA exactly matches the mapping
+used by SIMH, although SIMH uses byte offsets (<code>off_t</code>) applied to
+the <code>lseek()</code> function.
 
 ### Data Transfer Rates
 
@@ -186,10 +228,10 @@ Memorex 677 Disc Storage Device Technical Manual</a> in Section 1.1.1.
 The SD Card interface is clocked at a rate that is relatively consistent
 with the transfer rate of the disk drive.
 
-### Seak time and Search Time
+### Seek time and Search Time
 
 The SD Card has no inherent seek time or search time (rotational latency).
-These delays are emulated (added) in the FPGA firmware.
+These delays are emulated (added) by the FPGA firmware.
 
 The Massbus Disk Controller can be conditionally compiled in one of two modes:
 "fast and loose" or "slow but accurate". The "slow but accurate" mode is
@@ -426,13 +468,6 @@ the physical disk drive.  That device state includes the following registers:
     </table>
   </div>
 <div>
-
-The disk simulator does not actually read or write data.  The disk simulator strictly simulates the physical operation (timing) of a disk drive.  The disk simulator can simulate rotational latency, and seek timing.  The simulator maintains a notion of the current ‘head position’ and will simulate a delay that would appropriate for a disk drive as the heads are moved to different tracks or sectors based on the command inputs.  This can be accomplished with varying degrees of precision: it goes without saying that the Secure Digital (SD) disk chip has zero seek delay and zero rotational latency. This is done strictly for compatibility with the original disk systems.  Some experimentation will be required to determine if this simulation fidelity is required, or not.
-
-When the disk simulator receives a function command, the register parameters that define the disk address such as sectors, cylinders, head, are checked for validity.
-
-Next, the disk simulator waits a period of time, as described above, before requesting exclusive access to the SD Card.
-Lastly, the disk simulator calculates a 32-bit Secure Digital (SD) Linear Sector Address based on the drive address parameters (Cylinder, Head, and Sector) described above.  Each of the disk simulators is allocated a sector address range on the SD card for its exclusive use.
 
 ## Register Set
 
