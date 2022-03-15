@@ -119,7 +119,7 @@ There <i>are</i> a few
 that can be connected to the DE10-Nano's
 [USB-OTG](https://en.wikipedia.org/wiki/USB_On-The-Go) port.
 I have one. I couldn't find a lot of documentation on how to configure the
-DE10-Nano to use it. I couldn't make it work.  Even if it did work, you give
+DE10-Nano to use it. I couldn't make it work. Even if it did work, you give
 up the Ethernet over USB
 [Remote Network Driver Interface Specification (RNDIS)](https://en.wikipedia.org/wiki/RNDIS)
 connection between the Host PC and and the KS10. In the end, I decided it was
