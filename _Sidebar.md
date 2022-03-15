@@ -16,10 +16,10 @@
 
   <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer">The Host Computer System</a>
     <ul style="list-style: none;">
-      <li>a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#Building-the-Console=Processor-Executable">Building the Console Processor Executable</a></li>
-      <li>Building the FPGA Firmware</a></li>
-      <li>Simulating the FPGA RTL and Software</a></li>
-      <li>Initializing the RP06 Disk Drives</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#building-the-console-processor-executable">Building the Console Processor Executable</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#building-the-fpga-firmware">Building the FPGA Firmware</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#co-simulating-the-fpga-rtl-and-pdp-10-software">Co-simulating the FPGA RTL and PDP-10 Software</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#initializing-the-rp06-disk-drives">Initializing the RP06 Disk Drives<</a></li>
     </ul>
   </li>
 
