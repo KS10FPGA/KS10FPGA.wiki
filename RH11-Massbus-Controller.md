@@ -1,9 +1,11 @@
+The RH11 is in-essence a Unibus to Massbus bus bridge.
 
-The KS10 FPGA includes one or more RH11 Massbus Controllers.  Typically one Massbus Controller
-attached to UBA1 interfaces to a Disk Controller.  The other Massbus Controller is attached to
-UBA3 and interfaces to a Tape Controller.  In the KS10 FPGA, the Tape Controller is not implemented.
+The KS10 FPGA includes one or more RH11 Massbus Controllers. Typically the
+Massbus Controller attached to UBA1 interfaces to a Disk Controller and the
+Massbus Controller that is attached to UBA3 interfaces to a Tape Controller.
 
-The RH11 FPGA implementation is fully parameterized and may be configured as follows:
+The RH11 FPGA implementation is fully parameterized and may be configured as
+follows:
 
 <div>
   <div align="center">
@@ -37,7 +39,7 @@ The RH11 FPGA implementation is fully parameterized and may be configured as fol
           <td><p align="left">Disk Controller</p></td>
         </tr>
         <tr>
-          <td><p align="center">RH11 #2</p></td>
+          <td><p align="center">RH11 #3</p></td>
           <td><p align="center">UBA3</p></td>
           <td><p align="center">6</p></td>
           <td><p align="center">000224</p></td>
@@ -49,24 +51,34 @@ The RH11 FPGA implementation is fully parameterized and may be configured as fol
   </div>
 </div>
 
-Right now, the RH11 is hard-wired to a Disk Controller that is register compatible with the RP03/04/06 series of disk drives.  At present, there isn't a clean interface between the RH11 and the Disk Drives that would allow a TU45 to be connected to the Massbus instead of the Disk Array.
+The Massbus Interface between the RH11 and the disk and tape devices is
+implemented as a SystemVerilog 'interface' which encapsulates the 
+Massbus signals. This interface currently does support both disk drives
+and tape drives and is relatively mature.
 
 ## Register Set
 
-The RH11 Massbus Controller exposes two different types of registers to the programmer:
+The RH11 Massbus Controller exposes two different types of registers to the
+programmer:
 
 <ul>
-  <li>Controller Registers that are located in the RH11 Massbus Controller which apply to all disk/tape drives, and</li>
-  <li>Device Registers that are located inside the individual disk/tape drives and apply only to that device.</li>
+  <li>Controller Registers that are located in the RH11 Massbus Controller that
+      apply to all disk/tape drives, and</li>
+  <li>Device Registers that are located inside the individual disk/tape drives
+      and apply only to that device.</li>
 </ul>
 
-In a real KS10, the Controller Registers were part of the RH11 Controller, and the Device Registers were located in the
-disk drives or tape drives on the device side of the Massbus cabling.  This hierarchy is maintained in the KS10 FPGA
-although the Massbus cabling is more a logical concept than a physical implementation.
+In a real KS10, the Controller Registers were part of the RH11 Controller and
+the Device Registers were located in the disk drives or tape drives on the
+device side of the Massbus cabling.  This hierarchy is maintained in the KS10
+FPGA although the Massbus cabling is more a logical concept than a physical
+implementation.
 
-The RH11 Massbus Controller maintains state and reports status that is applicable to the entire Massbus system.
-For example the Controller RPCS2 register has 3 bits which select which of the 8 disk/tape devices is addressed to receive commands or report status.
-That controller state includes the following registers:
+The RH11 Massbus Controller maintains state and reports status that is
+applicable to the entire Massbus system. For example the Controller RPCS2
+register has 3 bits which select which of the 8 disk/tape devices is addressed
+to receive commands or report status. That controller state includes the
+following registers:
 
 <div>
   <div align="center">
@@ -88,14 +100,24 @@ That controller state includes the following registers:
       </thead>
       <tbody>
         <tr>
-          <td><p align="center">776700<br>772440</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-control-and-status-1-rhcs1-register">RHCS1</a></p></td>
+          <td><p align="center"><br>776700<br>772440</p></td>
+          <td>
+            <p align="center">
+              <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-control-and-status-1-rhcs1-register">RHCS1</a><br>
+              <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-control-and-status-1-register-rpcs1">RPCS1</a><br>
+              <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Tape-Controller-(MT)#mt-control-and-status-1-register-mtcs1">MTCS1</a>
+            </p>
+          </td>
           <td><p align="center">R/W</p></td>
-          <td><p align="left">Control and Status Register #1</p></td>
+          <td>
+            <p>Control and Status Register #1</p>
+            <p>Portions of this register are in the RH11. Portions of this register are in the massbus device and vary by device.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">776702<br>772442</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-word-count-rhwc-register">RHWC</a></p></td>
+          <td>
+            <p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-word-count-rhwc-register">RHWC</a></p></td>
           <td><p align="center">R/W</p></td>
           <td><p align="left">Word Count Register</p></td>
         </tr>
@@ -104,12 +126,6 @@ That controller state includes the following registers:
           <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-word-count-rhba-register">RHBA</a></p></td>
           <td><p align="center">R/W</p></td>
           <td><p align="left">Bus Address Register</p></td>
-        </tr>
-        <tr>
-          <td><p align="center">776706<br>772446</p></td>
-          <td><p align="center">Massbus Register 05</a></p></td>
-          <td><p align="center">R/W</p></td>
-          <td><p align="left">Massbus Register 05</p></td>
         </tr>
         <tr>
           <td><p align="center">776710<br>772450</p></td>
@@ -130,10 +146,13 @@ That controller state includes the following registers:
 
 ## Massbus Register Set
 
-The Massbus register are mapped at various locations in the RH11 address space.  In implementation, a ROM maps IO Bus addresses (Unibus) to
-Massbus addresses.
+The Massbus register are mapped at various locations in the RH11 address space.
+In implementation, a ROM maps IO Bus addresses (Unibus) to Massbus addresses.
 
-The exact details of Massbus registers depend on the types of devices that are attached to the Massbus - the RH11 just passes the Massbus registers  through the RH11 interface.  Note: RPxx disk drives are different that RMxx disk drives; and tape drives are different than disk drives.
+The exact details of Massbus registers depend on the types of devices that are
+attached to the Massbus - the RH11 just passes the Massbus registers  through
+the RH11 interface.  Note: RPxx disk drives are different that RMxx disk
+drives; and tape drives are different than disk drives.
 
 The MASSBUS Register addresses are summarized below.
 
@@ -307,16 +326,15 @@ This register may be accessed as a byte or a word.
           <td><p align="center">SC</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Special Conditions<br>
-              SC is asserted under the following conditions:
+            <p>Special Conditions</p>
+            <p>SC is asserted under the following conditions:
               <ol>
                 <li>A Transfer Error (RHCS1[TRE]) occurs, or</li>
                 <li>A Massbus Control Parity Error (RHCS1[CPE]) occurs, or</li>
                 <li>An Attention signal from the drive (RPDS[ATA]) occurs.</li>
               </ol>
-              SC is combinationally derived from those registers – clearing that register will clear SC.<br>
-              This causes an interrupt if Ready (RHCS1[RDY]) is also asserted.
+            <p>SC is combinationally derived from those registers – clearing that register will clear SC.
+               This will cause an interrupt if Ready (RHCS1[RDY]) is also asserted.</p>
             </p>
           </td>
         </tr>
@@ -325,9 +343,8 @@ This register may be accessed as a byte or a word.
           <td><p align="center">TRE</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Transfer Error<br>
-              TRE is asserted when any of the following bits transition to asserted:
+            <p>Transfer Error</p>
+            <p>TRE is asserted when any of the following bits transition to asserted:
               <ol>
                 <li>Data Late Error (RHCS2[DLT]), or</li>
                 <li>Write Check Error (RHCS2[WCE]), or</li>
@@ -339,14 +356,15 @@ This register may be accessed as a byte or a word.
                 <li>Massbus Data Parity Error (RHCS2[DPE]), or</li>
                 <li>The addressed Composite Error (RPDS[ERR]).</li>
               </ol>
-              TRE is negated by:
+            </p>
+            <p>TRE is negated by:
               <ol>
                 <li>Writing a '0', or</li>
                 <li>IO Bridge Clear, or </li>
                 <li>Controller Clear, or</li>
                 <li>Error Clear.</li>
               </ol>
-              Note: These transitions are not detected independently.  The big “OR” comes before the edge detection – not after.<br>
+              <p>Note: These transitions are not detected independently.  The big “OR” comes before the edge detection – not after.</p>
             </p>
           </td>
         </tr>
@@ -361,11 +379,12 @@ This register may be accessed as a byte or a word.
                In the KS10 FPGA, instead of this testing parity, this test mode simply forces parity errors.</p>
             <p>For example, CPE is asserted when a TM02/TM03 Maintenance Register is configured for even parity (MTMR[MM] = 1)
                and (MTMR[MOP] = 2) and a massbus register is read.</p>
-            <p>CPE is negated by:</p>
-            <ol>
-              <li>IO Bridge Clear, or</li>
-              <li>Controller Clear</li>
-            </ol>
+            <p>CPE is negated by:
+              <ol>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear</li>
+              </ol>
+            </p>
             <p>Writes ignored.</p>
             <p>This is tested by DSTUA TST10.</p>
           </td>
@@ -375,10 +394,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Writes ignored.<br>
-              Always read as zero.<br>
-            </p>
+            <p><em>Reserved</em></p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td
         </tr>
         <tr>
@@ -386,10 +404,8 @@ This register may be accessed as a byte or a word.
           <td><p align="center">DVA</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Drive Available.<br>
-              See device.<br>
-            </p>
+            <p>Drive Available.</p>
+            <p>See device.</p>
           </td
         </tr>
         <tr>
@@ -397,11 +413,10 @@ This register may be accessed as a byte or a word.
           <td><p align="center">PSEL</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Port Select<br>
-              Not implemented.<br>
-              PSEL is asserted when written to '1' when ready (RHCS1[RDY] asserted).<br>
-              PSEL is negated when:
+            <p>Port Select</p>
+            <p>Not implemented.</p>
+            <p>PSEL is asserted when written to '1' when ready (RHCS1[RDY] asserted).</p>
+            <p>PSEL is negated when:
               <ol>
                 <li>Written to '0' when ready (RHCS1[RDY] asserted), or</li>
                 <li>IO Bridge Clear, or </li>
@@ -415,17 +430,16 @@ This register may be accessed as a byte or a word.
           <td><p align="center">A[17:16]</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Address Extension Bits. See RHBA Register.<br>
-              A[17:16] is asserted when written to '1' when ready (RHCS1[RDY] asserted).<br>
-              A[17:16] is incremented as part of the RHBA register.<br>
-              A[17:16] is negated when:
-              <ol>
-                <li>Written to '0' when ready (RHCS1[RDY] asserted), or</li>
-                <li>IO Bridge Clear, or </li>
-                <li>Controller Clear.</li>
-              </ol>
-            </p>
+             <p>Address Extension Bits. See RHBA Register.</p>
+             <p>A[17:16] may be modified by writing when ready (RHCS1[RDY] asserted).</p>
+             <p>A[17:16] is incremented as part of the RHBA register.</p>
+             <p>A[17:16] is negated when:
+               <ol>
+                 <li>Written to '0' when ready (RHCS1[RDY] asserted), or</li>
+                 <li>IO Bridge Clear, or </li>
+                 <li>Controller Clear.</li>
+               </ol>
+             </p>
           </td
         </tr>
         <tr>
@@ -433,10 +447,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">RDY<br>(DONE)</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Ready<br>
-              RDY is negated when a command is starts execution.<br>
-              RDY is asserted when:
+            <p>Ready</p>
+            <p>RDY is negated when a command is starts execution.</p>
+            <p>RDY is asserted when:
               <ol>
                 <li>When the command has completed, or </li>
                 <li>By an IO Bridge Clear, or </li>
@@ -450,17 +463,16 @@ This register may be accessed as a byte or a word.
           <td><p align="center">IE</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Interrupt Enable<br>
-              IE is asserted by writing a '1' to IE.<br>
-              IE is negated by:
+            <p>Interrupt Enable</p>
+            <p>IE is asserted by writing a '1' to IE.</p>
+            <p>IE is negated by:
               <ol>
                 <li>Writing a '0' to IE, or </li>
                 <li>An IO Bridge Clear, or </li>
                 <li>A Controller Clear, or</li>
                 <li>An Interrupt Acknowledge bus cycle.</li>
               </ol>
-              Note: Writing to RHCS1[RDY] and IE simultaneously causes an immediate interrupt.
+              <p>Note: Asserting RHCS1[RDY] and IE simultaneously causes an immediate interrupt.</p>
             </p>
           </td
         </tr>
@@ -469,10 +481,8 @@ This register may be accessed as a byte or a word.
           <td><p align="center">FUN</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Function.<br>
-              See device.<br>
-            </p>
+            <p>Function</p>
+            <p>See device.</p>
           </td
         </tr>
         <tr>
@@ -480,10 +490,8 @@ This register may be accessed as a byte or a word.
           <td><p align="center">GO</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              GO.<br>
-              See device.<br>
-            </p>
+            <p>GO</p>
+            <p>See device.</p>
           </td
         </tr>
       </tbody>
@@ -494,11 +502,13 @@ This register may be accessed as a byte or a word.
 
 ### RH11 Word Count (RHWC) Register
 
-The program loads the RPWC Register with the two-complement number of the words to be read from or written to the disk/tape drive.
+The program loads the RPWC Register with the two-complement number of the words
+to be read from or written to the disk/tape drive.
 
 Each time a 36-bit word is transferred, the word count is incremented by two.
 
-Disks always read and write full sectors. On writes, partial sectors are filled with zero.
+Disks always read and write full sectors. On writes, partial sectors are filled
+with zero.
 
 Tapes always transfer an even number of words.
 
@@ -531,10 +541,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">WC</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">Word Count<br>
-              WC is altered by writing and increments by two each time a 36-bit word is read from or written to the disk/tape drive.<br>
-              When the disk/tape drive has completed reading or writing data, the register contents should be zero.  There is no reset mechanism.
-            </p>
+            <p>Word Count</p>
+            <p>WC is altered by writing and increments by two each time a 36-bit word is read from or written to the disk/tape drive.</p>
+            <p>When the disk/tape drive has completed reading or writing data, the register contents should be zero.  There is no reset mechanism.</p>
           </td>
         </tr>
       </tbody>
@@ -544,9 +553,15 @@ This register may be accessed as a byte or a word.
 
 ### RH11 Bus Address (RHBA) Register
 
-The program loads the starting address (virtual address) of source memory (for writes) or the destination memory (for reads).   The LSB is wired to zero, therefore the address is always even – supporting word addressing.  Each time a 36-bit word is transferred, the address is incremented by two (bit 1 is incremented).  If RHCS2[BAI] is asserted, the address increment is elided.
+The program loads the starting address (virtual address) of source memory (for
+writes) or the destination memory (for reads).   The LSB is wired to zero,
+therefore the address is always even – supporting word addressing.  Each time a
+36-bit word is transferred, the address is incremented by two (bit 1 is
+incremented).  If RHCS2[BAI] is asserted, the address increment is elided.
 
-The RH11 supports a magic-mode whereby the bus address can decremented - supporting a 'reverse write-check' and a 'reverse read' operation.  The documents imply that this was never supported and this is not implemented.
+The RH11 supports a magic-mode whereby the bus address can decremented -
+supporting a 'reverse write-check' and a 'reverse read' operation.  The
+documents imply that this was never supported and this is not implemented.
 
 This register may be accessed as a byte or a word.
 
@@ -577,9 +592,9 @@ This register may be accessed as a byte or a word.
           <td><p align="center">BA[15:1]</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">Bus Address. See also RHCS1[A17:A16].<br>
-              BA is altered by writing and increments by two each time a 36-bit word is read from or written to the disk/tape drive.<br>
-              BA is cleared by:
+            <p>Bus Address. See also RHCS1[A17:A16].</p>
+            <p>BA is altered by writing and increments by two each time a 36-bit word is read from or written to the disk/tape drive.</p>
+            <p>BA is cleared by:
               <ol>
                 <li>Writing the register to zero, or</li>
                 <li>IO Bridge Clear, or</li>
@@ -593,9 +608,10 @@ This register may be accessed as a byte or a word.
           <td><p align="center">BA[0]</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">Bus Address (Bit 0).<br>
-              WC is altered by writing and increments by two each time a 36-bit word is read from or written to the disk/tape drive.<br>
-              Writes ignored.  Always read as zero.
+            <p>Bus Address (Bit 0)</p>
+            <p>WC is altered by writing and increments by two each time a 36-bit word is read from or written to the disk/tape drive.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
             </p>
           </td>
         </tr>
@@ -638,22 +654,21 @@ This register may be written as a byte or a word.
           <td><p align="center">DLT</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Device Late<br>
-              DLT is asserted under the following conditions:
+            <p>Device Late</p>
+            <p>DLT is asserted under the following conditions:
               <ol>
                 <li>Issuing a Read Command or Write Check Command with a full SILO. This can be simulated by
-                    storing 66 words into the FIFO via writes to the rhDB register.</li>
+                  storing 66 words into the FIFO via writes to the rhDB register.</li>
                 <li>Issuing a Write Command with an empty SILO or by reading rhDB with an empty FIFO.</li>
               </ol>
-              Otherwise the DLT is not implemented as far as disk/tape operation is concerned.  Disk/tape data bypasses the SILO.<br>
-              DLT is negated by:
+            <p>Otherwise the DLT is not implemented as far as disk/tape operation is concerned.  Disk/tape data bypasses the SILO.</p>
+            <p>DLT is negated by:
               <ol>
-                 <li>IO Bridge Clear, or</li>
+                <li>IO Bridge Clear, or</li>
                 <li>Controller Clear, or</li>
                 <li>Error Clear</li>
               </ol>
-             </p>
+            </p>
           </td>
         </tr>
         <tr>
@@ -661,10 +676,9 @@ This register may be written as a byte or a word.
           <td><p align="center">WCE</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Write Check Error<br>
-              WCE is asserted by the Write Check Command when the data read from disk/tape does not match the data read from memory.<br>
-              WCE is negated by:
+            <p>Write Check Error</p>
+            <p>WCE is asserted by the Write Check Command when the data read from disk/tape does not match the data read from memory.</p>
+            <p>WCE is negated by:
               <ol>
                  <li>IO Bridge Clear, or</li>
                 <li>Controller Clear, or</li>
@@ -680,10 +694,9 @@ This register may be written as a byte or a word.
           <td><p align="center">UPE</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Unibus Parity Error<br>
-              UPE is asserted by writing a '1' to UPE.<br>
-              UPE is negated by:
+            <p>Unibus Parity Error</p>
+            <p>UPE is asserted by writing a '1' to UPE.</p>
+            <p>UPE is negated by:
               <ol>
                 <li>Writing a '0' to UPE, or</li>
                 <li>IO Bridge Clear, or</li>
@@ -698,10 +711,9 @@ This register may be written as a byte or a word.
           <td><p align="center">NED</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Non-existent Drive<br>
-              NED is asserted by reading or writing to a drive that is not present.<br>
-              NED is negated by:
+            <p>Non-existent Drive</p>
+            <p>NED is asserted by reading or writing to a drive that is not present.</p>
+            <p>NED is negated by:
               <ol>
                 <li>IO Bridge Clear, or</li>
                 <li>Controller Clear, or</li>
@@ -715,10 +727,9 @@ This register may be written as a byte or a word.
           <td><p align="center">NEM</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Non-existent Memory<br>
-              NEM is asserted by reading or writing to memory that is not present.<br>
-              NEM is negated by:
+            <p>Non-existent Memory</p>
+            <p>NEM is asserted by reading or writing to memory that is not present.</p>
+            <p>NEM is negated by:
               <ol>
                 <li>IO Bridge Clear, or</li>
                 <li>Controller Clear, or</li>
@@ -732,11 +743,10 @@ This register may be written as a byte or a word.
           <td><p align="center">PGE</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Program Error<br>
-              PGE is asserted by attempting to execute a command when when the drive is not ready.
-              I.e., asserting RHCS1[GO] with RHCS1[RDY] negated.<br>
-              PGE is negated by:
+            <p>Program Error</p>
+            <p>PGE is asserted by attempting to execute a command when when the drive is not ready.
+              I.e., asserting RHCS1[GO] with RHCS1[RDY] negated.</p>
+            <p>PGE is negated by:
               <ol>
                 <li>IO Bridge Clear, or</li>
                 <li>Controller Clear, or</li>
@@ -750,11 +760,10 @@ This register may be written as a byte or a word.
           <td><p align="center">MXF</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Missed Transfer<br>
-              Does nothing.<br>
-              MXF asserting by writing a '1' to PGE.<br>
-              MXF is negated by:
+            <p>Missed Transfer</p>
+            <p>Does nothing.</p>
+            <p>MXF asserting by writing a '1' to PGE.</p>
+            <p>MXF is negated by:
               <ol>
                 <li>Writing a '0' to MXF, or</li>
                 <li>IO Bridge Clear, or</li>
@@ -789,11 +798,10 @@ This register may be written as a byte or a word.
           <td><p align="center">OR</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Output Ready<br>
-              Writes ignored.<br>
-              OR is asserted when the data SILO is not empty.<br>
-              OR is negated by:
+            <p>Output Ready</p>
+            <p>Writes ignored.</p>
+            <p>OR is asserted when the data SILO is not empty.</p>
+            <p>OR is negated by:
               <ol>
                 <li>Data SILO is empty, or</li>
                 <li>IO Bridge Clear, or</li>
@@ -808,11 +816,10 @@ This register may be written as a byte or a word.
           <td><p align="center">IR</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Input Ready<br>
-              Writes ignored.<br>
-              IR is asserted when the data SILO is not full.<br>
-              IR is negated by:
+            <p>Input Ready</p>
+            <p>Writes ignored.</p>
+            <p>IR is asserted when the data SILO is not full.</p>
+            <p>IR is negated by:
               <ol>
                 <li>Data SILO is full, or</li>
                 <li>IO Bridge Clear, or</li>
@@ -846,7 +853,7 @@ This register may be written as a byte or a word.
             <p>For example, asserting PAT and performing a write to a massbus register will cause MTER[CPAR] or RPER1[CPAR] depending
                on the massbus device.</p>
             <p>PAT is asserted by writing a '1' to PAT.</p>
-              PAT is negated by:
+            <p>PAT is negated by:
               <ol>
                 <li>Writing a '0' to PAT, or</li>
                 <li>IO Bridge Clear, or</li>
@@ -862,11 +869,10 @@ This register may be written as a byte or a word.
           <td><p align="center">BAI</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Bus Address Increment Inhibit<br>
-              When BAI is asserted, the Bus Address is not incremented when words are transferred to/from the disk/tape.<br>
-              BAI is asserted by writing a '1' to BAI  when the drive is ready (RHCS1[RDY] is asserted).<br>
-              BAI is negated by:
+            <p>Bus Address Increment Inhibit</p>
+            <p>When BAI is asserted, the Bus Address is not incremented when words are transferred to/from the disk/tape.</p>
+            <p>BAI is asserted by writing a '1' to BAI when the drive is ready (RHCS1[RDY] is asserted).</p>
+            <p>BAI is negated by:
               <ol>
                 <li>Writing a '0' to BAI when the drive is ready (RHCS1[RDY] is asserted), or</li>
                 <li>IO Bridge Clear, or</li>
@@ -881,11 +887,10 @@ This register may be written as a byte or a word.
           <td><p align="center">UNIT</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Unit Select<br>
-              UNIT selects the active disk/tape drive.<br>
-              UNIT is altered by writing to UNIT.<br>
-              UNIT is negated by:
+            <p>Unit Select</p>
+            <p>UNIT selects the active disk/tape drive.</p>
+            <p>UNIT is altered by writing to UNIT.</p>
+            <p>UNIT is negated by:
               <ol>
                 <li>Writing a '0' to UNIT, or</li>
                 <li>IO Bridge Clear, or</li>
@@ -900,16 +905,23 @@ This register may be written as a byte or a word.
   </div>
 </div>
 
-
-
 ### RH11 Data Buffer (RHDB) Register
 
-The RHDB register interfaces to the data SILO for read and write operations.   The disk/tape unit as implemented does not use the data SILO – disk/tape data flows directly between memory and the SD Card; however, the data SILO operation is tested as part of the DSRPA diagnostic program.   Therefore the RHDB register and data SILO is implemented as required by that diagnostic.   Data can be written to the SILO and read back from the SILO but has no other effect on the disk/tape operation.
+The RHDB register interfaces to the data SILO for read and write operations.
+The disk/tape unit as implemented does not use the data SILO – disk/tape data
+flows directly between memory and the SD Card; however, the data SILO operation
+is tested as part of the DSRPA diagnostic program.   Therefore the RHDB register
+and data SILO is implemented as required by that diagnostic.   Data can be
+written to the SILO and read back from the SILO but has no other effect on the
+disk/tape operation.
 
-The Input Ready flag of the Control and Status #2 (RHCS2[IR]) is asserted when the data SILO is not full.   The 66th write to the data SILO after reset should cause the SILO to indicate that the data SILO is full.
+The Input Ready flag of the Control and Status #2 (RHCS2[IR]) is asserted when
+the data SILO is not full.   The 66th write to the data SILO after reset should
+cause the SILO to indicate that the data SILO is full.
 
-The Output Ready flag of the Control and Status #2 (RHCS2[OR]) is asserted when the data SILO is not empty.
-RHDB is a SILO input/output so I don’t see how it could be byte addressable.
+The Output Ready flag of the Control and Status #2 (RHCS2[OR]) is asserted when
+the data SILO is not empty. RHDB is a SILO input/output so I don’t see how it
+could be byte addressable.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/db.png"></p>
 <p align="center">RH11 Data Buffer Register (RPDB)</p>
@@ -938,13 +950,14 @@ RHDB is a SILO input/output so I don’t see how it could be byte addressable.
           <td><p align="center">DB[15:0]</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">Data Buffer<br>
-              The DB register is only implemented as required to pass certain diagnostic tests.
-              Normally disk/tape data would pass through the DB SILO, but in this implementation, the DB SILO is only for diagnostics.<br>
-              DB is a read/write register that interfaces to the data SILO.<br>
-              Data written to the DB register is pushed into the SILO.<br>
-              Data read from the DB register is popped from the SILO.<br>
-              The SILO is cleared by:
+            <p>Data Buffer</p>
+            <p>The DB register is only implemented as required to pass certain diagnostic tests.
+               Normally disk/tape data would pass through the DB SILO, but in this implementation, the DB SILO is only for diagnostics.
+            </p>
+            <p>DB is a read/write register that interfaces to the data SILO.</p>
+            <p>Data written to the DB register is pushed into the SILO.</p>
+            <p>Data read from the DB register is popped from the SILO.</p>
+            <p>The SILO is cleared by:
               <ol>
                 <li>Writing a '1' to the Transfer Error bit (RKCS1[TRE] asserted), or</li>
                 <li>Issuing a GO command (RHCS1[GO] asserted) with a valid Function selected</li>
@@ -961,7 +974,8 @@ RHDB is a SILO input/output so I don’t see how it could be byte addressable.
 
 ## RH11 Interrupts
 
-The RH11 Interrupt is a strange combination of edge-triggered and level-triggered conditions.
+The RH11 Interrupt is a strange combination of edge-triggered and
+level-triggered conditions.
 
 The interrupt flip-flop is set under the following conditions:
 
@@ -970,7 +984,8 @@ The interrupt flip-flop is set under the following conditions:
   <li>When the Control Register #1 (RHCS1) is written and Interrupt Enable (RHCS1[IE]) and Data Ready(RHCS1[RDY]) both asserted.</li>
 </ol>
 
-The interrupt flip-flop is cleared on IO Bridge Clear, Controller Clear, or an Interrupt Acknowledge bus cycle that addresses the RH11.
+The interrupt flip-flop is cleared on IO Bridge Clear, Controller Clear, or an
+Interrupt Acknowledge bus cycle that addresses the RH11.
 
 An interrupt request is generated under the following conditions:
 
@@ -981,7 +996,16 @@ An interrupt request is generated under the following conditions:
 
 ## Status
 
-The RH11 Massbus Controller and RP06 Disk array appears to be working.  I built an RP06 Reliability Exerciser and Diagnostic Pack (RED Pack) from the <a href="http://pdp-10.trailing-edge.com/tapes/red405a2.tap.bz2">tape image</a> in SIMH and copied the disk image to the Secure Digital (SDHC) Card.  To my complete surprise, I can actually navigate around the Tops-20 RP06 Red Pack disk and successfully execute many of the tests successfully.  The RED Pack was used to "demonstrate to the customer, the forty-eight hour Hardware Reliability portion of System Acceptance" - so it is a very useful hardware debugging aid.  A transcript from the TTY has been captured in the document entitled <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Exploring-the-REDPACK">Exploring the REDPACK</a>.
+The RH11 Massbus Controller and RP06 Disk array appears to be working. I built
+an RP06 Reliability Exerciser and Diagnostic Pack (RED Pack) from the
+<a href="http://pdp-10.trailing-edge.com/tapes/red405a2.tap.bz2">tape image</a>
+in SIMH and copied the disk image to the Secure Digital (SDHC) Card. To my
+complete surprise, I can actually navigate around the Tops-20 RP06 Red Pack
+disk and successfully execute many of the tests successfully.  The RED Pack was
+used to "demonstrate to the customer, the forty-eight hour Hardware Reliability
+portion of System Acceptance" - so it is a very useful hardware debugging aid.
+A transcript from the TTY has been captured in the document entitled
+<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Exploring-the-REDPACK">Exploring the REDPACK</a>.
 
 The diagnostic status of the RH11 and RP06 is summarized below:
 
