@@ -181,112 +181,112 @@ The MASSBUS Register addresses are summarized below.
         <td><p align="center">RPCS1</p></td>
         <td><p align="center">RMCS1</p></td>
         <td><p align="center">MTCS1</p></td>
-        <td>Compatible</td>
+        <td><p>Compatible between RP, RM, and TU.</p></td>
       </tr>
       <tr>
         <td><p align="center">1</p></td>
         <td><p align="center">RPDS</td>
         <td><p align="center">RMDS</td>
         <td><p align="center">MTDS</p></td>
-        <td>Compatible</td>
+        <td><p>Compatible between RP, RM, and TU.</p></td>
       </tr>
       <tr>
         <td><p align="center">2</p></td>
         <td><p align="center">RPER1</p></td>
         <td><p align="center">RMER1</p></td>
         <td><p align="center">MTER</p></td>
-        <td>Compatible</td>
+        <td><p>Compatible between RP, RM, and TU.</p></td>
       </tr>
       <tr>
         <td><p align="center">3</p></td>
         <td><p align="center">RPMR</p></td>
         <td><p align="center">RMMR1</p></td>
         <td><p align="center">MTMR</p></td>
-        <td>Compatible</td>
+        <td><p>Compatible between RP, RM, and TU.</p></td>
       </tr>
       <tr>
         <td><p align="center">4</p></td>
         <td><p align="center">RPAS</p></td>
         <td><p align="center">RMAS</p></td>
         <td><p align="center">-</p></td>
-        <td></td>
+        <td><p></p></td>
       </tr>
       <tr>
         <td><p align="center">5</p></td>
         <td><p align="center">RPDA</p></td>
         <td><p align="center">RMDA</p></td>
         <td><p align="center">MTFC</p></td>
-        <td></td>
+        <td><p></p></td>
       </tr>
       <tr>
         <td><p align="center">6</p></td>
         <td><p align="center">RPDT</p></td>
         <td><p align="center">RMDT</p></td>
         <td><p align="center">MTDT</p></td>
-        <td>Compatible</td>
+        <td><p>Compatible between RP, RM, and TU.</p></td>
       </tr>
       <tr>
         <td><p align="center">7</p></td>
         <td><p align="center">RPLA</p></td>
         <td><p align="center">RMLA</p></td>
         <td><p align="center">MTCC</p></td>
-        <td></td>
+        <td><p></p></td>
       </tr>
       <tr>
         <td><p align="center">10</p></td>
         <td><p align="center">RPSN</p></td>
         <td><p align="center">RMSN</p></td>
         <td><p align="center">MTSN</p></td>
-        <td>Compatible</td>
+        <td><p>Compatible between RP, RM, and TU.</p></td>
       </tr>
       <tr>
         <td><p align="center">11</p></td>
         <td><p align="center">RPOF</p></td>
         <td><p align="center">RMOF</p></td>
         <td><p align="center">MTTC</p></td>
-        <td></td>
+        <td><p></p></td>
       </tr>
       <tr>
         <td><p align="center">12</p></td>
         <td><p align="center">RPDC</p></td>
         <td><p align="center">RMDC</p></td>
         <td><p align="center">-</p></td>
-        <td></td>
+        <td><p></p></td>
       </tr>
       <tr>
         <td><p align="center">13</p></td>
         <td><p align="center">RPCC</p></td>
         <td><p align="center">RMHR</p></td>
         <td><p align="center">-</p></td>
-        <td>RMHR is read-write whereas RPCC is read-only.</td>
+        <td><p>RMHR is read-write whereas RPCC is read-only.</p></td>
        </tr>
       <tr>
         <td><p align="center">14</p></td>
         <td><p align="center">RPER2</p></td>
         <td><p align="center">RMMR2</p></td>
         <td><p align="center">-</p></td>
-        <td>RPER2 and RMER2 are compatible since neither is implemented.</td>
+        <td><p>RPER2 and RMER2 are compatible since neither is implemented.</p></td>
       </tr>
       <tr>
         <td><p align="center">15</p></td>
         <td><p align="center">RPER3</p></td>
         <td><p align="center">RMER2</p></td>
         <td><p align="center">-</p></td>
-        <td>RPER3 and RMER2 are compatible since neither is implemented.  The RMER2 is read-only but maybe nobody will notice.</td>
+        <td><p>RPER3 and RMER2 are compatible since neither is implemented.  The RMER2 is read-only but maybe nobody will notice.</p></td>
       </tr>
       <tr>
         <td><p align="center">16</p></td>
         <td><p align="center">RPEC1</p></td>
         <td><p align="center">RMEC1</p></td>
         <td><p align="center">-</p></td>
-        <td></td>
+        <td><p></p></td>
        </tr>
       <tr>
         <td><p align="center">17</p></td>
         <td><p align="center">RPEC2</p></td>
         <td><p align="center">RMEC2</p></td>
         <td><p align="center">-</p></td>
-        <td></td>
+        <td><p></p></td>
       </tr>
     </table>
   </div>
@@ -553,15 +553,14 @@ This register may be accessed as a byte or a word.
 
 ### RH11 Bus Address (RHBA) Register
 
-The program loads the starting address (virtual address) of source memory (for
-writes) or the destination memory (for reads).   The LSB is wired to zero,
-therefore the address is always even – supporting word addressing.  Each time a
-36-bit word is transferred, the address is incremented by two (bit 1 is
-incremented).  If RHCS2[BAI] is asserted, the address increment is elided.
+The Bus Address register contains the virtual address of the source memory
+for writes or the virtual address of the destination memory for reads.
 
-The RH11 supports a magic-mode whereby the bus address can decremented -
-supporting a 'reverse write-check' and a 'reverse read' operation.  The
-documents imply that this was never supported and this is not implemented.
+For forward operations, the program loads the starting address. Each time
+a 36-bit word is transferred, the address is incremented by two.
+
+For reverse operations, the program loads the ending address. Each time
+a 36-bit word is transferred, the address is deccremented by two. 
 
 This register may be accessed as a byte or a word.
 
@@ -593,14 +592,24 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R/W</p></td>
           <td>
             <p>Bus Address. See also RHCS1[A17:A16].</p>
-            <p>BA is altered by writing and increments by two each time a 36-bit word is read from or written to the disk/tape drive.</p>
-            <p>BA is cleared by:
+            <p>BA is altered by writing</p> 
+            <p>If Bus Address Increment Inhibit (RHCS2[BAI]) is negated, BA[17:1] is incremented by
+               two each time a 36-bit word is transferred to or from the disk or tape drive during
+               a forward operation.</p>
+            <p>If Bus Address Increment Inhibit (RHCS2[BAI]) is negated, BA[17:1] is decremented by
+               two each time a 36-bit word is transferred to or from the tape drive during a
+               reverse operation.</p>
+            <p>BA[17:1] is cleared by:
               <ol>
                 <li>Writing the register to zero, or</li>
                 <li>IO Bridge Clear, or</li>
                 <li>Controller Clear.</li>
               </ol>
-             </p>
+            </p>
+            <p>The disk controller and tape controller is hardwired to only transfer 36-bit words
+               to/from memory. The address increment described above is consistent with the 36-bit
+               transfer.</p>
+            <p>Note: Only tape drives perform reverse operations.</p>
           </td>
         </tr>
         <tr>
@@ -609,7 +618,6 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R</p></td>
           <td>
             <p>Bus Address (Bit 0)</p>
-            <p>WC is altered by writing and increments by two each time a 36-bit word is read from or written to the disk/tape drive.</p>
             <p>Writes ignored.</p>
             <p>Always read as zero.</p>
             </p>
