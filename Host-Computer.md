@@ -21,17 +21,18 @@ Performing these tasks manually would be onerous and prone to mistakes.
 The KS10 Console Processor application is a multi-threaded Linux application
 that controls and interacts with the the KS10 processor.
 
-The console software can be built three different ways:
+The console software can be built four different ways:
 
 <ul>
   <li>cross-compiled on a Cygwin host, or</li>
+  <li>cross-compiled on a Linux host, or</li>
   <li>cross-compiled on a Windows Subsystem for Linux (WSL) host, or</li>
   <li>compiled natively on the target.</li>
 </ul>
 
 Of all the options, cross-compiling the software is definitely the fastest.
 
-These three build processes are illustrated below.
+These build processes are illustrated below.
 
 Yes I know that I run the DE10-Nano target as root. Yes I'm aware that there
 are good reasons not to do that.
