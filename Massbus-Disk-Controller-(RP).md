@@ -1,3 +1,8 @@
+<!--
+Copyright 2022 Rob Doyle
+SPDX-License-Identifier: GPL-2.0
+-->
+
 # Massbus Disk Controller (RP)
 
 This Massbus Disk Controller provides an Massbus interface to 8 Disk Drives. A
@@ -2967,8 +2972,8 @@ The diagnostic status of the RH11 and RP06 is summarized below:
 <pre>
                            DIAGNOSTIC                            Result
 ---------------------------------------------------------------- ------
-DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  *Pass
-DSRMB0  DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC *Pass
+DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  <span style="color: #00b050">*Pass</span>
+DSRMB0  DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC <span style="color: #00b050">*Pass</span>
 </pre>
 
 \* This includes expected failures because the RP06 Diagnostic Mode is not
@@ -2981,15 +2986,15 @@ See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/8">DSRPA DECSYSTEM 2020
 <pre>
 * SMMON [DSQDC] - DECSYSTEM 2020 DIAGNOSTIC MONITOR - VER 0.3 *
 
-SMMON CMD - DSRMB
+SMMON CMD - <b>DSRMB</b>
 
 DSRMB - DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC
 VERSION 0.2, SV=0.3, CPU#=4097, MCV=130, MCO=470, HO=0, KASW=003740 000000
 
-TTY SWITCH CONTROL ? - 0,S OR Y <CR> - Y
+TTY SWITCH CONTROL ? - 0,S OR Y <CR> - <b>Y</b>
 
-LH SWITCHES <# OR ?> - 10
-RH SWITCHES <# OR ?> - 20000
+LH SWITCHES <# OR ?> - <b>10</b>
+RH SWITCHES <# OR ?> - <b>20000</b>
 SWITCHES = 000010 020000
 
 MEMORY MAP =
@@ -3018,10 +3023,10 @@ NAME    ID      TYPE
 NAME    ID      TYPE
 
 
-WHAT DRIVE(S) TO BE TESTED (00 TO 77, ALL, H=HELP)? - 7
+WHAT DRIVE(S) TO BE TESTED (00 TO 77, ALL, H=HELP)? - <b>7</b>
 
 TYPE "H" FOR TEST NAME HELP MESSAGE
-WHAT TEST ? - 13
+WHAT TEST ? - <b>13</b>
 
 PTIME
 

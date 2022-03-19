@@ -1,3 +1,8 @@
+<!--
+Copyright 2022 Rob Doyle
+SPDX-License-Identifier: GPL-2.0
+-->
+
 # The Host Computer System
 
 All software development and FPGA firmware development is performed on a host
@@ -95,10 +100,16 @@ make[1]: Leaving directory '/home/root'
 
 # Building the FPGA Firmware
 
-For now, the FPGA build process requires the Cygwin environment. I've
-tested this using several versions of Quartus for windows.
+For now, the FPGA build process <em>requires</em> the Cygwin environment using
+Quartus 18.1.
 
-Eventually I will add the ability to use Quartus hosted on WSL.
+I have Quartus 21.1 for Windows installed but the <code>qsys-generate</code>
+build fails using my scripts as well as when using the Quartus IDE. Apparently
+it is a known issue and the workaround is to use Linux. Eventually I will add
+the ability to use Quartus hosted on WSL. I tried the workaround described at:
+https://forum.rocketboards.org/t/de10-nano-manual-instructions-fail-to-compile-ghrd-on-ubuntu-solved/1282
+and didn't have any success - but I haven't spent much time debugging this.
+All of the other Quartus 21.1 executables work properly.
 
 The FPGA Firmware build process is rather elaborate and roughly proceeds
 as follows:
@@ -598,7 +609,7 @@ The simulation is started in one of two ways:
      will access the simulated RP06 boot disk and load the diagnostic monitor
      from the RP06 disk drive.  This is generally the slower option of the two
      since the boot process spends a lot of time waiting for the disk drives.
-   </li>     
+   </li>
    <li>
      The simulator can load the diagnostic monitor and the diagnostic program
      directly into simulated memory before the simulation is started. The
@@ -606,7 +617,7 @@ The simulation is started in one of two ways:
      rules control scripts that extract the executables from tape files,
      merge executables together, and format the executable in a manner that
      way that verilog can used to initialize the simulated memory. Having
-     gone to all the effort, the simulation startup is much faster. 
+     gone to all the effort, the simulation startup is much faster.
    </li>
 </ol>
 
@@ -876,5 +887,5 @@ show up as a device in the <code>/dev</code> directory.
 
 ## Linux Programming Procedure
 
-This will be very similar to Cygwin.  
+This will be very similar to Cygwin.
 

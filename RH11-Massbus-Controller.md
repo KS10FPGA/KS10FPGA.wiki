@@ -1,3 +1,10 @@
+<!--
+Copyright 2022 Rob Doyle
+SPDX-License-Identifier: GPL-2.0
+-->
+
+# RH11 Massbus Controller
+
 The RH11 is in-essence a Unibus to Massbus bus bridge.
 
 The KS10 FPGA includes one or more RH11 Massbus Controllers. Typically the
@@ -1020,12 +1027,12 @@ The diagnostic status of the RH11 and RP06 is summarized below:
 <pre>
                            DIAGNOSTIC                            Result
 ---------------------------------------------------------------- ------
-DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  <a href="https://github.com/KS10FPGA/KS10FPGA/issues/8"><span style="color: #00b050">Pass *</span></a>
-DSRMAB0 DECSYSTEM 2020 RM03-RH11 BASIC DRIVE DIAGNOSTIC          <span style="color: #ff0000">N/A </span>
+DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  <a href="https://github.com/KS10FPGA/KS10FPGA/issues/8"><span style="color: #00b050">*Pass</span></a>
 DSRMB   DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC <span style="color: #ff0000">????</span>
 </pre>
 
-\* Includes expected failures because the RP06 Diagnostic Mode is not fully implemented.  The RP06 Diagnostic Mode is only used by the diagnostic program and is not required for any of the Monitor programs.  Follow link above to see actual diagnostic report.
-
-
+\* This includes expected failures because the RP06 Diagnostic Mode is not
+implemented. The RP06 Diagnostic Mode is only used by the diagnostic program
+and is not required for any of the Monitor programs.
+See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/8">DSRPA DECSYSTEM 2020 RP06-RH11 Basic Drive Diagnostic Failure (Issue #8)</a>
 
