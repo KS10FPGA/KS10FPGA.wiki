@@ -160,14 +160,14 @@ are:
         <tr>
           <td><p align="center">0x50</p></td>
           <td><p align="center">64</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#debug-instruction-trace-register-ditr">DITR</a></p></td>
-          <td><p>Debug Instruction Trace Register</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#instruction-trace-register-itr">ITR</a></p></td>
+          <td><p>Instruction Trace Register</p></td>
         </tr>
         <tr>
           <td><p align="center">0x58</p></td>
           <td><p align="center">64</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#debug-pc-and-ir-dpcir-registers">DPCIR</a></p></td>
-          <td><p>Debug PC and IR Registers</p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#-pc-and-ir-pcir-registers">PCIR</a></p></td>
+          <td><p>PC and IR Registers</p></td>
         </tr>
         <tr>
           <td><p align="center">0x60</p></td>
@@ -1620,7 +1620,7 @@ illustrated below:
   </div>
 </div>
 
-## Debug Instruction Trace Register (DITR)
+## Instruction Trace Register (ITR)
 
 The Instruction Trace Register allows certain CPU registers to be stored as
 program execution occurs. As the program executes, the Program Counter (PC)
@@ -1630,10 +1630,10 @@ instruction is executed.
 The Trace Buffer is a simple stack. When the most significant word (bits 0-15)
 of the Instruction Trace Register is read, the buffer state is updated.
 
-The Debug Instruction Trace Register is defined below:
+The Instruction Trace Register is defined below:
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ditr.png"/></p>
-<p align="center">Debug Instruction Trace Register</p>
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/itr.png"/></p>
+<p align="center">Instruction Trace Register</p>
 
 <div>
   <div align="center">
@@ -1644,7 +1644,7 @@ The Debug Instruction Trace Register is defined below:
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>Debug Instruction Trace Register (DITR) Definitions</strong></p></td>
+          <td colspan="4"><p align="center"><strong> Instruction Trace Register (ITR) Definitions</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -1655,7 +1655,40 @@ The Debug Instruction Trace Register is defined below:
       </thead>
       <tbody>
         <tr>
-          <td><p align="center">0-19</p></td>
+          <td><p align="center">0</p></td>
+          <td><p align="center">CLR</p></td>
+          <td><p align="center">W</p></td>
+          <td>
+            <p>Clear</p>
+            <p>Asserting CLR will reset the trace buffer. When this occurs,
+               FULL is negated and EMPTY is asserted.</p>
+            <p>Always read as zero.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">FULL</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>Buffer Full</p>
+            <p>Full is asserted when the buffer is full.</p>
+            <p>Full is negated by asserting CLR.</p>
+            <p>Writes ignored.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="center">EMPTY</p></td>
+          <td><p align="center">R/W</p></td>
+          <td>
+            <p>Buffer Empty</p>
+            <p>Empty is asserted when the buffer is empty.</p>
+            <p>Empty is asserted by asserting CLR.</p>
+            <p>Writes ignored.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">3-9</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R/W</p></td>
           <td>
@@ -1689,11 +1722,16 @@ The Debug Instruction Trace Register is defined below:
   </div>
 </div>
 
-## Debug PC and IR (DPCIR) Registers
+## PC and IR (PCIR) Registers
 
 Sometimes it's nice just to know what is happening and what code is executing.
-Typing a ^T on the CTY when the KS10 is executing will capture the DPCIR
+Typing a ^T on the CTY when the KS10 is executing will capture the PCIR
 register and print the captured, disassembled instruction on the CTY.
+
+The Program Counter and Instruction Register is defined below:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/pcir.png"/></p>
+<p align="center">Program Counter and Instruction Register</p>
 
 <div>
   <div align="center">
@@ -1704,7 +1742,7 @@ register and print the captured, disassembled instruction on the CTY.
         <col width="100">
         <col width="450">
         <tr>
-          <td colspan="4"><p align="center"><strong>Debug Program Counter and Instruction Register (DPCIR) Definitions</strong></p></td>
+          <td colspan="4"><p align="center"><strong>Program Counter and Instruction Register (PCIR) Definitions</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -1715,7 +1753,7 @@ register and print the captured, disassembled instruction on the CTY.
       </thead>
       <tbody>
         <tr>
-          <td><p align="center">0-19</p></td>
+          <td><p align="center">0-9</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R/W</p></td>
           <td><p>Reserved</p>Writes ignored.</p>Always read as zero.</p></td>
