@@ -1679,7 +1679,7 @@ The Instruction Trace Register is defined below:
         <tr>
           <td><p align="center">2</p></td>
           <td><p align="center">EMPTY</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">R</p></td>
           <td>
             <p>Buffer Empty</p>
             <p>Empty is asserted when the buffer is empty.</p>
@@ -1688,9 +1688,21 @@ The Instruction Trace Register is defined below:
           </td>
         </tr>
         <tr>
-          <td><p align="center">3-9</p></td>
+          <td><p align="center">3-7</p></td>
+          <td><p align="center">SIZE[4:0]</p></td>
+          <td><p align="center">R</p></td>
+          <td>
+            <p>Buffer Size</p>
+            <p>The trace buffer size is parameterized. The buffer size is fixed
+               when the FPGA is built. This field reports the actual
+               log2(buffer_size) as implemented in the FPGA. In other words, if
+               the trace buffer size is 4096 entries, this field reports 12.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">8-9</p></td>
           <td><p align="center">-</p></td>
-          <td><p align="center">R/W</p></td>
+          <td><p align="center">R</p></td>
           <td>
             <p>Reserved</p>
             <p>Writes ignored.</p>
