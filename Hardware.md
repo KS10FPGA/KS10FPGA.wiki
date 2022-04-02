@@ -5,8 +5,10 @@ Development Kit attached to a custom KS10 Daughter Board.
 
 ## DE10-NANO Development Kit
 
-The <a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1046">DE10-Nano Development Kit</a>
-provides the bulk of the functionality for the KS10 system.  The DE10-Nano provides:
+The <a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1046">
+DE10-Nano Development Kit</a>
+provides the bulk of the functionality for the KS10 system. The DE10-Nano
+provides:
 
 <ol>
    <li>HPS (Hard Processor System)</li>
@@ -24,15 +26,17 @@ provides the bulk of the functionality for the KS10 system.  The DE10-Nano provi
       <li>Intel Cyclone® V SE 5CSEBA6U23 device (110K LEs).</li>
       <li>Serial Flash Memory for FPGA and Software Storage.<.li>
       <li>USB-Blaster II for onboard JTAG programming.</li>
-      <li>HDMI video output compatible with DVI 1.0 and HDCP v1.4 (Linux device implemented in FPGA).</li>
+      <li>HDMI video output compatible with DVI 1.0 and HDCP v1.4 (Linux device
+          implemented in FPGA).</li>
       <li>Two 40-pin expansion headers (used by KS10 FPGA daughter board).</li>
       <li>One Arduino expansion header (used by KS10 FPGA daughter board).</li>
-      <li>Status LEDs, switches, buttons, ADCs, Accelerometer, and other toys (not used).</li>
+      <li>Status LEDs, switches, buttons, ADCs, Accelerometer, and other toys
+          (not used).</li>
    </ol>
 </ol>
 
 The DE10-Nano was chosen for this application mostly because it has two 40-pin
-expansion headers plus Arduino-compatible expansion headers.  This provides
+expansion headers plus Arduino-compatible expansion headers. This provides
 enough FPGA IO to add external memory to the FPGA.
 
 Whereas the DEC KS10 Console Processor was implemented in an Intel 8080
@@ -45,18 +49,22 @@ While the DE10-Nano provides a lot of useful IO for the Console Processor, it
 does not provide the functionality that is unique to the KS10.
 
 The KS10 FPGA Daughter Board contains KS10 memory and IO interfaces that are
-not present on the DE10-Nano board.  These include:
+not present on the DE10-Nano board. These include:
 
 <ol>
   <li>
-    1 MW of KS10 Memory using a <a href="https://www.cypress.com/file/157951/download">Cypress Semiconductor CY7C1463KV33 2M x 18-bit Pipelined Synchronous Static RAM</a>.
+    1 MW of KS10 Memory using a
+    <a href="https://www.cypress.com/file/157951/download">
+    Cypress Semiconductor CY7C1463KV33 2M x 18-bit Pipelined Synchronous
+    Static RAM</a>.
     The KS10 FPGA performs all memory accesses using a two 18-bit word burst.
     The two word burst saves a lot of pins and does not affect performance.
   </li>
   <li>SDHC (Secure Digital) card slot (used by the RP06 Disks).</li>
-  <li>8x RS-232 to 2x USB (used by the DZ11 and LP20). The RS-232 to USB connectivity is provided by two
-    <a href="https://www.ftdichip.com/Support/Documents/DataSheets/Modules/DS_FT4232H_Mini_Module.pdf">FTDI FT4232 Mini Modules</a> -
-    each providing 4x RS-232 devices.
+  <li>8x RS-232 to 2x USB (used by the DZ11 and LP20). The RS-232 to USB
+      connectivity is provided by two
+    <a href="https://www.ftdichip.com/Support/Documents/DataSheets/Modules/DS_FT4232H_Mini_Module.pdf">
+       FTDI FT4232 Mini Modules</a> - each providing 4x RS-232 devices.
   </li>
   <li>Connector for external KS10 front panel switches and status LEDs.</li>
   <li>Connector for 8x external RP06 disk drives.</li>
@@ -72,13 +80,16 @@ Some photographs of the KS10 FPGA Daughter Board are presented below:
 <p align="center">KS10 FPGA Hardware (Front View)</p>
 
 Additionally, I've chosen to add a
-[MiSTer USB HUB Daughter Board](https://github.com/MiSTer-devel/Main_MiSTer/wiki/USB-Hub-daughter-board)
+<a href="https://github.com/MiSTer-devel/Main_MiSTer/wiki/USB-Hub-daughter-board">
+MiSTer USB HUB Daughter Board</a>
 to the board stack underneath the DE10-Nano board (not shown).
 The KS10 has 5 USB connections and the USB Hub simplifies wiring greatly.
 
 ## USB Hub
 
-I used a [MiSTer USB Hub](https://github.com/MiSTer-devel/Main_MiSTer/wiki/USB-Hub-daughter-board)
+I used a
+<a href="https://github.com/MiSTer-devel/Main_MiSTer/wiki/USB-Hub-daughter-board">
+MiSTer USB Hub</a>
 for all the USB connections. There are a lot of USB connections.
 
 # Schematic and PWB Layout Design Information
@@ -88,46 +99,54 @@ The Schematic and PWB Layout was generated using the
 
 A document that provides schematics, PWB layout information, Bill of Material,
 and Assembly Information is available from:
-<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04.pdf">https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04.pdf</a>
+<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04.pdf">
+https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04.pdf</a>
 
 A zip file containing ExpressPCB Schematic and PWB Layout files is also
 available from:
-<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04-order.zip">https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04-order.zip</a>
+<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04-order.zip">
+https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04-order.zip</a>
 
 I have an <b>untested</b> version of the Schematic and PWB layout that was
-captured in KICAD.  If you are interested in that, please contact me.
+captured in KICAD. If you are interested in that, please contact me.
 
 # My Target Configuration
 
 My KS10 development target configuration may be a little unique but is
 illustrated below for your amusement.
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hardware.png"></p>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hardware.png">
+</p>
 <p align="center">KS10 Hardware Configuration</p>
 
 ## WiFi
 
-It is nice to give the DE10-Nano a connection to the internet.  The DE10-Nano
+It is nice to give the DE10-Nano a connection to the internet. The DE10-Nano
 does not have a built-in real-time clock and the DE10-Nano is just plain stupid
 when it does not have access to a Network Time Server. Simple things like
 <i>'make'</i> don't work because the file modification times are random. It is
 also nice to grab KS10 software directly from
-[GitHub](https://github.com/KS10FPGA/KS10FPGA/tree/master/code) on occasions.
+<a href="https://github.com/KS10FPGA/KS10FPGA/tree/master/code">GitHub</a>
+on occasions.
 
 There <i>are</i> a few
-[supported USB/WiFi devices](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1027)
+<a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1027">
+supported USB/WiFi devices</a>
 that can be connected to the DE10-Nano's
-[USB-OTG](https://en.wikipedia.org/wiki/USB_On-The-Go) port.
+<a href="https://en.wikipedia.org/wiki/USB_On-The-Go">USB-OTG</a> port.
 I have one. I couldn't find a lot of documentation on how to configure the
 DE10-Nano to use it. I couldn't make it work. Even if it did work, you give
 up the Ethernet over USB
-[Remote Network Driver Interface Specification (RNDIS)](https://en.wikipedia.org/wiki/RNDIS)
+<a href="https://en.wikipedia.org/wiki/RNDIS">Remote Network Driver Interface
+Specification (RNDIS)</a>
 connection between the Host PC and and the KS10. In the end, I decided it was
 not the preferred solution.
 
 For a WIFI connection, I selected an
-IOGEAR Universal Wi-Fi N Transmitter - Ethernet to Wi-Fi N 300Mbps (MPN GWU637)](https://www.iogear.com/product/GWU637/)
-Ethernet to WiFi adapter.  I selected this device because it had decent reviews
+<a href="https://www.iogear.com/product/GWU637/">IOGEAR Universal Wi-Fi N
+Transmitter - Ethernet to Wi-Fi N 300Mbps (MPN GWU637)</a>
+Ethernet to WiFi adapter. I selected this device because it had decent reviews
 but mostly because Amazon Prime could deliver it on the same day that I
 ordered it. The low-level technical documentation is a little thin (users are
 dummies), but the little device is smart enough to forward DHCP from the WiFi
@@ -136,16 +155,16 @@ WiFi.
 
 I had one little problem that took some time to sort. The device is configured
 via a on-board http server. The configuration process would malfunction when
-selecting the WiFi SSID and password.  Apparently the firmware as delivered
+selecting the WiFi SSID and password. Apparently the firmware as delivered
 does not work with Chrome or Mozilla. It does work with Internet Explorer
 (who uses that anymore?). There is a
-[firmware update](https://www.iogear.com/support/dm/driver/GWU637)
+<a href="https://www.iogear.com/support/dm/driver/GWU637">firmware update</a>
 that fixes the browser compatibility issues.
 
 ## Other Issues that needed to be solved.
 
-By default, the Ethernet interface is configured for DHCP. That is the
-correct setting. My Ethernet configuration is:
+By default, the Ethernet interface is configured for DHCP. That is the correct
+setting. My Ethernet configuration is:
 
 <pre>
 $ <b>cat /var/lib/connman/ethernet_000000000000_cable/settings</b>
@@ -161,19 +180,19 @@ $
 </pre>
 
 I wanted my router to assign the same IP address (192.168.0.13) to the DE10-Nano
-always.  My router provides an Address Reservation feature.  When the router
-sees a DHCP request, it examines the MAC address, and if that MAC address is in
-the Address Reservation table, it assigns the device the IP address from the
-Address Reservation table. Address reservation allows devices to have a
-consistent IP addresses without having to configure the devices to do static IP.
+always. My router provides an Address Reservation feature. When the router sees
+a DHCP request, it examines the MAC address, and if that MAC address is in the
+Address Reservation table, it assigns the device the IP address from the Address
+Reservation table. Address reservation allows devices to have a consistent IP
+addresses without having to configure the devices to do static IP.
 
 However, by default, U-Boot assigns random MAC addresses to the Ethernet MAC.
 This defeats the Address Reservation function of the router. For this to work,
 U-Boot must be reconfigured to provide the same MAC address always. You can
 program the Ethernet MAC address in U-Boot as follows:
 
-When you see the "Hit any key to stop autoboot:" message a bootup, hit the
-'any' key. You should see the U-Boot prompt. Type the following commands.
+When you see the "Hit any key to stop autoboot:" message a bootup, hit the'any'
+key. You should see the U-Boot prompt. Type the following commands.
 
 <pre>
     => setenv ethaddr 00:11:22:33:44:55 (for example)
