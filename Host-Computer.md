@@ -99,18 +99,43 @@ make[1]: Nothing to be done for 'xfer'.
 make[1]: Leaving directory '/home/root'
 </pre>
 
-# Building the FPGA Firmware
+# FPGA Firmware Tooling
 
 For now, the FPGA build process <em>requires</em> the Cygwin environment using
 Quartus 18.1.
 
+## Quartus 18.1 for Windows FPGA Firmware Build Process
+
+As stated above, the FPGA build process <em>requires</em> the Cygwin environment
+using Quartus 18.1.
+
+## Quartus 21.1 for Windows FPGA Firmware Build Process
+
 I have Quartus 21.1 for Windows installed but the <code>qsys-generate</code>
 build fails using my scripts as well as when using the Quartus IDE. Apparently
-it is a known issue and the workaround is to use Linux. Eventually I will add
-the ability to use Quartus hosted on WSL. I tried the workaround described at:
+it is a known issue and the workaround is to use Linux. I tried the workaround described at:
 https://forum.rocketboards.org/t/de10-nano-manual-instructions-fail-to-compile-ghrd-on-ubuntu-solved/1282
 and didn't have any success - but I haven't spent much time debugging this.
 All of the other Quartus 21.1 executables work properly.
+
+## Quartus 21.1 for Linux/WSL FPGA Firmware Build Process
+
+I also have Quartus 21.1 for Linux using WSL installed.  The <code>qsys-generate</code>
+build also fails using my script as well as when using the Quartus IDE.  It
+fails differently -- it hangs forever with no progress after a certain point.
+
+Both Quartus 21.1 for Windows and Quartus 21.1 for Linux both build the
+the rest of the FPGA firmware which is everything but the SOC. It is only
+<code>qsys-generate</code> that is broken.
+
+I was also unable to make the Quartus Linux tool recognize the USB 
+Programmer. It fails with a
+<code>
+Error (213013): Programming hardware cable not detected
+</code>
+message.
+
+# Building the FPGA Firmware
 
 The FPGA Firmware build process is rather elaborate and roughly proceeds
 as follows:
