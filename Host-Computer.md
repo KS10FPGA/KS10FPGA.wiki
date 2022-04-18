@@ -135,6 +135,15 @@ Error (213013): Programming hardware cable not detected
 </code>
 message.
 
+I tried all the fixes at:
+[https://www.jackenhack.com/quartus-prime-fpga-usb-blaster-problems-ubuntu-18-04/](https://www.jackenhack.com/quartus-prime-fpga-usb-blaster-problems-ubuntu-18-04/).  Nothing affected this issue.  I think the issue is related to WSL not forwarding the USB device into the virtual machine and is not related to Linux.  See below:
+
+<pre>
+<b>$ lsusb</b>
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+</pre>
+
 # Building the FPGA Firmware
 
 The FPGA Firmware build process is rather elaborate and roughly proceeds
