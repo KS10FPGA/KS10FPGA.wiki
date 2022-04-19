@@ -8,13 +8,109 @@ SPDX-License-Identifier: GPL-2.0
 All software development and FPGA firmware development is performed on a host
 computer that is attached to the KS10 FPGA target device.
 
-Currently most of the development is performed on a Cygwin (Windows) system. In
-the end, it would be nice to allow the host computer also be a Linux system or
-a Windows System for Linux (WSL) system. These additional host platforms will
-be added in the future.
+Currently most of the development is performed on a Cygwin (Windows) system,
+for now. Gradually, the build system is being expanded to build the KS10
+project using Linux tools and/or using the Windows System for Linux (WSL)
+tools. This tool expansion is on-going.
 
 Numerous unix utilities are employed to automate the build processes.
 Performing these tasks manually would be onerous and prone to mistakes.
+There are no plan to expand the development tooling to use non-unix -like
+tools.
+
+The Host Computer system is used to build the software, to build the FPGA
+firmware, and to build and run the simulation tooling.
+
+# Cloning the KS10 FPGA Github Repository
+
+The KS10 FPGA software uses some submodules that are maintained outside of the
+KS10 FPGA repository. You <b>must</b> clone the repository as follows:
+
+<pre>
+  <b>
+  $ cd &lt;install_directory&gt;
+  $ git clone --recurse-submodules https://github.com/KS10FPGA/KS10FPGA
+  </b>
+</pre>
+
+# The Installation Tree
+
+For your reference I've illustrated the directory structure of my build tree below.
+
+Note: Some directories are private (for now) have been not been exported to github.
+
+<pre>
+<b>$ tree -d</b>
+.
+├── Tape and Disk Images
+│   ├── Console SDHC
+│   ├── DE10-Nano Image
+│   ├── KLAD Sources
+│   ├── KS10 Diagnostics
+│   ├── KS10 Formatter
+│   ├── KS10 Microcode
+│   ├── RED PACK 405A2
+│   ├── TOPS10
+│   └── TOPS20
+├── code
+│   ├── fpga_loader_prog
+│   └── gpio
+├── fpga
+│   ├── de10_top
+│   │   ├── ise
+│   │   ├── iverilog
+│   │   ├── quartus
+│   │   └── questa
+│   ├── ks10
+│   │   ├── arb
+│   │   ├── breakpoint
+│   │   ├── cpu
+│   │   │   └── useq
+│   │   ├── csl
+│   │   ├── debug
+│   │   ├── dup11
+│   │   ├── dz11
+│   │   ├── kmc11
+│   │   ├── lp20
+│   │   ├── lp26
+│   │   ├── mem
+│   │   ├── mt
+│   │   ├── rh11
+│   │   ├── rpxx
+│   │   │   └── sd
+│   │   ├── trace
+│   │   ├── uba
+│   │   ├── ube
+│   │   └── utils
+│   │       ├── uart
+│   │       └── usrt
+│   └── testbench
+├── maindec
+├── microcode
+│   ├── ITS
+│   ├── V130
+│   └── V130R1
+├── tools
+│   ├── asm10
+│   ├── mtdump
+│   ├── seqparse
+│   └── tapeutils
+└── wiki
+    └── images
+        ├── cpu
+        ├── csl
+        ├── dup11
+        ├── dz11
+        ├── hw
+        ├── kmc11
+        ├── lp20
+        ├── lp26
+        ├── mem
+        ├── mt
+        ├── rh11
+        ├── rpxx
+        └── uba
+</pre>
 
 # Building the Console Processor Executable
 
@@ -128,7 +224,7 @@ Both Quartus 21.1 for Windows and Quartus 21.1 for Linux both build the
 the rest of the FPGA firmware which is everything but the SOC. It is only
 <code>qsys-generate</code> that is broken.
 
-I was also unable to make the Quartus Linux tool recognize the USB 
+I was also unable to make the Quartus Linux tool recognize the USB
 Programmer. It fails with a
 <code>
 Error (213013): Programming hardware cable not detected
@@ -655,6 +751,156 @@ The simulation is started in one of two ways:
      gone to all the effort, the simulation startup is much faster.
    </li>
 </ol>
+
+# Building the Custom KS10 Development Tools
+
+I generally try to use scripts (like awk) that don't require compiling in the
+build tooling.  However, the are a few tools that require a host-based C/C++
+complier to build.  These tools, usage, and build process are listed below.
+
+## asm10
+
+This is a tiny, very basic, nearly useless PDP10 assembler. I use it to
+create small standalone diagnostic programs.
+
+Build <code>asm10</code> tool as follows:
+
+<pre>
+  <b>
+  $ cd &lt;install_directory&gt/tools/asm10
+  $ make
+  </b>
+</pre>
+
+# tapeutils
+
+The <code>tapeutils</code> are a group of programs that can read and write
+various types of PDP10 tape files. These originally were originally unix
+programs and is maintained externally to the KS10 project at:
+<a href="https://github.com/brouhaha/tapeutils">https://github.com/brouhaha/tapeutils</a>.
+but is linked into the KS10 build tooling.
+
+Currently, the 'tapeutil' package needs a one line patch to make it build properly
+with cygwin. I've written a issue report and I've sent a pull request to the author
+so that it will work here.
+
+For now, the one line patch that must be applied to 'read.c' is:
+
+```diff
+$ diff --git a/read20.c b/read20.c
+index 92ee00a..b152bf7 100644<br>
+--- a/read20.c
++++ b/read20.c
+@@ -86,7 +86,7 @@ char *expression = 0;
+ char *re_comp_error;     /* Error message from re_comp() */
+ extern char *re_comp();
+
+-#if defined(__APPLE__) || defined(__OpenBSD__)
++#if defined(__APPLE__) || defined(__OpenBSD__) || defined(__CYGWIN__)
+ static regex_t re_regexp;
+
+ char *re_comp(char *s)
+```
+
+For example, the RTL simulation tooling uses the <code>t10backup</code> program
+to extract diagnostic programs from diagnostic tape images.
+
+Build <code>tapeutils</code> tool as follows:
+
+<pre>
+  <b>
+  $ cd &lt;install_directory&gt/tools/tapeutils
+  $ make
+  </b>
+</pre>
+
+The tapeutils compilation will generate some warnings with modern compilers.
+You can safely ignore the warnings.
+
+### sav2verilog
+
+When used in a simulation environment, the "sav2verilog" utility reads a PDP10
+Save File (.SAV file), and creates verilog code that can be used to initalize
+the KS10 memory to the contents of the .SAV file.
+
+More specifically, "sav2verilog" creates verilog 36-bit memory initialization
+code that can be read by the <code>$readmemh()</code> function.
+
+Build <code>sav2verilog</code> tool as follows:
+
+<pre>
+  <b>
+  $ cd &lt;install_directory&gt/tools/sav2verilog
+  $ make
+  </b>
+</pre>
+
+An example of the output of the <code>sav2verilog</code>utility is illustrated
+below.
+
+The information in the output file has two parts:
+
+<ul>
+  <li>
+    The information before the <code>//</code> comment character is used by
+    <code>$readmemh()</code> and is provided in hexadecimal.
+  </li>
+  <li>
+    The information after the  <code>//</code> comment character can be read
+    and understood by some humans and is provided in octal.
+  </li>
+</ul>
+
+<pre>
+//
+// Do not edit this file.
+// It was created by ../../tools/sav2verilog/sav2verilog DSQDA.SAV DSQDA.DAT
+//
+
+@50
+0c6000400		// mem[000120] = 030600002000
+000003180		// mem[000121] = 000000030600
+@5b
+0c5fc31ff		// mem[000133] = 030577030777
+@5f
+000000003		// mem[000137] = 000000000003
+@120
+560003000		// mem[000440] = 254000030000
+560001000		// mem[000441] = 254000010000
+560002000		// mem[000442] = 254000020000
+560000401		// mem[000443] = 254000002001
+@200
+560000411		// mem[001000] = 254000002021
+560000418		// mem[001001] = 254000002030
+560000429		// mem[001002] = 254000002051
+560000457		// mem[001003] = 254000002127
+fffffffff		// mem[001004] = 777777777777
+cf58b2d2e		// mem[001005] = 636542626456
+000000003		// mem[001006] = 000000000003
+fffffffff		// mem[001007] = 777777777777
+562000208		// mem[001010] = 254200001010
+562000209		// mem[001011] = 254200001011
+56200020a		// mem[001012] = 254200001012
+56200020b		// mem[001013] = 254200001013
+56200020c		// mem[001014] = 254200001014
+56200020d		// mem[001015] = 254200001015
+56200020e		// mem[001016] = 254200001016
+56200020f		// mem[001017] = 254200001017
+562000210		// mem[001020] = 254200001020
+</pre>
+
+When the <code>$readmemh()</code> function is invoked, it starts reading data
+records and address records. In this case, a data record is simply a 36-bit
+(9 hex digit) hexadecimal value that is stored at the current address. Once the
+data record is read the current is incremented.  An address record begins
+with an @ (at) character and is followed by a hexadecimal address. Both data
+records and address records can contain comments.
+
+As noted above, the comments in the file clearly show the octal addresses
+and octal data in the file.
+
+For more information about the <code>$readmemh()</code> function, consult a
+good verilog reference.
 
 # Initializing the RP06 Disk Drives
 
