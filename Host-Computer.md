@@ -902,6 +902,308 @@ and octal data in the file.
 For more information about the <code>$readmemh()</code> function, consult a
 good verilog reference.
 
+# Extracting the RED PACK from Magtape
+
+The DE10-Nano Console Program expects to find the RED PACK tape in the same
+directory and the console executable.
+
+"red405a2.tap" is a magtape image of the diagnostics. It doesn't quite work
+yet, but the console will whine if it doesn't find the file.  Because of
+the pager issues, the magtape will boot past the <code>MTBOOT></code> prompt
+and BUGHLT.
+
+Unzip the "red405a2.tap" tape file and copy it to the DE10 Nano as follows:
+
+<pre>
+  <b>
+$ cd &lt;install_directory&gt/Tape\ and\ Disk\ Images/RED\ PACK\ 405A2/
+$ gunzip -k red405a2.tap.gz
+$ scp red405a2.tap root@ks10:
+  </b>
+</pre>
+
+Your process to copy the "red405a2.tap" file from the repository to the
+DE10 Nano will probably be different than what is illustrated above. For
+example, the secure copy command above assumes that the DE10-Nano's host
+name is "ks10", a root user name, and a password.
+
+# Extracting the KS10 Diagnostics from Magtape
+
+The DE10-Nano Console Program also expects to find various diagnostic
+programs in the "diag" subdirectory of the directory where the console
+executable is located.
+
+On the DE10-Nano, you will need to create a 'diag' sub-directory of the
+directory where the console application is located.  I used the <code>ssh</code>
+command below to accomplish this.
+
+Next, the "extract.sh" bash script unzips the tape file and uses the 't10backup'
+tape utility (described above) to extract all of the diagnostic programs from
+ the "ks_diag_gs.tap.gz" tape file. All of the diagnostic programs are put in the
+"files" sub-directory on the host computer. If you didn't build the tape utilities
+above, this will fail.
+
+Lastly, I use the <code>scp</code> command below to copy all the diagnostics
+from the 'files' directory on the host to the 'diag' directory on the DE10-Nano
+target.
+
+<pre>
+  <b>
+$ cd &lt;install_directory&gt/Tape\ and\ Disk\ Images/KS10\ Diagnostics/
+$ ssh root@ks10
+  </b>
+Last login: Sat Apr 16 16:44:36 2022
+root@ks10:~# mkdir diag
+root@ks10:~# exit
+logout
+Connection to ks10 closed.
+  <b>
+$ ./extract.sh
+$ scp files/* root@ks10:diag
+  </b>
+beware.txt       100%  837    48.8KB/s   00:00
+convrt.sav       100%   20KB 920.3KB/s   00:00
+czdmgd.bin       100%   17KB 822.6KB/s   00:00
+czm9ba.bin       100% 5061   306.7KB/s   00:00
+czqmcf.bin       100%   17KB 878.2KB/s   00:00
+decx11.bin       100%   39KB 786.4KB/s   00:00
+decx11.cnf       100%   64     7.5KB/s   00:00
+decx11.map       100%  724    37.2KB/s   00:00
+diag.dn22        100%  225    19.2KB/s   00:00
+dmpbot.bin       100%  461    38.5KB/s   00:00
+dscda.sav        100%   32KB   1.5MB/s   00:00
+dsdua.sav        100%   46KB   1.5MB/s   00:00
+dsdza.sav        100%   32KB 604.6KB/s   00:00
+dskaa.sav        100%   12KB 647.4KB/s   00:00
+dskab.sav        100%   13KB 944.3KB/s   00:00
+dskac.sav        100% 9284   593.8KB/s   00:00
+dskad.sav        100%   10KB 478.6KB/s   00:00
+dskae.sav        100% 7779   385.2KB/s   00:00
+dskaf.sav        100%   10KB 552.6KB/s   00:00
+dskag.sav        100% 4559   280.3KB/s   00:00
+dskah.sav        100%   20KB   1.0MB/s   00:00
+dskai.sav        100%   23KB 418.3KB/s   00:00
+dskaj.sav        100%   16KB 649.4KB/s   00:00
+dskak.sav        100%   30KB   1.3MB/s   00:00
+dskal.sav        100%   32KB   1.3MB/s   00:00
+dskam.sav        100%   20KB 385.1KB/s   00:00
+dskba.sav        100%   61KB   1.6MB/s   00:00
+dskca.sav        100%   16KB 829.5KB/s   00:00
+dskcb.sav        100% 8069   408.5KB/s   00:00
+dskcc.sav        100%   16KB 321.8KB/s   00:00
+dskcd.sav        100%   30KB   1.5MB/s   00:00
+dskce.sav        100%   24KB   1.2MB/s   00:00
+dskcf.sav        100%   45KB 805.8KB/s   00:00
+dskcg.sav        100%   30KB   1.5MB/s   00:00
+dskda.sav        100%   68KB   1.5MB/s   00:00
+dskea.sav        100%   25KB 986.9KB/s   00:00
+dskeb.sav        100%   18KB   2.2MB/s   00:00
+dskec.sav        100%   15KB 758.1KB/s   00:00
+dskfa.sav        100% 8729   396.2KB/s   00:00
+dskma.sav        100%   48KB   2.2MB/s   00:00
+dslpa.sav        100%   74KB   1.6MB/s   00:00
+dslta.sav        100% 4649   265.1KB/s   00:00
+dsmma.sav        100%   21KB 412.0KB/s   00:00
+dsmmb.sav        100% 3389   206.0KB/s   00:00
+dsmmc.sav        100% 9839   477.7KB/s   00:00
+dsmmd.sav        100% 6939   463.6KB/s   00:00
+dsrha.sav        100%   28KB   1.3MB/s   00:00
+dsrma.sav        100%  119KB   2.9MB/s   00:00
+dsrmb.sav        100%  119KB   2.5MB/s   00:00
+dsrpa.sav        100%  125KB   1.8MB/s   00:00
+dstua.sav        100%  113KB   3.6MB/s   00:00
+dstub.sav        100%   60KB   2.1MB/s   00:00
+dsuba.sav        100%   31KB 525.9KB/s   00:00
+dsxla.inp        100% 4332   288.5KB/s   00:00
+dump0.dmp        100%   70KB   1.7MB/s   00:00
+dzdmeb.bin       100%   17KB   1.1MB/s   00:00
+dzdmfb.bin       100%   19KB 341.8KB/s   00:00
+dzdmhb.bin       100%   12KB 596.8KB/s   00:00
+gkaaa0.bic       100% 9561   808.2KB/s   00:00
+gkabc0.bic       100%   10KB 916.3KB/s   00:00
+ks10.mcl         100%  276KB   3.3MB/s   00:00
+ks10.mcr         100% 1111KB   5.9MB/s   00:00
+ks10.ram         100%   30KB   1.6MB/s   00:00
+ks10.rsq         100% 5120   275.9KB/s   00:00
+ks10.uld         100%  103KB   3.3MB/s   00:00
+red-tape-3.txt   100%    0     0.0KB/s   00:00
+smapt.hlp        100%  567    36.7KB/s   00:00
+smapt.sav        100% 7305   373.0KB/s   00:00
+smbc2.exe        100%   85KB   2.2MB/s   00:00
+smbc2.sav        100%   78KB   2.3MB/s   00:00
+smcpu.cmd        100%  402    20.6KB/s   00:00
+smddt.hlp        100% 4521   140.8KB/s   00:00
+smddt.sav        100%   17KB 766.3KB/s   00:00
+smfile.exe       100%  105KB   2.9MB/s   00:00
+smfile.hlp       100%  811    50.1KB/s   00:00
+smfile.txt       100% 9441   494.5KB/s   00:00
+smflt.cmd        100%  397    23.7KB/s   00:00
+smmag.exe        100%   22KB   1.1MB/s   00:00
+smmag.sav        100%   11KB 690.7KB/s   00:00
+smmon.exe        100%   22KB   1.0MB/s   00:00
+smmon.sav        100%   16KB 293.8KB/s   00:00
+smtape.dir       100% 6981   364.7KB/s   00:00
+smtape.mta       100% 1120    66.2KB/s   00:00
+smtape.ram       100%   30KB   1.3MB/s   00:00
+smtape.rdi       100% 2556   153.3KB/s   00:00
+smtape.sav       100%   18KB 821.3KB/s   00:00
+smusr.cmd        100%  354    23.2KB/s   00:00
+subsm.sav        100%   14KB   1.0MB/s   00:00
+subusr.sav       100%   11KB 671.3KB/s   00:00
+zdldb0.bin       100%   12KB 256.0KB/s   00:00
+zdpbbx.bin       100%   16KB 916.6KB/s   00:00
+zdpcbx.bin       100%   14KB 741.1KB/s   00:00
+zdpdbx.bin       100%   14KB 759.0KB/s   00:00
+zdpea0.bin       100% 7650   471.2KB/s   00:00
+zdpfb0.bin       100% 2550   138.2KB/s   00:00
+</pre>
+
+Summary: My DE10-Nano directory tree looks like:
+
+<pre>
+$ tree -a
+
+.
+├── .ks10
+│   ├── dup11.cfg
+│   ├── dz11.cfg
+│   ├── lp20.cfg
+│   ├── mt.cfg
+│   └── rp.cfg
+├── cmdline.cpp
+├── cmdline.hpp
+├── commands.cpp
+├── commands.hpp
+├── config.cpp
+├── config.hpp
+├── console
+├── cursor.cpp
+├── cursor.hpp
+├── dasm.cpp
+├── dasm.hpp
+├── diag
+│   ├── beware.txt
+│   ├── convrt.sav
+│   ├── czdmgd.bin
+│   ├── czm9ba.bin
+│   ├── czqmcf.bin
+│   ├── decx11.bin
+│   ├── decx11.cnf
+│   ├── decx11.map
+│   ├── diag.dn22
+│   ├── dmpbot.bin
+│   ├── dscda.sav
+│   ├── dsdua.sav
+│   ├── dsdza.sav
+│   ├── dskaa.sav
+│   ├── dskab.sav
+│   ├── dskac.sav
+│   ├── dskad.sav
+│   ├── dskae.sav
+│   ├── dskaf.sav
+│   ├── dskag.sav
+│   ├── dskah.sav
+│   ├── dskai.sav
+│   ├── dskaj.sav
+│   ├── dskak.sav
+│   ├── dskal.sav
+│   ├── dskam.sav
+│   ├── dskba.sav
+│   ├── dskca.sav
+│   ├── dskcb.sav
+│   ├── dskcc.sav
+│   ├── dskcd.sav
+│   ├── dskce.sav
+│   ├── dskcf.sav
+│   ├── dskcg.sav
+│   ├── dskda.sav
+│   ├── dskea.sav
+│   ├── dskeb.sav
+│   ├── dskec.sav
+│   ├── dskfa.sav
+│   ├── dskma.sav
+│   ├── dslpa.sav
+│   ├── dslta.sav
+│   ├── dsmma.sav
+│   ├── dsmmb.sav
+│   ├── dsmmc.sav
+│   ├── dsmmd.sav
+│   ├── dsrha.sav
+│   ├── dsrma.sav
+│   ├── dsrmb.sav
+│   ├── dsrpa.sav
+│   ├── dstua.sav
+│   ├── dstub.sav
+│   ├── dsuba.sav
+│   ├── dsxla.inp
+│   ├── dump0.dmp
+│   ├── dzdmcb.bin
+│   ├── dzdmeb.bin
+│   ├── dzdmfb.bin
+│   ├── dzdmhb.bin
+│   ├── gkaaa0.bic
+│   ├── gkabc0.bic
+│   ├── ks10.mcl
+│   ├── ks10.mcr
+│   ├── ks10.ram
+│   ├── ks10.rsq
+│   ├── ks10.uld
+│   ├── red-tape-3.txt
+│   ├── smapt.hlp
+│   ├── smapt.sav
+│   ├── smbc2.exe
+│   ├── smbc2.sav
+│   ├── smcpu.cmd
+│   ├── smddt.hlp
+│   ├── smddt.sav
+│   ├── smfile.exe
+│   ├── smfile.hlp
+│   ├── smfile.txt
+│   ├── smflt.cmd
+│   ├── smmag.exe
+│   ├── smmag.sav
+│   ├── smmon.exe
+│   ├── smmon.sav
+│   ├── smtape.dir
+│   ├── smtape.mta
+│   ├── smtape.ram
+│   ├── smtape.rdi
+│   ├── smtape.sav
+│   ├── smusr.cmd
+│   ├── subsm.sav
+│   ├── subusr.sav
+│   ├── zdldb0.bin
+│   ├── zdpbbx.bin
+│   ├── zdpcbx.bin
+│   ├── zdpdbx.bin
+│   ├── zdpea0.bin
+│   └── zdpfb0.bin
+├── dup11.cpp
+├── dup11.hpp
+├── dz11.cpp
+├── dz11.hpp
+├── hist.cpp
+├── hist.hpp
+├── ks10.cpp
+├── ks10.hpp
+├── lp20.cpp
+├── lp20.hpp
+├── main.cpp
+├── makefile
+├── mt.cpp
+├── mt.hpp
+├── pty.cpp
+├── red405a2.tap
+├── rh11.cpp
+├── rh11.hpp
+├── rp.cpp
+├── rp.hpp
+├── tape.cpp
+├── tape.hpp
+├── uba.hpp
+└── vt100.hpp
+</pre>
+
 # Initializing the RP06 Disk Drives
 
 The KS10 FPGA currently supports an array of eight RP06 disk drives that uses a
