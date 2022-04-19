@@ -12,10 +12,10 @@ illustrated below:
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/Massbus_disk_controller.png"></p>
 
 Unlike a genuine DEC Massbus-based system whereas each disk drive has an
-independant Massbus interface and has independant rotating storage media; the
-implementation in the KS10 FPGA shares the Massbus interface and uses a single
-modern inexpensive solid state Secure Digital High Capacity (SDHC) as the
-storage media for all 8 disk drives.
+independant Massbus interface and has independant rotating storage media;
+the implementation in the KS10 FPGA shares the Massbus interface and uses
+a single modern inexpensive solid state Secure Digital High Capacity (SDHC)
+as the storage media for all 8 disk drives.
 
 Although the term "Massbus" is used above, the Massbus implemention in
 the KS10 FPGA barely resembles a DEC Massbus implementation although it
@@ -23,8 +23,8 @@ serves exactly the same purpose. The Massbus interface differs in the
 following areas:
 
 <ul>
-  <li>Data paths in the KS10 FPGA are not tristate or bi-directional and are
-      36-bits wide. There is a seperate data path for data going to the
+  <li>Data paths in the KS10 FPGA are not tristate or bi-directional and
+      are 36-bits wide. There is a seperate data path for data going to the
       Massbus device and for data coming from the Massbus device.</li>
   <li>The interface is fully synchronous and operates at the CPU clock speed.
       It is much faster than Massbus.</li>
@@ -33,9 +33,9 @@ following areas:
 </ul>
 
 While the picture above shows RP06 drives, the disk controller is fully
-parameterized to support the implementation of varying sized (and geometry) disk
-drives and <em>can</em> control any type of supported disk drives. Having said
-that, only the RP06 has received any testing at all.
+parameterized to support the implementation of varying sized (and geometry)
+disk drives and <em>can</em> control any type of supported disk drives.
+Having said that, only the RP06 has received any testing at all.
 
 Massbus Disk Controller can be conditionally compiled to support the following
 disk drive types:
@@ -166,7 +166,8 @@ These disk geometries are summarized as follows:
   </div>
 </div>
 
-See <a href="https://groups.google.com/forum/#!msg/alt.sys.pdp10/PmbYHKCUqmY/TRIFBkROulsJ">this discussion</a> regarding TOPS-10 and Tops-20 support of the RP07.
+See <a href="https://groups.google.com/forum/#!msg/alt.sys.pdp10/PmbYHKCUqmY/TRIFBkROulsJ">this discussion</a>
+regarding TOPS-10 and Tops-20 support of the RP07.
 
 The disk type is altered by modifying the 'condition compiles' in the Verilog
 code. Right now, only the RP06 has received any testing at all.  The other disk
@@ -306,7 +307,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-control-and-status-1-register-rpcs1">RPCS1</a></p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-control-and-status-1-register-rpcs1">RMCS1</a></p></td>
         <td><p align="center">R/W</p></td>
-        <td><p align="left">Control and Status Register #1</p></td>
+        <td><p>Control and Status Register #1</p></td>
       </tr>
       <tr>
         <td><p align="center">776702</p></td>
@@ -314,7 +315,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-word-count-rhwc-register">RPWC</a></p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-word-count-rhwc-register">RMWC</a></p></td>
         <td><p align="center">R/W</p></td>
-        <td><p align="left">Word Count Register</p></td>
+        <td><p>Word Count Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776704</p></td>
@@ -322,7 +323,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-bus-address-rhba-register">RPBA</a></p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-bus-address-rhba-register">RMBA</a></p></td>
         <td><p align="center">R/W</p></td>
-        <td><p align="left">Bus Address Register</p></td>
+        <td><p>Bus Address Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776706</p></td>
@@ -338,7 +339,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-control-and-status-2-rhcs2-register">RHCS2</a></p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-control-and-status-2-rhcs2-register">RMCS2</a></p></td>
         <td><p align="center">R/W</td>
-        <td><p align="left">Control and Status Register #2</p></td>
+        <td><p>Control and Status Register #2</p></td>
       </tr>
       <tr>
         <td><p align="center">776712</p></td>
@@ -346,7 +347,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-drive-status-register-rpds">RPDS</a></p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-drive-status-register-rpds">RMDS</a></p></td>
         <td><p align="center">R</p></td>
-        <td><p align="left">Drive Status Register</p></td>
+        <td><p>Drive Status Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776714</p></td>
@@ -354,7 +355,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-1-register-rper1">RPER1</a></p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-1-register-rper1">RMER1</a></p></td>
         <td><p align="center">R/W</p></td>
-        <td><p align="left">Error Register #1 Register</p></td>
+        <td><p>Error Register #1 Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776716</p></td>
@@ -362,7 +363,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-attention-summary-register-rpas">RPAS</a></p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-attention-summary-register-rpas">RMAS</a></p></td>
         <td><p align="center">R/W</p></td>
-        <td><p align="left">Attention Summary Register</p></td>
+        <td><p>Attention Summary Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776720</p></td>
@@ -370,7 +371,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-look-ahead-register-rpla">RPLA</a></p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-look-ahead-register-rpla">RMLA</a></p></td>
         <td><p align="center">R</p></td>
-        <td><p align="left">Look Ahead Register</p></td>
+        <td><p>Look Ahead Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776724</p></td>
@@ -378,7 +379,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-maintenance-register-rpmr">RPMR</a></p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-maintenance-register-rpmr">RMMR1</a></p></td>
         <td><p align="center">R/W</p></td>
-        <td><p align="left">Maintenance Register</p></td>
+        <td><p>Maintenance Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776726</p></td>
@@ -386,7 +387,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-drive-type-register-rpdt">RPDT</a></p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-drive-type-register-rpdt">RMDT</a></p></td>
         <td><p align="center">R</p></td>
-        <td><p align="left">Drive Type Register</p></td>
+        <td><p>Drive Type Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776730</p></td>
@@ -394,7 +395,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-serial-number-register-rpsn">RPSN</a></p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-serial-number-register-rpsn">RMSN</a></p></td>
         <td><p align="center">R</p></td>
-        <td><p align="left">Serial Number Register</p></td>
+        <td><p>Serial Number Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776732</p></td>
@@ -402,7 +403,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-offset-register-rpof">RPOF</a></p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-offset-register-rpof">RMOF</a></p></td>
         <td><p align="center">R/W</p></td>
-        <td><p align="left">Offset Register</p></td>
+        <td><p>Offset Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776734</p></td>
@@ -410,7 +411,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-desired-cylinder-register-rpdc">RPDC</a></p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-desired-cylinder-register-rpdc">RMDC</a></p></td>
         <td><p align="center">R/W</p></td>
-        <td><p align="left">Desired Cylinder Register</p></td>
+        <td><p>Desired Cylinder Register</p></td>
       </tr>
       <tr>
         <td rowspan="2"><p align="center">776736</p></td>
@@ -418,13 +419,13 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-current-cylinder-register-rpcc">RPCC</a></p></td>
         <td><p align="center">-</p></td>
         <td><p align="center">R</p></td>
-        <td><p align="left">Current Cylinder</p></td>
+        <td><p>Current Cylinder</p></td>
       </tr>
       <tr>
         <td><p align="center">-</p></td>
         <td><p align="center">RMHR</p></td>
         <td><p align="center">R</p></td>
-        <td><p align="left">Holding Register</p></td>
+        <td><p>Holding Register</p></td>
       </tr>
       <tr>
         <td rowspan="2"><p align="center">776740</p></td>
@@ -438,7 +439,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center">-</p></td>
         <td><p align="center">RMMR2</p></td>
         <td><p align="center">R</p></td>
-        <td><p align="left">Maintenance Register #2</p></td>
+        <td><p>Maintenance Register #2</p></td>
       </tr>
       <tr>
         <td rowspan="2"><p align="center">776742</p></td>
@@ -446,13 +447,13 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-status-3-register-rper3">RPER3</a></p></td>
         <td><p align="center">-</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p align="left">Error Register #3</p></td>
+        <td><p>Error Register #3</p></td>
       </tr>
       <tr>
         <td><p align="center">-</p></td>
         <td><p align="center">RMER2</p></td>
         <td><p align="center">R/W</p></td>
-        <td><p align="left">Error Register #2</p></td>
+        <td><p>Error Register #2</p></td>
       </tr>
       <tr>
         <td><p align="center">776744</p></td>
@@ -460,7 +461,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-position-register-rpec1">RPEC1</a></p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-position-register-rpec1">RMEC1</a></p></td>
         <td><p align="center">R</p></td>
-        <td><p align="left">ECC Position Register</p></td>
+        <td><p>ECC Position Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776746</p></td>
@@ -468,7 +469,7 @@ the physical disk drive.  That device state includes the following registers:
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-pattern-register-rpec2">RPEC2</a></p></td>
         <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-pattern-register-rpec2">RMEC2</a></p></td>
         <td><p align="center">R</p></td>
-        <td><p align="left">ECC Pattern Register</p></td>
+        <td><p>ECC Pattern Register</p></td>
       </tr>
     </table>
   </div>
@@ -571,11 +572,9 @@ Some of the bits in the RPCS1 Register are implemented in the RH11 Controller an
           <td rowspan="24"><p align="center">FUN</p></td>
           <td rowspan="24"><p align="center">R/W</p></td>
           <td colspan="2">
-            <p align="left"
-              Controller Function<br>
-              FUN is only modified by writing to this field.<br>
-              <em>FUN is NOT reset by either the IO Bridge Clear or Controller Clear.</em>
-            </p>
+            <p>Controller Function</p>
+            <p>FUN is only modified by writing to this field.</p>
+            <p><em>FUN is NOT reset by either the IO Bridge Clear or Controller Clear.</em></p>
           </td>
         </tr>
         <tr>
@@ -675,13 +674,11 @@ Some of the bits in the RPCS1 Register are implemented in the RH11 Controller an
           <td><p align="center">GO</p></td>
           <td><p align="center">R/W</p></td>
           <td colspan="2">
-            <p align="left">
-              Execute function specified in FUN field.<br>
-              Set by writing a 1 with Parity Test (RHCS2[PAT]) negated.<br>
-              Cleared when the command completes.<br>
-              <em>This register is NOT reset by either the IO Bridge Clear or Controller Clear.</em><br>
-              Note: The unit will not execute a command with incorrect parity.
-            </p>
+            <p>Execute function specified in FUN field.</p>
+            <p>Set by writing a 1 with Parity Test (RHCS2[PAT]) negated.</p>
+            <p>Cleared when the command completes.</p>
+            <p><em>This register is NOT reset by either the IO Bridge Clear or Controller Clear.</em></p>
+            <p>Note: The unit will not execute a command with incorrect parity.</p>
           </td>
         </tr>
       </tbody>
@@ -745,13 +742,12 @@ end
           <td><p align="center">TA</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">Track address.<br>
-              Altered by writing.<br>
-              Cleared by Read-in Preset command.<br>
-              <em>This register is NOT reset by either the IO Bridge Clear or Controller Clear.</em><br>
-              Note: The track address must be valid for the type of disk.  The number bits in this register
-              field that are actually implemented will depend on the disk drive parameters.
-            </p>
+            <p>Track address.</p>
+            <p>Altered by writing.</p>
+            <p>Cleared by Read-in Preset command.</p>
+            <p><em>This register is NOT reset by either the IO Bridge Clear or Controller Clear.</em></p>
+            <p>Note: The track address must be valid for the type of disk.  The number bits in this register
+              field that are actually implemented will depend on the disk drive parameters.</p>
           </td>
         </tr>
         <tr>
@@ -759,13 +755,12 @@ end
           <td><p align="center">SA</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">Sector address.<br>
-              Altered by writing.<br>
-              Cleared by Read-in Preset command.<br>
-              <em>This register is NOT reset by either the IO Bridge Clear or Controller Clear.</em><br>
-              Note: The sector address must be valid for the type of disk.  The number bits in this register
-              field that are actually implemented will depend on the disk drive parameters.
-            </p>
+            <p>Sector address.</p>
+            <p> Altered by writing.</p>
+            <p>Cleared by Read-in Preset command.</p>
+            <p><em>This register is NOT reset by either the IO Bridge Clear or Controller Clear.</em></p>
+            <p>Note: The sector address must be valid for the type of disk.  The number bits in this register
+              field that are actually implemented will depend on the disk drive parameters.</p>
           </td>
         </tr>
       </tbody>
@@ -805,36 +800,34 @@ This register reports the status of the disk drive
           <td><p align="center">ATA</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Attention Active<br>
-             ATA is asserted under the following conditions:
-             <ol>
-               <li>The disk transitions to “on-line” or “off-line” (i.e., RPDS[MOL]  changes state), or</li>
-               <li>Go with Composite Error (RPDS[ERR]) asserted, or</li>
-               <li>One of the following “Positioning Commands” completes:</li>
-               <ol>
-                 <li>Unload, or</li>
-                 <li>Recalibrate, or</li>
-                 <li>Search, or</li>
-                 <li>Seek, or</li>
-                 <li>Offset, or</li>
-                 <li>Return-to-centerline.</li>
-               </ol>
-             </ol>
-             ATA is negated under the following conditions:
-             <ol>
-               <li>IO Bridge Clear, or</li>
-               <li>Controller Clear, or</li>
-               <li>Drive Clear command, or</li>
-               <li>Writing a ‘1’ to the bit associated with this drive in the Attention Summary (RPAS) pseudo register, or</li>
-               <li>Writing to RPCS1 under the following conditions:</li>
-               <ol>
-                 <li>Go-bit (RPCS1[GO]) asserted, and
-                 <li>No Parity Error (RPCS2[PAT] negated), and
-                 <li>No Composite Error (RPDS[ERR] negated)
-               </ol>
-             </ol>
-            </p>
+            <p>Attention Active</p>
+            <p>ATA is asserted under the following conditions:</p>
+            <ol>
+              <li>The disk transitions to “on-line” or “off-line” (i.e., RPDS[MOL]  changes state), or</li>
+              <li>Go with Composite Error (RPDS[ERR]) asserted, or</li>
+              <li>One of the following “Positioning Commands” completes:</li>
+              <ol>
+                <li>Unload, or</li>
+                <li>Recalibrate, or</li>
+                <li>Search, or</li>
+                <li>Seek, or</li>
+                <li>Offset, or</li>
+                <li>Return-to-centerline.</li>
+              </ol>
+            </ol>
+            <p>ATA is negated under the following conditions:</p>
+            <ol>
+              <li>IO Bridge Clear, or</li>
+              <li>Controller Clear, or</li>
+              <li>Drive Clear command, or</li>
+              <li>Writing a ‘1’ to the bit associated with this drive in the Attention Summary (RPAS) pseudo register, or</li>
+              <li>Writing to RPCS1 under the following conditions:</li>
+              <ol>
+                <li>Go-bit (RPCS1[GO]) asserted, and
+                <li>No Parity Error (RPCS2[PAT] negated), and
+                <li>No Composite Error (RPDS[ERR] negated)
+              </ol>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -842,12 +835,10 @@ This register reports the status of the disk drive
           <td><p align="center">ERR</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Composite Error<br>
-             ERR is asserted if any bits in RPER1, RPER2, or RPER3 are set.  This bit is combinationally
-             derived from those registers – clearing that bit in that register will negate ERR.<br>
-             When ERR is asserted , the only command that is accepted is the “Drive Clear” command.
-            </p>
+            <p>Composite Error</p>
+            <p>ERR is asserted if any bits in RPER1, RPER2, or RPER3 are set.  This bit is combinationally
+               derived from those registers – clearing that bit in that register will negate ERR.</p>
+            <p>When ERR is asserted , the only command that is accepted is the “Drive Clear” command.</p>
           </td>
         </tr>
         <tr>
@@ -855,33 +846,31 @@ This register reports the status of the disk drive
           <td><p align="center">PIP</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Positioning in progress<br>
-             PIP is asserted when of the following “Positioning Commands” is active:
-             <ol>
+            <p>Positioning in progress</p>
+            <p>PIP is asserted when of the following “Positioning Commands” is active:
+              <ol>
                 <li>Unload, or </li>
                 <li>Recalibrate or </li>
                 <li>Seek or </li>
                 <li>Offset or </li>
                 <li>Return-to-Center operation.
-             </ol>
-             PIP is negated when the positioning command completes.<br>
-             PIP is not set during an implied seek or a mid-transfer seek.<br>
-             Note: The RP05/RP06 Control Logic Maintenance Manual (EK-RP056-MM-01) Table 2-1 says that PIP
-             is asserted during a search operation. This is incorrect. The RP06 will fail the DSRPA diagnostics
-             TEST-276 if PIP is set during a search operation
+              </ol>
             </p>
+            <p>PIP is negated when the positioning command completes.</p>
+            <p>PIP is not set during an implied seek or a mid-transfer seek.</p>
+            <p>Note: The RP05/RP06 Control Logic Maintenance Manual (EK-RP056-MM-01) Table 2-1 says that PIP
+              is asserted during a search operation. This is incorrect. The RP06 will fail the DSRPA diagnostics
+              TEST-276 if PIP is set during a search operation</p>
           </td>
+        </tr>
         <tr>
           <td><p align="center">12</p></td>
           <td><p align="center">MOL</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Media On-line<br>
-             MOL is asserted when an SD Card is inserted in the SD socket and has been initialized successfully.<br>
-             MOL is negated when the SD Card is removed from the SD Socket.
-            </p>
+            <p>Media On-line</p>
+            <p>MOL is asserted when an SD Card is inserted in the SD socket and has been initialized successfully.</p>
+            <p>MOL is negated when the SD Card is removed from the SD Socket.</p>
           </td>
         </tr>
         <tr>
@@ -889,23 +878,19 @@ This register reports the status of the disk drive
           <td><p align="center">WRL</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Write Lock<br>
-             On a 'real' disk drive, this would be controlled by a switch on the disk drive.
-             In the KS10 FPGA, this is controlled by the RH11 Console Control Register which allows
-             the operator to write protect the disk drive.
-            </p>
+            <p>Write Lock</p>
+            <p>On a 'real' disk drive, this would be controlled by a switch on the disk drive.
+              In the KS10 FPGA, this is controlled by the RH11 Console Control Register which allows
+              the operator to write protect the disk drive.</p>
         </tr>
         <tr>
           <td><p align="center">10</p></td>
           <td><p align="center">LST</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Last Sector Transferred<br>
-             LST is asserted when the last addressable sector has been read or written.<br>
-             LST is negated when RPDA is written
-            </p>
+            <p>Last Sector Transferred</p>
+            <p>LST is asserted when the last addressable sector has been read or written.</p>
+            <p>LST is negated when RPDA is written.</p>
           </td>
         </tr>
         <tr>
@@ -913,10 +898,8 @@ This register reports the status of the disk drive
           <td><p align="center">PGM</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Programmable<br>
-             PGM is always read as zero
-            </p>
+            <p>Programmable</p>
+            <p>PGM is always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -924,12 +907,10 @@ This register reports the status of the disk drive
           <td><p align="center">DPR</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Drive Present<br>
-             On a 'real' disk drive, this would be controlled by the disk drive.
+            <p>Drive Present</p>
+            <p>On a 'real' disk drive, this would be controlled by the disk drive.</p>
              In the KS10 FPGA, this is controlled by the RH11 Console Control Register which allows
-             the operator to take disk drive offline.
-            </p>
+             the operator to take disk drive offline.</p>
           </td>
         </tr>
         <tr>
@@ -937,11 +918,9 @@ This register reports the status of the disk drive
           <td><p align="center">DRY</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Drive Ready<br>
-             DRY is asserted at the completion of every command.<br>
-             DRY is negated at the start of every command.
-            </p>
+            <p>Drive Ready</p>
+            <p>DRY is asserted at the completion of every command.</p>
+            <p>DRY is negated at the start of every command.</p>
           </td>
         </tr>
         <tr>
@@ -949,26 +928,27 @@ This register reports the status of the disk drive
           <td><p align="center">VV</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Volume Valid<br>
-             VV is asserted under the following conditions:
-             <ol>
-               <li>A Pack Acknowledge command is issued with no Composite Error (RPDS[ERR] = 0), or</li>
-               <li>A Read-in Preset command is issued with no Composite Error (RPDS[ERR] = 0).</li>
-             </ol>
-             VV is negated when the device transitions from off-line (RPDS[MOL]=0) to online (RPDS[MOL]=1).
-             This normally occurs when the SD card is inserted  into the SD slot.<br>
-             <em>VV is NOT cleared by Cleared by IO Bridge Clear, Controller Clear, or Drive Clear command.</em><br>
-             Notes:
-             <ol>
-               <li>Simply removing the SD Card from the SD Reader does not clear VV.
-                   Removing then reinstalling the SD Card clears VV.   See DSRPA TEST-167.
-               </li>
-               <li>Executing a Pack Acknowledge command or a Read-in Preset Command with a Composite Error
-                   (RPDS[ERR]) asserted does not set VV.  See DSRPA TEST-170.  Test 170 requires that the OPERATOR
-                   INTERVENTION tests are enabled.
-               </li>
-             </ol>
+            <p>Volume Valid</p>
+            <p>VV is asserted under the following conditions:
+              <ol>
+                <li>A Pack Acknowledge command is issued with no Composite Error (RPDS[ERR] = 0), or</li>
+                <li>A Read-in Preset command is issued with no Composite Error (RPDS[ERR] = 0).</li>
+              </ol>
+            </p>
+            <p>VV is negated when the device transitions from off-line (RPDS[MOL]=0) to online (RPDS[MOL]=1).
+               This normally occurs when the SD card is inserted  into the SD slot.
+            </p>
+            <p><em>VV is NOT cleared by Cleared by IO Bridge Clear, Controller Clear, or Drive Clear command.</em></p>
+            <p>Notes:
+              <ol>
+                <li>Simply removing the SD Card from the SD Reader does not clear VV.
+                  Removing then reinstalling the SD Card clears VV.   See DSRPA TEST-167.
+                </li>
+                <li>Executing a Pack Acknowledge command or a Read-in Preset Command with a Composite Error
+                  (RPDS[ERR]) asserted does not set VV.  See DSRPA TEST-170.  Test 170 requires that the OPERATOR
+                  INTERVENTION tests are enabled.
+                </li>
+              </ol>
             </p>
           </td>
         </tr>
@@ -977,13 +957,11 @@ This register reports the status of the disk drive
           <td><p align="center">DE1</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Difference Equals 1<br>
-             Always read as zero.<br>
-             DE1 is a signal from RP04 disk which indicates head load sequence status.<br>
-             DE1 is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.<br>
-             See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.
-            </p>
+            <p>Difference Equals 1</p>
+            <p>Always read as zero.</p>
+            <p>DE1 is a signal from RP04 disk which indicates head load sequence status.</p>
+            <p>DE1 is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.</p>
+            <p>See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.</p>
           </td>
         </tr>
         <tr>
@@ -991,13 +969,11 @@ This register reports the status of the disk drive
           <td><p align="center">DL64</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Difference less than 64<br>
-             Always read as zero.<br>
-             DL64 is a signal from RP04 disk which indicates head load sequence status.<br>
-             DL64 is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.<br>
-             See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.
-            </p>
+            <p>Difference less than 64</p>
+            <p>Always read as zero.</p>
+            <p>DL64 is a signal from RP04 disk which indicates head load sequence status.</p>
+            <p>DL64 is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.</p>
+            <p>See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.</p>
           </td>
         </tr>
         <tr>
@@ -1005,13 +981,11 @@ This register reports the status of the disk drive
           <td><p align="center">GRV</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Go Reverse<br>
-             Always read as zero.<br>
-             GRV is a signal from RP04 disk which indicates head load sequence status.<br>
-             GRV is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.<br>
-             See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.
-            </p>
+            <p>Go Reverse</p>
+            <p>Always read as zero.</p>
+            <p>GRV is a signal from RP04 disk which indicates head load sequence status.</p>
+            <p>GRV is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.</p>
+            <p>See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.</p>
           </td>
         </tr>
         <tr>
@@ -1019,13 +993,11 @@ This register reports the status of the disk drive
           <td><p align="center">DIGB</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Drive to Inner Guard Buffer<br>
-             Always read as zero.<br>
-             DIGB is a signal from RP04 disk which indicates head load sequence status.<br>
-             DIGB is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.<br>
-             See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.
-            </p>
+            <p>Drive to Inner Guard Buffer</p>
+            <p>Always read as zero.</p>
+            <p>DIGB is a signal from RP04 disk which indicates head load sequence status.</p>
+            <p>DIGB is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.</p>
+            <p>See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.</p>
           </td>
         </tr>
         <tr>
@@ -1033,13 +1005,11 @@ This register reports the status of the disk drive
           <td><p align="center">DF20</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Drive Forward 20 inches/sec<br>
-             Always read as zero.<br>
-             DF20 is a signal from RP04 disk which indicates head load sequence status.<br>
-             DF20 is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.<br>
-             See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.
-            </p>
+            <p>Drive Forward 20 inches/sec</p>
+            <p>Always read as zero.</p>
+            <p>DF20 is a signal from RP04 disk which indicates head load sequence status.</p>
+            <p>DF20 is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.</p>
+            <p>See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.</p>
           </td>
         </tr>
         <tr>
@@ -1047,13 +1017,11 @@ This register reports the status of the disk drive
           <td><p align="center">DF5</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-             Drive Forward 5 inches/sec<br>
-             Always read as zero.<br>
-             DF5 is a signal from RP04 disk which indicates head load sequence status.<br>
-             DF5 is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.<br>
-             See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.
-            </p>
+            <p>Drive Forward 5 inches/sec</p>
+            <p>Always read as zero.</p>
+            <p>DF5 is a signal from RP04 disk which indicates head load sequence status.</p>
+            <p>DF5 is not implemented by the RP05/RP06 disk and is ignored by the diagnostics.</p>
+            <p>See Note 2 on M7789/MB1. On the schematic, this pin has pulldown resistor.</p>
           </td>
         </tr>
       </tbody>
@@ -1094,19 +1062,19 @@ This register contains the error status of the addressed drive.
           <td><p align="center">DCK</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Data Check<br>
-              DCK is implemented only as necessary to pass certain diagnostic tests.<br>
-              DCK is asserted under the following conditions:
+            <p>Data Check</p>
+            <p>DCK is implemented only as necessary to pass certain diagnostic tests.</p>
+            <p>DCK is asserted under the following conditions:
               <ol>
                 <li>Writing a '1' to DCK, or </li>
-                <li>DCK is asserted in Diagnostic Mode (RPMR[DMD] asserted) when the data ECC check fails.<\li>
+                <li>DCK is asserted in Diagnostic Mode (RPMR[DMD] asserted) when the data ECC check fails.</li>
               </ol>
-              DCK is negated under the following conditions:
+            </p>
+            <p>DCK is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
@@ -1116,15 +1084,14 @@ This register contains the error status of the addressed drive.
           <td><p align="center">UNS</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Unsafe<br>
-              Not implemented.<br>
-              UNS is asserted by writing a '1' to DCK.<br>
-              UNS is negated under the following conditions:
+            <p>Unsafe</p>
+            <p>Not implemented.</p>
+            <p>UNS is asserted by writing a '1' to DCK.</p>
+            <p>UNS is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
@@ -1134,22 +1101,22 @@ This register contains the error status of the addressed drive.
           <td><p align="center">OPI</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Operation Incomplete<br>
-              OPI is implemented only as necessary to pass certain diagnostic tests.<br>
-              OPI is asserted under the following conditions:
+            <p>Operation Incomplete</p>
+            <p>OPI is implemented only as necessary to pass certain diagnostic tests.</p>
+            <p>OPI is asserted under the following conditions:
               <ol>
                 <li>Writing a '1' to OPI, or </li>
                 <li>OPI is asserted in Diagnostic Mode (RPMR[DMD] asserted) when a search operation
-                or an search associated with a read or write operation is performed and three Diagnostic
-                Index Pulses have been created (RPMR[DIND] asserted).  On a disk drive this would indicate
-                that the Sector Pulse was missing.
+                  or an search associated with a read or write operation is performed and three Diagnostic
+                  Index Pulses have been created (RPMR[DIND] asserted).  On a disk drive this would indicate
+                  that the Sector Pulse was missing.
               </ol>
-              OPI is negated under the following conditions:
+            </p>
+            <p>OPI is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
@@ -1159,20 +1126,20 @@ This register contains the error status of the addressed drive.
           <td><p align="center">DTE</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Drive Timing Error<br>
-              DTE is implemented only as necessary to pass certain diagnostic tests.<br>
-              DTE is asserted under the following conditions:
+            <p>Drive Timing Error</p>
+            <p>DTE is implemented only as necessary to pass certain diagnostic tests.</p>
+            <p>DTE is asserted under the following conditions:
               <ol>
                 <li>Writing a '1' to DTE, or </li>
                 <li>OPI is asserted in Diagnostic Mode (RPMR[DMD] asserted) when a sector
-                    pulse is created (RPMR[DIND] asserted) during a data transfer.
+                  pulse is created (RPMR[DIND] asserted) during a data transfer.
               </ol>
-              DTE is negated under the following conditions:
+            </p>
+            <p>DTE is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
@@ -1182,15 +1149,13 @@ This register contains the error status of the addressed drive.
           <td><p align="center">WLE</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Write Lock Error<br>
-              WLE is asserted by executing a Write Command on a write protected drive.
-              OPI is asserted under the following conditions:
-              OPI is negated under the following conditions:
+            <p>Write Lock Error</p>
+            <p>WLE is asserted by executing a Write Command on a write protected drive.</p>
+            <p>WLE is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
@@ -1200,9 +1165,8 @@ This register contains the error status of the addressed drive.
           <td><p align="center">IAE</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Invalid Address Error<br>
-              IAE is asserted when an invalid cylinder, sector, or track is selected and any of the following commands is executed:
+            <p>Invalid Address Error</p>
+            <p>IAE is asserted when an invalid cylinder, sector, or track is selected and any of the following commands is executed:
               <ol>
                 <li>Read, or</li>
                 <li>Read Header, or</li>
@@ -1213,11 +1177,12 @@ This register contains the error status of the addressed drive.
                 <li>Search, or</li>
                 <li>Seek</li>
               </ol>
-              OPI is negated under the following conditions:
+            </p>
+            <p>OPI is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
@@ -1227,42 +1192,42 @@ This register contains the error status of the addressed drive.
           <td><p align="center">AOE</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Address Overflow Error<br>
-              AOE is implemented only as necessary to pass certain diagnostic tests.<br>
-              AOE is asserted under the following conditions:
+            <p>Address Overflow Error</p>
+            <p>AOE is implemented only as necessary to pass certain diagnostic tests.</p>
+            <p>AOE is asserted under the following conditions:
               <ol>
                 <li>Writing a '1' to AOE, or </li>
                 <li>AOE is asserted when the controller requests a data transfer beyond last sector of
-                    the last cylinder of the last track on the pack.</li>
+                  the last cylinder of the last track on the pack.</li>
               </ol>
-              AOE is negated under the following conditions:
+            </p>
+            <p>AOE is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
         </tr>
-       <tr>
+        <tr>
           <td><p align="center">8</p></td>
           <td><p align="center">HCRC</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Address Overflow Error<br>
-              HCRC is implemented only as necessary to pass certain diagnostic tests.<br>
-              HCRC is asserted under the following conditions:
+            <p>Address Overflow Error</p>
+            <p>HCRC is implemented only as necessary to pass certain diagnostic tests.</p>
+            <p>HCRC is asserted under the following conditions:
               <ol>
                 <li>Writing a '1' to AOE, or </li>
                 <li>AOE is asserted a header CRC error is detected and Header Compare Inhibit is not enabled (rpOF[HCI] negated).</li>
               </ol>
-              AOE is negated under the following conditions:
+            </p>
+            <p>AOE is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
@@ -1272,15 +1237,14 @@ This register contains the error status of the addressed drive.
           <td><p align="center">HCE</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Operation Incomplete<br>
-              HCE is not implemented.<br>
-              HCE is asserted by writing a '1' to HCE.<br>
-              HCE is negated under the following conditions:
+            <p>Header Compare Error</p>
+            <p>HCE is not implemented.</p>
+            <p>HCE is asserted by writing a '1' to HCE.</p>
+            <p>HCE is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
@@ -1290,15 +1254,14 @@ This register contains the error status of the addressed drive.
           <td><p align="center">WCF</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Write Clock Failure<br>
-              WCF is not implemented.<br>
-              WCF is asserted by writing a '1' to WCF.<br>
-              WCF is negated under the following conditions:
+            <p>Write Clock Failure</p>
+            <p>WCF is not implemented.</p>
+            <p>WCF is asserted by writing a '1' to WCF.</p>
+            <p>WCF is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
@@ -1308,15 +1271,14 @@ This register contains the error status of the addressed drive.
           <td><p align="center">FER</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Format Error<br>
-              FER is not implemented.<br>
-              FER is asserted by writing a '1' to FER.<br>
-              FER is negated under the following conditions:
+            <p>Format Error</p>
+            <p>FER is not implemented.</p>
+            <p>FER is asserted by writing a '1' to FER.</p>
+            <p>FER is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
@@ -1326,20 +1288,20 @@ This register contains the error status of the addressed drive.
           <td><p align="center">PAR</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Parity Error<br>
-              PAR is implemented only as necessary to pass certain diagnostic tests.<br>
-              PAR is asserted under the following conditions:
+            <p>Parity Error</p>
+            <p>PAR is implemented only as necessary to pass certain diagnostic tests.</p>
+            <p>PAR is asserted under the following conditions:
               <ol>
-                 <li>Writing a '1' to PAR, or.</li>
-                 <li>Set if any write is received with Parity Test (RPCS2[PAT]) asserted.
-                     No other conditions can create a parity error as parity is not implemented.</li>
+                <li>Writing a '1' to PAR, or.</li>
+                <li>Set if any write is received with Parity Test (RPCS2[PAT]) asserted.
+                  No other conditions can create a parity error as parity is not implemented.</li>
               </ol>
-              PAR is negated under the following conditions:
+            </p>
+            <p>PAR is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
@@ -1349,18 +1311,18 @@ This register contains the error status of the addressed drive.
           <td><p align="center">RMR</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Register Modification Refused<br>
-              RMR is asserted under the following conditions:
+            <p>Register Modification Refused</p>
+            <p>RMR is asserted under the following conditions:
               <ol>
-                 <li>Writing a '1' to RMR, or.</li>
-                 <li>Modifying any register (except RPAS or RPMR) when the unit is not ready; i.e., RPDS[DRY] is negated.</li>
+                <li>Writing a '1' to RMR, or.</li>
+                <li>Modifying any register (except RPAS or RPMR) when the unit is not ready; i.e., RPDS[DRY] is negated.</li>
               </ol>
-              RMR is negated under the following conditions:
+            </p>
+            <p>RMR is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
@@ -1370,15 +1332,16 @@ This register contains the error status of the addressed drive.
           <td><p align="center">ILR</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Illegal Register<br>
-              ILR is not implemented.<br>
-              ILR is asserted by writing a '1' to ILR.<br>
-              ILR is negated under the following conditions:
+            <p>Illegal Register</p>
+            <p>ILR should probably be asserted if a massbus address greater than 017
+               (or an address past RPEC2) is accessed. ILR isn't implemented because
+               it isn't tested. ILR <em>is</em> tested by the MT controller.</p>
+            <p>ILR is asserted by writing a '1' to ILR.</p>
+            <p>ILR is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
@@ -1388,19 +1351,19 @@ This register contains the error status of the addressed drive.
           <td><p align="center">ILF</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Illegal Function<br>
-              ILF is asserted under the following conditions:
+            <p>Illegal Function</p>
+            <p>ILF is asserted under the following conditions:
               <ol>
-                 <li>Writing a '1' to ILF, or</li>
-                 <li>Executing an illegal function, or</li>
-                 <li>Executing any function other than “Drive Clear” with Composite Error (RPDS[ERR]) asserted.</li>
+                <li>Writing a '1' to ILF, or</li>
+                <li>Executing an illegal function, or</li>
+                <li>Executing any function other than “Drive Clear” with Composite Error (RPDS[ERR]) asserted.</li>
               </ol>
-              ILF is negated under the following conditions:
+            </p>
+            <p>ILF is negated under the following conditions:
               <ol>
                 <li>Asserting IO Bridge Clear, or </li>
-                <li>Asserting Controller Clear, or <\li>
-                <li>Asserting Drive Clear.<\li>
+                <li>Asserting Controller Clear, or </li>
+                <li>Asserting Drive Clear.</li>
               </ol>
             </p>
           </td>
@@ -1441,18 +1404,16 @@ the status of all disk drives in a single operation.
           <td><p align="center">15-8</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left">Writes ignored. <br> Always read as zero.</p></td>
+          <td><p>Writes ignored. </p> Always read as zero.</p></td>
         </tr>
         <tr>
           <td><p align="center">7</p></td>
           <td><p align="center">ATA7</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Attention Active on Disk 7<br>
-              ATA7 reflects value of Disk 7's RPDS[ATA].<br>
-              ATA7 is negated by writing 1 to Disk 7's RPDS[ATA].
-           </p>
+            <p>Attention Active on Disk 7</p>
+            <p>ATA7 reflects value of Disk 7's RPDS[ATA].</p>
+            <p>ATA7 is negated by writing 1 to Disk 7's RPDS[ATA].</p>
          </td>
        </tr>
         <tr>
@@ -1460,11 +1421,9 @@ the status of all disk drives in a single operation.
           <td><p align="center">ATA6</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Attention Active on Disk 6<br>
-              ATA6 reflects value of Disk 6's RPDS[ATA].<br>
-              ATA6 is negated by writing 1 to Disk 6's RPDS[ATA].
-           </p>
+            <p>Attention Active on Disk 6</p>
+            <p>ATA6 reflects value of Disk 6's RPDS[ATA].</p>
+            <p>ATA6 is negated by writing 1 to Disk 6's RPDS[ATA].</p>
          </td>
        </tr>
         <tr>
@@ -1472,11 +1431,9 @@ the status of all disk drives in a single operation.
           <td><p align="center">ATA5</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Attention Active on Disk 5<br>
-              ATA5 reflects value of Disk 5's RPDS[ATA].<br>
-              ATA5 is negated by writing 1 to Disk 5's RPDS[ATA].
-           </p>
+            <p>Attention Active on Disk 5</p>
+            <p>ATA5 reflects value of Disk 5's RPDS[ATA].</p>
+            <p>ATA5 is negated by writing 1 to Disk 5's RPDS[ATA].</p>
          </td>
        </tr>
         <tr>
@@ -1484,11 +1441,9 @@ the status of all disk drives in a single operation.
           <td><p align="center">ATA4</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Attention Active on Disk 4<br>
-              ATA4 reflects value of Disk 4's RPDS[ATA].<br>
-              ATA4 is negated by writing 1 to Disk 4's RPDS[ATA].
-           </p>
+            <p>Attention Active on Disk 4</p>
+            <p>ATA4 reflects value of Disk 4's RPDS[ATA].</p>
+            <p>ATA4 is negated by writing 1 to Disk 4's RPDS[ATA].</p>
          </td>
        </tr>
         <tr>
@@ -1496,11 +1451,9 @@ the status of all disk drives in a single operation.
           <td><p align="center">ATA3</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Attention Active on Disk 3<br>
-              ATA3 reflects value of Disk 3's RPDS[ATA].<br>
-              ATA3 is negated by writing 1 to Disk 3's RPDS[ATA].
-           </p>
+            <p>Attention Active on Disk 3</p>
+            <p>ATA3 reflects value of Disk 3's RPDS[ATA].</p>
+            <p>ATA3 is negated by writing 1 to Disk 3's RPDS[ATA].</p>
          </td>
        </tr>
         <tr>
@@ -1508,11 +1461,9 @@ the status of all disk drives in a single operation.
           <td><p align="center">ATA2</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Attention Active on Disk 2<br>
-              ATA2 reflects value of Disk 2's RPDS[ATA].<br>
-              ATA2 is negated by writing 1 to Disk 2's RPDS[ATA].
-           </p>
+            <p>Attention Active on Disk 2</p>
+            <p>ATA2 reflects value of Disk 2's RPDS[ATA].</p>
+            <p>ATA2 is negated by writing 1 to Disk 2's RPDS[ATA].</p>
          </td>
        </tr>
         <tr>
@@ -1520,11 +1471,9 @@ the status of all disk drives in a single operation.
           <td><p align="center">ATA1</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Attention Active on Disk 1<br>
-              ATA1 reflects value of Disk 1's RPDS[ATA].<br>
-              ATA1 is negated by writing 1 to Disk 1's RPDS[ATA].
-           </p>
+            <p>Attention Active on Disk 1</p>
+            <p>ATA1 reflects value of Disk 1's RPDS[ATA].</p>
+            <p>ATA1 is negated by writing 1 to Disk 1's RPDS[ATA].</p>
          </td>
        </tr>
         <tr>
@@ -1532,11 +1481,9 @@ the status of all disk drives in a single operation.
           <td><p align="center">ATA0</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Attention Active on Disk 0<br>
-              ATA0 reflects value of Disk 0's RPDS[ATA].<br>
-              ATA0 is negated by writing 1 to Disk 0's RPDS[ATA].
-           </p>
+            <p>Attention Active on Disk 0</p>
+            <p>ATA0 reflects value of Disk 0's RPDS[ATA].</p>
+            <p>ATA0 is negated by writing 1 to Disk 0's RPDS[ATA].</p>
          </td>
        </tr>
       </tbody>
@@ -1616,19 +1563,19 @@ Ahead Sector field is incremented on the 609th clock pulse.
           <td><p align="center">15-12</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
-          <td colspan="3"><p align="left">Writes ignored. <br> Always read as zero.</p></td>
+          <td colspan="3"><p>Writes ignored. </p> Always read as zero.</p></td>
         </tr>
         <tr>
           <td><p align="center">11-6</p></td>
           <td><p align="center">LAS</p></td>
           <td><p align="center">R</p></td>
           <td colspan="3">
-            <p align="left">
-              Look Ahead Sector<br>
-              LAS is implemented only as necessary to pass certain diagnostic tests.<br>
-              In Diagnostic Mode (RPMR[DMD] asserted), LAS indicates the Sector ‘under the head’.<br>
-              Writes ignored.
-            </p>
+            <p>Look Ahead Sector</p>
+            <p>LAS is implemented only as necessary to pass certain diagnostic tests.</p>
+            <p>In Diagnostic Mode (RPMR[DMD] asserted), LAS indicates the Sector ‘under the head’.</p>
+            <p>In 16-bit mode, LAS in incremented after 608 sector clocks. This mode stores 608 bytes per sector.</p>
+            <p>In 18-bit mode, LAS in incremented after 672 sector clocks. this mode stores 672 bytes per sector.</p>
+            <p>Writes ignored.</p>
           </td>
         </tr>
        <tr>
@@ -1636,7 +1583,8 @@ Ahead Sector field is incremented on the 609th clock pulse.
           <td rowspan="6"><p align="center">LAE</p></td>
           <td rowspan="6"><p align="center">R</p></td>
           <td colspan="3">
-            <p align="left">Look Ahead Extension</p>
+            <p>Look Ahead Extension</p>
+            <p>Look Ahead Extension is also only implemented as necessary to pass certain diagnostic tests.</p>
           </td>
         </tr>
        <tr>
@@ -1647,34 +1595,47 @@ Ahead Sector field is incremented on the 609th clock pulse.
        <tr>
           <td><p align="center">0</p></td>
           <td><p align="center">0</p></td>
-          <td><p align="left">First quarter</p></td>
+          <td>
+            <p>First quarter</p>
+            <p>This is asserted during the sector clocks 0 thru 127.</p>
+          </td>
         </tr>
        <tr>
           <td><p align="center">0</p></td>
           <td><p align="center">1</p></td>
-          <td><p align="left">Second quarter</p></td>
+          <td>
+            <p>Second quarter</p>
+            <p>This is asserted during the sector clocks 128 thru 255.</p>
+          </td>
         </tr>
        <tr>
           <td><p align="center">1</p></td>
           <td><p align="center">0</p></td>
-          <td><p align="left">Third quarter</p></td>
+          <td>
+            <p>Third quarter</p>
+            <p>This is asserted during the sector clocks 256 thru 511.</p>
+          </td>
         </tr>
        <tr>
           <td><p align="center">1</p></td>
           <td><p align="center">1</p></td>
-          <td><p align="left">Fourth quarter</p></td>
+          <td>
+            <p>Fourth quarter</p>
+            <p>This is asserted during the sector clocks above 512.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">3-0</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
-          <td colspan="3"><p align="left">Writes ignored. <br> Always read as zero.</p></td>
+          <td colspan="3">
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p></td>
         </tr>
       </tbody>
     </table>
   </div>
 </div>
-
 
 ### RPxx Maintenance Register (RPMR)
 
@@ -1706,24 +1667,31 @@ The maintenance register is implemented as much as is required to pass diagnosti
           <td><p align="center">15-11</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left">Writes ignored. <br> Always read as zero.</p></td>
+          <td>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">10</p></td>
           <td><p align="center">NCD</p></td>
           <td><p align="center">R/W</p></td>
-          <td><p align="left">Writes ignored. <br> Always read as zero.</p></td>
+          <td>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">8</p></td>
           <td><p align="center">ZD</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Zero detect<br>
-              Read only. Writes ignored.<br>
-              ZD is implemented in Diagnostic Mode only and is asserted if the ECC is zero after reading the ECC field..
-              This implementation is only required to pass certain diagnostics.
+            <p>Zero detect</p>
+            <p>ZD is implemented in Diagnostic Mode only and is asserted if the
+               ECC is zero after reading the ECC field. This implementation is
+               only required to pass certain diagnostics.</p>
+            <p>Read only.</p>
+            <p>Writes ignored.</p>
            </p>
          </td>
         </tr>
@@ -1732,19 +1700,23 @@ The maintenance register is implemented as much as is required to pass diagnosti
           <td><p align="center">DFE</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Data Field Envelope<br>
-              Read only. Writes ignored.<br>
-              DFE is implemented in Diagnostic Mode only and is asserted when the Data Field of the sector is under the disk head.
-              This field of the disk stores 256 words of data. This corresponds to 4608 bits in 16-bit mode or 4096 bits in 16-bit mode.<br>
-              DFE is asserted on the bits (set by RPMR[DCLK]) of the sector as follows:
+            <p>Data Field Envelope</p>
+            <p>DFE is implemented in Diagnostic Mode only and is asserted when the
+               Data Field of the sector is under the disk head. This field of the
+               disk stores 256 words of data. This corresponds to 4608 bits in
+               16-bit mode or 4096 bits in 16-bit mode.
+            </p>
+            <p>DFE is asserted on the bits (set by RPMR[DCLK]) of the sector as follows:
               <ol>
                 <li>496th to 4591st bits (16-bit mode) </li>
                 <li>496th to 5103rd bits (18-bit mode) </li>
               </ol>
-              Note: The EK-RP056-MM-01 (Dec 1975) Maintenance Manual documents this bit in the wrong position of the RPMR.
-              See MP-00086 Schematics (M7774/RG2) and DSRPA diagnostic
             </p>
+            <p>Note: The EK-RP056-MM-01 (Dec 1975) Maintenance Manual documents
+               this bit in the wrong position of the RPMR. See MP-00086 Schematics
+              ( M7774/RG2) and DSRPA diagnostic.</p>
+            <p>Read only.</p>
+            <p>Writes ignored.</p>
           </td>
         </tr>
         <tr>
@@ -1752,19 +1724,20 @@ The maintenance register is implemented as much as is required to pass diagnosti
           <td><p align="center">ECE</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Error Correction Envelope<br>
-              Read only. Writes ignored.<br>
-              ECE is asserted when the ECC Field or the sector is under the disk head.
-              This field of the disk stores 2x 16-bit words of data or a 32 bits.<br>
-              DFE is asserted on the bits (set by RPMR[DCLK]) of the sector as follows:
+            <p>Error Correction Envelope</p>
+            <p>ECE is asserted when the ECC Field or the sector is under the disk head.
+               This field of the disk stores 2x 16-bit words of data or a 32 bits.</p>
+            <p>DFE is asserted on the bits (set by RPMR[DCLK]) of the sector as follows:
               <ol>
                 <li>4592nd to 4623nd bits (16-bit mode)</li>
                 <li>5104th to 5135th bits (18-bit mode)</li>
               </ol>
-              Note: The EK-RP056-MM-01 (Dec 1975) Maintenance Manual documents this bit in the wrong position of the RPMR.
-              See MP-00086 Schematics (M7774/RG2) and DSRPA diagnostic
             </p>
+            <p>Note: The EK-RP056-MM-01 (Dec 1975) Maintenance Manual documents
+               this bit in the wrong position of the RPMR. See MP-00086 Schematics
+               (M7774/RG2) and DSRPA diagnostic.</p>
+            <p>Read only.</p>
+            <p>Writes ignored.</p>
           </td>
         </tr>
         <tr>
@@ -1772,14 +1745,16 @@ The maintenance register is implemented as much as is required to pass diagnosti
           <td><p align="center">DWRD</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Diagnostic Write Data<br>
-              Read only. Writes ignored.<br>
-              In Diagnostic Mode (RPMR[DMD] asserted) and during a Write Data Command or Write Header Command the bits that would
-              have been written to the disk can be read serially from this bit.   This includes the sector
-              header (if applicable), data fields, ECC fields, and data gap. These bits are clocked by the
-              falling edge of the Diagnostic Data Clock (RPMR[DCLK]).
+            <p>Diagnostic Write Data</p>
+            <p>In Diagnostic Mode (RPMR[DMD] asserted) and during a Write Data
+               Command or Write Header Command the bits that would have been
+               written to the disk can be read serially from this bit. This
+               includes the sector header (if applicable), data fields, ECC
+               fields, and data gap. These bits are clocked by the falling edge
+               of the Diagnostic Data Clock (RPMR[DCLK]).
             </p>
+            <p>Read only.</p>
+            <p>Writes ignored.</p>
           </td>
         </tr>
         <tr>
@@ -1787,16 +1762,19 @@ The maintenance register is implemented as much as is required to pass diagnosti
           <td><p align="center">DRDD</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Diagnostic Read Data<br>
-              In Diagnostic Mode (RPMR[DMD] asserted) and during a Read Command, Read Header Command, Write Check Command,
-              or Write Check Header Command, the bits that are read by this port are handled by the
-              controller as if they had been read by the disk drive.  This includes the sector header
-              (if applicable), data fields, ECC fields, and data gap. These bits are clocked by the falling
-              edge of the Diagnostic Data Clock (RPMR[DCLK]). <br>
-              Reading this bit returns the last value that was written.<br>
-              When RPMR[DMD] is negated, this signal is held in reset. Read as zero. Writes ignored.
+            <p>Diagnostic Read Data</p>
+            <p>In Diagnostic Mode (RPMR[DMD] asserted) and during a Read
+               Command, Read Header Command, Write Check Command, or Write
+               Check Header Command, the bits that are read by this port
+               are handled by the controller as if they had been read by
+               the disk drive.  This includes the sector header (if applicable),
+               data fields, ECC fields, and data gap. These bits are clocked
+               by the falling edge of the Diagnostic Data Clock (RPMR[DCLK]).
             </p>
+            <p>Reading this bit returns the last value that was written.</p>
+            <p>When RPMR[DMD] is negated, this signal is held in reset.</p>
+            <p>Read only.</p>
+            <p>Writes ignored.</p>
           </td>
         </tr>
         <tr>
@@ -1804,14 +1782,17 @@ The maintenance register is implemented as much as is required to pass diagnosti
           <td><p align="center">DSCK</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Diagnostic Sector Clock<br>
-              In Diagnostic Mode (RPMR[DMD] asserted), DSCK is used to 'bit-bang' a Diagnostic Sector
-              Clock which simulates the Sector Clock. The Sector Counter (and Sector Extension Counter)
-              is incremented once per byte of data and may be observed by reading the RPLA register contents.<br>
-              See the RPLA register description.<br>
-              When RPMR[DMD] is negated,  this signal is held in reset. Read as zero. Writes ignored.
+            <p>Diagnostic Sector Clock</p>
+            <p>In Diagnostic Mode (RPMR[DMD] asserted), DSCK is used to
+               'bit-bang' a Diagnostic Sector Clock which simulates the
+               Sector Clock. The Sector Counter (and Sector Extension Counter)
+               is incremented once per byte of data and may be observed
+               by reading the RPLA register contents.
             </p>
+            <p>See the RPLA register description.</p>
+            <p>When RPMR[DMD] is negated, this signal is held in reset.</p>
+            <p>Read only.</p>
+            <p>Writes ignored.</p>
           </td>
         </tr>
         <tr>
@@ -1819,12 +1800,14 @@ The maintenance register is implemented as much as is required to pass diagnosti
           <td><p align="center">DIND</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Diagnostic Index Pulse<br>
-              In Diagnostic Mode (RPMR[DMD] asserted), DIND generates a Diagnostic Index Pulse which simulates the Sector Pulse.
-              This resets the Sector Counter – see RPLA register.<br>
-              When RPMR[DMD] is negated,  this signal is held in reset. Read as zero. Writes ignored.
-           </p>
+            <p>Diagnostic Index Pulse</p>
+            <p>In Diagnostic Mode (RPMR[DMD] asserted), DIND generates a
+               Diagnostic Index Pulse which simulates the Sector Pulse.
+               This resets the Sector Counter – see RPLA register.
+            </p>
+            <p>When RPMR[DMD] is negated, this signal is held in reset.</p>
+            <p>Read only.</p>
+            <p>Writes ignored.</p>
          </td>
        </tr>
         <tr>
@@ -1832,11 +1815,15 @@ The maintenance register is implemented as much as is required to pass diagnosti
           <td><p align="center">DCLK</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-             Diagnostic Data Clock<br>
-             In Diagnostic Mode (RPMR[DMD] asserted) which simulates the disk drives Data Clock.
-             Each rising edge of the DCLK clocks one bit of data as if the data was read from the disk drive.<br>
-             When RPMR[DMD] is negated,  this signal is held in reset. Read as zero. Writes ignored.
+            <p>Diagnostic Data Clock</p>
+            <p>In Diagnostic Mode (RPMR[DMD] asserted) which simulates
+               the disk drives Data Clock. Each rising edge of the DCLK
+               clocks one bit of data as if the data was read from the
+               disk drive.
+            </p>
+            <p>When RPMR[DMD] is negated, this signal is held in reset.</p>
+            <p>Read only.</p>
+            <p>Writes ignored.</p>
            </p>
          </td>
        </tr>
@@ -1879,66 +1866,72 @@ This register indicates the type of disk drive or tape drive that is connected t
           <td><p align="center">-</td>
           <td><p align="center">R</td>
           <td><p align="center">All</td>
-          <td><p align="left">Always zero.</td>
+          <td><p>Always zero.</td>
         </tr>
         <tr>
           <td><p align="center">13</td>
           <td><p align="center">MOH</td>
           <td><p align="center">R</td>
           <td><p align="center">All</td>
-          <td><p align="left">Always one. <br>Indicates a 'moving head' disk drive.</td>
+          <td>
+            <p>Always one.</p>
+            <p>Indicates a 'moving head' disk drive.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">12</td>
           <td><p align="center">-</td>
           <td><p align="center">R</td>
           <td><p align="center">All</td>
-          <td><p align="left">Always zero.</td>
+          <td><p>Always zero.</td>
         </tr>
         <tr>
           <td><p align="center">11</td>
           <td><p align="center">DRQ</td>
           <td><p align="center">R</td>
           <td><p align="center">All</td>
-          <td><p align="left">Always one. <br>This is not a 'dual port' disk drive.</td><
+          <td>
+            <p>Always one.</p>
+            <p>This is not a 'dual port' disk drive.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">10-8</td>
           <td><p align="center">-</td>
           <td><p align="center">R</td>
           <td><p align="center">All</td>
-          <td><p align="left">Always zero.</td>
+          <td><p>Always zero.</td>
         </tr>
         <tr>
           <td rowspan="8"><p align="center">7-0</p></td>
           <td rowspan="8"><p align="center">DT</p></td>
           <td rowspan="8"><p align="center">R</p></td>
           <td><p align="center">RP04</td>
-          <td><p align="left">020. RPDT reports 020020</td>
+          <td><p>020. RPDT reports 020020</td>
         </tr>
         <tr>
           <td><p align="center">RP05</td>
-          <td><p align="left">021. RPDT reports 020021</td>
+          <td><p>021. RPDT reports 020021</td>
         </tr>
         <tr>
           <td><p align="center">RP06</td>
-          <td><p align="left">022. RPDT reports 020022</td>
+          <td><p>022. RPDT reports 020022</td>
         </tr>
         <tr>
           <td><p align="center">RM03</td>
-          <td><p align="left">024. RPDT reports 020024</td>
+          <td><p>024. RPDT reports 020024</td>
         </tr>
         <tr>
           <td><p align="center">RM80</td>
-          <td><p align="left">026. RPDT reports 020026</td>
+          <td><p>026. RPDT reports 020026</td>
         </tr>
         <tr>
           <td><p align="center">RM05</td>
-          <td><p align="left">027. RPDT reports 020027</td>
+          <td><p>027. RPDT reports 020027</td>
         </tr>
         <tr>
           <td><p align="center">RP07</td>
-          <td><p align="left">042. RPDT reports 020042</td>
+          <td><p>042. RPDT reports 020042</td>
         </tr>
       </tbody>
     </table>
@@ -1980,35 +1973,35 @@ FPGA are the same values that SIMH uses.
           <td rowspan="8"><p align="center">SN</p></td>
           <td rowspan="8"><p align="center">R</p></td>
           <td><p align="center">0</td>
-          <td><p align="left">000021</td>
+          <td><p>000021</td>
         </tr>
         <tr>
           <td><p align="center">1</td>
-          <td><p align="left">000022</td>
+          <td><p>000022</td>
         </tr>
         <tr>
           <td><p align="center">2</td>
-          <td><p align="left">000023</td>
+          <td><p>000023</td>
         </tr>
         <tr>
           <td><p align="center">3</td>
-          <td><p align="left">000024</td>
+          <td><p>000024</td>
         </tr>
         <tr>
           <td><p align="center">4</td>
-          <td><p align="left">000025</td>
+          <td><p>000025</td>
         </tr>
         <tr>
           <td><p align="center">5</td>
-          <td><p align="left">000026</td>
+          <td><p>000026</td>
         </tr>
         <tr>
           <td><p align="center">6</td>
-          <td><p align="left">000027</td>
+          <td><p>000027</td>
         </tr>
         <tr>
           <td><p align="center">7</td>
-          <td><p align="left">000030</td>
+          <td><p>000030</td>
         </tr>
       </tbody>
     </table>
@@ -2048,39 +2041,48 @@ where the head position was uncalibrated or where the disk had become damaged.
           <td><p align="center">SCG</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Sign Change<br>
-              Not implemented. A real disk would use this to verify head alignment.<br>
-              Writes ignored. Always read as zero.<br>
-              SCG is masked/ignored by diagnostics.<br>
-              Note: The document “RP04 Moving Head Disk Subsystem Maintenance Manual” (DEC-11-HRJPA-B-D) says
-              that SCG is read/write while the schematic shows it as read-only.
+            <p>Sign Change</p>
+            <p>Not implemented. A real disk would use this to verify head alignment.</p>
+            <p>SCG is masked/ignored by diagnostics.</p>
+            <p>Note: The document “RP04 Moving Head Disk Subsystem Maintenance Manual”
+              (DEC-11-HRJPA-B-D) says that SCG is read/write while the schematic shows
+              it as read-only.
             </p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
           <td><p align="center">14-13</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left">Writes ignored. Always read as zero.<br></p></td>
+          <td>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">12</p></td>
           <td><p align="center">FMT22</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Format<br>
-              FMT22 is implemented only as necessary to pass certain diagnostic tests.<br>
-              In Diagnostic Mode (RPMR[DMD] asserted), FMT22 controls whether the disk is configured for 16-bit or 18-bit operation.<br>
-              When FMT22 is negated, the disk drive and controller is configured for 18-bit operation.
-              When FMT22 is asserted, the disk drive and controller is configured for 16-bit operation.<br>
-              Regardless of the settings when not in Diagnostic Mode, the disk drive always operates in 18-bit mode.<br>
-              FMT22 is asserted by writing a '1 to FMT22.<br>
-              FMT22 is negated by:
+            <p>Format</p>
+            <p>FMT22 is implemented only as necessary to pass certain diagnostic tests.</p>
+            <p>In Diagnostic Mode (RPMR[DMD] asserted), FMT22 controls whether the disk
+               is configured for 16-bit or 18-bit operation.
+            </p>
+            <p>When FMT22 is negated, the disk drive and controller is configured for
+              18-bit operation. When FMT22 is asserted, the disk drive and controller
+              is configured for 16-bit operation.
+            </p>
+            <p> Regardless of the settings when not in Diagnostic Mode, the disk drive
+              always operates in 18-bit mode.
+            </p>
+            <p>FMT22 is asserted by writing a '1 to FMT22.</p>
+            <p>FMT22 is negated by:
               <ol>
-                 <li>Writing a '0' to FMT22, or</li>
-                 <li>Executing a Read-in Preset command.</li>
+                <li>Writing a '0' to FMT22, or</li>
+                <li>Executing a Read-in Preset command.</li>
               </ol>
             </p>
           </td>
@@ -2090,15 +2092,16 @@ where the head position was uncalibrated or where the disk had become damaged.
           <td><p align="center">ECI</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Error Correction Inhibit<br>
-              ECI is implemented only as necessary to pass certain diagnostic tests.<br>
-              In Diagnostic Mode (RPMR[DMD] asserted), ECI inhibits the Error Correction when a ECC error is detected.<br>
-              ECI is asserted by writing a '1 to ECI.<br>
-              ECI is negated by:
+            <p>Error Correction Inhibit</p>
+            <p>ECI is implemented only as necessary to pass certain diagnostic tests.</p>
+            <p>In Diagnostic Mode (RPMR[DMD] asserted), ECI inhibits the Error Correction
+              when a ECC error is detected.
+            </p>
+            <p>ECI is asserted by writing a '1 to ECI.</p>
+            <p>ECI is negated by:
               <ol>
-                 <li>Writing a '0' to ECI, or</li>
-                 <li>Executing a Read-in Preset command.</li>
+                <li>Writing a '0' to ECI, or</li>
+                <li>Executing a Read-in Preset command.</li>
               </ol>
             </p>
           </td>
@@ -2108,11 +2111,11 @@ where the head position was uncalibrated or where the disk had become damaged.
           <td><p align="center">HCI</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Header Compare Inhibit<br>
-              HCI is implemented only as necessary to pass certain diagnostic tests.<br>
-              In Diagnostic Mode (RPMR[DMD] asserted), HCI prevents reporting the header CRC errors. See RPER1[HCRC].<br>
-              HCI is asserted by writing a '1 to HCI.<br>
+            <p>
+              Header Compare Inhibit</p>
+              HCI is implemented only as necessary to pass certain diagnostic tests.</p>
+              In Diagnostic Mode (RPMR[DMD] asserted), HCI prevents reporting the header CRC errors. See RPER1[HCRC].</p>
+              HCI is asserted by writing a '1 to HCI.</p>
               HCI is negated by:
               <ol>
                  <li>Writing a '0' to HCI, or</li>
@@ -2125,30 +2128,34 @@ where the head position was uncalibrated or where the disk had become damaged.
           <td><p align="center">9-8</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left">Writes ignored. Always read as zero.<br></p></td>
+          <td>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
+          </td>
         </tr>
         <tr>
           <td><p align="center">7</p></td>
           <td><p align="center">OFD</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Head offset Direction<br>
-              HCI is implemented only as necessary to pass certain diagnostic tests.  HCI does nothing.
-              Normally this would control the direction that the head is offset from the center of the track.<br>
-              OFD is asserted by writing a '1 to OFD.<br>
-              OFD is negated by:
+            <p>Head offset Direction</p>
+            <p>OFD is implemented only as necessary to pass certain diagnostic tests.</p>
+            <p>OFD does nothing. Normally this would control the direction that the
+              head is offset from the center of the track.
+            </p>
+            <p>OFD is asserted by writing a '1 to OFD.</p>
+            <p>OFD is negated by:
               <ol>
-                 <li>Writing a '0' to OFD , or</li>
-                 <li>IO Bridge Clear, or</li>
-                 <li>Controller Clear, or</li>
-                 <li>Executing a Return to Center command, or</li>
-                 <li>Executing a Seek command, or</li>
-                 <li>Executing a command that has an associated implied Return to Center command such as:</li>
-                 <ol>
-                   <li>Write Command</li>
-                   <li>Write Header Command</li>
-                 </ol>
+                <li>Writing a '0' to OFD , or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Executing a "Return to Center" command, or</li>
+                <li>Executing a Seek command, or</li>
+                <li>Executing a command that has an associated implied "Return to Center" command such as:</li>
+                <ol>
+                  <li>Write Command</li>
+                  <li>Write Header Command</li>
+                </ol>
               </ol>
             </p>
           </td>
@@ -2158,19 +2165,20 @@ where the head position was uncalibrated or where the disk had become damaged.
           <td><p align="center">OFS</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Head offset in 25 micro-inch increments<br>
-              HCI is implemented only as necessary to pass certain diagnostic tests.  HCI does nothing.
-              Normally this would control the distance that the head is offset from the center of the track.<br>
-              OFD is asserted by writing a '1 to OFS.<br>
-              OFD is negated by:
+            <p>Head offset in 25 micro-inch increments</p>
+            <p>OFS is implemented only as necessary to pass certain diagnostic tests.</p>
+            <p>OFS does nothing. Normally this would control the distance that the head
+               is offset from the center of the track.
+            </p>
+            <p>OFS is asserted by writing a '1 to OFS.</p>
+            <p>OFS is negated by:
               <ol>
-                 <li>Writing a '0' to OFS , or</li>
-                 <li>IO Bridge Clear, or</li>
-                 <li>Controller Clear, or</li>
-                 <li>Executing a Return to Center command, or</li>
-                 <li>Executing a Seek command, or</li>
-                 <li>Executing a command that has an associated implied Return to Center command such as:</li>
+                <li>Writing a '0' to OFS , or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Executing a "Return to Center" command, or</li>
+                <li>Executing a Seek command, or</li>
+                <li>Executing a command that has an associated implied "Return to Center" command such as:</li>
                  <ol>
                    <li>Write Command</li>
                    <li>Write Header Command</li>
@@ -2214,22 +2222,25 @@ A seek operation, implied or otherwise, seeks to the cylinder that is specified 
           <td><p align="center">15-10</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left">Always read as zero.<br>
+          <td><p>Always read as zero.</p>
         </tr>
         <tr>
           <td><p align="center">9-0</p></td>
           <td><p align="center">DCA</p></td>
           <td><p align="center">R/W</p></td>
-          <td><p align="left">Desired Cylinder <br>
-            Set by writing a '1' <br>
-            Incremented following a read/write of the last sector of the last track of the cylinder. <br>
-            Cleared by:
-            <ol>
-              <li>Read-in Preset command</li>
-              <li>Recalibrate command</li>
-            </ol>
-            This register is NOT reset by either the IO Bridge Clear, or Controller Clear.
-           </p>
+          <td>
+            <p>Desired Cylinder </p>
+            <p>DCA is modified by writing.</p>
+            <p>DCA Incremented following a read/write of the last sector of
+              the last track of the cylinder.
+            </p>
+            <p>Cleared by:
+              <ol>
+                <li>Read-in Preset command</li>
+                <li>Recalibrate command</li>
+              </ol>
+            </p>
+            <p><em>DCA is NOT reset by either the IO Bridge Clear, or Controller Clear.</em></p>
           </td>
         </tr>
       </tbody>
@@ -2267,15 +2278,15 @@ This register contains the current head position.
           <td><p align="center">15-10</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
-          <td><p align="left">Writes ignored.  Always read as zero.<br></p></td>
+          <td><p>Writes ignored.  Always read as zero.</p></p></td>
         </tr>
         <tr>
           <td><p align="center">9-0</p></td>
           <td><p align="center">CCA</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">Current Cylinder Address<br>
-              The Current Cylinder Address (CCA) is updated with the contents of the Desired Cylinder Address (DCA) under the following conditions:
+            <p>Current Cylinder Address<p>
+            <p>The Current Cylinder Address (CCA) is updated with the contents of the Desired Cylinder Address (DCA) under the following conditions:
               <ol>
                 <li>IO Bridge Clear, or</li>
                 <li>Controller Clear, or</li>
@@ -2283,20 +2294,22 @@ This register contains the current head position.
                 <ol>
                   <li>Unload Command</li>
                   <li>Seek Command </li>
-                  <li>Implied seek, which includes the following commands:<\li>
+                  <li>Implied seek, which includes the following commands:</li>
                   <ol>
-                    <li>Read Command, or<\li>
-                    <li>Write Command, or<\li>
-                    <li>Write Check Command, or<\li>
-                    <li>Search Command<\li>
-                   </ol>
-                 </ol>
+                    <li>Read Command, or</li>
+                    <li>Write Command, or</li>
+                    <li>Write Check Command, or</li>
+                    <li>Search Command</li>
+                  </ol>
+                </ol>
               </ol>
-              CCA is cleared by a Recalibrate Command. <br>
-              Note: In Diagnostic Mode (RPMR[DMD]  asserted), everything described above still occurs;
-              however, the actual RP06 head does not move.  This causes the controller and disk to become
-              “unsynchronized”. This behavior is tested by DSRPA TEST-270. Exiting Diagnostic Mode and
-              executing a Recalibrate function restores synchronization.
+              <p>CCA is cleared by a Recalibrate Command. </p>
+              <p>Note: In Diagnostic Mode (RPMR[DMD]  asserted), everything described above
+                 still occurs; however, the actual RP06 head does not move.  This causes
+                 the controller and disk to become “unsynchronized”. This behavior is
+                 tested by DSRPA TEST-270. Exiting Diagnostic Mode and executing a
+                 Recalibrate function restores synchronization.
+              </p>
             </p>
           </td>
         </tr>
@@ -2304,7 +2317,6 @@ This register contains the current head position.
     </table>
   </div>
 </div>
-
 
 ### RPxx Error Status #2 Register (RPER2)
 
@@ -2339,283 +2351,271 @@ DSRPA diagnostics.
           <td><p align="center">-</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Not used<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
+            <p>Not used</p>
+            <p>Asserted by writing a '1'.</p>
+            <p>Negated by one of the following:
               <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Drive Clear.</li>
               </ol>
             </p>
-          <br>
+          </td>
         </tr>
         <tr>
           <td><p align="center">14</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Not used<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
+            <p>Not used</p>
+            <p>Asserted by writing a '1'.</p>
+            <p>Negated by one of the following:
               <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Drive Clear.</li>
               </ol>
             </p>
-          <br>
+          </td>
         </tr>
         <tr>
           <td><p align="center">13</p></td>
-          <td><p align="center">PLO<br>(PLU)</p></td>
+          <td><p align="center">PLO</p>(PLU)</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              PLO unsafe<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Cleared by one of the following:
+            <p>PLO unsafe</p>
+              <p>Not implemented.</p>
+              <p>Asserted by writing a '1'.</p>
+              <p>Cleared by one of the following:
               <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Drive Clear.</li>
               </ol>
             </p>
-          <br>
+          </td>
         </tr>
         <tr>
           <td><p align="center">12</p></td>
           <td><p align="center">IXE</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Index Error<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
+            <p>
+              <p>Index Error</p>
+              <p>Not implemented.</p>
+              <p>Asserted by writing a '1'.</p>
+              <p>Negated by one of the following:
               <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Drive Clear.</li>
               </ol>
             </p>
-          <br>
+          </td>
         </tr>
         <tr>
           <td><p align="center">10</p></td>
           <td><p align="center">NHS</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              No Head Select<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
+            <p>
+              <p>No Head Select</p>
+              <p>Not implemented.</p>
+              <p>Asserted by writing a '1'.</p>
+              <p>Negated by one of the following:
               <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Drive Clear.</li>
               </ol>
             </p>
-          <br>
+          </td>
         </tr>
         <tr>
           <td><p align="center">9</p></td>
           <td><p align="center">MHS</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Multiple Head Select<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
+            <p>Multiple Head Select</p>
+            <p>Not implemented.</p>
+            <p>Asserted by writing a '1'.</p>
+            <p>Negated by one of the following:
               <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Drive Clear.</li>
               </ol>
             </p>
-          <br>
+          </td>
         </tr>
         <tr>
           <td><p align="center">8</p></td>
           <td><p align="center">WRU</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Write Ready Unsafe<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
+            <p>Write Ready Unsafe</p>
+            <p>Not implemented.</p>
+            <p>Asserted by writing a '1'.</p>
+            <p>Negated by one of the following:
               <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Drive Clear.</li>
               </ol>
             </p>
-          <br>
+          </td>
         </tr>
         <tr>
           <td><p align="center">7</p></td>
           <td><p align="center">ABS</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Abnormal Stop<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
+            <p>Abnormal Stop</p>
+            <p>Not implemented.</p>
+            <p>Asserted by writing a '1'.</p>
+            <p>Negated by one of the following:
               <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Drive Clear.</li>
               </ol>
             </p>
-          <br>
+          </td>
         </tr>
         <tr>
           <td><p align="center">6</p></td>
           <td><p align="center">TUF</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Transitions Unsafe<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
+            <p>Transitions Unsafe</p>
+            <p>Not implemented.</p>
+            <p>Asserted by writing a '1'.</p>
+            <p>Negated by one of the following:
               <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Drive Clear.</li>
               </ol>
             </p>
-          <br>
+          </td>
         </tr>
         <tr>
           <td><p align="center">5</p></td>
           <td><p align="center">TDF</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Transitions Detected Failure<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
+            <p>Transitions Detected Failure</p>
+            <p>Not implemented.</p>
+            <p>Asserted by writing a '1'.</p>
+            <p>Negated by one of the following:
               <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Drive Clear.</li>
               </ol>
             </p>
-          <br>
+          </td>
         </tr>
         <tr>
           <td><p align="center">4</p></td>
           <td><p align="center">RAW</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Read And Write<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
+            <p>
+              <p>Read And Write</p>
+              <p>Not implemented.</p>
+              <p>Asserted by writing a '1'.</p>
+              <p>Negated by one of the following:
               <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Drive Clear.</li>
               </ol>
             </p>
-          <br>
+          </td>
         </tr>
         <tr>
           <td><p align="center">3</p></td>
           <td><p align="center">CSU</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Current Switch Unsafe<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
+            <p>Current Switch Unsafe</p>
+            <p>Not implemented.</p>
+            <p>Asserted by writing a '1'.</p>
+            <p>Negated by one of the following:
               <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Drive Clear.</li>
               </ol>
             </p>
-          <br>
+          </td>
         </tr>
         <tr>
           <td><p align="center">2</p></td>
           <td><p align="center">WSU</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Write Select Unsafe<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
+            <p>Write Select Unsafe</p>
+            <p>Not implemented.</p>
+            <p>Asserted by writing a '1'.</p>
+            <p>Negated by one of the following:
               <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Drive Clear.</li>
               </ol>
             </p>
-          <br>
+          </td>
         </tr>
         <tr>
           <td><p align="center">1</p></td>
           <td><p align="center">CSF</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Current Sink Failure<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
+            <p>Current Sink Failure</p>
+            <p>Not implemented.</p>
+            <p>Asserted by writing a '1'.</p>
+            <p>Negated by one of the following:
               <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Drive Clear.</li>
               </ol>
             </p>
-          <br>
+          </td>
         </tr>
         <tr>
           <td><p align="center">0</p></td>
           <td><p align="center">WCU</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Write Current Unsafe<br>
-              Not implemented.<br>
-              Asserted by writing a '1'.<br>
-              Negated by one of the following:
+            <p>Write Current Unsafe</p>
+            <p>Not implemented.</p>
+            <p>Asserted by writing a '1'.</p>
+            <p>Negated by one of the following:
               <ol>
-                <li>Writing a '0', or<\li>
-                <li>IO Bridge Clear, or<\li>
-                <li>Controller Clear, or<\li>
-                <li>Drive Clear.<\li>
+                <li>Writing a '0', or</li>
+                <li>IO Bridge Clear, or</li>
+                <li>Controller Clear, or</li>
+                <li>Drive Clear.</li>
               </ol>
             </p>
-          <br>
+          </td>
         </tr>
       </tbody>
     </table>
@@ -2655,17 +2655,16 @@ read/write but is never modified by the disk controller. This is tested by the D
           <td><p align="center">OCE<br>(OCYL)</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">Off Cylinder Error<br>
-              Not implemented. <br>
-              Set by writing a '1'<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
+            <p>Off Cylinder Error</p>
+            <p>Not implemented.</p>
+            <p>Set by writing a '1'.</p>
+            <p>Cleared by:</p>
+            <ol>
+              <li>Writing a '0'</li>
+              <li>IO Bridge Clear</li>
+              <li>Controller Clear</li>
+              <li>Drive Clear</li>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -2673,22 +2672,20 @@ read/write but is never modified by the disk controller. This is tested by the D
           <td><p align="center">SKI</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Seek Incomplete<br>
-              Not implemented.<br>
-              Set by:
-              <ol>
-                <li>Writing a '1' <\li>
-                <li>Set in Maintenance Mode if you attempt to seek off the edge of the disk.<\li>
-              </ol>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
+            <p>Seek Incomplete</p>
+            <p>Not implemented.</p>
+            <p>Set by:</p>
+            <ol>
+              <li>Writing a '1' </li>
+              <li>Set in Maintenance Mode if you attempt to seek off the edge of the disk.</li>
+            </ol>
+            <p>Cleared by:</p>
+            <ol>
+              <li>Writing a '0'</li>
+              <li>IO Bridge Clear</li>
+              <li>Controller Clear</li>
+              <li>Drive Clear</li>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -2696,17 +2693,15 @@ read/write but is never modified by the disk controller. This is tested by the D
           <td><p align="center">OPE</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Unused.<br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
+            <p>Unused.</p>
+            <p>Set by writing a '1'.</p>
+            <p>Cleared by:</p>
+            <ol>
+              <li>Writing a '0'</li>
+              <li>IO Bridge Clear</li>
+              <li>Controller Clear</li>
+              <li>Drive Clear</li>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -2714,17 +2709,15 @@ read/write but is never modified by the disk controller. This is tested by the D
           <td><p align="center">-</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Unused.<br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
+            <p>Unused.</p>
+            <p>Set by writing a '1'.</p>
+            <p>Cleared by:</p>
+            <ol>
+              <li>Writing a '0'</li>
+              <li>IO Bridge Clear</li>
+              <li>Controller Clear</li>
+              <li>Drive Clear</li>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -2732,37 +2725,33 @@ read/write but is never modified by the disk controller. This is tested by the D
           <td><p align="center">ACL</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              AC Low<br>
-              Not implemented.<br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
+            <p>AC Low</p>
+            <p>Not implemented.</p>
+            <p>Set by writing a '1'.</p>
+            <p>Cleared by:</p>
+            <ol>
+              <li>Writing a '0'</li>
+              <li>IO Bridge Clear</li>
+              <li>Controller Clear</li>
+              <li>Drive Clear</li>
+            </ol>
           </td>
         </tr>
-       <tr>
+        <tr>
           <td><p align="center">5</p></td>
           <td><p align="center">DCL</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              DC Low.<br>
-              Not implemented.<br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
+            <p>DC Low.</p>
+            <p>Not implemented.</p>
+            <p>Set by writing a '1'.</p>
+            <p>Cleared by:</p>
+            <ol>
+              <li>Writing a '0'</li>
+              <li>IO Bridge Clear</li>
+              <li>Controller Clear</li>
+              <li>Drive Clear</li>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -2770,18 +2759,16 @@ read/write but is never modified by the disk controller. This is tested by the D
           <td><p align="center">F35</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              35V Regulator Failure<br>
-              Not implemented.<br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
+            <p>35V Regulator Failure</p>
+            <p>Not implemented.</p>
+            <p>Set by writing a '1'.</p>
+            <p>Cleared by:</p>
+            <ol>
+              <li>Writing a '0'</li>
+              <li>IO Bridge Clear</li>
+              <li>Controller Clear</li>
+              <li>Drive Clear</li>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -2789,17 +2776,15 @@ read/write but is never modified by the disk controller. This is tested by the D
           <td><p align="center">F35</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Unused.<br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
+            <p>Unused.</p>
+            <p>Set by writing a '1'.</p>
+            <p>Cleared by:</p>
+            <ol>
+              <li>Writing a '0'</li>
+              <li>IO Bridge Clear</li>
+              <li>Controller Clear</li>
+              <li>Drive Clear</li>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -2807,18 +2792,16 @@ read/write but is never modified by the disk controller. This is tested by the D
           <td><p align="center">VLU<br>(WA0)</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              Velocity Unsafe.<br>
-              Not implemented. <br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
+            <p>Velocity Unsafe.</p>
+            <p>Not implemented. </p>
+            <p>Set by writing a '1'.</p>
+            <p>Cleared by:</p>
+            <ol>
+              <li>Writing a '0'</li>
+              <li>IO Bridge Clear</li>
+              <li>Controller Clear</li>
+              <li>Drive Clear</li>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -2826,18 +2809,16 @@ read/write but is never modified by the disk controller. This is tested by the D
           <td><p align="center">DCU</p></td>
           <td><p align="center">R/W</p></td>
           <td>
-            <p align="left">
-              DC Unsafe<br>
-              Not implemented. <br>
-              Set by writing a '1'.<br>
-              Cleared by:
-              <ol>
-                <li>Writing a '0'</li>
-                <li>IO Bridge Clear</li>
-                <li>Controller Clear</li>
-                <li>Drive Clear</li>
-              </ol>
-            </p>
+            <p>DC Unsafe</p>
+            <p>Not implemented.</p>
+            <p>Set by writing a '1'.</p>
+            <p>Cleared by:</p>
+            <ol>
+              <li>Writing a '0'</li>
+              <li>IO Bridge Clear</li>
+              <li>Controller Clear</li>
+              <li>Drive Clear</li>
+            </ol>
           </td>
         </tr>
       </tbody>
@@ -2883,10 +2864,8 @@ which is 128 36-bit words. The record length is smaller in 16-bit mode.
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Writes ignored. <br>
-              Always read as zero.
-            </p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -2894,11 +2873,9 @@ which is 128 36-bit words. The record length is smaller in 16-bit mode.
           <td><p align="center">EC1</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Not implemented. <br>
-              Writes ignored. <br>
-              Always read as zero.
-            </p>
+            <p> Not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
       </tbody>
@@ -2938,10 +2915,8 @@ RP06 can only correct burst errors with a length of 11 bits or less.
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Writes ignored. <br>
-              Always read as zero.
-            </p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
         <tr>
@@ -2949,11 +2924,9 @@ RP06 can only correct burst errors with a length of 11 bits or less.
           <td><p align="center">EC2</p></td>
           <td><p align="center">R</p></td>
           <td>
-            <p align="left">
-              Not implemented. <br>
-              Writes ignored. <br>
-              Always read as zero.
-            </p>
+            <p>Not implemented.</p>
+            <p>Writes ignored.</p>
+            <p>Always read as zero.</p>
           </td>
         </tr>
       </tbody>
@@ -2972,14 +2945,11 @@ The diagnostic status of the RH11 and RP06 is summarized below:
 <pre>
                            DIAGNOSTIC                            Result
 ---------------------------------------------------------------- ------
-DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  <span style="color: #00b050">*Pass</span>
-DSRMB0  DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC <span style="color: #00b050">*Pass</span>
+DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  <a href="https://github.com/KS10FPGA/KS10FPGA/issues/8"><span style="color: #00b050"><u>Pass</u></span></a>
+DSRMB0  DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC <span style="color: #ff0000">Fail</span>
 </pre>
 
-\* This includes expected failures because the RP06 Diagnostic Mode is not
-implemented. The RP06 Diagnostic Mode is only used by the diagnostic program
-and is not required for any of the Monitor programs.
-See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/8">DSRPA DECSYSTEM 2020 RP06-RH11 Basic Drive Diagnostic Failure (Issue #8)</a>
+Click on the underlined <span style="color: #00b050"><u>Pass</u></span>/<span style="color: #ff0000"><u>Fail</u></span> issues links in the table above for more information regarding status.
 
 ## Emulated Disk Benchmarks
 
