@@ -304,8 +304,8 @@ the physical disk drive.  That device state includes the following registers:
       <tr>
         <td><p align="center">776700</p></td>
         <td><p align="center">0</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-control-and-status-1-register-rpcs1">RPCS1</a></p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-control-and-status-1-register-rpcs1">RMCS1</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-control-and-status-1-register-rpcs1">RPCS1</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-control-and-status-1-register-rpcs1">RMCS1</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p>Control and Status Register #1</p></td>
       </tr>
@@ -328,8 +328,8 @@ the physical disk drive.  That device state includes the following registers:
       <tr>
         <td><p align="center">776706</p></td>
         <td><p align="center">5</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-disk-address-register-rpda">RPDA</a></p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-disk-address-register-rpda">RMDA</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-disk-address-register-rpda">RPDA</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-disk-address-register-rpda">RMDA</a></p></td>
         <td><p align="center">R/W</td>
         <td><p align="left">Disk Address Register</p></td>
       </tr>
@@ -344,79 +344,79 @@ the physical disk drive.  That device state includes the following registers:
       <tr>
         <td><p align="center">776712</p></td>
         <td><p align="center">1</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-drive-status-register-rpds">RPDS</a></p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-drive-status-register-rpds">RMDS</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-drive-status-register-rpds">RPDS</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-drive-status-register-rpds">RMDS</a></p></td>
         <td><p align="center">R</p></td>
         <td><p>Drive Status Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776714</p></td>
         <td><p align="center">2</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-1-register-rper1">RPER1</a></p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-1-register-rper1">RMER1</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-error-1-register-rper1">RPER1</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-error-1-register-rper1">RMER1</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p>Error Register #1 Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776716</p></td>
         <td><p align="center">4</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-attention-summary-register-rpas">RPAS</a></p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-attention-summary-register-rpas">RMAS</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-attention-summary-register-rpas">RPAS</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-attention-summary-register-rpas">RMAS</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p>Attention Summary Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776720</p></td>
         <td><p align="center">7</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-look-ahead-register-rpla">RPLA</a></p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-look-ahead-register-rpla">RMLA</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-look-ahead-register-rpla">RPLA</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-look-ahead-register-rpla">RMLA</a></p></td>
         <td><p align="center">R</p></td>
         <td><p>Look Ahead Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776724</p></td>
         <td><p align="center">3</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-maintenance-register-rpmr">RPMR</a></p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-maintenance-register-rpmr">RMMR1</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-maintenance-register-rpmr">RPMR</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-maintenance-register-rpmr">RMMR1</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p>Maintenance Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776726</p></td>
         <td><p align="center">6</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-drive-type-register-rpdt">RPDT</a></p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-drive-type-register-rpdt">RMDT</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-drive-type-register-rpdt">RPDT</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-drive-type-register-rpdt">RMDT</a></p></td>
         <td><p align="center">R</p></td>
         <td><p>Drive Type Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776730</p></td>
         <td><p align="center">10</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-serial-number-register-rpsn">RPSN</a></p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-serial-number-register-rpsn">RMSN</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-serial-number-register-rpsn">RPSN</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-serial-number-register-rpsn">RMSN</a></p></td>
         <td><p align="center">R</p></td>
         <td><p>Serial Number Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776732</p></td>
         <td><p align="center">11</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-offset-register-rpof">RPOF</a></p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-offset-register-rpof">RMOF</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-offset-register-rpof">RPOF</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-offset-register-rpof">RMOF</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p>Offset Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776734</p></td>
         <td><p align="center">12</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-desired-cylinder-register-rpdc">RPDC</a></p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-desired-cylinder-register-rpdc">RMDC</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-desired-cylinder-register-rpdc">RPDC</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-desired-cylinder-register-rpdc">RMDC</a></p></td>
         <td><p align="center">R/W</p></td>
         <td><p>Desired Cylinder Register</p></td>
       </tr>
       <tr>
         <td rowspan="2"><p align="center">776736</p></td>
         <td rowspan="2"><p align="center">13</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-current-cylinder-register-rpcc">RPCC</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-current-cylinder-register-rpcc">RPCC</a></p></td>
         <td><p align="center">-</p></td>
         <td><p align="center">R</p></td>
         <td><p>Current Cylinder</p></td>
@@ -430,7 +430,7 @@ the physical disk drive.  That device state includes the following registers:
       <tr>
         <td rowspan="2"><p align="center">776740</p></td>
         <td rowspan="2"><p align="center">14</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-status-2-register-rper2">RPER2</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-error-status-2-register-rper2">RPER2</a></p></td>
         <td><p align="center">-</p></td>
         <td><p align="center">R/W</p></td>
         <td><p align="left">Error Register #2</p></td>
@@ -444,7 +444,7 @@ the physical disk drive.  That device state includes the following registers:
       <tr>
         <td rowspan="2"><p align="center">776742</p></td>
         <td rowspan="2"><p align="center">15</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-status-3-register-rper3">RPER3</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-error-status-3-register-rper3">RPER3</a></p></td>
         <td><p align="center">-</p></td>
         <td><p align="center">R/W</p></td>
         <td><p>Error Register #3</p></td>
@@ -458,16 +458,16 @@ the physical disk drive.  That device state includes the following registers:
       <tr>
         <td><p align="center">776744</p></td>
         <td><p align="center">16</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-position-register-rpec1">RPEC1</a></p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-position-register-rpec1">RMEC1</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-error-position-register-rpec1">RPEC1</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-error-position-register-rpec1">RMEC1</a></p></td>
         <td><p align="center">R</p></td>
         <td><p>ECC Position Register</p></td>
       </tr>
       <tr>
         <td><p align="center">776746</p></td>
         <td><p align="center">17</p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-pattern-register-rpec2">RPEC2</a></p></td>
-        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator#rpxx-error-pattern-register-rpec2">RMEC2</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-error-pattern-register-rpec2">RPEC2</a></p></td>
+        <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-error-pattern-register-rpec2">RMEC2</a></p></td>
         <td><p align="center">R</p></td>
         <td><p>ECC Pattern Register</p></td>
       </tr>
@@ -1555,7 +1555,7 @@ Ahead Sector field is incremented on the 609th clock pulse.
           <td><p align="center"><strong>Bit(s)</strong></p></td>
           <td><p align="center"><strong>Mnemonic</strong></p></td>
           <td><p align="center"><strong>R/W</strong></p></td>
-          <td><p align="center"><strong>Description</strong></p></td>
+          <td colspan="3"><p align="center"><strong>Description</strong></p></td>
         </tr>
       </thead>
       <tbody>
@@ -1563,7 +1563,7 @@ Ahead Sector field is incremented on the 609th clock pulse.
           <td><p align="center">15-12</p></td>
           <td><p align="center">-</p></td>
           <td><p align="center">R</p></td>
-          <td colspan="3"><p>Writes ignored. </p> Always read as zero.</p></td>
+          <td colspan="3"><p>Writes ignored.</p><p>Always read as zero.</p></td>
         </tr>
         <tr>
           <td><p align="center">11-6</p></td>
@@ -3192,6 +3192,12 @@ The RH11/RPxx can execute the following commands:
             <p>
               When completed, the Write Check operation asserts Drive Ready (MTDS[DRY] = 1)
             </p>
+            <p>
+              If a mismatch is detected, a Write Check Error is asserted (RPCS2[WCE] = 1).
+            </p>
+            <p>
+              Note: as far as the tape transport is concerned, a Write Check Forward operation is identical to a Read Forward operation.
+            </p>
           </td>
         </tr>
         <tr>
@@ -3214,14 +3220,16 @@ The RH11/RPxx can execute the following commands:
             <p>Write</p>
             <p>
               The Write operation reads data from memory and transfers the data to the
-              disk drive. The status registers are updated during hte operation as follows:
+              disk drive. The status registers are updated during the operation as follows:
               <ul>
                 <li>The Word Counter (RPWC) is incremented by two for every word read from memory.</li>
                 <li>The Base Address (RPBA) is incremented by four for every word read from memory.</li>
               </ul>
             </p>
             <p>
-              The Write operation terminates when the Word Count Register (RPWC) increments to zero.
+              The Write operation terminates when the Word Count Register (RPWC) increments
+              to zero. If a partial sector is written, the remainder of the sector is written
+              with zeros.
             </p>
             <p>
               When completed, the Write operation asserts Drive Ready (MTDS[DRY] = 1)
@@ -3264,6 +3272,11 @@ The RH11/RPxx can execute the following commands:
             <p>
             <p>
               When completed, the Read ommand asserts Drive Ready (MTDS[DRY] = 1)
+            </p>
+            <p>
+              Note: when a read of a partial sector is requested, only the requested data is
+              written to memory. Whether or not the whole sector is read from the disk drive
+              is unknown and is invisible to the system.
             </p>
           </td>
         </tr>
