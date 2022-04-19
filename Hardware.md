@@ -18,13 +18,13 @@ provides:
       <li>1 Gigabit Ethernet PHY with RJ45 connector (Linux device).</li>
       <li>USB OTG Port, USB Micro-AB connector (Linux device).</li>
       <li>Micro SD card socket (Linux filesystem).</li>
-      <li>UART to USB, USB Mini-B connector (Linux console).
+      <li>UART to USB, USB Mini-B connector (Linux console).</li>
    </ol>
    <li>FPGA Device</li>
    <ol>
       <li>50 MHz clock sources for the HPS and FPGA.</li>
       <li>Intel Cyclone® V SE 5CSEBA6U23 device (110K LEs).</li>
-      <li>Serial Flash Memory for FPGA and Software Storage.<.li>
+      <li>Serial Flash Memory for FPGA and Software Storage.</li>
       <li>USB-Blaster II for onboard JTAG programming.</li>
       <li>HDMI video output compatible with DVI 1.0 and HDCP v1.4 (Linux device
           implemented in FPGA).</li>
@@ -116,9 +116,9 @@ My KS10 development target configuration may be a little unique but is
 illustrated below for your amusement.
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hardware.png">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hardware.png"><br>
+  KS10 FPGA Hardware Configuration
 </p>
-<p align="center">KS10 Hardware Configuration</p>
 
 ## WiFi
 
