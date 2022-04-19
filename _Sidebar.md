@@ -1,3 +1,7 @@
+<!--
+Copyright 2022 Rob Doyle
+SPDX-License-Identifier: GPL-2.0
+-->
 
 <ul style="list-style: none;">
 
@@ -19,8 +23,13 @@
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#building-the-console-processor-executable">Building the Console Processor Executable</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#building-the-fpga-firmware">Building the FPGA Firmware</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#co-simulating-the-fpga-rtl-and-pdp-10-software">Co-simulating the FPGA RTL and PDP-10 Software</a></li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#initializing-the-rp06-disk-drives">Initializing the RP06 Disk Drives<</a></li>
-    </ul>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#building-the-custom-ks10-development-tools">Building the Custom KS10 Development Tools</a></li>
+      <ul style="list-style: none;">
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#asm10">asm10 - A Tiny PDP10 Assembler</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#tapeutils">tapeutils - PDP10 Tape Utilities</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#sav2verilog">sav2verilog - Extract a PDP10 SAV file to Verilog</a></li>
+        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#initializing-the-rp06-disk-drives">Initializing the RP06 Disk Drives</a></li>
+      </ul>
   </li>
 
 <!-- Console Processor -->
@@ -35,11 +44,11 @@
           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Hardware#hardware-status">Hardware Status</a></li>
         </ul>
       </li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Software">Software</a>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Console-Software">KS10 Console Software</a>
         <ul style="list-style: none;">
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Software#software-operation">Software Operation</a></li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Software#console-commands">Console Commands</a></li>
-          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Software#status">Software Status</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Console-Software#software-operation">KS10 Console Software Operation</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Console-Software#console-commands">KS10 Console Commands</a></li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/KS10-Console-Software#status">KS10 Console Software Status</a></li>
         </ul>
       </li>
     </ul>
