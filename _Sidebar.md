@@ -28,8 +28,9 @@ SPDX-License-Identifier: GPL-2.0
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#asm10">asm10 - A Tiny PDP10 Assembler</a></li>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#tapeutils">tapeutils - PDP10 Tape Utilities</a></li>
         <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#sav2verilog">sav2verilog - Extract a PDP10 SAV file to Verilog</a></li>
-        <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#initializing-the-rp06-disk-drives">Initializing the RP06 Disk Drives</a></li>
       </ul>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#extracting-the-ks10-diagnostics-from-magtape">Extracting the KS10 Diagnostics From Magtape</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer#initializing-the-rp06-disk-drives">Initializing the RP06 Disk Drives</a></li>
   </li>
 
 <!-- Console Processor -->
