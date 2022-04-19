@@ -2933,6 +2933,363 @@ RP06 can only correct burst errors with a length of 11 bits or less.
     </table>
   </div>
 
+# Functions
+
+The RH11/RPxx can execute the following commands:
+
+<div>
+  <div align="center">
+    <table border="1">
+      <thead>
+        <col width="100">
+        <col width="100">
+        <col width="550">
+        <tr>
+          <td colspan="3"><p align="center"><strong>Command Function Codes</strong></p></td>
+        </tr>
+        <tr>
+          <td><p align="center"><strong>Function Code<br>(Octal)</strong></p></td>
+          <td><p align="center"><strong>Operation</strong></p></td>
+          <td><p align="center"><strong>Description</strong></p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p align="center">0</p></td>
+          <td><p align="center">No Op</p></td>
+          <td>
+            <p>No op</p>
+            <p>Executing a No Op sets Drive Ready (RPDS[DRY]) immediately and has no other effect.</p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">1</p></td>
+          <td><p align="center">Unload</p></td>
+          <td>
+            <p>Unload</p>
+            <p>
+              On an real RPxx disk, the unload function would unload the heads, spin-down the
+              disk, off-line the disk drive. After this operation, the operator could change
+              the disk pack, set the disk drive back on-line, spin-up the disk, and reload the
+              heads.
+            </p>
+            <p>
+              Unload is not implemented on the KS10 FPGA. It should probably just set the drive offline.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">2</p></td>
+          <td><p align="center">Seek</p></td>
+          <td>
+            <p>Seek</p>
+            <p>
+              A seek operation moves the heads to the appropriate cylinder.
+              The seek operation is governed by three registers: the Desired
+              Cylinder Register (RPDC), the Current Cylinder Register (RPCC),
+              and a register that retains the simulated position of the disk head.
+            </p>
+            <p>
+              The seek operation (or an implied seek operation) is initiated when
+              a seek command, search command, or data transfer command (read, write,
+              or write check) is issued and the desired cylinder register is
+              different than the current cylinder register.
+            </p>
+            <p>
+              The disk will not perform the seek operation if the desired cylinder
+              is the same as the current cylinder. This is tested by DSPRA TEST-262.
+              The disk will not preform the seek operation to an invalid address.
+            </p>
+            <!--
+                Will the disk still seek if the track address or the sector address is invalid?
+                Right now an invalid cylinder, track, or sector will prevent the disk from seeking.
+                TODO: Check the schematic.
+              -->
+            <p>
+              The RP06 advertises a track-to-track seek time of 6 milliseconds and
+              a track 0 to track 814 seek time of 53 milliseconds
+            </p>
+            <p>
+              When the RPXX is in Diagnostic Mode (RPMR[DMD] asserted) the disk head does not
+              move when a seek command is issued. If the seek command is aborted by asserting
+              a Controller Clear Command (RHCS1[CLR]), the current cylinder register is
+              updated with the contents of the desired cylinder register. Therefore the
+              current cylinder and the position of the disk head can become unsynchronized.
+              A recalibrate command will restore synchronization.
+            </p>
+            <p>
+              An RPER3[SKI] error may only be created in Diagnostic Mode and is asserted when
+              the current cylinder and the disk head are unsynchronized as describe above and
+              the disk is commanded to seek off of the edge of the disk – either toward the
+              center of the disk or toward the edge of the disk.  A SKI error also causes the
+              controller to execute an auto-recalibrate operation.  The SKI error
+              and auto-recalibration operation is tested by DSRPA TEST-270.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">3</p></td>
+          <td><p align="center">Recalibrate</p></td>
+          <td>
+            <p>Recalibrate</p>
+            <p>
+              The recalibrate function drives the disk to cylinder 0 and clears the Current
+              Cylinder register (RPCC). The recalibrate timing is the same as a seek from the
+              current cylinder to cylinder 0.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">4</p></td>
+          <td><p align="center">Drive<br>Clear</p></td>
+          <td>
+           <p>Drive Clear</p>
+           <p>
+             Resets the selected disk device only. This does not affect disk devices.
+             The Drive Clear function clears GO (CSR1[GO]) immediately.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">5</p></td>
+          <td><p align="center">Release</p></td>
+          <td>
+            <p>Release</p>
+            <p>
+              The release command is used by dual port operations. This command performs a
+              Drive Clear function and releases the Drive for use by the other controller.
+              Dual port operation is not implmented so this command just performs a Drive
+              Clear function.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">6</p></td>
+          <td><p align="center">Offset</p></td>
+          <td>
+            <p>Offset</p>
+            <p>
+              The offset command moves the disk head off of the centerline of the track by
+              some fraction of the track spacing (“micro”-seek) and is used to extract data
+              from a misaligned disk pack (among other things).
+            </p>
+            <p>
+              The amount of offset is controlled by the RPOF[OFS] bits.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">7</p></td>
+          <td><p align="center">Center</p></td>
+          <td>
+            <p>Return to Centerline</p>
+            <p>
+              This function returns the head position back to the centerline of the track.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">10</p></td>
+          <td><p align="center">Preset</p></td>
+          <td>
+            <p>Read-in Preset</p>
+            <p>
+              The Preset command does the following:
+              <ol>
+                <li>Sets the Volume Valid (RPDS[VV]) bit, and</li>
+                <li>Clears the Sector Address Register (RPDA[SA]), and</li>
+                <li>Clears the Track Address Register (RPDA[TA]), and</li>
+                <li>Clears the Desired Cylinder Address Register (RPDC[DCA]), and</li>
+                <li>Clears the 16-bit format bit (RPOF[FMT22]), and</li>
+                <li>Clears the Header Compare Inhibit bit (RPOF[HCI]), and</li>
+                <li>Clears the Error Correction Inhibit bit (RPOF[ECI]).</li>
+              </ol>
+            </p>
+            <p>
+              The Preset command is often used to initialize the device prior to bootstrap.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">11</p></td>
+          <td><p align="center">Pack Ack</p></td>
+          <td>
+            <p>Pack Acknowledge</p>
+            <p>
+              If Composite Error is negated (RPDS[ERR] = 0), the functions asserts Volume
+              Valid bit in the Drive Status Register (RPDS[VV] = 1).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">14</p></td>
+          <td><p align="center">Search</p></td>
+          <td>
+            <p>Search</p>
+            <p>
+              A search operation occurs after the seek operation and after the head selection
+              operation. The search operation reads the sector headers and finds a specific
+              sector on the selected track.
+            </p>
+            <p>
+              A search operation may include an implied seek operation.
+            </p>
+            <p>A search operation may be separate from all other operations or may be part
+              of a data transfer operation. The search time is related to the rotation speed
+              of the disk. The minimum search time is zero if the disk is exactly the correct
+              position to start reading data. The maximum search time is one complete rotation
+              of the disk.  In the case of the RP06, the disk rotates at 3600 RPM; therefore
+              the maximum search time is 16.67 milliseconds and the average search time is
+              8.33 milliseconds.
+            </p>
+            <p>
+              The KS10 FPGA can simulate the disk rotation such that the sector under the head
+              is constantly changing at a rate that is correct for the disk drive. The sector
+              under the head is visible via the RPLA register.  This is a very accurate
+              simulation of disk rotation but is very slow. This level of simulation fidelity
+              is required to pass some of the DSRPA diagnostics. For example: the DSRPA TEST-302
+              diagnostic watches the RPLA register and verifies that the sector under the head
+              (RPLA register) is the same as the desired sector (RPDS register) when the seek
+              operation completes.
+            </p>
+            <p>
+              The KS10 FPGA can also simulate a seek operation as just a short time delay. This
+              is essentially the tactic used by SIMH.  This is faster but less accurate and will
+              fail some of the diagnostic tests.
+            </p>
+            <p>
+              The selection between the fast search operation or the accurate search operation
+              is controlled by a conditional compile in the Verilog code. The code must be
+              re-synthesized to change the type of seek operation.
+            </p>
+            <p>
+              The search function can also operate in Diagnostic Mode. In Diagnostic Mode,
+              the search operation completes when a Diagnostic Index Pulse is created via
+              bit-banging the Diagnostic Index bit (RPMR[DIND]) of the Maintenance Register.
+            </p>
+            <p>
+              Regardless of Diagnostic Mode, the search command completes on a Class B Error.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">24</p></td>
+          <td><p align="center">Write<br>Check</p></td>
+          <td>
+            <p>Write Check</p>
+            <p>
+              The Write Check operation does a word-by-word comparison between the contents
+              of memory and the data read from disk drive. The status registers are update
+              during the operation as follows:
+              <ul>
+                <li>The Word Counter (RPWC) is incremented by two for every word compared with memory.</li>
+                <li>The Base Address (RPBA) is incremented by four for every word compared with memory.</li>
+              </ul>
+            </p>
+            <p>
+              The Write Check operation terminates when the Word Count Register (RPWC) increments to zero.
+            </p>
+            <p>
+              When completed, the Write Check operation asserts Drive Ready (MTDS[DRY] = 1)
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">25</p></td>
+          <td><p align="center">Write<br>Check<br>Header</p></td>
+          <td>
+            <p>Write Check Header</p>
+            <p>
+              I don't actually know if this is used for anything. It does not seem necessary for the diagnostic programs.
+            </p>
+            <p>
+              When completed, the Write Check Header operation asserts Drive Ready (MTDS[DRY] = 1)
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">30</p></td>
+          <td><p align="center">Write</p></td>
+          <td>
+            <p>Write</p>
+            <p>
+              The Write operation reads data from memory and transfers the data to the
+              disk drive. The status registers are updated during hte operation as follows:
+              <ul>
+                <li>The Word Counter (RPWC) is incremented by two for every word read from memory.</li>
+                <li>The Base Address (RPBA) is incremented by four for every word read from memory.</li>
+              </ul>
+            </p>
+            <p>
+              The Write operation terminates when the Word Count Register (RPWC) increments to zero.
+            </p>
+            <p>
+              When completed, the Write operation asserts Drive Ready (MTDS[DRY] = 1)
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">31</p></td>
+          <td><p align="center">Write<br>Header</p></td>
+          <td>
+            <p>Write Header</p>
+            <p>
+              On a real disk drive, the Write Header operation is used during the disk format
+              process to write the sector header onto the disk pack.
+            </p>
+            <p>
+              On the KS10, the parts of Write Header operation is implemented which saves
+              the sector data to a RAM Buffer in order to pass some diagnostics.
+            </p>
+            <p>
+              When completed, the Write Header operation asserts Drive Ready (MTDS[DRY] = 1)
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">34</p></td>
+          <td><p align="center">Read</p></td>
+          <td>
+            <p>Read</p>
+            <p>
+              The Read Forward operation reads data from the Disk Drive and transfers the data
+              to memory. The status registers are updated during the operation as follows:
+              <ul>
+                <li>The Word Counter (RPWC) is incremented by two for every word written to memory.</li>
+                <li>The Base Address (RPBA) is incremented by four for every word written to memory.</li>
+              </ul>
+            </p>
+            <p>
+              The Read operation terminates when the Word Count Register (RPWC) increments to zero.
+            <p>
+            <p>
+              When completed, the Read ommand asserts Drive Ready (MTDS[DRY] = 1)
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p align="center">35</p></td>
+          <td><p align="center">Read<br>Header</p></td>
+          <td>
+            <p>Read Header</p>
+            <p>
+              On a real disk drive, the Read Header operation is used to readback the sector
+              header off of the disk pack to verify that it is correct.
+            </p>
+            <p>
+              On the KS10, the parts of Read Header operation is implemented which can readback
+              the sector data from a RAM Buffer in order to pass some diagnostics.
+            </p>
+            <p>
+              When completed, the Read Header operation asserts Drive Ready (MTDS[DRY] = 1)
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 ## Status
 
 The RH11 Massbus Controller and RP06 Disk array appears to be working.
