@@ -68,7 +68,7 @@ The Bus Interface Block diagram is illustrated belo
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/bus.png"></p>
 <p align="center">Bus Interface Block Diagram</p>
 
-The Bus Interface Code is located in the repository at: <a 
+The Bus Interface Code is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/bus.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/bus.v</a>
 
 ## DBM Multiplexer (DBM)
@@ -82,7 +82,7 @@ The DBM Block diagram is illustrated below.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/dbm.png"></p>
 <p align="center">DBM Block Diagram</p>
 
-The DBM Code is located in the repository at: <a 
+The DBM Code is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/dbm.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/dbm.v</a>
 
 ## DBUS Multiplexer (DBUS)
@@ -91,14 +91,14 @@ The DBUS module is essentially a 36-bit wide 4-to-1 multiplexer. The DBUS multip
 
 When a memory request is made, the memory contents are supplied to this block via the DBM input. When a memory request is made to one of the AC registers, the forceRAMFILE bit is asserted and the contents of the RAMFILE is selected instead of the memory contents.
 
-The forceRAMFILE signal is implemented very differently than the DEC KS10.  In the KS10 FPGA implementation, the forceRAMFILE signal is asserted when the KS10 Bus input to the DBM Multiplexer is selected (i.e., during a memory read) and the VMA points to one of the ACs.  That is VMA[18:31] is zero.  
+The forceRAMFILE signal is implemented very differently than the DEC KS10.  In the KS10 FPGA implementation, the forceRAMFILE signal is asserted when the KS10 Bus input to the DBM Multiplexer is selected (i.e., during a memory read) and the VMA points to one of the ACs.  That is VMA[18:31] is zero.
 
 The Block Diagram of the DBUS Multiplexer is illustrated below .
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/dbus.png"></p>
 <p align="center">DBUS Block Diagram</p>
 
-The DBUS Code is located in the repository at: <a 
+The DBUS Code is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/dbus.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/dbus.v</a>
 
 ## Byte Dispatch (DISP_BYTE)
@@ -135,7 +135,7 @@ A block diagram of the Microsequencer is illustrated below.
 
 The major modules that implement the Microsequencer are detailed in the following sections.
 
-The Microsequencer Code is located in the repository at: <a 
+The Microsequencer Code is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/useq.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/useq.v</a>
 
 ### Microsequencer Dispatch (DISPATCH)
@@ -152,7 +152,7 @@ The logic synthesis tool is ‘smart enough’ to determine that the data conten
 
 Obviously the design of dispatch logic and the design of the microcode must be compatible.
 
-The Microsequencer Dispatch Code is located in the repository at: <a 
+The Microsequencer Dispatch Code is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/dispatch.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/dispatch.v</a>
 
 ### Microsequencer Skip (SKIP)
@@ -162,7 +162,7 @@ The skip logic provides a means for the microcode to perform a conditional jump 
 The skipADDR output is always either 0000 (octal) for “no skip” condition or 0001 (octal) for a “skip” condition.
 Skips always occur from even addresses to odd addresses because the SKIP block addressing is implemented with an "OR Gate".  It is not a multiplex operation
 
-The Microseqencer Skip Code is located in the repository at: <a 
+The Microseqencer Skip Code is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/skip.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/skip.v</a>
 
 ### Microsequencer Stack (STACK)
@@ -191,7 +191,7 @@ The ‘call’ and ‘return’ operation of the microcode is quite a bit differ
 
 When a Page Fail exception occurs, the microcode vectors to the ‘Page Fail’ handler - and simultaneously asserts the 'call' input.  When the Page Fail handler code has completed execution, the microsequencer returns to the microcode instruction (the read or write operation that caused the Page Fail exception) and re-executes that instruction.
 
-The Microseqencer Stack Code is located in the repository at: <a 
+The Microseqencer Stack Code is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/stack.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/stack.v</a>
 
 ### Microsequencer Control ROM (CROM)
@@ -254,13 +254,13 @@ Implementing the new version of microcode only required some minor modifications
 
 When a page failure occurs, the PAGE-FAIL address is generated in the hardware by setting all of the microcode address bits to one (using 12 OR gates).  In the DEC KS10, the MSB of the address was unused and the microcode was limited to 2048 words, this created a PAGE-FAIL entry point of 3777 (octal) in the microcode.  Once the full microcode memory was implemented, the correct entry point of 7777 (octal) was exposed to the microcode.
 
-The Control ROM Code is located in the repository at: <a 
+The Control ROM Code is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.v</a>
 
-The microcode output listing is located in the repository at: <a 
+The microcode output listing is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/ks10.mcr">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/ks10.mcr</a>
 
-The microcode field definitions of the Control ROM is located in the repository at: <a 
+The microcode field definitions of the Control ROM is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.vh">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.vh</a>
 
 ### Microsequencer Dispatch ROM (DROM)
@@ -271,19 +271,19 @@ The DEC KS10 implementation of the Dispatch ROM is problematic for an FPGA imple
 
 Fortunately the DROM is addressed by the Instruction Register (IR) - which is loaded synchronously.  Therefore the KS10 FPGA absorbed a copy of the OPCODE portion of IR directly into Dispatch ROM addressing.  Simply put: When we load the IR, we also simultaneously and synchronously lookup the contents of the Dispatch ROM.
 
-The Dispatch ROM is a 512 x 36 bit synchronous ROM.  
+The Dispatch ROM is a 512 x 36 bit synchronous ROM.
 
 The DEC KS10 Dispatch ROM contents (as created by the microcode assembler) is post-processed to remove unused microcode fields and rearrange the bits. In the KS10 FPGA implementation, the Dispatch ROM contents match the format of the microcode listing and the post-processing step is elided. The Verilog synthesis tool is smart enough to remove unused microcode fields from the ROM.
 
 The Dispatch ROM contents are extracted from the microcode listing file by a simple AWK script.
 
-The Dispatch ROM Code is located in the repository at: <a 
+The Dispatch ROM Code is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.v</a>
 
-The microcode output listing is located in the repository at: <a 
+The microcode output listing is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/ks10.mcr">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/ks10.mcr</a>
 
-The microcode field definitions of the Dispatch ROM is located in the repository at: <a 
+The microcode field definitions of the Dispatch ROM is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.vh">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.vh</a>
 
 ## Non-existent Device (NXD)
@@ -316,7 +316,7 @@ The Page Table addressing is rearranged from that of the DEC KS10.  On the DEC K
 
 Referring to the block diagram below, the CPU writes data into the Page Table via the left port of dual port memory.  The page translation data which consists of the virtual page number and the page flags is written to the dual port memory two entries at a time.  This is consistent with the format of the User Page Tables and the Executive Page Tables. In general, the 'dp' (ALU) bus is the source of the data. The Page Table is also swept two entries at a time.  This port is write-only.
 
-On the right port of the dual port memory, the virtual address is used to address the Page Translation Memory.  The output of this memory provides the Physical Page Number that is used to build the Physical Address.  This port is read-only.  
+On the right port of the dual port memory, the virtual address is used to address the Page Translation Memory.  The output of this memory provides the Physical Page Number that is used to build the Physical Address.  This port is read-only.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/pager.png"></p>
 <p align="center">Pager Block Diagram</p>
@@ -458,13 +458,13 @@ This module implements the instruction register.  Various fields of the IR can b
 
 The Step Count Adder (SCAD) is a small 10-bit accumulator and register set that is used for loop counting and for floating-point exponentiation.
 
-This block includes the Step Count Register (SC) and the Floating-point Exponent Register (FE).  The SCAD accumulator can be multiplexed to either register. 
+This block includes the Step Count Register (SC) and the Floating-point Exponent Register (FE).  The SCAD accumulator can be multiplexed to either register.
 
 The Step Count Register (SC) is controlled by the microcode and used for generic loop counting.  It is used, for example, in multi-bit shifts, multiplication, division, etc.
 
 The Floating-point Exponent Register (FE) is used to keep track of the floating-point exponent during mathematical operations.   In floating-point operation it is common for the exponent to be incremented or decremented as the ALU is shifted right or left.
 
-The SCAD ALU can perform a load, add, subtract, bit-wise OR, increment, and decrement operations. A block diagram of the 
+The SCAD ALU can perform a load, add, subtract, bit-wise OR, increment, and decrement operations. A block diagram of the
 SCAD is illustrated below.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/scad.png"/></p>
@@ -474,7 +474,7 @@ The SCAD Code is located in the repository at: <a href="https://github.com/KS10F
 
 ## Interval Timer (TIMER)
 
-The PDP-10 Interval Timer is used by the Monitor to measure run elapsed time, run times, and time-of-day. The timer provides two basic units of time: a 10 microsecond clock where greater precision is required, and a 1 millisecond clock for normal operation.  
+The PDP-10 Interval Timer is used by the Monitor to measure run elapsed time, run times, and time-of-day. The timer provides two basic units of time: a 10 microsecond clock where greater precision is required, and a 1 millisecond clock for normal operation.
 
 The KS10 implements this function by providing a 12-bit timer that is clocked at 4.1 MHz. The RDTIME instruction microcode reads the timer register contents and divides the result by 41 to support the 10 microsecond timing. The 4.1 MHz clock is divided by 4096 in the 12-bit timer which overflows every 0.999024 milliseconds. This timer overflow generates a Timer Interrupt to the CPU. You might note that the timer interrupt actually occurs 0.1 percent fast.  This timing error is fixed in the microcode so that the time-of-date is correct.
 
@@ -496,7 +496,7 @@ A block diagram of the TIMER module is illustrated below.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/timer_blk.png"/></p>
 <p align="center">Interval Timer Block Diagram</p>
 
-The TIMER Code is located in the repository at: <a 
+The TIMER Code is located in the repository at: <a
 href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/timer.v">https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/timer.v</a>
 
 ## Read/Write Timing (TIMING)
@@ -535,32 +535,33 @@ The diagnostic status of the KS10 CPU is summarized below:
 <pre>
                            DIAGNOSTIC                            Result
 ---------------------------------------------------------------- ------
-DSKAAA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 1) . . . . <span style="color: #00b050">Pass</span>
-DSKABA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 2) . . . . <span style="color: #00b050">Pass</span>
-DSKACA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 3) . . . . <span style="color: #00b050">Pass</span>
-DSKADA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 4) . . . . <span style="color: #00b050">Pass</span>
-DSKAEA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 5) . . . . <span style="color: #00b050">Pass</span>
-DSKAFA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 6) . . . . <span style="color: #00b050">Pass</span>
-DSKAGA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 7) . . . . <span style="color: #00b050">Pass</span>
-DSKAHA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 8) . . . . <span style="color: #00b050">Pass</span>
-DSKAIA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 9) . . . . <span style="color: #00b050">Pass</span>
-DSKAJA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (10) . . . . <span style="color: #00b050">Pass</span>
-DSKAKA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (11) . . . . <span style="color: #00b050">Pass</span>
-DSKALA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (12) . . . . <span style="color: #00b050">Pass</span>
-DSKAMA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (13) . . . . <span style="color: #00b050">Pass</span>
-DSKBAA0 DECSYSTEM 2020 BASIC INSTRUCTION RELIABILITY DIAGNOSTIC  <span style="color: #ff0000">Pass</span>
+DSKAAA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 1) . . . . <span style="color: #00b050">Pass</span>
+DSKABA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 2) . . . . <span style="color: #00b050">Pass</span>
+DSKACA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 3) . . . . <span style="color: #00b050">Pass</span>
+DSKADA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 4) . . . . <span style="color: #00b050">Pass</span>
+DSKAEA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 5) . . . . <span style="color: #00b050">Pass</span>
+DSKAFA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 6) . . . . <span style="color: #00b050">Pass</span>
+DSKAGA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 7) . . . . <span style="color: #00b050">Pass</span>
+DSKAHA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 8) . . . . <span style="color: #00b050">Pass</span>
+DSKAIA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 9) . . . . <span style="color: #00b050">Pass</span>
+DSKAJA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (10) . . . . <span style="color: #00b050">Pass</span>
+DSKAKA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (11) . . . . <span style="color: #00b050">Pass</span>
+DSKALA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (12) . . . . <span style="color: #00b050">Pass</span>
+DSKAMA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (13) . . . . <span style="color: #00b050">Pass</span>
+DSKBAA0 DECSYSTEM 2020 BASIC INSTRUCTION RELIABILITY DIAGNOSTIC  <span style="color: #00b050">Pass</span>
 DSKCAA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (1) . . . <span style="color: #00b050">Pass</span>
 DSKCBA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (2) . . . <span style="color: #00b050">Pass</span>
 DSKCCA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (3) . . . <span style="color: #00b050">Pass</span>
 DSKCDA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (4) . . . <span style="color: #00b050">Pass</span>
 DSKCEA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (5) . . . <span style="color: #00b050">Pass</span>
 DSKCFC0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (6) . . . <span style="color: #00b050">Pass</span>
-DSKCGB0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (7) . . . <span style="color: #ff0000">Fail</span>
-DSKDAB0 DECSYSTEM 2020 CPU AND MEMORY RELIABILITY DIAGNOSTIC . . <span style="color: #ff0000">Fail</span>
-DSKEAA0 DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC  . . . . . . . <span style="color: #00b050">Fail</span>
-DSKEBA0 KS10 - CACHE DIAGNOSTIC  . . . . . . . . . . . . . . . . <span style="color: #ff0000">*Pass</span>
-DSKECB0 KS10 - KL-PAGING DIAGNOSTIC  . . . . . . . . . . . . . . <span style="color: #ff0000">Fail</span>
-DSKFAA0 DECSYSTEM 2020 INSTRUCTION TIMING DIAGNOSTIC . . . . . . <span style="color: #ff0000">Pass</span>
+DSKCGB0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (7) . . .   <a href="https://github.com/KS10FPGA/KS10FPGA/issues/4"><span style="color: #ff0000"><u>Fail</u></span></a>
+DSKDAB0 DECSYSTEM 2020 CPU AND MEMORY RELIABILITY DIAGNOSTIC . .   <a href="https://github.com/KS10FPGA/KS10FPGA/issues/5"><span style="color: #ff0000"><u>Fail</u></span></a>
+DSKEAA0 DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC  . . . . . . .   <a href="https://github.com/KS10FPGA/KS10FPGA/issues/1"><span style="color: #ff0000"><u>Fail</u></span></a>
+DSKEBA0 KS10 - CACHE DIAGNOSTIC  . . . . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/issues/6"><span style="color: #00b050"><u>Pass</u></span></a>
+DSKECB0 KS10 - KL-PAGING DIAGNOSTIC  . . . . . . . . . . . . . .   <a href="https://github.com/KS10FPGA/KS10FPGA/issues/7"><span style="color: #ff0000"><u>Fail</u></span></a>
+DSKFAA0 DECSYSTEM 2020 INSTRUCTION TIMING DIAGNOSTIC . . . . . . <span style="color: #00b050">Pass</span>
 
-*The CACHE Diagnostic has expected failures because the FPGA does not implement a cache.
+Click on the underlined <span style="color: #00b050"><u>Pass</u></span>/<span style="color: #ff0000"><u>Fail</u></span> issues links in the table above for more information regarding status.
+
 </pre>
