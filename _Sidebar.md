@@ -136,7 +136,7 @@ SPDX-License-Identifier: GPL-2.0
       </li>
 <!--  FPGA/RH11 -->
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller">Massbus Controller (RH11)</a>
-        <ul style="list-style: none;">
+              <ul style="list-style: none;">
           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#register-set">Register Set</a>
             <ul style="list-style: none;">
               <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RH11-Massbus-Controller#rh11-control-and-status-1-rhcs1-register">Control/Status Register #1 (RHCS1)</a></li>
@@ -173,6 +173,7 @@ SPDX-License-Identifier: GPL-2.0
               <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#rpxx-error-pattern-register-rpec2">Error Pattern Register (RPEC2)</a></li>
             </ul>
           </li>
+          <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#functions">Disk Controller Functions</a></li>
           <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Massbus-Disk-Controller-(RP)#status">FPGA Status</a></li>
         </ul>
       </li>
