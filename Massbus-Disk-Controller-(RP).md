@@ -687,20 +687,20 @@ controller.
 The address increment is accomplished as follows:
 
 <pre>
-  if (sector == last_sector)
-  begin
-  sector &lt;= 0;
-  if (track == last_track)
-  begin
-  track &lt;= 0
-  cylinder &lt;= cylinder + 1
-  end
-  else
-  track &lt;= track + 1
-  end
-  else
-  sector &lt;= sector + 1
-  end
+if (sector == last_sector)
+    begin
+        sector &lt;= 0;
+        if (track == last_track)
+            begin
+                track &lt;= 0
+                cylinder &lt;= cylinder + 1
+            end
+        else
+            track &lt;= track + 1
+        end
+    else
+        sector &lt;= sector + 1
+    end
 </pre>
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/da.png"></p>
@@ -3300,10 +3300,10 @@ DSRPA diagnostics.
 The diagnostic status of the RH11 and RP06 is summarized below:
 
 <pre>
-  DIAGNOSTIC                            Result
-  ---------------------------------------------------------------- ------
-  DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  <a href="https://github.com/KS10FPGA/KS10FPGA/issues/8"><span style="color: #00b050"><u>Pass</u></span></a>
-  DSRMB0  DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC <span style="color: #ff0000">Fail</span>
+DIAGNOSTIC                            Result
+---------------------------------------------------------------- ------
+DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  <a href="https://github.com/KS10FPGA/KS10FPGA/issues/8"><span style="color: #00b050"><u>Pass</u></span></a>
+DSRMB0  DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC <span style="color: #ff0000">Fail</span>
 </pre>
 
 Click on the underlined <span style="color: #00b050"><u>Pass</u></span>/<span style="color: #ff0000"><u>Fail</u></span>
