@@ -2,7 +2,7 @@ The IO Bus Bridge interfaces the peripherals on the IO bus to the KS10 backplane
 The KS10 FPGA implements register-compatible IO Bridges but does not attempt to implement
 the DEC Unibus hardware or protocol inside the FPGA. The IO Bus Bridge provides paging
 (Virtual Address/Physical Address translation) for the peripherals and a Status Register.
- The KS10 FPGA does not implement the (mostly undocumented) Maintenance Loopback Mode. 
+ The KS10 FPGA does not implement the (mostly undocumented) Maintenance Loopback Mode.
 
 The DEC KS10 system architecture supported up to three IO Bridges that interfaced the KS10
 backplane to standard Unibus Devices.  These Unibus Adapters are commonly referred to as
@@ -31,7 +31,7 @@ WHICH UNIBUS ADAPTER? (1,3,4):
 </pre>
 
 The IO Bus Bridge is fully parameterized so all of these configurations are supported by the UBA
-Verilog module. UBA1, UBA3, and UBA4 are implemented in the FPGA.  
+Verilog module. UBA1, UBA3, and UBA4 are implemented in the FPGA.
 
 Normally UBA1 supports the RH11 Massbus Disk Controller and UBA3 supports everything else in the system.
 For now, UBA4 has four Unibus Exercisers (UBE) devices attached which are used to test the UBA.
@@ -157,7 +157,7 @@ o763100 and is compatible with the Unibus Status Register of the DEC KS10.
         <td><p align="center">R/W</td>
         <td>
           <p>Non Existent Device</p>
-          <p>The NXD bit is asserted when accessing an IO device attached to this IO Bridge that does not exist; i.e., 
+          <p>The NXD bit is asserted when accessing an IO device attached to this IO Bridge that does not exist; i.e.,
              no IO device acknowledges a request at the IO address that was provided.</p>
           <p>The NXD bit is negated by:</p>
           <ol>
@@ -287,7 +287,7 @@ o763101 and controls the maintenance loopback feature of the IO Bus Bridge.  The
 is compatible with the Unibus Maintenance Register of the DEC KS10.  Only some of the
 Maintenance Loopback features of the IO Bridge is implemented as required to pass some
 of the DSUBA diagnostics.
-  
+
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/mr.png"/></p>
 <p align="center">UBA Maintenance Register</p>
 
@@ -420,7 +420,7 @@ RAM control the type of KS10 Bus to IO Bus (Unibus) translation that occurs in t
         <td><p align="center">R/W</p></td>
         <td>
           <p>Fast Transfer Mode.</p>
-          <p>In this mode, reads from even words on Unibus are stored in the UBA and not immediately transferred to memory.  
+          <p>In this mode, reads from even words on Unibus are stored in the UBA and not immediately transferred to memory.
             When the odd word is accessed, the even word and odd word is transferred in a single 36-bit KS10 operation.
             This is used by the RH11 to efficiently transfer data been memory and disk drives.
             This is implemented as required for the maintenance loopback diagnostics.</p>
@@ -456,10 +456,10 @@ A IO Bridge Page Failure occurs when:
   <li>The paging data for this page is not valid (see VLD bit).</li>
 </ol>
 
-Paging only occurs on memory operations and never occurs on IO operations.  
+Paging only occurs on memory operations and never occurs on IO operations.
 
 In Fast Transfer Mode (FTM), the device transfers 36-bit data and the two LSBs must be zero.  The more modern
-term for this would be an "alignment error". 
+term for this would be an "alignment error".
 
 # IO Data Translation
 
@@ -681,5 +681,5 @@ The diagnostic status of the KS10 IO Bus Bridge is summarized below:
 <pre>
                            DIAGNOSTIC                            Result
 ---------------------------------------------------------------- ------
-DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  . . . . . . . . Pass
+DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  . . . . . . . . <span style="color: #00b050">Pass</span>
 </pre>
