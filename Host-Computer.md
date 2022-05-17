@@ -760,25 +760,39 @@ complier to build.  These tools, usage, and build process are listed below.
 
 ## asm10
 
-This is a tiny, very basic, nearly useless PDP10 assembler. I use it to
-create small standalone diagnostic programs.
+Asm10 is a tiny, very basic, nearly useless PDP10 assembler. I use it to
+create small standalone diagnostic programs. This program was authored by
+David Bridgham. It was slightly modified by me and is included here with
+his permission.
 
 Build <code>asm10</code> tool as follows:
 
 <pre>
-  <b>
-  $ cd &lt;install_directory&gt/tools/asm10
-  $ make
-  </b>
+$ <b>cd &lt;install_directory&gt/tools/asm10</b>
+$ <b>make</b>
+cc -g   -c -o asm10.o asm10.c
+cc -g   -c -o opcodes.o opcodes.c
+cc -g   -c -o ctype-asm.o ctype-asm.c
+cc -g   -c -o sym.o sym.c
+cc -g   -c -o pseudo.o pseudo.c
+cc asm10.o opcodes.o ctype-asm.o sym.o pseudo.o -o asm10
+$
+
 </pre>
 
-# tapeutils
+The asm10 compilation will generate some warnings with modern compilers. You can safely ignore the warnings.
+
+## tapeutils
 
 The <code>tapeutils</code> are a group of programs that can read and write
 various types of PDP10 tape files. These originally were originally unix
 programs and is maintained externally to the KS10 project at:
-<a href="https://github.com/brouhaha/tapeutils">https://github.com/brouhaha/tapeutils</a>.
-but is linked into the KS10 build tooling.
+<a href="https://github.com/brouhaha/tapeutils">https://github.com/brouhaha/tapeutils</a>
+and is configured as a submodule of the KS10 FPGA git module.  Think of this as a 
+git repository inside of a git repository.
+
+<!--
+This has been fixed...
 
 Currently, the 'tapeutil' package needs a one line patch to make it build properly
 with cygwin. I've written a issue report and I've sent a pull request to the author
@@ -801,6 +815,8 @@ index 92ee00a..b152bf7 100644<br>
 
  char *re_comp(char *s)
 ```
+-->
+
 
 For example, the RTL simulation tooling uses the <code>t10backup</code> program
 to extract diagnostic programs from diagnostic tape images.
@@ -808,48 +824,80 @@ to extract diagnostic programs from diagnostic tape images.
 Build <code>tapeutils</code> tool as follows:
 
 <pre>
-  <b>
-  $ cd &lt;install_directory&gt/tools/tapeutils
-  $ make
-  </b>
+$ <b>cd &lt;install_directory&gt/tools/tapeutils</b>
+$ <b>make</b>
+cc -g -Wall   -c -o tapecopy.o tapecopy.c
+cc -g -Wall   -c -o tapeio.o tapeio.c
+cc -g  tapecopy.o tapeio.o   -o tapecopy
+cc -g -Wall   -c -o tapedump.o tapedump.c
+cc -g  tapedump.o tapeio.o   -o tapedump
+cc -g -Wall   -c -o taperead.o taperead.c
+cc -g  taperead.o tapeio.o   -o taperead
+cc -g -Wall   -c -o tapewrite.o tapewrite.c
+cc -g  tapewrite.o tapeio.o   -o tapewrite
+cc -g -Wall   -c -o t10backup.o t10backup.c
+In file included from t10backup.c:28:
+t10backup.c: In function ‘downcase’:
+t10backup.c:361:17: warning: array subscript has type ‘char’ [-Wchar-subscripts]
+  361 |     if (isupper(*s)) *s = tolower(*s);
+      |                 ^~
+t10backup.c: In function ‘buildfilenames’:
+t10backup.c:376:30: warning: ‘%s’ directive writing up to 99 bytes into a region of size between 0 and 99 [-Wformat-overflow=]
+  376 |   sprintf (filespec [6], "%s.%s", filename, fileext);
+      |                              ^~             ~~~~~~~
+t10backup.c:376:3: note: ‘sprintf’ output between 2 and 200 bytes into a destination of size 100
+  376 |   sprintf (filespec [6], "%s.%s", filename, fileext);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc -g  t10backup.o tapeio.o   -o t10backup
+cc -g -Wall   -c -o read20.o read20.c
+In file included from read20.c:22:
+read20.c: In function ‘main’:
+read20.c:868:22: warning: array subscript has type ‘char’ [-Wchar-subscripts]
+  868 |      argc && isdigit(**argv);
+      |                      ^~~~~~
+cc -g  read20.o tapeio.o   -o read20
+cc -g -Wall   -c -o tapex.o tapex.c
+In file included from tapex.c:28:
+tapex.c: In function ‘downcase’:
+tapex.c:298:17: warning: array subscript has type ‘char’ [-Wchar-subscripts]
+  298 |     if (isupper(*s)) *s = tolower(*s);
+      |                 ^~
+tapex.c: In function ‘buildfilenames’:
+tapex.c:313:27: warning: ‘%s’ directive writing up to 999 bytes into a region of size 100 [-Wformat-overflow=]
+  313 |   sprintf (filespec [6], "%s.%s", filename, fileext);
+      |                           ^~      ~~~~~~~~
+tapex.c:313:3: note: ‘sprintf’ output between 2 and 1100 bytes into a destination of size 100
+  313 |   sprintf (filespec [6], "%s.%s", filename, fileext);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc -g  tapex.o tapeio.o   -o tapex
+$ 
 </pre>
 
 The tapeutils compilation will generate some warnings with modern compilers.
 You can safely ignore the warnings.
 
-### sav2verilog
+## sav2verilog
 
 When used in a simulation environment, the "sav2verilog" utility reads a PDP10
 Save File (.SAV file), and creates verilog code that can be used to initalize
-the KS10 memory to the contents of the .SAV file.
+the simulated KS10 SSRAM memory to the contents of the .SAV file. This allows
+the simulation to immediately beging executing the program without having to
+simulate reading the executable from the disk drive or tape drive. This
+significantly speeds up the simulation.
 
-More specifically, "sav2verilog" creates verilog 36-bit memory initialization
-code that can be read by the <code>$readmemh()</code> function.
+Specifically, "sav2verilog" program creates verilog 36-bit memory initialization
+code that can be read by the <code>$readmemh()</code> function. 
 
 Build <code>sav2verilog</code> tool as follows:
 
 <pre>
-  <b>
-  $ cd &lt;install_directory&gt/tools/sav2verilog
-  $ make
-  </b>
+$ <b>cd &lt;install_directory&gt/tools/sav2verilog</b>
+$ <b>make</b>
+$
 </pre>
 
 An example of the output of the <code>sav2verilog</code>utility is illustrated
 below.
-
-The information in the output file has two parts:
-
-<ul>
-  <li>
-    The information before the <code>//</code> comment character is used by
-    <code>$readmemh()</code> and is provided in hexadecimal.
-  </li>
-  <li>
-    The information after the  <code>//</code> comment character can be read
-    and understood by some humans and is provided in octal.
-  </li>
-</ul>
 
 <pre>
 //
@@ -890,14 +938,31 @@ fffffffff		// mem[001007] = 777777777777
 </pre>
 
 When the <code>$readmemh()</code> function is invoked, it starts reading data
-records and address records. In this case, a data record is simply a 36-bit
-(9 hex digit) hexadecimal value that is stored at the current address. Once the
-data record is read the current is incremented.  An address record begins
-with an @ (at) character and is followed by a hexadecimal address. Both data
-records and address records can contain comments.
+records and address records.
 
-As noted above, the comments in the file clearly show the octal addresses
-and octal data in the file.
+In this case, a data record is simply a 36-bit (9 hex digit) hexadecimal value
+that is to be stored at the current address. When the data record is read the
+current address is incremented.
+
+An address record begins with an '@' (at) character and is followed by a
+hexadecimal address.
+
+Both data records and address records can contain comments.
+
+In summary, the information in the output file has two parts:
+
+<ul>
+  <li>
+    The information before the <code>//</code> comment character is used by the
+    <code>$readmemh()</code>verilog function and is provided in hexadecimal.
+  </li>
+  <li>
+    The information after the  <code>//</code> comment character can be read
+    and understood by some humans and is provided in octal. For example, most
+    real PDP-10 programmers will recognize opcode 254 in the data above as a
+    JRST instruction.
+  </li>
+</ul>
 
 For more information about the <code>$readmemh()</code> function, consult a
 good verilog reference.
