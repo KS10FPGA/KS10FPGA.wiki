@@ -14,7 +14,7 @@ difficult to replicate.  The DEC KS10 used a lot of asynchronous parts
 (asynchronous memory, asynchronous logic, FIFOs/SILOs, one-shots, delay lines,
 RC delays, etc) that don't map very well to modern components - especially
 FPGAs. I've elected to redesign circuitry as necessary to use the FPGA
-resources. This project _will_ retain microcode compatibility with the DEC KS10
+resources. This project _will_ retain microcode compatibility with the DEC KS10.
 
 # The DEC KS10
 
