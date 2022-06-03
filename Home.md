@@ -67,7 +67,6 @@ The latest revision of the KS10 FPGA Processor Manual is available from: [KS10 F
 not actively maintained as most of the documentation has been shifted to this WIKI.
 
 # KS10 FPGA Status
-<span style="color: #00b050">Pass</span>
 <pre>
 DSKAAA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 1) . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKABA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 2) . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
