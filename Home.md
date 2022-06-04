@@ -14,7 +14,7 @@ difficult to replicate.  The DEC KS10 used a lot of asynchronous parts
 (asynchronous memory, asynchronous logic, FIFOs/SILOs, one-shots, delay lines,
 RC delays, etc) that don't map very well to modern components - especially
 FPGAs. I've elected to redesign circuitry as necessary to use the FPGA
-resources. This project _will_ retain microcode compatibility with the DEC KS10
+resources. This project _will_ retain microcode compatibility with the DEC KS10.
 
 # The DEC KS10
 
@@ -67,7 +67,6 @@ The latest revision of the KS10 FPGA Processor Manual is available from: [KS10 F
 not actively maintained as most of the documentation has been shifted to this WIKI.
 
 # KS10 FPGA Status
-<span style="color: #00b050">Pass</span>
 <pre>
 DSKAAA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 1) . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKABA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 2) . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
