@@ -690,68 +690,6 @@ that there is a register that is uninitialized in my programming software.
 
 Or we can program the Target Flash Memory when things are stable enough.
 
-# Co-simulating the FPGA RTL and PDP-10 Software
-
-## Simulating with ModelSim
-
-A 'free' version of ModelSim is available with the older Quartus tools from the
-Intel website. I've done most of my simulation using ModelSim.
-
-### ModelSim Limitations
-
-The 'free' version of ModelSim is limited to 10,000 lines of code. When the
-design exceeds 10,000 lines of code, the simualtor slows down by a factor of
-10 (my guess) and becomes useless.  The complete KS10 FPGA with all peripherals
-included exceeded that line count a long time ago.
-
-In order to simulate the design, some of the peripherals need to be elided from
-the design.  The `fpga/makefile` makes adding and deleting peripherals simple.
-Note: there is absolutely no issue fitting the entire design with all the
-peripherals in the FPGA - the FPGA is less than 25 percent utilized.
-
-## Simulating with QuestaSim
-
-A 'free' version of QuestaSim is available with the newer Quartus tools from the
-Intel website. I've made a few changes to the makefile to support QuestaSim,
-but I have not used it very much.
-
-## Simulation using Icarus Verilog
-
-I don't use Icarus Verilog for simulation very much anymore. It is slower than
-ModelSim.  I do occasionally verify that "iverilog" can 'parse and elaborate'
-the design and I will fix syntax errors that might sneek into the design.
-
-The advantage of Icarus Verilog is that it is Open Source and free to use.
-
-## Co-simulating FPGA and PDP-10 Software
-
-It is often necessary to simulate the KS10 FPGA executing PDP-10 diagnostic
-software while simultaneously observing the FPGA behavior. Fortunately it has
-been a long time since the KS10 executed an diagnostic program incorrectly -
-excluding the known pager issues. At this point of time, most of the debugging
-involves peripheral devices that fail diagnostic tests.
-
-The simulation is started in one of two ways:
-
-<ol>
-   <li>
-     The simulator can be configured to boot the KS10 just like on the target
-     by copying the boot loader into memory and executing it. The boot loader
-     will access the simulated RP06 boot disk and load the diagnostic monitor
-     from the RP06 disk drive.  This is generally the slower option of the two
-     since the boot process spends a lot of time waiting for the disk drives.
-   </li>
-   <li>
-     The simulator can load the diagnostic monitor and the diagnostic program
-     directly into simulated memory before the simulation is started. The
-     'make' tooling automates much of this process - but not all. The 'make'
-     rules control scripts that extract the executables from tape files,
-     merge executables together, and format the executable in a manner that
-     way that verilog can used to initialize the simulated memory. Having
-     gone to all the effort, the simulation startup is much faster.
-   </li>
-</ol>
-
 # Building the Custom KS10 Development Tools
 
 I generally try to use scripts (like awk) that don't require compiling in the
@@ -782,13 +720,15 @@ $
 
 The asm10 compilation will generate some warnings with modern compilers. You can safely ignore the warnings.
 
+<code>asm10</code> is used to build the disk and tape bootloaders.
+
 ## tapeutils
 
 The <code>tapeutils</code> are a group of programs that can read and write
 various types of PDP10 tape files. These originally were originally unix
 programs and is maintained externally to the KS10 project at:
 <a href="https://github.com/brouhaha/tapeutils">https://github.com/brouhaha/tapeutils</a>
-and is configured as a submodule of the KS10 FPGA git module.  Think of this as a 
+and is configured as a submodule of the KS10 FPGA git module.  Think of this as a
 git repository inside of a git repository.
 
 <!--
@@ -870,11 +810,14 @@ tapex.c:313:3: note: ‘sprintf’ output between 2 and 1100 bytes into a destin
   313 |   sprintf (filespec [6], "%s.%s", filename, fileext);
       |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 cc -g  tapex.o tapeio.o   -o tapex
-$ 
+$
 </pre>
 
 The tapeutils compilation will generate some warnings with modern compilers.
 You can safely ignore the warnings.
+
+<code>t10backup</code> is used to extract the diagnostic programs from the
+diagnostic tape.
 
 ## sav2verilog
 
@@ -886,7 +829,7 @@ simulate reading the executable from the disk drive or tape drive. This
 significantly speeds up the simulation.
 
 Specifically, "sav2verilog" program creates verilog 36-bit memory initialization
-code that can be read by the <code>$readmemh()</code> function. 
+code that can be read by the <code>$readmemh()</code> function.
 
 Build <code>sav2verilog</code> tool as follows:
 
@@ -966,6 +909,189 @@ In summary, the information in the output file has two parts:
 
 For more information about the <code>$readmemh()</code> function, consult a
 good verilog reference.
+
+<code>sav2verilog</code> is used to convert the .SAV files that are extracted
+from the diagnostic tape into a format that can be merged and loaded into
+the SSRAM memory.
+
+## Merge18 and merge36
+
+These are awk scripts that concatinate diagnostic files together.
+
+There are two versions: they both read 18-bit and 36-bit files; but
+merge18 emits an 18-bit file and merge36 emits a 36-bit file.
+
+# Co-simulating the FPGA RTL and PDP-10 Software
+
+## Simulating with ModelSim
+
+A 'free' version of ModelSim is available with the older Quartus tools from the
+Intel website. I've done most of my simulation using ModelSim.
+
+### ModelSim Limitations
+
+The 'free' version of ModelSim is limited to 10,000 lines of code. When the
+design exceeds 10,000 lines of code, the simualtor slows down by a factor of
+10 (my guess) and becomes useless.  The complete KS10 FPGA with all peripherals
+included exceeded that line count a long time ago.
+
+In order to simulate the design, some of the peripherals need to be elided from
+the design.  The `fpga/makefile` makes adding and deleting peripherals simple.
+Note: there is absolutely no issue fitting the entire design with all the
+peripherals in the FPGA - the FPGA is less than 25 percent utilized.
+
+## Simulating with QuestaSim
+
+A 'free' version of QuestaSim is available with the newer Quartus tools from the
+Intel website. I've made a few changes to the makefile to support QuestaSim,
+but I have not used it very much.
+
+## Simulation using Icarus Verilog
+
+I don't use Icarus Verilog for simulation very much anymore. It is slower than
+ModelSim.  I do occasionally verify that "iverilog" can 'parse and elaborate'
+the design and I will fix syntax errors that might sneek into the design.
+
+The advantage of Icarus Verilog is that it is Open Source and free to use.
+
+## Co-simulating FPGA and PDP-10 Software
+
+It is often necessary to simulate the KS10 FPGA executing PDP-10 diagnostic
+software while simultaneously observing the FPGA behavior. Fortunately it has
+been a long time since the KS10 executed an diagnostic program incorrectly -
+excluding the known pager issues. At this point of time, most of the debugging
+involves peripheral devices that fail diagnostic tests.
+
+The simulation is started in one of two ways:
+
+<ol>
+   <li>
+     The simulator can be configured to boot the KS10 just like on the target
+     by copying the boot loader into memory and executing it. The boot loader
+     will access the simulated RP06 boot disk and load the diagnostic monitor
+     from the RP06 disk drive.  This is generally the slower option of the two
+     since the boot process spends a lot of time waiting for the disk drives.
+   </li>
+   <li>
+     The simulator can load the diagnostic monitor and the diagnostic program
+     directly into simulated memory before the simulation is started. The
+     'make' tooling automates much of this process - but not all. The 'make'
+     rules control scripts that extract the executables from tape files,
+     merge executables together, and format the executable in a manner that
+     way that verilog can used to initialize the simulated memory. Having
+     gone to all the effort, the simulation startup is much faster.
+   </li>
+</ol>
+
+I'll illustrate how <em>I</em> simulate the KS10 FPGA and execute the
+diagnostics using cygwin.
+
+First, build all the tools described above. They are required for the
+simulation environment to build properly.
+
+During simulation, the KS10 FPGA RTL code emits a lot of debugging
+output that is written to files in the FPGA directory. In general,
+each devices provides it's own debugging stream and output file.
+
+Lets assume that I want to debug the RH11/TM03/TU45 tape system using
+the DSTUB diagostic. These are the steps I would follow:
+
+<ol>
+  <li>Open a cygwin terminal. Issue the following commands:</li>
+  <ul>
+    <li><code>$ <b>cd &lt;project directory&gt;/fpga</code></b>
+    <li><code>$ <b>tail -f cty_out.txt</code></b>
+  </ul>
+  The simulator outputs the KS10 Console (CTY) to the file "cty_out.txt".
+  The <code>tail</code> command will follow the KS10 Console output,
+  character-by-character, on the cygwin terminal.
+  <li>Open a second cygwin terminal. Issue the following commands:</li>
+  <ul>
+    <li><code>$ <b>cd &lt;project directory&gt;/fpga</code></b>
+    <li><code>$ <b>tail -f mtstatus.txt</code></b>
+  </ul>
+  The simulator outputs various types of magtape status information
+  to the file "mtstatus.txt". The <code>tail</code> command will follow
+  the file output, character by character, on the cygwin terminal.
+  <li>Open a third cygwin terminal. Issue the following commands:</li>
+  <ul>
+    <li><code>$ <b>cd &lt;project directory&gt;/fpga</code></b>
+    <li><code>$ <b>make DIAG=DSTUB vsim</code></b><br>
+    <p>
+      When the <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer-(Sim-Transcript).md">build script (click to view)</a>
+      has completed, the Modelsim application will open in a new window. The
+      modelsim transcript window will constantly update with the Time and the
+      Program Counter (PC). Other less useful information will scroll by quickly.<br>
+    </p>
+    <p>
+      Beware: Some of the diagnostic programs take more than a week to simulate from
+      start to finish on my fastest computer. I usually use the KS10 FPGA target to
+      isolate problems and then patch the diagnostic to start at the failing test
+      instead of at starting the beginning of the diagnostic tests.
+    </p>
+    <p>
+      A screen capture of the terminals are shown below:
+    </p>
+    <table>
+      <td>
+        <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/simulation/mtstatus.txt.png" width="550">
+      </td>
+      <td>
+        <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/simulation/cty_out.txt.png" width="550">
+      </td>
+    </table>
+    <p>
+      A screen capture of Modelsim application is shown below:
+    </p>
+    <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/simulation/Modelsim.png">
+  </ul>
+  <p>
+    Note: The supported diagnostic names (and descriptions) are:
+    <pre>
+  DSKAA - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 1)
+  DSKAB - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 2)
+  DSKAC - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 3)
+  DSKAD - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 4)
+  DSKAE - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 5)
+  DSKAF - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 6)
+  DSKAG - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 7)
+  DSKAH - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 8)
+  DSKAI - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 9)
+  DSKAJ - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (10)
+  DSKAK - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (11)
+  DSKAL - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (12)
+  DSKAM - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (13)
+  DSKBA - DECSYSTEM 2020 BASIC INSTRUCTION RELIABILITY DIAGNOSTIC
+  DSKCA - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (1)
+  DSKCB - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (2)
+  DSKCC - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (3)
+  DSKCD - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (4)
+  DSKCE - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (5)
+  DSKCF - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (6)
+  DSKCG - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (7)
+  DSKDA - DECSYSTEM 2020 CPU AND MEMORY RELIABILITY DIAGNOSTIC
+  DSKEA - DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC
+  DSKEB - KS10 - CACHE DIAGNOSTIC
+  DSKEC - KS10 - KL-PAGING DIAGNOSTIC
+  DSKFA - DECSYSTEM 2020 INSTRUCTION TIMING DIAGNOSTIC
+  DSDUA - DSDUA DECSYSTEM 2020 DUP-11 DIAGNOSTICS
+  DSDZA - DECSYSTEM 2020 DZ11 ASYNC
+  DSKMA - DECSYSTEM 2020 KMC11 DIAGNOSTICS
+  DSLPA - DECSYSTEM 2020 LINE PRINTER DIAGNOSTIC [DSLPA]
+  DSLTA - DECSYSTEM 2020 TELETYPE TEST
+  DSMMA - DECSYSTEM 2020 KS10 1024K MEMORY DIAGNOSTIC (DSMMA)
+  DSMMB - DECSYSTEM 2020 BLT/FLOATING 1-0 MEMORY EXERCISER TEST (DSMMB)
+  DSMMC - DECSYSTEM 2020 FAST AC DIAGNOSTIC (DSMMC)
+  DSMMD - DECSYSTEM 2020 MEMORY DIAGNOSTIC (DSMMD)
+  DSRMA - DECSYSTEM 2020 RM03-RH11 BASIC DRIVE DIAGNOSTIC
+  DSRMB - DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC
+  DSRPA - DECSYSTEM 2020 RP06-RH11 BASIC DRIVE DIAGNOSTIC [DSRPA]
+  DSTUA - DECSYSTEM 2020 RH11-TM02/03-TU45/TU77 BASIC DEVICE DIAGNOSTIC (DSTUA)
+  DSTUB - DECSYSTEM 2020 RH11-TM02/03-TU16/TU45/TU77 RELIABILITY DIAGNOSTIC(DSTUB)
+  DSUBA - DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ]
+    </pre>
+  </p>
+</ol>
 
 # Extracting the RED PACK from Magtape
 

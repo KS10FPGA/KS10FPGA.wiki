@@ -1,3 +1,10 @@
+<!--
+Copyright 2022 Rob Doyle
+SPDX-License-Identifier: GPL-2.0
+-->
+
+# Simulator Build Transcript
+
 <pre>
 $ <b>make DIAG=DSTUB vsim</b>
 cd tmp; \
@@ -173,4 +180,3 @@ Errors: 0, Warnings: 1
 /cygdrive/c/intelFPGA_lite/18.1/quartus/bin64/../../modelsim_ase/win32aloem/vsim -i testbench -do de10_top/questa/wave.do
 Reading C:/intelFPGA_lite/18.1/modelsim_ase/tcl/vsim/pref.tcl
 </pre>
-
