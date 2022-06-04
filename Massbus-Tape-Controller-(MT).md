@@ -2862,6 +2862,8 @@ On a 9-track tape transport, the PDP-10 core dump format stores one 36-bit word 
 On writes, the 4 low-order bits of the last frame are set to zero. On reads, the 4 low-order
 bits of the last frame are ignored.
 
+This tape format was supported by both the TM02 and TM03 and is supported by the KS10 FPGA.
+
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/coredump_format.png"></p>
 <p align="center">PDP-10 Core Dump Format</p>
 
@@ -2909,6 +2911,8 @@ When a read operation is performed, four 8-bit frames are read into each 36-bit 
 with the remaining four low-order bits of the word set to zero.
 When a write operation is performed, the 32 high-order bits of the 36-bit word are written into four
 8-bit frames (plus parity). The four low-order bits are ignored.
+
+This tape format was supported by both the TM03 and is supported by the KS10 FPGA.
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/compat_format.png"></p>
 <p align="center">PDP-10 Compatible Format</p>
