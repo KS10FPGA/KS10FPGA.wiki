@@ -703,24 +703,20 @@ create small standalone diagnostic programs. This program was authored by
 David Bridgham. It was slightly modified by me and is included here with
 his permission.
 
-Build <code>asm10</code> tool as follows:
+The asm10 documentation is located at:<br>
+<a href="https://github.com/KS10FPGA/KS10FPGA/tree/master/tools/asm10#readme">https://github.com/KS10FPGA/KS10FPGA/tree/master/tools/asm10#readme</a>
+
+Build the <code>asm10</code> tool as follows:
 
 <pre>
 $ <b>cd &lt;install_directory&gt/tools/asm10</b>
 $ <b>make</b>
-cc -g   -c -o asm10.o asm10.c
-cc -g   -c -o opcodes.o opcodes.c
-cc -g   -c -o ctype-asm.o ctype-asm.c
-cc -g   -c -o sym.o sym.c
-cc -g   -c -o pseudo.o pseudo.c
-cc asm10.o opcodes.o ctype-asm.o sym.o pseudo.o -o asm10
+gcc -g -O3 -W -Wall -Wno-char-subscripts asm10.c ctype-asm.c opcodes.c pseudo.c sym.c -DKS10 -o asm10
 $
 
 </pre>
 
-The asm10 compilation will generate some warnings with modern compilers. You can safely ignore the warnings.
-
-<code>asm10</code> is used to build the disk and tape bootloaders.
+<code>asm10</code> is used to build the disk and tape bootloaders as well as test software.
 
 ## tapeutils
 
@@ -831,11 +827,15 @@ significantly speeds up the simulation.
 Specifically, "sav2verilog" program creates verilog 36-bit memory initialization
 code that can be read by the <code>$readmemh()</code> function.
 
+The sav2verilog documentation is located at:
+<a href="https://github.com/KS10FPGA/KS10FPGA/tree/master/tools/sav2verilog#readme">https://github.com/KS10FPGA/KS10FPGA/tree/master/tools/sav2verilog#readme</a>
+
 Build <code>sav2verilog</code> tool as follows:
 
 <pre>
 $ <b>cd &lt;install_directory&gt/tools/sav2verilog</b>
 $ <b>make</b>
+gcc -O2 -W -Wall -Dx36 sav2verilog.c -o sav2verilog
 $
 </pre>
 
@@ -983,15 +983,17 @@ The simulation is started in one of two ways:
    </li>
 </ol>
 
-I'll illustrate how <em>I</em> simulate the KS10 FPGA and execute the
-diagnostics using cygwin.
+I will illustrate how I simulate the KS10 FPGA and execute the diagnostics
+using method (2) above.
 
 First, build all the tools described above. They are required for the
-simulation environment to build properly.
+simulation environment to build properly. I use a cygwin development
+environment and that will be used here.
 
 During simulation, the KS10 FPGA RTL code emits a lot of debugging
 output that is written to files in the FPGA directory. In general,
-each devices provides it's own debugging stream and output file.
+each devices provides it's own debugging stream this is directed
+to an output file.
 
 Lets assume that I want to debug the RH11/TM03/TU45 tape system using
 the DSTUB diagostic. These are the steps I would follow:
@@ -999,26 +1001,34 @@ the DSTUB diagostic. These are the steps I would follow:
 <ol>
   <li>Open a cygwin terminal. Issue the following commands:</li>
   <ul>
-    <li><code>$ <b>cd &lt;project directory&gt;/fpga</code></b>
-    <li><code>$ <b>tail -f cty_out.txt</code></b>
+    <li><code>$ <b>cd &lt;project directory&gt;/fpga</code></li></b>
+    <li><code>$ <b>touch cty_out.txt</b></code></li>
+    <li><code>$ <b>tail -f cty_out.txt</code></b></li>
+    <p>
+      You only need to type the <code>touch</code> once to create the file.
+    </p>
   </ul>
-  The simulator outputs the KS10 Console (CTY) to the file "cty_out.txt".
-  The <code>tail</code> command will follow the KS10 Console output,
-  character-by-character, on the cygwin terminal.
+  <p>
+    The simulator outputs the KS10 Console (CTY) to the file "cty_out.txt".
+    The <code>tail</code> command will follow the KS10 Console output,
+    character-by-character, on the cygwin terminal.
+  </p>
   <li>Open a second cygwin terminal. Issue the following commands:</li>
   <ul>
     <li><code>$ <b>cd &lt;project directory&gt;/fpga</code></b>
     <li><code>$ <b>tail -f mtstatus.txt</code></b>
   </ul>
-  The simulator outputs various types of magtape status information
-  to the file "mtstatus.txt". The <code>tail</code> command will follow
-  the file output, character by character, on the cygwin terminal.
+  <p>
+    The simulator outputs various types of magtape status information
+    to the file "mtstatus.txt". The <code>tail</code> command will follow
+    the file output, character by character, on the cygwin terminal.
+  </p>
   <li>Open a third cygwin terminal. Issue the following commands:</li>
   <ul>
     <li><code>$ <b>cd &lt;project directory&gt;/fpga</code></b>
     <li><code>$ <b>make DIAG=DSTUB vsim</code></b><br>
     <p>
-      When the <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer-(Sim-Transcript).md">build script (click to view)</a>
+      When the <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer-(Sim-Transcript)">build script (click to view)</a>
       has completed, the Modelsim application will open in a new window. The
       modelsim transcript window will constantly update with the Time and the
       Program Counter (PC). Other less useful information will scroll by quickly.<br>
