@@ -347,6 +347,7 @@ SPDX-License-Identifier: GPL-2.0
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Benchmarks">Benchmarks</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Creating-the-REDPACK">Creating the REDPACK</a></li>
       <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Exploring-the-REDPACK">Exploring the REDPACK</a></li>
+      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Building-the-Microcode">Building the Microcode</a></li>
     </ul>
   </li>
 
