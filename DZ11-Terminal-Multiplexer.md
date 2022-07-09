@@ -397,7 +397,7 @@ this register (except DVAL) are popped from the receiver data FIFO.
     <tbody>
       <tr>
         <td><p align="center">15</p></td>
-        <td><p align="center">DVAL[7:0]</p></td>
+        <td><p align="center">DVAL</p></td>
         <td><p align="center">R</p></td>
         <td>
           <p>Data Valid.</p>
@@ -428,7 +428,7 @@ this register (except DVAL) are popped from the receiver data FIFO.
       </tr>
       <tr>
         <td><p align="center">12</p></td>
-        <td><p align="center">PARE[7:0]</p></td>
+        <td><p align="center">PARE</p></td>
         <td><p align="center">R</p></td>
         <td>
           <p>Parity Error.</p>
@@ -448,7 +448,7 @@ this register (except DVAL) are popped from the receiver data FIFO.
       </tr>
       <tr>
         <td><p align="center">10-8</p></td>
-        <td><p align="center">RXLINE</p></td>
+        <td><p align="center">RXLINE[2:0]</p></td>
         <td><p align="center">R</p></td>
         <td>
           <p>Received line.</p>
@@ -457,7 +457,7 @@ this register (except DVAL) are popped from the receiver data FIFO.
       </tr>
       <tr>
         <td><p align="center">7-0</p></td>
-        <td><p align="center">RXCHAR</p></td>
+        <td><p align="center">RXCHAR[7:0]</p></td>
         <td><p align="center">R</p></td>
         <td><p>Received character.</p></td>
       </tr>

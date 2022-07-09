@@ -1005,7 +1005,7 @@ the DSTUB diagostic. These are the steps I would follow:
     <li><code>$ <b>touch cty_out.txt</b></code></li>
     <li><code>$ <b>tail -f cty_out.txt</code></b></li>
     <p>
-      You only need to type the <code>touch</code> once to create the file.
+      Note: you only need to <code>touch</code> the "cty_out.txt" file once to create the file.
     </p>
   </ul>
   <p>
@@ -1016,7 +1016,11 @@ the DSTUB diagostic. These are the steps I would follow:
   <li>Open a second cygwin terminal. Issue the following commands:</li>
   <ul>
     <li><code>$ <b>cd &lt;project directory&gt;/fpga</code></b>
+    <li><code>$ <b>touch mtstatus.txt</b></code></li>
     <li><code>$ <b>tail -f mtstatus.txt</code></b>
+    <p>
+      Note: you only need to <code>touch</code> the "mtstatus.txt" file once to create the file.
+    </p>
   </ul>
   <p>
     The simulator outputs various types of magtape status information
