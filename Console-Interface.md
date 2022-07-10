@@ -94,7 +94,7 @@ are:
         <tr>
           <td><p align="center">0x24</p></td>
           <td><p align="center">32</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rpxx-console-control-register-rpccr">RPCCR</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rp-console-control-register-rpccr">RPCCR</a></p></td>
           <td><p>RPxx Console Control Register </p></td>
         </tr>
         <tr>
@@ -166,7 +166,7 @@ are:
         <tr>
           <td><p align="center">0x58</p></td>
           <td><p align="center">64</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#-pc-and-ir-pcir-registers">PCIR</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#pc-and-ir-pcir-registers">PCIR</a></p></td>
           <td><p>PC and IR Registers</p></td>
         </tr>
         <tr>
@@ -202,49 +202,49 @@ are:
         <tr>
           <td><p align="center">0x80</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-register-dbar">BRAR[0]</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-registers-brar03">BRAR[0]</a></p></td>
           <td><p>Breakpoint Address Register #0</p></td>
         </tr>
         <tr>
           <td><p align="center">0x88</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-register-dbmr">BRMR[0]</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-registers-brmr03">BRMR[0]</a></p></td>
           <td><p>Breakpoint Mask Register #0</p></td>
         </tr>
         <tr>
           <td><p align="center">0x90</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-register-dbar">BRAR[1]</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-registers-brar03">BRAR[1]</a></p></td>
           <td><p>Breakpoint Address Register #1</p></td>
         </tr>
         <tr>
           <td><p align="center">0x98</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-register-dbmr">BRMR[1]</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-registers-brmr03">BRMR[1]</a></p></td>
           <td><p>Breakpoint Mask Register #1</p></td>
         </tr>
         <tr>
           <td><p align="center">0xa0</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-register-dbar">BRAR[2]</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-registers-brar03">BRAR[2]</a></p></td>
           <td><p>Breakpoint Address Register #2</p></td>
         </tr>
         <tr>
           <td><p align="center">0xa8</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-register-dbmr">BRMR[2]</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-registers-brmr03">BRMR[2]</a></p></td>
           <td><p>Breakpoint Mask Register #2</p></td>
         </tr>
         <tr>
           <td><p align="center">0xb0</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-register-dbar">BRAR[3]</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-registers-brar03">BRAR[3]</a></p></td>
           <td><p>Breakpoint Address Register #3</p></td>
         </tr>
         <tr>
           <td><p align="center">0xb8</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-register-dbmr">BRMR[3]</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-registers-brmr03">BRMR[3]</a></p></td>
           <td><p>Breakpoint Mask Register #3</p></td>
         </tr>
         <tr>
