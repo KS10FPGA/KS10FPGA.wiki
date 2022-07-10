@@ -202,49 +202,49 @@ are:
         <tr>
           <td><p align="center">0x80</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-register-dbar">BRAR0</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-register-dbar">BRAR[0]</a></p></td>
           <td><p>Breakpoint Address Register #0</p></td>
         </tr>
         <tr>
           <td><p align="center">0x88</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-register-dbmr">BRMR0</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-register-dbmr">BRMR[0]</a></p></td>
           <td><p>Breakpoint Mask Register #0</p></td>
         </tr>
         <tr>
           <td><p align="center">0x90</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-register-dbar">BRAR1</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-register-dbar">BRAR[1]</a></p></td>
           <td><p>Breakpoint Address Register #1</p></td>
         </tr>
         <tr>
           <td><p align="center">0x98</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-register-dbmr">BRMR1</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-register-dbmr">BRMR[1]</a></p></td>
           <td><p>Breakpoint Mask Register #1</p></td>
         </tr>
         <tr>
           <td><p align="center">0xa0</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-register-dbar">BRAR2</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-register-dbar">BRAR[2]</a></p></td>
           <td><p>Breakpoint Address Register #2</p></td>
         </tr>
         <tr>
           <td><p align="center">0xa8</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-register-dbmr">BRMR2</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-register-dbmr">BRMR[2]</a></p></td>
           <td><p>Breakpoint Mask Register #2</p></td>
         </tr>
         <tr>
           <td><p align="center">0xb0</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-register-dbar">BRAR3</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-register-dbar">BRAR[3]</a></p></td>
           <td><p>Breakpoint Address Register #3</p></td>
         </tr>
         <tr>
           <td><p align="center">0xb8</p></td>
           <td><p align="center">36</p></td>
-          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-register-dbmr">BRMR3</a></p></td>
+          <td><p align="center"><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-register-dbmr">BRMR[3]</a></p></td>
           <td><p>Breakpoint Mask Register #3</p></td>
         </tr>
         <tr>
@@ -1378,7 +1378,7 @@ FIFO to the HPS that will forward data packets via Ethernet.
           <td><p>Install W6 Jumper Plug</p></td>
         </tr>
         <tr>
-          <td><p align="center">24-32</p></td>
+          <td><p align="center">24-31</p></td>
           <td><p align="center">RXFIFO</p></td>
           <td><p align="center">R/W</p></td>
           <td><p>RXFIFO Interface</p></td>
@@ -1391,20 +1391,32 @@ FIFO to the HPS that will forward data packets via Ethernet.
 
 ## KMC11 Console Control Register (KMCCCR)
 
-## Breakpoint Address Register (BRAR)
+## Breakpoint Address Registers (BRAR[0:3])
 
 The Breakpoint Facility monitors the address on the KS10 Backplane Bus and halts
 the KS10 CPU when the “Address Match” conditions are met.
 
-The Breakpoint Address Register is a 36-bit register that sets the breakpoint
-address. The Breakpoint Mask Register is another 36-bit register that controls
-which bits of the Breakpoint Address are used in the breakpoint comparison and
-which bits are ignored.
+The Breakpoint Address Register are a set of 36-bit registers that sets the
+breakpoint address. The Breakpoint Mask Register is another set of 36-bit
+registers that controls which bits of the Breakpoint Address are used in the
+breakpoint comparison and which bits are ignored.
 
 It should be noted that the Breakpoint Register examines the KS10 Backplane
 and therefore operates on Physical Addresses and not on Virtual Addresses.
 Also, the breakpoint facility will only breakpoint on addresses generated
 by the CPU. It will not breakpoint on DMA operations.
+
+In actual implmentation, there are 4 sets of breakpoint registers, BRAR[0:3]
+and BRMR[0:3]. BRAR[0] and BRMR[0] are paired together. Likewise, BRAR[1] and
+BRMR[1] are paired together, etc.
+
+Because the KS10 backplane implementation has both a READ bit and a WRITE bit
+associated with the address, a naive breakpoint implementation could not break
+on either reads or writes - it could only breakpoint on reads <em>and</em>
+breakpoint on writes. The KS10 FPGA actually implements two address comparisons
+for each breakpoint register: one address comparison for reads and one address
+comparison for writes.  Therefore for this implementation allows breakpoint on
+reads <em>or</em> breakpoint on writes.
 
 It goes without saying that there are a lot of bus-cycles that could be
 detected with the breakpoint system that are not really useful.
@@ -1412,7 +1424,7 @@ detected with the breakpoint system that are not really useful.
 The Breakpoint Address Register is illustrated below:
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbar.png"/></p>
-<p align="center">Breakpoint Address Register (BRAR)</p>
+<p align="center">Breakpoint Address Register (BRAR[0:3])</p>
 
 The bit definitions of the Breakpoint Address Register Definition is illustrated
 below:
@@ -1427,7 +1439,7 @@ below:
         <col width="75">
         <col width="400">
         <tr>
-          <td colspan="5"><p align="center"><strong>Breakpoint Address Register (BRAR) Definitions</strong></p></td>
+          <td colspan="5"><p align="center"><strong>Breakpoint Address Register (BRAR[0:3]) Definitions</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
@@ -1510,21 +1522,27 @@ below:
   </div>
 </div>
 
-## Breakpoint Mask Register (BRMR)
+## Breakpoint Mask Registers (BRMR[0:3])
 
-The Breakpoint Mask Register (BRMR) provides a mechanism to include or ignore
+The Breakpoint Mask Register(s) (BRMR) provides a mechanism to include or ignore
 the various address and flag bits that are associated with the Backplane.
 When a bit is asserted in the BRMR, the associated bit in the Breakpoint
 Address Register (BRAR) will be included in the breakpoint comparison. When
 the bit is negated in the BRMR, the bit will be ignored in the breakpoint
 comparison.
 
-The Breakpoint Mask Register (BRMR)is illustrated below:
+Note: If the READ bit in the BRMR is set, the breakpoint system will
+breakpoint only on reads. If the WRITE bit in the BRMR is set, the
+breakpoint system will breakpoint on only writes.  If both the READ and
+WRITE bits in the BRMR are both set, the breakpoint will trigger on
+either reads or writes.
+
+The Breakpoint Mask Register (BRMR[0:3])is illustrated below:
 
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbmr.png"/></p>
 <p align="center">Breakpoint Mask Register</p>
 
-The bit definitions of the Breakpoint Mask Register (BRMR) Definition is
+The bit definitions of the Breakpoint Mask Register (BRMR[0:3]) Definition is
 illustrated below:
 
 <div>
@@ -1537,7 +1555,7 @@ illustrated below:
         <col width="75">
         <col width="400">
         <tr>
-          <td colspan="5"><p align="center"><strong>Breakpoint Mask Register (BRMR) Definitions</strong></p></td>
+          <td colspan="5"><p align="center"><strong>Breakpoint Mask Register (BRMR[0:3]) Definitions</strong></p></td>
         </tr>
         <tr>
           <td><p align="center"><strong>Bit(s)</strong></p></td>
