@@ -35,6 +35,17 @@ provides:
    </ol>
 </ol>
 
+## Intel Cyclone 5 System on a Chip
+
+The Intel Quartus tooling uses a program called Plaform Designer (aka Qsys) to
+configure the Intel Cyclone 5 System on Chip (SoC).
+
+A block diagram of the KS10 design as implemented on the Intel Cyclone 5
+System on Chip (SoC) is illustrated below:
+
+<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/soc.png"></p>
+<p align="center">KS10 FPGA design on Intel Cyclone 5 System on Chip (SoC)</p>
+
 The DE10-Nano was chosen for this application mostly because it has two 40-pin
 expansion headers plus Arduino-compatible expansion headers. This provides
 enough FPGA IO to add external memory to the FPGA.
