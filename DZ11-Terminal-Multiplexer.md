@@ -37,28 +37,28 @@ Manual is summarized below.
         <td><p align="center">DZ11 #1</p></td>
         <td><p align="center">UBA 3</p></td>
         <td><p align="center">5</p></td>
-        <td><p align="center">000340<br>000344</p></td>
+        <td><p align="center">000340 (RX)<br>000344 (TX)</p></td>
         <td><p align="center">760010</p></td>
       </tr>
       <tr>
         <td><p align="center">DZ11 #2</p></td>
         <td><p align="center">UBA 3</p></td>
         <td><p align="center">5</p></td>
-        <td><p align="center">000350<br>000354</p></td>
+        <td><p align="center">000350 (RX)<br>000354 (TX)</p></td>
         <td><p align="center">760020</p></td>
       </tr>
       <tr>
         <td><p align="center">DZ11 #3</p></td>
         <td><p align="center">UBA 3</p></td>
         <td><p align="center">5</p></td>
-        <td><p align="center">000360<br>000364</p></td>
+        <td><p align="center">000360 (RX)<br>000364 (TX)</p></td>
         <td><p align="center">760030</p></td>
       </tr>
       <tr>
         <td><p align="center">DZ11 #4</p></td>
         <td><p align="center">UBA 3</p></td>
         <td><p align="center">5</p></td>
-        <td><p align="center">000370<br>000374</p></td>
+        <td><p align="center">000370 (RX)<br>000374 (TX)</p></td>
         <td><p align="center">760040</p></td>
       </tr>
      </table>
