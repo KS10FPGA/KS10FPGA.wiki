@@ -1,3 +1,8 @@
+<!--
+Copyright 2023 Rob Doyle
+SPDX-License-Identifier: GPL-2.0
+-->
+
 The DZ11 is an asynchronous multiplexer that provides an interface between the
 KS10 processor and eight asynchronous serial ports. It provides a means to
 control baud rate, character length, number of stop bits, parity, and
@@ -61,6 +66,43 @@ Manual is summarized below.
         <td><p align="center">000370 (RX)<br>000374 (TX)</p></td>
         <td><p align="center">760040</p></td>
       </tr>
+<!--
+      <tr>
+        <td><p align="center">DZ11 #5</p></td>
+        <td><p align="center">UBA 3</p></td>
+        <td><p align="center">5</p></td>
+        <td><p align="center">000??? (RX)<br>000??? (TX)</p></td>
+        <td><p align="center">760050</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">DZ11 #6</p></td>
+        <td><p align="center">UBA 3</p></td>
+        <td><p align="center">5</p></td>
+        <td><p align="center">000??? (RX)<br>000??? (TX)</p></td>
+        <td><p align="center">760060</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">DZ11 #7</p></td>
+        <td><p align="center">UBA 3</p></td>
+        <td><p align="center">5</p></td>
+        <td><p align="center">000??? (RX)<br>000??? (TX)</p></td>
+        <td><p align="center">760070</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">...</p></td>
+        <td><p align="center">...</p></td>
+        <td><p align="center">...</p></td>
+        <td><p align="center">...</p></td>
+        <td><p align="center">...</p></td>
+      </tr>
+      <tr>
+        <td><p align="center">DZ11 #191</p></td>
+        <td><p align="center">UBA 3</p></td>
+        <td><p align="center">5</p></td>
+        <td><p align="center">000??? (RX)<br>000??? (TX)</p></td>
+        <td><p align="center">762770</p></td>
+      </tr>
+-->
      </table>
   </div>
 </div>
@@ -69,9 +111,14 @@ Manual is summarized below.
 The KS10 FPGA currently is only configured for the DZ11 at the 3760010 IO Base
 Address.
 
-Although the DZ11 supports 8 serial interface, the KS10 FPGA evaluation board
-only provides two TTY interfaces.  The other six TTY interfaces are tied-off
-internally.
+Note: Although the manual mentions the IO Addresses, Interrupt, and Interrupt
+Vector shown in the table above; at least the DSDZA diagnostic searches for
+adapters at IO Addresses between 3760010 and 3762770 - which is consistent with
+the floating address space.
+
+Although the DZ11 supports 8 serial interface, the KS10 FPGA IO board only
+provides seven TTY interfaces.  The other TTY interface is tied-off internally.
+The 8th serial interface is used by the LP20 interface.
 
 I have been thinking more and more about providing an alternate DZ11 design
 that routes the 8 TTY ports through an Ethernet interface. The DZ11 has a FIFO

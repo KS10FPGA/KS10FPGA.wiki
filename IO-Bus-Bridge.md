@@ -30,15 +30,19 @@ FROM     TO          SIZE/K
 WHICH UNIBUS ADAPTER? (1,3,4):
 </pre>
 
-The IO Bus Bridge is fully parameterized so all of these configurations are supported by the UBA
-Verilog module. UBA1, UBA3, and UBA4 are implemented in the FPGA.
+The IO Bus Bridge is fully parameterized so all of these configurations are
+supported by the UBA Verilog module. UBA1, UBA3, and UBA4 are implemented in
+the FPGA. Each UBA adapter can currently support up to 5 devices.
 
-Normally UBA1 supports the RH11 Massbus Disk Controller and UBA3 supports everything else in the system.
-For now, UBA4 has four Unibus Exercisers (UBE) devices attached which are used to test the UBA.
+In KS10 systems, UBA1 supports the RH11 Massbus Disk Controller exclusively.
+This is done to meet the disk performance requirements. UBA3 supports the RH11
+Massbus Tape Controller and everything else in the KS10 system. For now, UBA4
+has four Unibus Exercisers (UBE) devices attached which are used to test the UBA.
 
-The KS10 FPGA IO Bus implementation provides a 36-bit control/address bus and a 36-bit data
-bus whereas Unibus provides a 16-bit address bus and an 18-bit data bus.  The KS10 FPGA IO
-Bus also uses significantly fewer clock cycles to implement the IO bus protocol.
+The KS10 FPGA IO Bus implementation provides a synchronous 36-bit non-multiplexed
+control/address bus and a 36-bit data bus whereas Unibus provides an asynchronous
+16-bit address bus and an 18-bit data bus. The KS10 FPGA IO Bus also uses
+significantly fewer clock cycles to implement the IO bus protocol.
 
 # UBA Register Set
 
