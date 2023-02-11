@@ -709,7 +709,7 @@ The asm10 documentation is located at:<br>
 Build the <code>asm10</code> tool as follows:
 
 <pre>
-$ <b>cd &lt;install_directory&gt/tools/asm10</b>
+$ <b>cd &lt;install_directory&gt;/tools/asm10</b>
 $ <b>make</b>
 gcc -g -O3 -W -Wall -Wno-char-subscripts asm10.c ctype-asm.c opcodes.c pseudo.c sym.c -DKS10 -o asm10
 $
@@ -760,7 +760,7 @@ to extract diagnostic programs from diagnostic tape images.
 Build <code>tapeutils</code> tool as follows:
 
 <pre>
-$ <b>cd &lt;install_directory&gt/tools/tapeutils</b>
+$ <b>cd &lt;install_directory&gt;/tools/tapeutils</b>
 $ <b>make</b>
 cc -g -Wall   -c -o tapecopy.o tapecopy.c
 cc -g -Wall   -c -o tapeio.o tapeio.c
@@ -833,7 +833,7 @@ The sav2verilog documentation is located at:
 Build <code>sav2verilog</code> tool as follows:
 
 <pre>
-$ <b>cd &lt;install_directory&gt/tools/sav2verilog</b>
+$ <b>cd &lt;install_directory&gt;/tools/sav2verilog</b>
 $ <b>make</b>
 gcc -O2 -W -Wall -Dx36 sav2verilog.c -o sav2verilog
 $
@@ -1121,7 +1121,7 @@ Unzip the "red405a2.tap" tape file and copy it to the DE10 Nano as follows:
 
 <pre>
   <b>
-$ cd &lt;install_directory&gt/Tape\ and\ Disk\ Images/RED\ PACK\ 405A2/
+$ cd &lt;install_directory&gt;/Tape\ and\ Disk\ Images/RED\ PACK\ 405A2/
 $ gunzip -k red405a2.tap.gz
 $ scp red405a2.tap root@ks10:
   </b>
@@ -1154,7 +1154,7 @@ target.
 
 <pre>
   <b>
-$ cd &lt;install_directory&gt/Tape\ and\ Disk\ Images/KS10\ Diagnostics/
+$ cd &lt;install_directory&gt;/Tape\ and\ Disk\ Images/KS10\ Diagnostics/
 $ ssh root@ks10
   </b>
 Last login: Sat Apr 16 16:44:36 2022
