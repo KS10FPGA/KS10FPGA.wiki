@@ -1,5 +1,5 @@
 <!--
-Copyright 2022 Rob Doyle
+Copyright 2023 Rob Doyle
 SPDX-License-Identifier: GPL-2.0
 -->
 
@@ -7,9 +7,33 @@ SPDX-License-Identifier: GPL-2.0
 
 The RH11 is in-essence a Unibus to Massbus bus bridge.
 
-The KS10 FPGA includes one or more RH11 Massbus Controllers. Typically the
-Massbus Controller attached to UBA1 interfaces to a Disk Controller and the
-Massbus Controller that is attached to UBA3 interfaces to a Tape Controller.
+The KS10 FPGA includes one or more RH11 Massbus Controllers. In the KS10 system,
+one RH11 is attached to the UBA1 Unibus Bridge and provides a Massbus interface to
+up 8 Disk Drives. A optional second RH11 is attached to UBA3 and provides a
+Massbus interface to up to 8 Tape Controllers (aka Tape Formatters).
+
+There were several variants of the RH11; most of them were intended for use in
+PDP-11 systems. Of these variants, the RH11-C was created for use in the KS10
+and uses the M9724-YA card which adds a Unibus "Bus Hog" mode (enabled by a
+jumper) that greatly improves the performance of Disk Drives. In "Bus Hog" mode,
+the RH11-C can do unarbitrated Unibus block transfers. Normally, the RH11-C that
+interfaces with the Disk Drives is configured for "Bus Hog" mode while the
+RH11-C that is controlling the Tape Drives is not configured for "Bus Hog" mode.
+Note: when the RH11-C is configured in "Bus Hog" mode, the RH11-C can be the
+only peripheral device attached to that Unibus since the DMA (or as DEC call it:
+"NPR") operations are unarbitrated.
+
+The following RH11 documenation is available:
+
+<ul>
+  <li><a href="https://bitsavers.org/pdf/dec/unibus/RH11-B_revA_Engineering_Drawings_Aug1982.pdf">RH11-B Engineering Drawings (Schematic), Rev A, 1977</a></li>
+  <li><a href="https://bitsavers.org/pdf/dec/unibus/RH11-C_Engineering_Drawings.pdf">RH11-C Engineering Drawings (Schematic), Rev A, 1977</a></li>
+  <li><a href="https://bitsavers.org/pdf/dec/unibus/RH11-AB_Rev_J_Engineering_Drawings.pdf">RH11-A, RH11-B Engineering Drawings (Schematic), Rev J, 1978</a></li>
+  <li><a href="http://www.bitsavers.org/pdf/dec/unibus/RH11-AB_Engineering_Drawings_Apr78.pdf">RH11-A, RH11-B Engineering Drawings (Schematic), Rev K, 1978</a></li>
+  <li><a href="http://www.bitsavers.org/pdf/dec/unibus/RH11-AB_OptionDescr.pdf">RH11-A, RH11-B Option Description, Rev B, 1979</a></li>
+  <li><a href="http://www.bitsavers.org/pdf/dec/unibus/RH11_Peripheral_Controller_Course.pdf">RH11 Peripheral Controller Course Documents, 1979</a></li>
+  <li><a href="https://manx-docs.org/collections/antonio/arc-db/EY-D3024-WB-001.pdf">RH11/RH70 Massbus Controllers - A Self-Paced Course, 1979</a></li>
+</ul>
 
 The RH11 FPGA implementation is fully parameterized and may be configured as
 follows:
@@ -59,7 +83,7 @@ follows:
 </div>
 
 The Massbus Interface between the RH11 and the disk and tape devices is
-implemented as a SystemVerilog 'interface' which encapsulates the 
+implemented as a SystemVerilog 'interface' which encapsulates the
 Massbus signals. This interface currently does support both disk drives
 and tape drives and is relatively mature.
 
@@ -567,7 +591,7 @@ For forward operations, the program loads the starting address. Each time
 a 36-bit word is transferred, the address is incremented by two.
 
 For reverse operations, the program loads the ending address. Each time
-a 36-bit word is transferred, the address is deccremented by two. 
+a 36-bit word is transferred, the address is deccremented by two.
 
 This register may be accessed as a byte or a word.
 
@@ -599,7 +623,7 @@ This register may be accessed as a byte or a word.
           <td><p align="center">R/W</p></td>
           <td>
             <p>Bus Address. See also RHCS1[A17:A16].</p>
-            <p>BA is altered by writing</p> 
+            <p>BA is altered by writing</p>
             <p>If Bus Address Increment Inhibit (RHCS2[BAI]) is negated, BA[17:1] is incremented by
                two each time a 36-bit word is transferred to or from the disk or tape drive during
                a forward operation.</p>
