@@ -10,13 +10,26 @@ transmitter/receiver interrupts for each of the eight serial ports.  Lastly,
 the DZ11 provides some FIFO buffering (DEC called it a SILO) so that the KS10
 processor did not need to service the DZ11 on every character that was received.
 
+While this implementation of the DZ11 was designed using the Programming Manual,
+Technical Manual, and Users Guide; the schematics have subsequently become
+available. The following documenation is available:
+
+<ul>
+  <li><a href="https://vt100.net/mirror/hcps/dz11mm.pdf">DZ11 Maintenance Manual (EK-DZ11-MM-PRE)</a></li>
+  <li><a href="http://bitsavers.org/pdf/dec/unibus/EK-DZ110-TM-002_DZ11_Asynchronous_Multiplexer_Technical_Manual_Oct78.pdf">DZ11 Asynchronous Multiplexer Technical Manual (EK-DZ110-TM-002)</a></li>
+  <li><a href="http://bitsavers.org/pdf/dec/unibus/EK-DZ110-UG-002_DZ11_Users_Guide_Feb79.pdf">DZ11 Users Guide (EK-OZ110-UG-002)</a></li>
+  <li><a href="http://bitsavers.org/pdf/dec/unibus/EMP00132-DZ11-A-B-E_Rev_A_1977.pdf">DZ11-A, DZ11-B, DZ11-E Schematic, RS232, Rev A, 1977</a></li>
+  <li><a href="http://bitsavers.org/pdf/dec/unibus/EMP00253_DZ11-C-D-F_20ma_EngrDrws_197708.pdf">DZ11-C, DZ11-D, DZ11-F Schematic, 20mA, Rev A, 1977</a></li>
+  <li><a href="http://bitsavers.org/pdf/dec/unibus/EMP00132_DZ11_RevB_Engineering_Drawings_May78.pdf">DZ11-A, DZ11-B, DZ11-E Schematic, RS232, Rev B, 1978</a></li>
+</ul>
+
 A block diagram of the DZ11 interface is illustrated below.
 <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/DZ11.png"/></p>
 
 The DZ11 module is fully parameterized for IO Base Address, Interrupt Number,
 Interrupt Vector, and supports the four device configuration.  The DZ11
 configuration which is documented in the Appendix B.3 of the KS10 Technical
-Manual is summarized below.
+Manual and is summarized below.
 
 <div>
   <div align="center">
@@ -125,9 +138,6 @@ that routes the 8 TTY ports through an Ethernet interface. The DZ11 has a FIFO
 for the receive data which would make a clean interface between a telnet-like
 daemon in the console and the remainder of the DZ11 hardware. Something
 similar could be implemented for the transmit data.
-
-The DZ11 Technical Manual is available from
-<a href="http://bitsavers.org/pdf/dec/unibus/EK-DZ110-TM-002_DZ11_Asynchronous_Multiplexer_Technical_Manual_Oct78.pdf">http://bitsavers.org/pdf/dec/unibus/EK-DZ110-TM-002_DZ11_Asynchronous_Multiplexer_Technical_Manual_Oct78.pdf</a>
 
 # DZ11 Register Set
 
