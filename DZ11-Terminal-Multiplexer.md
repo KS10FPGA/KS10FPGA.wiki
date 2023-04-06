@@ -18,9 +18,9 @@ available. The following documenation is available:
   <li><a href="https://vt100.net/mirror/hcps/dz11mm.pdf">DZ11 Maintenance Manual (EK-DZ11-MM-PRE)</a></li>
   <li><a href="http://bitsavers.org/pdf/dec/unibus/EK-DZ110-TM-002_DZ11_Asynchronous_Multiplexer_Technical_Manual_Oct78.pdf">DZ11 Asynchronous Multiplexer Technical Manual (EK-DZ110-TM-002)</a></li>
   <li><a href="http://bitsavers.org/pdf/dec/unibus/EK-DZ110-UG-002_DZ11_Users_Guide_Feb79.pdf">DZ11 Users Guide (EK-OZ110-UG-002)</a></li>
-  <li><a href="http://bitsavers.org/pdf/dec/unibus/EMP00132-DZ11-A-B-E_Rev_A_1977.pdf">DZ11-A, DZ11-B, DZ11-E Schematic, RS232, Rev A, 1977</a></li>
-  <li><a href="http://bitsavers.org/pdf/dec/unibus/EMP00253_DZ11-C-D-F_20ma_EngrDrws_197708.pdf">DZ11-C, DZ11-D, DZ11-F Schematic, 20mA, Rev A, 1977</a></li>
-  <li><a href="http://bitsavers.org/pdf/dec/unibus/EMP00132_DZ11_RevB_Engineering_Drawings_May78.pdf">DZ11-A, DZ11-B, DZ11-E Schematic, RS232, Rev B, 1978</a></li>
+  <li><a href="http://bitsavers.org/pdf/dec/unibus/MP00132-DZ11-A-B-E_Rev_A_1977.pdf">DZ11-A, DZ11-B, DZ11-E Schematic, RS232, Rev A, 1977</a></li>
+  <li><a href="http://bitsavers.org/pdf/dec/unibus/MP00253_DZ11-C-D-F_20ma_EngrDrws_197708.pdf">DZ11-C, DZ11-D, DZ11-F Schematic, 20mA, Rev A, 1977</a></li>
+  <li><a href="http://bitsavers.org/pdf/dec/unibus/MP00132_DZ11_RevB_Engineering_Drawings_May78.pdf">DZ11-A, DZ11-B, DZ11-E Schematic, RS232, Rev B, 1978</a></li>
 </ul>
 
 A block diagram of the DZ11 interface is illustrated below.
