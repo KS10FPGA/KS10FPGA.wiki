@@ -900,8 +900,14 @@ Register.  The TDR can be accessed as either bytes or words.
         <td><p align="center">W</p></td>
         <td>
           <p>Break</p>
-          <p>Not implemented.</p>
-          <p>Writes ignored.</p>
+          <p>The BRK bits are asserted by writing ones.</p>
+          <p>The BRK bits are negated by:
+          <ol>
+            <li>Writing zeros, or</li>
+            <li>Asserting Controller Clear (DZCSR[CLR]), or</li>
+            <li>Asserting IO Bridge Clear (UBACSR[INI]).</li>
+          </ol>
+          <p>While a BRK bit is set, the associated line transmits zeros continuously.</p>
         </td>
       </tr>
       <tr>
