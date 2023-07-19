@@ -1691,15 +1691,15 @@ Ahead Sector field is incremented on the 609th clock pulse.
         </p>
         <p>In Diagnostic Mode (RPMR[DMD] asserted), LAS indicates the Sector
           ‘under the head’ as follows:
+          <ol>
+            <li>In 16-bit mode (RPMR[FMT22] = '1'), LAS is incremented after
+              608 sector clocks. This mode stores 608 bytes per sector.
+            </li>
+            <li>In 18-bit mode(RPMR[FMT22] = '0'), LAS is incremented after
+              672 sector clocks. This mode stores 672 bytes per sector.
+            </li>
+          </ol>
         </p>
-        <ul>
-          <li>In 16-bit mode (RPMR[FMT22] = '1'), LAS is incremented after
-            608 sector clocks. This mode stores 608 bytes per sector.
-          </li>
-          <li>In 18-bit mode(RPMR[FMT22] = '0'), LAS is incremented after
-            672 sector clocks. This mode stores 672 bytes per sector.
-          </li>
-        </ul>
         <p>Writes ignored.</p>
       </td>
     </tr>

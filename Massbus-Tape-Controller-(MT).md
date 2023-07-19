@@ -501,7 +501,7 @@ TCCM7.
           conditions:
           <ol>
             <li>The selected transport is indicating that a Slave Status Change
-              has occurred (RPDS[SSC] = 1), or
+              has occurred (RPDS[SLAC] = 1), or
             </li>
             <li>The selected transport have become ready after a non-data
               transfer operation, or
@@ -839,7 +839,8 @@ TCCM7.
           <ol>
             <li>Asserting <em>IO Bridge Clear</em> (UBASR[INI] = '1'), or</li>
             <li>Issuing a <em>Drive Clear</em> (MTCS2[FUN] = 4).</li>
-        </p>.
+          </ol>
+        </p>
       </td>
     </tr>
   </tbody>
@@ -1484,7 +1485,9 @@ This register is located on the M8905 Board and is on the schematic Sheet MR5.
       <td><p align="center">R/W</p></td>
       <td colspan="2">
         <p>Maintenance Data Field</p>
-        <p>Contains the Longitudinal Redundancy Check Character (LRCC) of the last record after NRZI transfers.<p>
+        <p>Contains the Longitudinal Redundancy Check Character (LRCC) of
+          the last record after NRZI transfers.
+        <p>
         <p>Buffers the data generated during wraparound operations.<p>
         <p>MDF is negated under the following conditions:
           <ol>
