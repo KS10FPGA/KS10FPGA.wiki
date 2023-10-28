@@ -39,8 +39,8 @@ Filename: TOC.md
 
 <h1>Table of Contents</h1>
 <p>
-&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="/wiki/wiki#1-the-ks10-fpga-project">The KS10 FPGA Project</a><br>
-&nbsp;&nbsp;1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="/wiki/wiki#11-project-goals">Project Goals</a><br>
+&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wiki/wiki#1-the-ks10-fpga-project">The KS10 FPGA Project</a><br>
+&nbsp;&nbsp;1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wiki/wiki#11-project-goals">Project Goals</a><br>
 &nbsp;&nbsp;1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;DEC&nbsp;KS10<br>
 &nbsp;&nbsp;1.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;KS10&nbsp;FPGA<br>
 &nbsp;&nbsp;1.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KS10&nbsp;FPGA&nbsp;Status<br>
