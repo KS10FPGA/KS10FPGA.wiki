@@ -2003,7 +2003,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>Some photos of a KS10 are illustrated below:</p>
 
-<table>
+<table align="center">
   <td>
     <figure align="center">
       <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ks10.png" width="317" height="593">
