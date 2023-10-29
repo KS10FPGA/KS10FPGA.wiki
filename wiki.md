@@ -2121,7 +2121,7 @@ SPDX-License-Identifier: GPL-2.0
   the documentation has been shifted to this WIKI.
 </p>
 
-<h2>1.4 KS10 FPGA Status</h1>
+<h2>1.4 KS10 FPGA Status</h2>
 
 <pre>
 DSKAAA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 1) . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
