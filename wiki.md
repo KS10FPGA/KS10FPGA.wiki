@@ -2007,22 +2007,22 @@ SPDX-License-Identifier: GPL-2.0
   <td>
     <figure align="center">
       <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ks10.png" width="317" height="593">
-  <figcaption><b>Figure 1 - The DEC KS10</b></figcaption>
+<p align="center"><b>Figure 1 - The DEC KS10</b></p>
       <p>(Photo from LCM)</p>
     </figure>
   </td>
   <td>
     <figure align="center">
       <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ks10-open.png" width="317" height="593">
-  <figcaption><b>Figure 2 - The DEC KS10 with Covers Removed</b></figcaption>
+<p align="center"><b>Figure 2 - The DEC KS10 with Covers Removed</b></p>
       <p>(Photo from RICM)</p>
     </figure>
   </td>
 </table>
 
 <figure align="center">
-  <p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mini_itx.png" width="375" height="106"></p>
-  <p align="center"><b>Figure 3 - KS10 FPGA in Mini-ITX chassis</b></p>
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mini_itx.png" width="375" height="106">
+<p align="center"><b>Figure 3 - KS10 FPGA in Mini-ITX chassis</b></p>
 </figure>
 
 <h2>1.1 Project Goals</h1>
@@ -2110,7 +2110,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/KS10blk.png"/>
-  <figcaption><b>Figure 4 - KS10 FPGA Block Diagram</b></figcaption>
+<p align="center"><b>Figure 4 - KS10 FPGA Block Diagram</b></p>
 </figure>
 
 <p>The latest revision of the KS10 FPGA Processor Manual is available from:
@@ -4040,7 +4040,7 @@ DSLTA   DECSYSTEM 2020 TELETYPE TEST . . . . . . . . . . . . . . <span style="co
 
 <figure align="center">
   <img src="images/soc.png">
-  <figcaption><b>Figure 5 - KS10 FPGA design on Intel Cyclone 5 System on Chip (SoC)</b></figcaption>
+<p align="center"><b>Figure 5 - KS10 FPGA design on Intel Cyclone 5 System on Chip (SoC)</b></p>
 </figure>
 
 <p>The DE10-Nano was chosen for this application mostly because it has
@@ -4093,14 +4093,14 @@ DSLTA   DECSYSTEM 2020 TELETYPE TEST . . . . . . . . . . . . . . <span style="co
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/KS10_bd_side.jpg">
   <!-- <img src="images/KS10_bd_side.jpg"> -->
-  <figcaption><b>Figure 6 - KS10 FPGA Hardware (Side View)</b></figcaption>
+<p align="center"><b>Figure 6 - KS10 FPGA Hardware (Side View)</b></p>
 </figure>
 
 
 <figure align="center">
   <!-- <img src="images/KS10_bd_front.jpg"> -->
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/KS10_bd_front.jpg">
-  <figcaption><b>Figure 7 - KS10 FPGA Hardware (Front View)</b></figcaption>
+<p align="center"><b>Figure 7 - KS10 FPGA Hardware (Front View)</b></p>
 </figure>
 
 <p>Additionally, I've chosen to add a
@@ -4156,7 +4156,7 @@ DSLTA   DECSYSTEM 2020 TELETYPE TEST . . . . . . . . . . . . . . <span style="co
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hardware.png"><br>
-  <figcaption><b>Figure 8 - KS10 FPGA Hardware Configuration</b></figcaption>
+<p align="center"><b>Figure 8 - KS10 FPGA Hardware Configuration</b></p>
 </figure>
 
 <h3>4.3.1 WiFi</h3>
@@ -4366,7 +4366,7 @@ $
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/KS10blk.png">
-  <figcaption><b>Figure 9 - BUS: KS10 FPGA Block Diagram</b></figcaption>
+<p align="center"><b>Figure 9 - BUS: KS10 FPGA Block Diagram</b></p>
 </figure>
 
 <h2>5.1 BUS: KS10 Address Bus</h2>
@@ -4388,7 +4388,7 @@ $
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/addrbus.png">
-  <figcaption><b>Figure 10 - BUS: KS10 Address Bus Definition</b></figcaption>
+<p align="center"><b>Figure 10 - BUS: KS10 Address Bus Definition</b></p>
 </figure>
 
 <table border="1">
@@ -4630,7 +4630,7 @@ $
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem_read_cycle.png">
-  <figcaption><b>Figure 11 - BUS: KS10 Memory Read Cycle</b></figcaption>
+<p align="center"><b>Figure 11 - BUS: KS10 Memory Read Cycle</b></p>
 </figure>
 
 <h4>5.2.2.2 BUS: KS10 Memory Write Cycle</h4>
@@ -4649,7 +4649,7 @@ $
 
 <figure align="center">
 <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem_write_cycle.png">
-  <figcaption><b>Figure 12 - BUS: KS10 Memory Write Cycle</b></figcaption>
+<p align="center"><b>Figure 12 - BUS: KS10 Memory Write Cycle</b></p>
 </figure>
 
 <h3>5.2.3 BUS: KS10 IO Read and Write Cycle</h3>
@@ -4698,7 +4698,7 @@ $
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/word_io_read_cycle.png">
-  <figcaption><b>Figure 13 - BUS: KS10 Word IO Read Cycle</b></figcaption>
+<p align="center"><b>Figure 13 - BUS: KS10 Word IO Read Cycle</b></p>
 </figure>
 
 <h4>5.2.3.2 BUS: KS10 Byte IO Read Cycle</h4>
@@ -4713,7 +4713,7 @@ $
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/byte_io_read_cycle.png">
-  <figcaption><b>Figure 14 - BUS: KS10 Byte IO Read Cycle</b></figcaption>
+<p align="center"><b>Figure 14 - BUS: KS10 Byte IO Read Cycle</b></p>
 </figure>
 
 <h4>5.2.3.3 BUS: KS10 Word IO Write Cycle (36-bit or 16-bit)</h4>
@@ -4729,7 +4729,7 @@ $
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/word_io_write_cycle.png">
-  <figcaption><b>Figure 15 - BUS: KS10 Word IO Write Cycle</b></figcaption>
+<p align="center"><b>Figure 15 - BUS: KS10 Word IO Write Cycle</b></p>
 </figure>
 
 <h4>5.2.3.4 BUS: KS10 Byte IO Write Cycle</h4>
@@ -4745,7 +4745,7 @@ $
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/byte_io_write_cycle.png">
-  <figcaption><b>Figure 16 - BUS: KS10 Byte IO Write Cycle</b></figcaption>
+<p align="center"><b>Figure 16 - BUS: KS10 Byte IO Write Cycle</b></p>
 </figure>
 
 <h3>5.2.4 BUS: KS10 Who Are You (WRU) Cycle</h3>
@@ -4764,7 +4764,7 @@ $
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/wru_cycle.png">
-  <figcaption><b>Figure 17 - BUS: KS10 WRU Cycle</b></figcaption>
+<p align="center"><b>Figure 17 - BUS: KS10 WRU Cycle</b></p>
 </figure>
 
 <h3>5.2.5 BUS: KS10 Interrupt Vector Cycle</h3>
@@ -4779,7 +4779,7 @@ $
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/vector_cycle.png">
-  <figcaption><b>Figure 18 - BUS: KS10 Interrupt Vector Cycle</b></figcaption>
+<p align="center"><b>Figure 18 - BUS: KS10 Interrupt Vector Cycle</b></p>
 </figure>
 
 <h2>5.3 BUS: KS10 Interrupt Sequence</h2>
@@ -5291,7 +5291,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car.png">
-  <figcaption><b>Figure 19 - CON: KS10 Console Address Register (CONAR)</b></figcaption>
+<p align="center"><b>Figure 19 - CON: KS10 Console Address Register (CONAR)</b></p>
 </figure>
 L
 <p>The address register definition is identical to the backplane bus
@@ -5302,7 +5302,7 @@ L
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car_def.png">
-  <figcaption><b>Figure 20 - CON: KS10 Console Address Register (CONAR) Bit Definitions</b></figcaption>
+<p align="center"><b>Figure 20 - CON: KS10 Console Address Register (CONAR) Bit Definitions</b></p>
 </figure>
 
 <h3>6.1.2 CON: KS10 Console Data Register (CONDR)</h3>
@@ -5314,7 +5314,7 @@ transaction.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cdr.png">
-  <figcaption><b>Figure 21 - CON: KS10 Console Data Register (CONDR)</b></figcaption>
+<p align="center"><b>Figure 21 - CON: KS10 Console Data Register (CONDR)</b></p>
 </figure>
 
 <h3>6.1.3 CON: KS10 Console Instruction Register (CONIR)</h3>
@@ -5330,7 +5330,7 @@ o254.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cir.png">
-  <figcaption><b>Figure 22 - CON: KS10 Console Instruction Register (CONIR)</b></figcaption>
+<p align="center"><b>Figure 22 - CON: KS10 Console Instruction Register (CONIR)</b></p>
 </figure>
 
 <h3>6.1.4 CON: KS10 Console Control/Status Register (CONCSR)</h3>
@@ -5341,7 +5341,7 @@ o254.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ccsr.png">
-  <figcaption><b>Figure 23 - CON: KS10 Console Control/Status Register (CONCSR)</b></figcaption>
+<p align="center"><b>Figure 23 - CON: KS10 Console Control/Status Register (CONCSR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -5527,7 +5527,7 @@ o254.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dz11ccr.png">
-  <figcaption><b>Figure 24 - CON: DZ11 Console Control Register (DZCCR)</b></figcaption>
+<p align="center"><b>Figure 24 - CON: DZ11 Console Control Register (DZCCR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -5588,7 +5588,7 @@ o254.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/lpccr.png">
-  <figcaption><b>Figure 25 - CON: LP Console Control Register (LPCCR)</b></figcaption>
+<p align="center"><b>Figure 25 - CON: LP Console Control Register (LPCCR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -5837,7 +5837,7 @@ o254.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/mtccr.png">
-  <figcaption><b>Figure 26 - CON: MT Console Control Register (MTCCR)</b></figcaption>
+<p align="center"><b>Figure 26 - CON: MT Console Control Register (MTCCR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -6021,7 +6021,7 @@ o254.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/rpccr.png">
-  <figcaption><b>Figure 27 - CON: RP Console Control Register (RPCCR)</b></figcaption>
+<p align="center"><b>Figure 27 - CON: RP Console Control Register (RPCCR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -6199,7 +6199,7 @@ o254.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dupccr.png">
-  <figcaption><b>Figure 28 - CON: DUP11 Console Control Register (DUPCCR)</b></figcaption>
+<p align="center"><b>Figure 28 - CON: DUP11 Console Control Register (DUPCCR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -6370,7 +6370,7 @@ ignored.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbar.png">
-  <figcaption><b>Figure 29 - CON: KS10 Breakpoint Address Register (BRAR[0:3])</b></figcaption>
+<p align="center"><b>Figure 29 - CON: KS10 Breakpoint Address Register (BRAR[0:3])</b></p>
 </figure>
 
 <p>The bit definitions of the Breakpoint Address Register
@@ -6488,7 +6488,7 @@ ignored.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbmr.png">
-  <figcaption><b>Figure 30 - CON: KS10 Breakpoint Mask Register (BRMR[0:3])</b></figcaption>
+<p align="center"><b>Figure 30 - CON: KS10 Breakpoint Mask Register (BRMR[0:3])</b></p>
 </figure>
 
 <p>The bit definitions of the Breakpoint Mask Register (BRMR[0:3])
@@ -6600,7 +6600,7 @@ ignored.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/itr.png">
-  <figcaption><b>Figure 31 - CON: KS10 Instruction Trace Register (ITR)</b></figcaption>
+<p align="center"><b>Figure 31 - CON: KS10 Instruction Trace Register (ITR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -6710,7 +6710,7 @@ ignored.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/pcir.png">
-  <figcaption><b>Figure 32 - CON: KS10 Program Counter and Instruction Register (PCIR)</b></figcaption>
+<p align="center"><b>Figure 32 - CON: KS10 Program Counter and Instruction Register (PCIR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -7019,7 +7019,7 @@ ignored.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/mtdebug.png">
-  <figcaption><b>Figure 33 - CON: MT Debug Register (MTDEBUG)</b></figcaption>
+<p align="center"><b>Figure 33 - CON: MT Debug Register (MTDEBUG)</b></p>
 </figure>
 
 <p>The bit definitions of the MT Debug Register is defined below.</p>
@@ -7104,7 +7104,7 @@ ignored.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/rpdebug.png">
-  <figcaption><b>Figure 34 - CON: RP Debug Register (RPDEBUG)</b></figcaption>
+<p align="center"><b>Figure 34 - CON: RP Debug Register (RPDEBUG)</b></p>
 </figure>
 
 <p>The bit definitions of the RP Debug Register is defined below.</p>
@@ -7254,7 +7254,7 @@ ignored.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/fvr.png">
-  <figcaption><b>Figure 35 - CON: KS10 Firmware Version Register (FVR)</b></figcaption>
+<p align="center"><b>Figure 35 - CON: KS10 Firmware Version Register (FVR)</b></p>
 </figure>
 
 <p>The bit definitions of the Firmware Version Register is defined below.</p>
@@ -7357,7 +7357,7 @@ ignored.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ks10_ctrl.png">
-  <figcaption><b>Figure 36 - CON: KS10 Control State Diagram</b></figcaption>
+<p align="center"><b>Figure 36 - CON: KS10 Control State Diagram</b></p>
 </figure>
 
 <p>When in the <code>HALT State</code>, the table below enumerates the
@@ -7892,7 +7892,7 @@ ignored.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ctyin.png">
-  <figcaption><b>Figure 37 - CON: KS10 CTY Input Word (KS10 Memory Address 000032)</b></figcaption>
+<p align="center"><b>Figure 37 - CON: KS10 CTY Input Word (KS10 Memory Address 000032)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -7966,7 +7966,7 @@ ignored.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ctyout.png">
-  <figcaption><b>Figure 38 - CON: KS10 CTY Output Word (KS10 Memory Address 000033)</b></figcaption>
+<p align="center"><b>Figure 38 - CON: KS10 CTY Output Word (KS10 Memory Address 000033)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -8414,7 +8414,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/KS10blk.png"/>
-  <figcaption><b>Figure 39 - KS10: FPGA Block Diagram</b></figcaption>
+<p align="center"><b>Figure 39 - KS10: FPGA Block Diagram</b></p>
 </figure>
 
 <p>Each of the major blocks has an independent wiki page which
@@ -8434,7 +8434,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu.png">
-  <figcaption><b>Figure 40 - CPU: Block Diagram</b></figcaption>
+<p align="center"><b>Figure 40 - CPU: Block Diagram</b></p>
 </figure>
 
 <p>The CPU Code is located in the repository at:
@@ -8476,7 +8476,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/alu_dec.png">
-  <figcaption><b>Figure 41 - CPU: ALU Implementation (DEC KS10)</b></figcaption>
+<p align="center"><b>Figure 41 - CPU: ALU Implementation (DEC KS10)</b></p>
 </figure>
 
 <p>In the FPGA implementation, maintaining the integrity of the
@@ -8493,7 +8493,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/alu_fpga.png">
-  <figcaption><b>Figure 42 - CPU: ALU Implementation (KS10 FPGA)</b></figcaption>
+<p align="center"><b>Figure 42 - CPU: ALU Implementation (KS10 FPGA)</b></p>
 </figure>
 
 <p>This saves ‘cutting’ the 40-bit ALU carry chain in the middle
@@ -8550,22 +8550,22 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/extd_addr.png">
-  <figcaption><b>Figure 43 - CPU: Extended Addressing</b></figcaption>
+<p align="center"><b>Figure 43 - CPU: Extended Addressing</b></p>
 </figure>
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/phys_addr.png">
-  <figcaption><b>Figure 44 - CPU: Physical Addressing</b></figcaption>
+<p align="center"><b>Figure 44 - CPU: Physical Addressing</b></p>
 </figure>
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/paged_addr.png">
-  <figcaption><b>Figure 45 - CPU: Paged Addressing</b></figcaption>
+<p align="center"><b>Figure 45 - CPU: Paged Addressing</b></p>
 </figure>
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/wru_addr.png">
-  <figcaption><b>Figure 46 - CPU: WRU Addressing</b></figcaption>
+<p align="center"><b>Figure 46 - CPU: WRU Addressing</b></p>
 </figure>
 
 <p>The Bus Address Multiplexer is simply a 36-bit wide 4-input
@@ -8576,7 +8576,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/bus.png">
-  <figcaption><b>Figure 47 - CPU: Bus Interface Block Diagram</b></figcaption>
+<p align="center"><b>Figure 47 - CPU: Bus Interface Block Diagram</b></p>
 </figure>
 
 <p>The Bus Interface Code is located in the repository at:
@@ -8602,7 +8602,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/dbm.png">
-  <figcaption><b>Figure 48 - CPU: DBM Block Diagram</b></figcaption>
+<p align="center"><b>Figure 48 - CPU: DBM Block Diagram</b></p>
 </figure>
 
 <p>The DBM Code is located in the repository at:
@@ -8640,7 +8640,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/dbus.png">
-  <figcaption><b>Figure 49 - CPU: DBUS Block Diagram</b></figcaption>
+<p align="center"><b>Figure 49 - CPU: DBUS Block Diagram</b></p>
 </figure>
 
 <p>The DBUS Code is located in the repository at:
@@ -8742,7 +8742,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/useq.png">
-  <figcaption><b>Figure 50 - CPU: Microsequencer Block Diagram</b></figcaption>
+<p align="center"><b>Figure 50 - CPU: Microsequencer Block Diagram</b></p>
 </figure>
 
 <p>The major modules that implement the Microsequencer are
@@ -8850,7 +8850,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/stack.png">
-  <figcaption><b>Figure 51 - CPU: Microseqencer Stack</b></figcaption>
+<p align="center"><b>Figure 51 - CPU: Microseqencer Stack</b></p>
 </figure>
 
 <p>When the 'call' input to the block is asserted, the 'call' address
@@ -9171,7 +9171,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/pager_translation.png">
-  <figcaption><b>Figure 52 - CPU: Pager Address Translation</b></figcaption>
+<p align="center"><b>Figure 52 - CPU: Pager Address Translation</b></p>
 </figure>
 
 <p>Physically, the pager sits between the CPU and the KS10 Backplane
@@ -9228,7 +9228,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/pager.png">
-  <figcaption><b>Figure 53 - CPU: Pager Block Diagram</b></figcaption>
+<p align="center"><b>Figure 53 - CPU: Pager Block Diagram</b></p>
 </figure>
 
 <p>The Page Flags are:
@@ -9299,7 +9299,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/pi_reg.png">
-  <figcaption><b>Figure 54 - CPU: Priority Interrupt Register</b></figcaption>
+<p align="center"><b>Figure 54 - CPU: Priority Interrupt Register</b></p>
 </figure>
 
 <p>The block diagram of the Priority Interrupt controller is
@@ -9308,7 +9308,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/pi_block.png">
-  <figcaption><b>Figure 55 - CPU: Priority Interrupt Block Diagram</b></figcaption>
+<p align="center"><b>Figure 55 - CPU: Priority Interrupt Block Diagram</b></p>
 </figure>
 
 <p>The Priority Interrupt code is located in the repository at:
@@ -9465,7 +9465,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/scad.png">
-  <figcaption><b>Figure 56 - CPU: SCAD Block Diagram</b></figcaption>
+<p align="center"><b>Figure 56 - CPU: SCAD Block Diagram</b></p>
 </figure>
 
 <p>The SCAD Code is located in the repository at:
@@ -9506,7 +9506,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/timer_reg.png">
-  <figcaption><b>Figure 57 - CPU: Interval Timer Register</b></figcaption>
+<p align="center"><b>Figure 57 - CPU: Interval Timer Register</b></p>
 </figure>
 
 <p>The microcode seems to read all 18-bits that are presented
@@ -9549,7 +9549,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/timer_blk.png">
-  <figcaption><b>Figure 58 - CPU: Interval Timer Block Diagram</b></figcaption>
+<p align="center"><b>Figure 58 - CPU: Interval Timer Block Diagram</b></p>
 </figure>
 
 <p>The TIMER Code is located in the repository at:
@@ -10791,12 +10791,12 @@ https://www.ricomputermuseum.org/collections-gallery/equipment/dec-pdp-10-ks10-4
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/msr_read.png">
-  <figcaption><b>Figure 59 - MEM: Memory Status Register (Read)</b></figcaption>
+<p align="center"><b>Figure 59 - MEM: Memory Status Register (Read)</b></p>
 </figure>
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/msr_write.png">
-  <figcaption><b>Figure 60 - MEM: Memory Status Register (Write)</b></figcaption>
+<p align="center"><b>Figure 60 - MEM: Memory Status Register (Write)</b></p>
 </figure>
 
 <table border="1">
@@ -11055,7 +11055,7 @@ a 2M × 18 NoBL Flow-Through Synchronous Static RAM (SSRAM).
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/ssram_addr_data.png">
-  <figcaption><b>Figure 61 - MEM: Burst Mode SSRAM Address and Data Mapping</b></figcaption>
+<p align="center"><b>Figure 61 - MEM: Burst Mode SSRAM Address and Data Mapping</b></p>
 </figure>
 
 <p>Although the SSRAM burst control pin (ADV/LD#) is wired to the FPGA,
@@ -11072,7 +11072,7 @@ a 2M × 18 NoBL Flow-Through Synchronous Static RAM (SSRAM).
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/ssram_x18_bus_cycle.png">
-  <figcaption><b>Figure 62 - MEM: SSRAM Write Cycle followed by and Read Cycle</b></figcaption>
+<p align="center"><b>Figure 62 - MEM: SSRAM Write Cycle followed by and Read Cycle</b></p>
 </figure>
 
 <h4>9.3.1.1 MEM: SSRAM Read and Write Cycles</h4>
@@ -11258,24 +11258,24 @@ a 2M × 18 NoBL Flow-Through Synchronous Static RAM (SSRAM).
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/ssram_read.png">
-  <figcaption><b>Figure 63 - MEM: SSRAM Read Cycle</b></figcaption>
+<p align="center"><b>Figure 63 - MEM: SSRAM Read Cycle</b></p>
 </figure>
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/ssram_read_timing.png">
-  <figcaption><b>Figure 64 - MEM: SSRAM Read Cycle Timing Parameters</b></figcaption>
+<p align="center"><b>Figure 64 - MEM: SSRAM Read Cycle Timing Parameters</b></p>
 </figure>
 
 <h4>9.3.2.2 MEM: SSRAM Write Cycle</h4>
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/ssram_write.png">
-  <figcaption><b>Figure 65 - MEM: SSRAM Write Cycle</b></figcaption>
+<p align="center"><b>Figure 65 - MEM: SSRAM Write Cycle</b></p>
 </figure>
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mem/ssram_write_timing.png">
-  <figcaption><b>Figure 66 - MEM: SSRAM Write Cycle Timing Parameters</b></figcaption>
+<p align="center"><b>Figure 66 - MEM: SSRAM Write Cycle Timing Parameters</b></p>
 </figure>
 
 <h2>9.4 MEM: Status</h2>
@@ -11419,7 +11419,7 @@ WHICH UNIBUS ADAPTER? (1,3,4):
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/csr.png">
-  <figcaption><b>Figure 67 - UBA: Status Register (UBASR)</b></figcaption>
+<p align="center"><b>Figure 67 - UBA: Status Register (UBASR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -11654,7 +11654,7 @@ WHICH UNIBUS ADAPTER? (1,3,4):
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/mr.png">
-  <figcaption><b>Figure 68 - UBA: Maintenance Register (UBAMR)</b></figcaption>
+<p align="center"><b>Figure 68 - UBA: Maintenance Register (UBAMR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -11712,7 +11712,7 @@ WHICH UNIBUS ADAPTER? (1,3,4):
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging.png">
-  <figcaption><b>Figure 69 - UBA: Address Translation (Paging)</b></figcaption>
+<p align="center"><b>Figure 69 - UBA: Address Translation (Paging)</b></p>
 </figure>
 
 <p>Please be aware that KS10 address and data is big-endian
@@ -11743,14 +11743,14 @@ WHICH UNIBUS ADAPTER? (1,3,4):
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging_write.png">
-  <figcaption><b>Figure 70 - UBA: Paging RAM (Write)</b></figcaption>
+<p align="center"><b>Figure 70 - UBA: Paging RAM (Write)</b></p>
 </figure>
 
 <p>The format of the IO Bridge Paging Memory when read is summarized below.</p>
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/paging_read.png">
-  <figcaption><b>Figure 71 - UBA: Paging RAM (Read)</b></figcaption>
+<p align="center"><b>Figure 71 - UBA: Paging RAM (Read)</b></p>
 </figure>
 
 <p>The bit definitions of the Paging RAM are defined below. The
@@ -11905,7 +11905,7 @@ WHICH UNIBUS ADAPTER? (1,3,4):
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/uba/byteword.png">
-  <figcaption><b>Figure 72 - UBA: Byte and Word Translation into a 36-bit Word</b></figcaption>
+<p align="center"><b>Figure 72 - UBA: Byte and Word Translation into a 36-bit Word</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -12457,7 +12457,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs1.png">
-  <figcaption><b>Figure 73 - RH: Control and Status #1 Register (RHCS1)</b></figcaption>
+<p align="center"><b>Figure 73 - RH: Control and Status #1 Register (RHCS1)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -12712,7 +12712,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/wc.png">
-  <figcaption><b>Figure 74 - RH: Word Count Register (RHWC)</b></figcaption>
+<p align="center"><b>Figure 74 - RH: Word Count Register (RHWC)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -12766,7 +12766,7 @@ a 36-bit word is transferred, the address is decremented by two.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/ba.png">
-  <figcaption><b>Figure 75 - RH: Bus Address Register (RPBA)</b></figcaption>
+<p align="center"><b>Figure 75 - RH: Bus Address Register (RPBA)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -12843,7 +12843,7 @@ a 36-bit word is transferred, the address is decremented by two.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/cs2.png">
-  <figcaption><b>Figure 76 - RH: Control and Status Register #2 (RHCS2)</b></figcaption>
+<p align="center"><b>Figure 76 - RH: Control and Status Register #2 (RHCS2)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -13234,7 +13234,7 @@ a 36-bit word is transferred, the address is decremented by two.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rh11/db.png">
-  <figcaption><b>Figure 77 - RH: Data Buffer Register (RPDB)</b></figcaption>
+<p align="center"><b>Figure 77 - RH: Data Buffer Register (RPDB)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -13382,7 +13382,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rp/Massbus_disk_controller.png">
-  <figcaption><b>Figure 78 - RP: Massbus Disk Controller Block Diagram</b></figcaption>
+<p align="center"><b>Figure 78 - RP: Massbus Disk Controller Block Diagram</b></p>
 </figure>
 
 <p>Unlike a genuine DEC Massbus-based system whereas each disk drive has
@@ -13705,7 +13705,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rp/disk_addresssing.png">
-  <figcaption><b>Figure 79 - RP: Massbus Disk Addressing</b></figcaption>
+<p align="center"><b>Figure 79 - RP: Massbus Disk Addressing</b></p>
 </figure>
 
 <h2>12.4 RP: Device Registers Summary</h2>
@@ -13916,7 +13916,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rp/cs1.png">
-  <figcaption><b>Figure 80 - RP: Control and Status Register #1 (RPCS1)</b></figcaption>
+<p align="center"><b>Figure 80 - RP: Control and Status Register #1 (RPCS1)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -14160,7 +14160,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rp/da.png">
-  <figcaption><b>Figure 81 - RP: Disk Address Register (RPDA)</b></figcaption>
+<p align="center"><b>Figure 81 - RP: Disk Address Register (RPDA)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -14227,7 +14227,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rp/ds.png">
-  <figcaption><b>Figure 82 - RP: Drive Status Register (RPDS)</b></figcaption>
+<p align="center"><b>Figure 82 - RP: Drive Status Register (RPDS)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -14554,7 +14554,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rp/er1.png">
-  <figcaption><b>Figure 83 - RP: Error Register #1 (RPER1)</b></figcaption>
+<p align="center"><b>Figure 83 - RP: Error Register #1 (RPER1)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -14927,7 +14927,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rp/as.png">
-  <figcaption><b>Figure 84 - RP: Attention Summary Register (RPAS)</b></figcaption>
+<p align="center"><b>Figure 84 - RP: Attention Summary Register (RPAS)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -15093,7 +15093,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/la.png">
-  <figcaption><b>Figure 85 - RP: Look Ahead Register (RPLA)</b></figcaption>
+<p align="center"><b>Figure 85 - RP: Look Ahead Register (RPLA)</b></p>
 </figure>
 
 <table border="1 "align="center">
@@ -15212,7 +15212,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/mr.png">
-  <figcaption><b>Figure 86 - RP: Maintenance Register (RPMR)</b></figcaption>
+<p align="center"><b>Figure 86 - RP: Maintenance Register (RPMR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -15469,7 +15469,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/dt.png">
-  <figcaption><b>Figure 87 - RP: Drive Type Register (RPDT)</b></figcaption>
+<p align="center"><b>Figure 87 - RP: Drive Type Register (RPDT)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -15573,7 +15573,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/sn.png">
-  <figcaption><b>Figure 88 - RP: Serial Number Register (RPSN)</b></figcaption>
+<p align="center"><b>Figure 88 - RP: Serial Number Register (RPSN)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -15641,7 +15641,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/of.png">
-  <figcaption><b>Figure 89 - RP: Offset Register (RPOF)</b></figcaption>
+<p align="center"><b>Figure 89 - RP: Offset Register (RPOF)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -15838,7 +15838,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/dc.png">
-  <figcaption><b>Figure 90 - RP: Desired Cylinder Register (RPDC)</b></figcaption>
+<p align="center"><b>Figure 90 - RP: Desired Cylinder Register (RPDC)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -15896,7 +15896,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/cc.png">
-  <figcaption><b>Figure 91 - RP: Current Cylinder Register (RPCC)</b></figcaption>
+<p align="center"><b>Figure 91 - RP: Current Cylinder Register (RPCC)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -15968,7 +15968,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er2.png">
-  <figcaption><b>Figure 92 - RP: Error Status #2 (RPER2)</b></figcaption>
+<p align="center"><b>Figure 92 - RP: Error Status #2 (RPER2)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -16270,7 +16270,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/er3.png">
-  <figcaption><b>Figure 93 - RP: Error Status #3 (RPER3)</b></figcaption>
+<p align="center"><b>Figure 93 - RP: Error Status #3 (RPER3)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -16503,7 +16503,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ec1.png">
-  <figcaption><b>Figure 94 - RP: Error Position Register (RPEC1)</b></figcaption>
+<p align="center"><b>Figure 94 - RP: Error Position Register (RPEC1)</b></p>
 </figure>
 
 <table border="1" align="center" align="center">
@@ -16552,7 +16552,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/rpxx/ec2.png">
-  <figcaption><b>Figure 95 - RP: Error Pattern Register (RPEC2)</b></figcaption>
+<p align="center"><b>Figure 95 - RP: Error Pattern Register (RPEC2)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -17401,7 +17401,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/cs1.png">
-  <figcaption><b>Figure 96 - MT: Control and Status Register #1 (MTCS1)</b></figcaption>
+<p align="center"><b>Figure 96 - MT: Control and Status Register #1 (MTCS1)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -17639,7 +17639,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/fc.png">
-  <figcaption><b>Figure 97 - MT: Frame Register (MTFC)</b></figcaption>
+<p align="center"><b>Figure 97 - MT: Frame Register (MTFC)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -17696,7 +17696,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/ds.png">
-  <figcaption><b>Figure 98 - MT: Drive Status Register (MTDS)</b></figcaption>
+<p align="center"><b>Figure 98 - MT: Drive Status Register (MTDS)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -18079,7 +18079,7 @@ Sheet MBI 10 and Sheet MBI 11.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/er.png">
-  <figcaption><b>Figure 99 - MT: Error Register (MTER)</b></figcaption>
+<p align="center"><b>Figure 99 - MT: Error Register (MTER)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -18510,7 +18510,7 @@ Sheet MBI 10 and Sheet MBI 11.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/as.png">
-  <figcaption><b>Figure 100 - MT: Attention Summary Register (MTAS)</b></figcaption>
+<p align="center"><b>Figure 100 - MT: Attention Summary Register (MTAS)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -18638,7 +18638,7 @@ Sheet MBI 10 and Sheet MBI 11.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/cc.png">
-  <figcaption><b>Figure 101 - MT: Character Check (MTCC)</b></figcaption>
+<p align="center"><b>Figure 101 - MT: Character Check (MTCC)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -18701,7 +18701,7 @@ Sheet MBI 10 and Sheet MBI 11.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/mr.png">
-  <figcaption><b>Figure 102 - MT: Maintenance Register (MTMR)</b></figcaption>
+<p align="center"><b>Figure 102 - MT: Maintenance Register (MTMR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -18960,7 +18960,7 @@ Sheet MBI 10 and Sheet MBI 11.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/dt.png">
-  <figcaption><b>Figure 103 - MT: Drive Type Register (MTDT)</b></figcaption>
+<p align="center"><b>Figure 103 - MT: Drive Type Register (MTDT)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -19155,7 +19155,7 @@ Sheet MBI 10 and Sheet MBI 11.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/sn.png">
-  <figcaption><b>Figure 104 - MT: Serial Number Register (MTSN)</b></figcaption>
+<p align="center"><b>Figure 104 - MT: Serial Number Register (MTSN)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -19221,7 +19221,7 @@ Sheet MBI 10 and Sheet MBI 11.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/tc.png">
-  <figcaption><b>Figure 105 - MT: Tape Control Register (MTTC)</b></figcaption>
+<p align="center"><b>Figure 105 - MT: Tape Control Register (MTTC)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -20727,7 +20727,7 @@ Sheet MBI 10 and Sheet MBI 11.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/coredump_format.png">
-  <figcaption><b>Figure 106 - MT: Tape Format: PDP-10 Core Dump Format</b></figcaption>
+<p align="center"><b>Figure 106 - MT: Tape Format: PDP-10 Core Dump Format</b></p>
 </figure>
 
 <h3>13.7.2 MT: Tape Format: PDP-10 Seven Track Format</h3>
@@ -20748,7 +20748,7 @@ Sheet MBI 10 and Sheet MBI 11.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/7trk_format.png">
-  <figcaption><b>Figure 107 - MT: Tape Format: PDP-10 Seven Track Format</b></figcaption>
+<p align="center"><b>Figure 107 - MT: Tape Format: PDP-10 Seven Track Format</b></p>
 </figure>
 
 <h3>13.7.3 MT: Tape Format: PDP-10 ASCII Format</h3>
@@ -20774,7 +20774,7 @@ Sheet MBI 10 and Sheet MBI 11.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/ascii_format.png">
-  <figcaption><b>Figure 108 - MT: Tape Format: PDP-10 ASCII Format</b></figcaption>
+<p align="center"><b>Figure 108 - MT: Tape Format: PDP-10 ASCII Format</b></p>
 </figure>
 
 <h3>13.7.4 MT: Tape Format: PDP-10 Compatible Format</h3>
@@ -20801,7 +20801,7 @@ Sheet MBI 10 and Sheet MBI 11.
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mt/compat_format.png">
-  <figcaption><b>Figure 109 - MT: Tape Format: PDP-10 Compatible Format</b></figcaption>
+<p align="center"><b>Figure 109 - MT: Tape Format: PDP-10 Compatible Format</b></p>
 </figure>
 
 <h3>13.7.5 MT: Tape Format: PDP-11 Normal Tape Format</h3>
@@ -20991,7 +20991,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11.png">
-  <figcaption><b>Figure 110 - DZ: DZ11 Block Diagram</b></figcaption>
+<p align="center"><b>Figure 110 - DZ: DZ11 Block Diagram</b></p>
 </figure>
 
 <p>The DZ11 module is fully parameterized for IO Base Address,
@@ -21184,7 +21184,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/csr.png">
-  <figcaption><b>Figure 111 - DZ: Control and Status Register (DZCSR) </b></figcaption>
+<p align="center"><b>Figure 111 - DZ: Control and Status Register (DZCSR) </b></p>
 </figure>
 
 <table border="1" align="center">
@@ -21414,7 +21414,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/rbuf.png">
-  <figcaption><b>Figure 112 - DZ: Receiver Buffer Register (DZRBUF)</b></figcaption>
+<p align="center"><b>Figure 112 - DZ: Receiver Buffer Register (DZRBUF)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -21519,7 +21519,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/lpr.png">
-  <figcaption><b>Figure 113 - DZ: Line Parameter Register (DZLPR)</b></figcaption>
+<p align="center"><b>Figure 113 - DZ: Line Parameter Register (DZLPR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -21727,7 +21727,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/tcr.png">
-  <figcaption><b>Figure 114 - DZ: Transmit Control Register (DZTCR)</b></figcaption>
+<p align="center"><b>Figure 114 - DZ: Transmit Control Register (DZTCR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -21800,7 +21800,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/msr.png">
-  <figcaption><b>Figure 115 - DZ: Modem Status Register (DZMSR)</b></figcaption>
+<p align="center"><b>Figure 115 - DZ: Modem Status Register (DZMSR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -21859,7 +21859,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dz11/tdr.png">
-  <figcaption><b>Figure 116 - DZ: Transmit Data Register (DZTDR)</b></figcaption>
+<p align="center"><b>Figure 116 - DZ: Transmit Data Register (DZTDR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -22094,7 +22094,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/csra_reg_def.png">
-  <figcaption><b>Figure 117 - LP: Control/Status Register A (LPCSRA)</b></figcaption>
+<p align="center"><b>Figure 117 - LP: Control/Status Register A (LPCSRA)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -22524,7 +22524,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/csrb_reg_def.png">
-  <figcaption><b>Figure 118 - LP: Control/Status Register B (LPCSRB)</b></figcaption>
+<p align="center"><b>Figure 118 - LP: Control/Status Register B (LPCSRB)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -22921,7 +22921,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/bar_reg_def.png">
-  <figcaption><b>Figure 119 - LP: Bus Address Register (LPBAR)</b></figcaption>
+<p align="center"><b>Figure 119 - LP: Bus Address Register (LPBAR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -22970,7 +22970,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/bctr_reg_def.png">
-  <figcaption><b>Figure 120 - LP: Byte Count Register (LPBCTR)</b></figcaption>
+<p align="center"><b>Figure 120 - LP: Byte Count Register (LPBCTR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -23015,7 +23015,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/pctr_reg_def.png">
-  <figcaption><b>Figure 121 - LP: Page Count Register (LPPCTR)</b></figcaption>
+<p align="center"><b>Figure 121 - LP: Page Count Register (LPPCTR)</b></p>
 </figure>
 
 <p>The Page Count Register is word addressable only.</p>
@@ -23075,7 +23075,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/ramd_reg_def.png">
-  <figcaption><b>Figure 122 - LP: RAM Data Register (LPRAMD)</b></figcaption>
+<p align="center"><b>Figure 122 - LP: RAM Data Register (LPRAMD)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -23185,7 +23185,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/cctr_cbuf_reg_def.png">
-  <figcaption><b>Figure 123 - LP: Column Counter Register (LPCCTR) / Character Buffer Register (LPCBUF)</b></figcaption>
+<p align="center"><b>Figure 123 - LP: Column Counter Register (LPCCTR) / Character Buffer Register (LPCBUF)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -23255,7 +23255,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp20/cksm_pdat_reg_def.png">
-  <figcaption><b>Figure 124 - LP: Printer Data Register (LPPDAT) / Checksum Register (LPCKSM)</b></figcaption>
+<p align="center"><b>Figure 124 - LP: Printer Data Register (LPPDAT) / Checksum Register (LPCKSM)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -23702,7 +23702,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp26/lp26.png">
-  <figcaption><b>Figure 125 - LP: LP26 Printer Photo</b></figcaption>
+<p align="center"><b>Figure 125 - LP: LP26 Printer Photo</b></p>
 </figure>
 
 <h2>16.2 LP: LP26 Vertical Format Units</h2>
@@ -23761,7 +23761,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/lp26/data_mung.png">
-  <figcaption><b>Figure 126 - LP: LP26 Printer Data Munging</b></figcaption>
+<p align="center"><b>Figure 126 - LP: LP26 Printer Data Munging</b></p>
 </figure>
 
 <p>Note: Not only are the bits munged, the bits are renumbered from
@@ -24456,14 +24456,14 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/sdlc_protocol.png">
-  <figcaption><b>Figure 127 - DUP: SDLC/ADCCP Protocol</b></figcaption>
+<p align="center"><b>Figure 127 - DUP: SDLC/ADCCP Protocol</b></p>
 </figure>
 
 <h3>17.1.2 DUP: DDCMP/BISYNC Protocol</h3>
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/ddcmp_protocol.png">
-  <figcaption><b>Figure 128 - DUP: DDCMP/BISYNC Protocol</b></figcaption>
+<p align="center"><b>Figure 128 - DUP: DDCMP/BISYNC Protocol</b></p>
 </figure>
 
 <h2>17.2 DUP: DUP11 Registers</h2>
@@ -24482,7 +24482,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/rxcsr.png">
-  <figcaption><b>Figure 129 - DUP: Receiver Control/Status Register (RXCSR)</b></figcaption>
+<p align="center"><b>Figure 129 - DUP: Receiver Control/Status Register (RXCSR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -24888,7 +24888,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/rxdbuf.png">
-  <figcaption><b>Figure 130 - DUP: Received Data Buffer (RXDBUF)</b></figcaption>
+<p align="center"><b>Figure 130 - DUP: Received Data Buffer (RXDBUF)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -25134,7 +25134,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/parcsr.png">
-  <figcaption><b>Figure 131 - DUP: Parameter Control/Status Register (PARCSR)</b></figcaption>
+<p align="center"><b>Figure 131 - DUP: Parameter Control/Status Register (PARCSR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -25286,7 +25286,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/txcsr.png">
-  <figcaption><b>Figure 132 - DUP: Transmitter Control/Status Register (TXCSR)</b></figcaption>
+<p align="center"><b>Figure 132 - DUP: Transmitter Control/Status Register (TXCSR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -25681,7 +25681,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/txdbuf.png">
-  <figcaption><b>Figure 133 - DUP: Transmitter Data Buffer (TXDBUF)</b></figcaption>
+<p align="center"><b>Figure 133 - DUP: Transmitter Data Buffer (TXDBUF)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -26196,7 +26196,7 @@ DSDUAB0 DECSYSTEM 2020 DUP-11 DIAGNOSTICS                          <span style="
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/kmc11/kmc_ubaregs.png">
-  <figcaption><b>Figure 134 - KMC: Register Set</b></figcaption>
+<p align="center"><b>Figure 134 - KMC: Register Set</b></p>
 </figure>
 
 <h3>18.1.2 KMC: Maintenance Register</h3>
@@ -26687,7 +26687,7 @@ DSDUAB0 DECSYSTEM 2020 DUP-11 DIAGNOSTICS                          <span style="
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/kmc11/kmc_nprc.png">
-  <figcaption><b>Figure 135 - KMC: NPR Control Register (KMCNPRC)</b></figcaption>
+<p align="center"><b>Figure 135 - KMC: NPR Control Register (KMCNPRC)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -26838,7 +26838,7 @@ DSDUAB0 DECSYSTEM 2020 DUP-11 DIAGNOSTICS                          <span style="
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/kmc11/kmc_misc.png">
-  <figcaption><b>Figure 136 - KMC: MISC Register (KMCMISC)</b></figcaption>
+<p align="center"><b>Figure 136 - KMC: MISC Register (KMCMISC)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -27353,7 +27353,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ube/ubedb.png">
-  <figcaption><b>Figure 137 - UBE: Data Buffer Register (UBEDB)</b></figcaption>
+<p align="center"><b>Figure 137 - UBE: Data Buffer Register (UBEDB)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -27405,7 +27405,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ube/ubecc.png">
-  <figcaption><b>Figure 138 - UBE: Cycle Count Register (UBECC)</b></figcaption>
+<p align="center"><b>Figure 138 - UBE: Cycle Count Register (UBECC)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -27464,7 +27464,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ube/ubeba.png">
-  <figcaption><b>Figure 139 - UBE: Buffer Address Register (UBEBA</b></figcaption>
+<p align="center"><b>Figure 139 - UBE: Buffer Address Register (UBEBA</b></p>
 </figure>
 
 
@@ -27523,7 +27523,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ube/ubecsr1.png">
-  <figcaption><b>Figure 140 - UBE: Control/Status Register #1 (UBECSR1)</b></figcaption>
+<p align="center"><b>Figure 140 - UBE: Control/Status Register #1 (UBECSR1)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -27822,7 +27822,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ube/ubeclr.png">
-  <figcaption><b>Figure 141 - UBE: Clear Error Register (UBECLR)</b></figcaption>
+<p align="center"><b>Figure 141 - UBE: Clear Error Register (UBECLR)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -27882,7 +27882,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ube/ubecsr2.png">
-  <figcaption><b>Figure 142 - UBE: Control/Status Register #2 (UBECSR2)</b></figcaption>
+<p align="center"><b>Figure 142 - UBE: Control/Status Register #2 (UBECSR2)</b></p>
 </figure>
 
 <table border="1" align="center">
@@ -28137,7 +28137,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ube/ubesimgo.png">
-  <figcaption><b>Figure 143 - UBE: Simultaneous GO Register (SIMGO)</b></figcaption>
+<p align="center"><b>Figure 143 - UBE: Simultaneous GO Register (SIMGO)</b></p>
 </figure>
 
 <table border="1" align="center">
