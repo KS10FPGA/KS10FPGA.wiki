@@ -2008,14 +2008,14 @@ SPDX-License-Identifier: GPL-2.0
     <figure align="center">
       <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ks10.png" width="317" height="593">
 <p align="center"><b>Figure 1 - The DEC KS10</b></p>
-      <p>(Photo from LCM)</p>
+      <p align="center">(Photo from LCM)</p>
     </figure>
   </td>
   <td>
     <figure align="center">
       <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ks10-open.png" width="317" height="593">
 <p align="center"><b>Figure 2 - The DEC KS10 with Covers Removed</b></p>
-      <p>(Photo from RICM)</p>
+      <p align="center">(Photo from RICM)</p>
     </figure>
   </td>
 </table>
