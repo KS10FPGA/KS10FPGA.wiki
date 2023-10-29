@@ -38,340 +38,340 @@ Filename: TOC.md
 </p>
 
 <h1>Table of Contents</h1>
-<p>
-&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;KS10&nbsp;FPGA&nbsp;Project<br>
-&nbsp;&nbsp;1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Project&nbsp;Goals<br>
-&nbsp;&nbsp;1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;DEC&nbsp;KS10<br>
-&nbsp;&nbsp;1.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;KS10&nbsp;FPGA<br>
-&nbsp;&nbsp;1.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KS10&nbsp;FPGA&nbsp;Status<br>
-&nbsp;&nbsp;1.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DEC&nbsp;KS10&nbsp;Documentation<br>
-&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;Host&nbsp;Computer&nbsp;System<br>
-&nbsp;&nbsp;2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cloning&nbsp;the&nbsp;KS10&nbsp;FPGA&nbsp;Github&nbsp;Repository<br>
-&nbsp;&nbsp;2.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;Installation&nbsp;Tree<br>
-&nbsp;&nbsp;2.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Building&nbsp;the&nbsp;Console&nbsp;Processor&nbsp;Executable<br>
-&nbsp;&nbsp;2.3.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cygwin&nbsp;Software&nbsp;Build<br>
-&nbsp;&nbsp;2.3.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Windows&nbsp;Subsystem&nbsp;for&nbsp;Linux&nbsp;(WSL)&nbsp;Software&nbsp;Build<br>
-&nbsp;&nbsp;2.3.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;On&nbsp;Target&nbsp;Software&nbsp;Build<br>
-&nbsp;&nbsp;2.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FPGA&nbsp;Firmware&nbsp;Tooling<br>
-&nbsp;&nbsp;2.4.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Quartus&nbsp;18.1&nbsp;for&nbsp;Windows&nbsp;FPGA&nbsp;Firmware&nbsp;Build&nbsp;Process<br>
-&nbsp;&nbsp;2.4.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Quartus&nbsp;21.1&nbsp;for&nbsp;Windows&nbsp;FPGA&nbsp;Firmware&nbsp;Build&nbsp;Process<br>
-&nbsp;&nbsp;2.4.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Quartus&nbsp;21.1&nbsp;for&nbsp;Linux/WSL&nbsp;FPGA&nbsp;Firmware&nbsp;Build&nbsp;Process<br>
-&nbsp;&nbsp;2.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Building&nbsp;the&nbsp;FPGA&nbsp;Firmware<br>
-&nbsp;&nbsp;2.5.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FPGA&nbsp;Firmware&nbsp;Build&nbsp;Rules<br>
-&nbsp;&nbsp;2.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Building&nbsp;the&nbsp;Custom&nbsp;KS10&nbsp;Development&nbsp;Tools<br>
-&nbsp;&nbsp;2.6.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;asm10<br>
-&nbsp;&nbsp;2.6.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tapeutils<br>
-&nbsp;&nbsp;2.6.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sav2verilog<br>
-&nbsp;&nbsp;2.6.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Merge18&nbsp;and&nbsp;merge36<br>
-&nbsp;&nbsp;2.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Co-simulating&nbsp;the&nbsp;FPGA&nbsp;RTL&nbsp;and&nbsp;PDP-10&nbsp;Software<br>
-&nbsp;&nbsp;2.7.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Simulating&nbsp;with&nbsp;ModelSim<br>
-&nbsp;&nbsp;2.7.1.1&nbsp;&nbsp;&nbsp;&nbsp;ModelSim&nbsp;Limitations<br>
-&nbsp;&nbsp;2.7.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Simulating&nbsp;with&nbsp;QuestaSim<br>
-&nbsp;&nbsp;2.7.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Simulation&nbsp;using&nbsp;Icarus&nbsp;Verilog<br>
-&nbsp;&nbsp;2.7.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Co-simulating&nbsp;FPGA&nbsp;and&nbsp;PDP-10&nbsp;Software<br>
-&nbsp;&nbsp;2.7.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Extracting&nbsp;the&nbsp;RED&nbsp;PACK&nbsp;from&nbsp;Magtape<br>
-&nbsp;&nbsp;2.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Extracting&nbsp;the&nbsp;KS10&nbsp;Diagnostics&nbsp;from&nbsp;Magtape<br>
-&nbsp;&nbsp;2.9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Initializing&nbsp;the&nbsp;RP06&nbsp;Disk&nbsp;Drives<br>
-&nbsp;&nbsp;2.9.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Background<br>
-&nbsp;&nbsp;2.9.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Disk&nbsp;Partitioning<br>
-&nbsp;&nbsp;2.9.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Disk&nbsp;Formatting<br>
-&nbsp;&nbsp;2.9.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cygwin&nbsp;Programming&nbsp;Procedure<br>
-&nbsp;&nbsp;2.9.4.1&nbsp;&nbsp;&nbsp;&nbsp;Step&nbsp;1:&nbsp;Select&nbsp;the&nbsp;disk&nbsp;device<br>
-&nbsp;&nbsp;2.9.4.2&nbsp;&nbsp;&nbsp;&nbsp;Step&nbsp;2:&nbsp;Programming&nbsp;the&nbsp;selected&nbsp;disk&nbsp;device<br>
-&nbsp;&nbsp;2.9.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WSL&nbsp;Programming&nbsp;Procedure<br>
-&nbsp;&nbsp;2.9.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linux&nbsp;Programming&nbsp;Procedure<br>
-&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console&nbsp;Processor<br>
-&nbsp;&nbsp;3.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Status<br>
-&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console&nbsp;Hardware<br>
-&nbsp;&nbsp;4.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Target&nbsp;Hardware<br>
-&nbsp;&nbsp;4.1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DE10-NANO&nbsp;Development&nbsp;Kit<br>
-&nbsp;&nbsp;4.1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Intel&nbsp;Cyclone&nbsp;5&nbsp;System&nbsp;on&nbsp;a&nbsp;Chip<br>
-&nbsp;&nbsp;4.1.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KS10&nbsp;FPGA&nbsp;Daughter&nbsp;Board<br>
-&nbsp;&nbsp;4.1.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;USB&nbsp;Hub<br>
-&nbsp;&nbsp;4.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Schematic&nbsp;and&nbsp;PWB&nbsp;Layout&nbsp;Design&nbsp;Information<br>
-&nbsp;&nbsp;4.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;My&nbsp;Target&nbsp;Configuration<br>
-&nbsp;&nbsp;4.3.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WiFi<br>
-&nbsp;&nbsp;4.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Other&nbsp;Issues&nbsp;that&nbsp;needed&nbsp;to&nbsp;be&nbsp;solved.<br>
-&nbsp;&nbsp;4.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hardware&nbsp;Status<br>
-&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BUS:&nbsp;KS10&nbsp;Backplane&nbsp;Bus&nbsp;Cycles<br>
-&nbsp;&nbsp;5.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BUS:&nbsp;KS10&nbsp;Address&nbsp;Bus<br>
-&nbsp;&nbsp;5.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BUS:&nbsp;KS10&nbsp;Data&nbsp;Bus<br>
-&nbsp;&nbsp;5.2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BUS:&nbsp;KS10&nbsp;Bus&nbsp;Cycles<br>
-&nbsp;&nbsp;5.2.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BUS:&nbsp;KS10&nbsp;Memory&nbsp;Read&nbsp;and&nbsp;Write&nbsp;Cycles<br>
-&nbsp;&nbsp;5.2.2.1&nbsp;&nbsp;&nbsp;&nbsp;BUS:&nbsp;KS10&nbsp;Memory&nbsp;Read&nbsp;Cycle<br>
-&nbsp;&nbsp;5.2.2.2&nbsp;&nbsp;&nbsp;&nbsp;BUS:&nbsp;KS10&nbsp;Memory&nbsp;Write&nbsp;Cycle<br>
-&nbsp;&nbsp;5.2.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BUS:&nbsp;KS10&nbsp;IO&nbsp;Read&nbsp;and&nbsp;Write&nbsp;Cycle<br>
-&nbsp;&nbsp;5.2.3.1&nbsp;&nbsp;&nbsp;&nbsp;BUS:&nbsp;KS10&nbsp;Word&nbsp;IO&nbsp;Read&nbsp;Cycle&nbsp;(36-bit&nbsp;or&nbsp;16-bit)<br>
-&nbsp;&nbsp;5.2.3.2&nbsp;&nbsp;&nbsp;&nbsp;BUS:&nbsp;KS10&nbsp;Byte&nbsp;IO&nbsp;Read&nbsp;Cycle<br>
-&nbsp;&nbsp;5.2.3.3&nbsp;&nbsp;&nbsp;&nbsp;BUS:&nbsp;KS10&nbsp;Word&nbsp;IO&nbsp;Write&nbsp;Cycle&nbsp;(36-bit&nbsp;or&nbsp;16-bit)<br>
-&nbsp;&nbsp;5.2.3.4&nbsp;&nbsp;&nbsp;&nbsp;BUS:&nbsp;KS10&nbsp;Byte&nbsp;IO&nbsp;Write&nbsp;Cycle<br>
-&nbsp;&nbsp;5.2.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BUS:&nbsp;KS10&nbsp;Who&nbsp;Are&nbsp;You&nbsp;(WRU)&nbsp;Cycle<br>
-&nbsp;&nbsp;5.2.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BUS:&nbsp;KS10&nbsp;Interrupt&nbsp;Vector&nbsp;Cycle<br>
-&nbsp;&nbsp;5.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BUS:&nbsp;KS10&nbsp;Interrupt&nbsp;Sequence<br>
-&nbsp;&nbsp;6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Console&nbsp;Interface<br>
-&nbsp;&nbsp;6.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Interface&nbsp;Register&nbsp;Set<br>
-&nbsp;&nbsp;6.1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Console&nbsp;Address&nbsp;Register&nbsp;(CONAR)<br>
-&nbsp;&nbsp;6.1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Console&nbsp;Data&nbsp;Register&nbsp;(CONDR)<br>
-&nbsp;&nbsp;6.1.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Console&nbsp;Instruction&nbsp;Register&nbsp;(CONIR)<br>
-&nbsp;&nbsp;6.1.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Console&nbsp;Control/Status&nbsp;Register&nbsp;(CONCSR)<br>
-&nbsp;&nbsp;6.1.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;DZ11&nbsp;Console&nbsp;Control&nbsp;Register&nbsp;(DZCCR)<br>
-&nbsp;&nbsp;6.1.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;LP20&nbsp;Console&nbsp;Control&nbsp;Register&nbsp;(LPCCR)<br>
-&nbsp;&nbsp;6.1.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;Magtape&nbsp;Console&nbsp;Control&nbsp;Register&nbsp;(MTCCR)<br>
-&nbsp;&nbsp;6.1.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;RP&nbsp;Console&nbsp;Control&nbsp;Register&nbsp;(RPCCR)<br>
-&nbsp;&nbsp;6.1.9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;DUP11&nbsp;Console&nbsp;Control&nbsp;Register&nbsp;(DUPCCR)<br>
-&nbsp;&nbsp;6.1.10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KMC11&nbsp;Control&nbsp;Register&nbsp;(KMCCCR)<br>
-&nbsp;&nbsp;6.1.11&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Breakpoint&nbsp;Address&nbsp;Registers&nbsp;(BRAR[0:3])<br>
-&nbsp;&nbsp;6.1.12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Breakpoint&nbsp;Mask&nbsp;Registers&nbsp;(BRMR[0:3])<br>
-&nbsp;&nbsp;6.1.13&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Instruction&nbsp;Trace&nbsp;Register&nbsp;(ITR)<br>
-&nbsp;&nbsp;6.1.14&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;PC&nbsp;and&nbsp;IR&nbsp;(PCIR)&nbsp;Registers<br>
-&nbsp;&nbsp;6.1.15&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;MT&nbsp;Data&nbsp;Interface&nbsp;Register&nbsp;(MTDIR)<br>
-&nbsp;&nbsp;6.1.16&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;MT&nbsp;Debug&nbsp;Register&nbsp;(MTDEBUG)<br>
-&nbsp;&nbsp;6.1.17&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;RP&nbsp;Debug&nbsp;Register&nbsp;(RPDEBUG)<br>
-&nbsp;&nbsp;6.1.18&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Firmware&nbsp;Version&nbsp;Register&nbsp;(FVR)<br>
-&nbsp;&nbsp;6.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Control&nbsp;Interface<br>
-&nbsp;&nbsp;6.2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;The&nbsp;RUN&nbsp;bit<br>
-&nbsp;&nbsp;6.2.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;The&nbsp;CONT&nbsp;bit<br>
-&nbsp;&nbsp;6.2.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;The&nbsp;EXEC&nbsp;bit<br>
-&nbsp;&nbsp;6.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Console&nbsp;Communications&nbsp;Area<br>
-&nbsp;&nbsp;6.3.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Halt&nbsp;Switch<br>
-&nbsp;&nbsp;6.3.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Keep&nbsp;Alive&nbsp;Word<br>
-&nbsp;&nbsp;6.3.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;CTY&nbsp;Input&nbsp;Word<br>
-&nbsp;&nbsp;6.3.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;CTY&nbsp;Output&nbsp;Word<br>
-&nbsp;&nbsp;6.3.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;KLINIK&nbsp;Input&nbsp;Word<br>
-&nbsp;&nbsp;6.3.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;KLINIK&nbsp;Output&nbsp;Word<br>
-&nbsp;&nbsp;6.3.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Boot&nbsp;RH11&nbsp;Address<br>
-&nbsp;&nbsp;6.3.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;KS10&nbsp;Boot&nbsp;Unit&nbsp;Number<br>
-&nbsp;&nbsp;6.3.9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;Magtape&nbsp;Parameters<br>
-&nbsp;&nbsp;6.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CON:&nbsp;Console&nbsp;Status<br>
-&nbsp;&nbsp;7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KS10:&nbsp;The&nbsp;KS10&nbsp;FPGA&nbsp;Block&nbsp;Diagram<br>
-&nbsp;&nbsp;8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;The&nbsp;KS10&nbsp;CPU<br>
-&nbsp;&nbsp;8.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Functional&nbsp;Blocks<br>
-&nbsp;&nbsp;8.1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Arithmetic&nbsp;Logic&nbsp;Unit&nbsp;(ALU)<br>
-&nbsp;&nbsp;8.1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Arithmetic&nbsp;Processor&nbsp;Flags&nbsp;(APR)<br>
-&nbsp;&nbsp;8.1.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Backplane&nbsp;Bus&nbsp;Interface&nbsp;(BUS)<br>
-&nbsp;&nbsp;8.1.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;DBM&nbsp;Multiplexer&nbsp;(DBM)<br>
-&nbsp;&nbsp;8.1.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;DBUS&nbsp;Multiplexer&nbsp;(DBUS)<br>
-&nbsp;&nbsp;8.1.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Byte&nbsp;Dispatch&nbsp;(DISP_BYTE)<br>
-&nbsp;&nbsp;8.1.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Next&nbsp;Instruction&nbsp;Dispatch&nbsp;(DISP_NI)<br>
-&nbsp;&nbsp;8.1.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Page&nbsp;Fail&nbsp;/&nbsp;Interrupt&nbsp;Dispatch&nbsp;(DISP_PF)<br>
-&nbsp;&nbsp;8.1.9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Console&nbsp;Interface&nbsp;(INTF)<br>
-&nbsp;&nbsp;8.1.10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Microsequencer&nbsp;(USEQ)<br>
-&nbsp;&nbsp;8.1.10.1&nbsp;&nbsp;&nbsp;CPU:&nbsp;Microsequencer&nbsp;Dispatch&nbsp;(DISPATCH)<br>
-&nbsp;&nbsp;8.1.10.2&nbsp;&nbsp;&nbsp;CPU:&nbsp;Microsequencer&nbsp;Skip&nbsp;(SKIP)<br>
-&nbsp;&nbsp;8.1.10.3&nbsp;&nbsp;&nbsp;CPU:&nbsp;Microsequencer&nbsp;Stack&nbsp;(STACK)<br>
-&nbsp;&nbsp;8.1.10.4&nbsp;&nbsp;&nbsp;CPU:&nbsp;Microsequencer&nbsp;Control&nbsp;ROM&nbsp;(CROM)<br>
-&nbsp;&nbsp;8.1.10.5&nbsp;&nbsp;&nbsp;CPU:&nbsp;Microsequencer&nbsp;Dispatch&nbsp;ROM&nbsp;(DROM)<br>
-&nbsp;&nbsp;8.1.11&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Non-existent&nbsp;Device&nbsp;(NXD)<br>
-&nbsp;&nbsp;8.1.12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Non-existent&nbsp;Memory&nbsp;(NXM)<br>
-&nbsp;&nbsp;8.1.13&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Pager&nbsp;(PAGER)<br>
-&nbsp;&nbsp;8.1.14&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;PC&nbsp;Flags&nbsp;(PCFLAGS)<br>
-&nbsp;&nbsp;8.1.15&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Priority&nbsp;Interrupt&nbsp;(PI)<br>
-&nbsp;&nbsp;8.1.16&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Previous&nbsp;Context&nbsp;(PXCT)<br>
-&nbsp;&nbsp;8.1.17&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;KS10&nbsp;RAM&nbsp;File&nbsp;(RAMFILE)<br>
-&nbsp;&nbsp;8.1.18&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Instruction&nbsp;Register&nbsp;(IR)<br>
-&nbsp;&nbsp;8.1.19&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Step&nbsp;Count&nbsp;Adder&nbsp;(SCAD)<br>
-&nbsp;&nbsp;8.1.20&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Interval&nbsp;Timer&nbsp;(TIMER)<br>
-&nbsp;&nbsp;8.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Performance&nbsp;/&nbsp;DSKFAA0&nbsp;Benchmark&nbsp;Summary<br>
-&nbsp;&nbsp;8.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CPU:&nbsp;Status<br>
-&nbsp;&nbsp;9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MEM:&nbsp;DEC&nbsp;KS10&nbsp;Memory&nbsp;Controller&nbsp;<br>
-&nbsp;&nbsp;9.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MEM:&nbsp;ADP&nbsp;Modifications&nbsp;to&nbsp;Memory&nbsp;Controller<br>
-&nbsp;&nbsp;9.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MEM:&nbsp;Memory&nbsp;Controller&nbsp;Register&nbsp;Set<br>
-&nbsp;&nbsp;9.2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MEM:&nbsp;Memory&nbsp;Status&nbsp;Register&nbsp;(MSR)<br>
-&nbsp;&nbsp;9.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MEM:&nbsp;SSRAM&nbsp;Memory&nbsp;Interface<br>
-&nbsp;&nbsp;9.3.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MEM:&nbsp;x18-bit&nbsp;SSRAM&nbsp;Interface<br>
-&nbsp;&nbsp;9.3.1.1&nbsp;&nbsp;&nbsp;&nbsp;MEM:&nbsp;SSRAM&nbsp;Read&nbsp;and&nbsp;Write&nbsp;Cycles<br>
-&nbsp;&nbsp;9.3.1.1.1&nbsp;&nbsp;MEM:&nbsp;SSRAM&nbsp;Read&nbsp;Cycle<br>
-&nbsp;&nbsp;9.3.1.2&nbsp;&nbsp;&nbsp;&nbsp;MEM:&nbsp;SSRAM&nbsp;Write&nbsp;Cycle<br>
-&nbsp;&nbsp;9.3.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MEM:&nbsp;36-bit&nbsp;SSRAM&nbsp;Interface<br>
-&nbsp;&nbsp;9.3.2.1&nbsp;&nbsp;&nbsp;&nbsp;MEM:&nbsp;SSRAM&nbsp;Read&nbsp;Cycle<br>
-&nbsp;&nbsp;9.3.2.2&nbsp;&nbsp;&nbsp;&nbsp;MEM:&nbsp;SSRAM&nbsp;Write&nbsp;Cycle<br>
-&nbsp;&nbsp;9.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MEM:&nbsp;Status<br>
-&nbsp;&nbsp;10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBA:&nbsp;IO&nbsp;Bus&nbsp;Bridge<br>
-&nbsp;&nbsp;10.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBA:&nbsp;Register&nbsp;Set<br>
-&nbsp;&nbsp;10.1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBA:&nbsp;Status&nbsp;Register&nbsp;(UBASR)<br>
-&nbsp;&nbsp;10.1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBA:&nbsp;Maintenance&nbsp;Register&nbsp;(UBAMR)<br>
-&nbsp;&nbsp;10.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBA:&nbsp;Address&nbsp;Translation&nbsp;(Paging)<br>
-&nbsp;&nbsp;10.2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBA:&nbsp;Paging&nbsp;Memory&nbsp;(UBAPAG)<br>
-&nbsp;&nbsp;10.2.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBA:&nbsp;Page&nbsp;Failure<br>
-&nbsp;&nbsp;10.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBA:&nbsp;IO&nbsp;Data&nbsp;Translation<br>
-&nbsp;&nbsp;10.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBA:&nbsp;DSUBA&nbsp;Transcripts<br>
-&nbsp;&nbsp;10.4.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBA:&nbsp;DSUBA&nbsp;Transcript&nbsp;With&nbsp;No&nbsp;UBEs&nbsp;Attached<br>
-&nbsp;&nbsp;10.4.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBA:&nbsp;DSUBA&nbsp;Transcript&nbsp;With&nbsp;UBEs&nbsp;Attached<br>
-&nbsp;&nbsp;10.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBA:&nbsp;Status<br>
-&nbsp;&nbsp;11&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RH:&nbsp;Massbus&nbsp;Controller<br>
-&nbsp;&nbsp;11.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RH:&nbsp;Register&nbsp;Set&nbsp;Summary<br>
-&nbsp;&nbsp;11.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RH:&nbsp;Massbus&nbsp;Register&nbsp;Set<br>
-&nbsp;&nbsp;11.2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RH:&nbsp;Control&nbsp;and&nbsp;Status&nbsp;#1&nbsp;(RHCS1)&nbsp;Register<br>
-&nbsp;&nbsp;11.2.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RH:&nbsp;Word&nbsp;Count&nbsp;(RHWC)&nbsp;Register<br>
-&nbsp;&nbsp;11.2.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RH:&nbsp;Bus&nbsp;Address&nbsp;(RHBA)&nbsp;Register<br>
-&nbsp;&nbsp;11.2.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RH:&nbsp;Control&nbsp;and&nbsp;Status&nbsp;#2&nbsp;(RHCS2)&nbsp;Register<br>
-&nbsp;&nbsp;11.2.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RH:&nbsp;Data&nbsp;Buffer&nbsp;(RHDB)&nbsp;Register<br>
-&nbsp;&nbsp;11.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RH:&nbsp;Interrupts<br>
-&nbsp;&nbsp;11.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RH:&nbsp;Status<br>
-&nbsp;&nbsp;12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Massbus&nbsp;Disk&nbsp;Controller&nbsp;(RP)<br>
-&nbsp;&nbsp;12.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Massbus&nbsp;Disk&nbsp;Controller&nbsp;Implementation<br>
-&nbsp;&nbsp;12.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Disk&nbsp;Parameters<br>
-&nbsp;&nbsp;12.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Compatibility&nbsp;between&nbsp;Massbus&nbsp;Disk&nbsp;Drives&nbsp;and&nbsp;the&nbsp;SD&nbsp;Card<br>
-&nbsp;&nbsp;12.3.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Sector&nbsp;Size<br>
-&nbsp;&nbsp;12.3.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Sector&nbsp;Addressing<br>
-&nbsp;&nbsp;12.3.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Data&nbsp;Transfer&nbsp;Rates<br>
-&nbsp;&nbsp;12.3.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Seek&nbsp;time&nbsp;and&nbsp;Search&nbsp;Time<br>
-&nbsp;&nbsp;12.3.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Partial&nbsp;Reads&nbsp;and&nbsp;Writes<br>
-&nbsp;&nbsp;12.3.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;The&nbsp;RP06&nbsp;Disk&nbsp;in&nbsp;Detail<br>
-&nbsp;&nbsp;12.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Device&nbsp;Registers&nbsp;Summary<br>
-&nbsp;&nbsp;12.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Register&nbsp;Set<br>
-&nbsp;&nbsp;12.5.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Control&nbsp;and&nbsp;Status&nbsp;#1&nbsp;Register&nbsp;(RPCS1)<br>
-&nbsp;&nbsp;12.5.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Disk&nbsp;Address&nbsp;Register&nbsp;(RPDA)<br>
-&nbsp;&nbsp;12.5.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Drive&nbsp;Status&nbsp;Register&nbsp;(RPDS)<br>
-&nbsp;&nbsp;12.5.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Error&nbsp;#1&nbsp;Register&nbsp;(RPER1)<br>
-&nbsp;&nbsp;12.5.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Attention&nbsp;Summary&nbsp;Register&nbsp;(RPAS)<br>
-&nbsp;&nbsp;12.5.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Look&nbsp;Ahead&nbsp;Register&nbsp;(RPLA)<br>
-&nbsp;&nbsp;12.5.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Maintenance&nbsp;Register&nbsp;(RPMR)<br>
-&nbsp;&nbsp;12.5.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Drive&nbsp;Type&nbsp;Register&nbsp;(RPDT)<br>
-&nbsp;&nbsp;12.5.9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Serial&nbsp;Number&nbsp;Register&nbsp;(RPSN)<br>
-&nbsp;&nbsp;12.5.10&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Offset&nbsp;Register&nbsp;(RPOF)<br>
-&nbsp;&nbsp;12.5.11&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Desired&nbsp;Cylinder&nbsp;Register&nbsp;(RPDC)<br>
-&nbsp;&nbsp;12.5.12&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Current&nbsp;Cylinder&nbsp;Register&nbsp;(RPCC)<br>
-&nbsp;&nbsp;12.5.13&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Error&nbsp;Status&nbsp;#2&nbsp;Register&nbsp;(RPER2)<br>
-&nbsp;&nbsp;12.5.14&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Error&nbsp;Status&nbsp;#3&nbsp;Register&nbsp;(RPER3)<br>
-&nbsp;&nbsp;12.5.15&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Error&nbsp;Position&nbsp;Register&nbsp;(RPEC1)<br>
-&nbsp;&nbsp;12.5.16&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Error&nbsp;Pattern&nbsp;Register&nbsp;(RPEC2)<br>
-&nbsp;&nbsp;12.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Functions<br>
-&nbsp;&nbsp;12.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Status<br>
-&nbsp;&nbsp;12.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RP:&nbsp;Emulated&nbsp;Disk&nbsp;Benchmarks<br>
-&nbsp;&nbsp;13&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Massbus&nbsp;Tape&nbsp;Controller&nbsp;(MT)<br>
-&nbsp;&nbsp;13.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Device&nbsp;Registers&nbsp;Summary<br>
-&nbsp;&nbsp;13.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Register&nbsp;Set<br>
-&nbsp;&nbsp;13.2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Control&nbsp;and&nbsp;Status&nbsp;#1&nbsp;Register&nbsp;(MTCS1)<br>
-&nbsp;&nbsp;13.2.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Frame&nbsp;Count&nbsp;Register&nbsp;(MTFC)<br>
-&nbsp;&nbsp;13.2.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Drive&nbsp;Status&nbsp;Register&nbsp;(MTDS)<br>
-&nbsp;&nbsp;13.2.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Error&nbsp;Register&nbsp;(MTER)<br>
-&nbsp;&nbsp;13.2.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Attention&nbsp;Summary&nbsp;Register&nbsp;(MTAS)<br>
-&nbsp;&nbsp;13.2.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Character&nbsp;Check&nbsp;Register&nbsp;(MTCC)<br>
-&nbsp;&nbsp;13.2.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Maintenance&nbsp;Register&nbsp;(MTMR)<br>
-&nbsp;&nbsp;13.2.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Drive&nbsp;Type&nbsp;Register&nbsp;(MTDT)<br>
-&nbsp;&nbsp;13.2.9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Serial&nbsp;Number&nbsp;Register&nbsp;(MTSN)<br>
-&nbsp;&nbsp;13.2.10&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Tape&nbsp;Control&nbsp;Register&nbsp;(MTTC)<br>
-&nbsp;&nbsp;13.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Functions<br>
-&nbsp;&nbsp;13.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Data&nbsp;Interface&nbsp;Register&nbsp;(MTDIR)<br>
-&nbsp;&nbsp;13.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Timing&nbsp;Parameters<br>
-&nbsp;&nbsp;13.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Console&nbsp;Processor&nbsp;Software<br>
-&nbsp;&nbsp;13.6.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Beginning&nbsp;of&nbsp;Tape&nbsp;(BOT)<br>
-&nbsp;&nbsp;13.6.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;End&nbsp;of&nbsp;Tape&nbsp;(EOT)<br>
-&nbsp;&nbsp;13.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Tape&nbsp;Formatting<br>
-&nbsp;&nbsp;13.7.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Tape&nbsp;Format:&nbsp;PDP-10&nbsp;Core&nbsp;Dump&nbsp;Format<br>
-&nbsp;&nbsp;13.7.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Tape&nbsp;Format:&nbsp;PDP-10&nbsp;Seven&nbsp;Track&nbsp;Format<br>
-&nbsp;&nbsp;13.7.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Tape&nbsp;Format:&nbsp;PDP-10&nbsp;ASCII&nbsp;Format<br>
-&nbsp;&nbsp;13.7.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Tape&nbsp;Format:&nbsp;PDP-10&nbsp;Compatible&nbsp;Format<br>
-&nbsp;&nbsp;13.7.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Tape&nbsp;Format:&nbsp;PDP-11&nbsp;Normal&nbsp;Tape&nbsp;Format<br>
-&nbsp;&nbsp;13.7.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Tape&nbsp;Format:&nbsp;PDP-15&nbsp;Normal&nbsp;Tape<br>
-&nbsp;&nbsp;13.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;RH11/TM03/TU45&nbsp;Status<br>
-&nbsp;&nbsp;13.8.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Diagnostic&nbsp;Transcripts<br>
-&nbsp;&nbsp;13.8.1.1&nbsp;&nbsp;&nbsp;MT:&nbsp;DSTUA&nbsp;Basic&nbsp;Device&nbsp;Diagnostic&nbsp;Results<br>
-&nbsp;&nbsp;13.8.1.2&nbsp;&nbsp;&nbsp;MT:&nbsp;DSTUB&nbsp;Reliability&nbsp;Diagnostic&nbsp;Results<br>
-&nbsp;&nbsp;13.8.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MT:&nbsp;Status<br>
-&nbsp;&nbsp;14&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DZ:&nbsp;Terminal&nbsp;Multiplexer<br>
-&nbsp;&nbsp;14.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DZ:&nbsp;DZ11&nbsp;Register&nbsp;Set<br>
-&nbsp;&nbsp;14.1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DZ:&nbsp;Control&nbsp;and&nbsp;Status&nbsp;Register&nbsp;(DZCSR)<br>
-&nbsp;&nbsp;14.1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DZ:&nbsp;Receiver&nbsp;Buffer&nbsp;Register&nbsp;(DZRBUF)<br>
-&nbsp;&nbsp;14.1.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DZ:&nbsp;Line&nbsp;Parameter&nbsp;Register&nbsp;(DZLPR)<br>
-&nbsp;&nbsp;14.1.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DZ:&nbsp;Transmit&nbsp;Control&nbsp;Register&nbsp;(DZTCR)<br>
-&nbsp;&nbsp;14.1.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DZ:&nbsp;Modem&nbsp;Status&nbsp;Register&nbsp;(DZMSR)<br>
-&nbsp;&nbsp;14.1.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DZ:&nbsp;Transmit&nbsp;Data&nbsp;Register&nbsp;(DZTDR)<br>
-&nbsp;&nbsp;14.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DZ:&nbsp;Interrupts<br>
-&nbsp;&nbsp;14.2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DZ:&nbsp;Transmitter&nbsp;Interrupt<br>
-&nbsp;&nbsp;14.2.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DZ:&nbsp;Receiver&nbsp;Interrupt<br>
-&nbsp;&nbsp;14.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DZ:&nbsp;Status<br>
-&nbsp;&nbsp;15&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;LP20&nbsp;Printer&nbsp;Controller<br>
-&nbsp;&nbsp;15.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;LP20&nbsp;Registers<br>
-&nbsp;&nbsp;15.1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Control/Status&nbsp;A&nbsp;Register&nbsp;(LPCSRA)<br>
-&nbsp;&nbsp;15.1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Control/Status&nbsp;B&nbsp;Register&nbsp;(LPCSRB)<br>
-&nbsp;&nbsp;15.1.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Bus&nbsp;Address&nbsp;Register&nbsp;(LPBAR)<br>
-&nbsp;&nbsp;15.1.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Byte&nbsp;Count&nbsp;Register&nbsp;(LPBCTR)<br>
-&nbsp;&nbsp;15.1.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Page&nbsp;Count&nbsp;Register&nbsp;(LPPCTR)<br>
-&nbsp;&nbsp;15.1.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;RAM&nbsp;Data&nbsp;Register&nbsp;(LPRAMD)<br>
-&nbsp;&nbsp;15.1.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Column&nbsp;Counter&nbsp;Register&nbsp;(LPCCTR)&nbsp;/&nbsp;Character&nbsp;Buffer&nbsp;Register&nbsp;(LPCBUF)<br>
-&nbsp;&nbsp;15.1.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Checksum&nbsp;Register&nbsp;(LPCKSM)&nbsp;/&nbsp;Printer&nbsp;Data&nbsp;Register&nbsp;(LPPDAT)<br>
-&nbsp;&nbsp;15.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Interrupts<br>
-&nbsp;&nbsp;15.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Modes<br>
-&nbsp;&nbsp;15.3.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Print&nbsp;Mode<br>
-&nbsp;&nbsp;15.3.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Test&nbsp;Mode<br>
-&nbsp;&nbsp;15.3.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Normal&nbsp;Test&nbsp;Mode<br>
-&nbsp;&nbsp;15.3.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Demand&nbsp;Timeout&nbsp;Test&nbsp;Mode<br>
-&nbsp;&nbsp;15.3.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;SSYN&nbsp;Timeout&nbsp;Test&nbsp;Mode<br>
-&nbsp;&nbsp;15.3.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;RAM&nbsp;Parity&nbsp;Test&nbsp;Mode<br>
-&nbsp;&nbsp;15.3.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Memory&nbsp;Parity&nbsp;Test&nbsp;Mode<br>
-&nbsp;&nbsp;15.3.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Line&nbsp;Printer&nbsp;Parity&nbsp;Test&nbsp;Mode<br>
-&nbsp;&nbsp;15.3.9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Page&nbsp;Counter&nbsp;Test&nbsp;Mode<br>
-&nbsp;&nbsp;15.3.10&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Load&nbsp;DAVFU&nbsp;Mode<br>
-&nbsp;&nbsp;15.3.11&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;Load&nbsp;Translation&nbsp;RAM&nbsp;Mode<br>
-&nbsp;&nbsp;15.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;DSLPA&nbsp;Transcript<br>
-&nbsp;&nbsp;15.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;FPGA&nbsp;Status<br>
-&nbsp;&nbsp;16&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;LP26&nbsp;Printer<br>
-&nbsp;&nbsp;16.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;LP26&nbsp;Characteristics<br>
-&nbsp;&nbsp;16.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;LP26&nbsp;Vertical&nbsp;Format&nbsp;Units<br>
-&nbsp;&nbsp;16.2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;LP26&nbsp;Tape&nbsp;Controlled&nbsp;Vertical&nbsp;Format&nbsp;Unit&nbsp;(TCVFU)<br>
-&nbsp;&nbsp;16.2.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;LP26&nbsp;Direct&nbsp;Access&nbsp;Vertical&nbsp;Format&nbsp;Unit&nbsp;(DAVFU)<br>
-&nbsp;&nbsp;16.2.2.1&nbsp;&nbsp;&nbsp;LP:&nbsp;LP26&nbsp;DAVFU&nbsp;Loading<br>
-&nbsp;&nbsp;16.2.2.1.1&nbsp;LP:&nbsp;LP26&nbsp;DAVFU&nbsp;Start&nbsp;Load&nbsp;Codes<br>
-&nbsp;&nbsp;16.2.2.1.2&nbsp;LP:&nbsp;LP26&nbsp;DAVFU&nbsp;Stop&nbsp;Load&nbsp;Codes<br>
-&nbsp;&nbsp;16.2.2.2&nbsp;&nbsp;&nbsp;LP:&nbsp;LP26&nbsp;DAVFU&nbsp;Use<br>
-&nbsp;&nbsp;16.2.2.2.1&nbsp;LP:&nbsp;LP26&nbsp;DAVFU&nbsp;Absolute&nbsp;Motion&nbsp;(Channel&nbsp;Codes)<br>
-&nbsp;&nbsp;16.2.2.2.2&nbsp;LP:&nbsp;LP26&nbsp;DAVFU&nbsp;Relative&nbsp;Motion&nbsp;(Slew)<br>
-&nbsp;&nbsp;16.2.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LP:&nbsp;LP26&nbsp;Error&nbsp;Conditions<br>
-&nbsp;&nbsp;17&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DUP:&nbsp;DUP11&nbsp;Synchronous&nbsp;Serial&nbsp;Interface<br>
-&nbsp;&nbsp;17.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DUP:&nbsp;Synchronous&nbsp;Serial&nbsp;Protocols<br>
-&nbsp;&nbsp;17.1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DUP:&nbsp;SDLC/ADCCP&nbsp;Protocol<br>
-&nbsp;&nbsp;17.1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DUP:&nbsp;DDCMP/BISYNC&nbsp;Protocol<br>
-&nbsp;&nbsp;17.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DUP:&nbsp;DUP11&nbsp;Registers<br>
-&nbsp;&nbsp;17.2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DUP:&nbsp;Receiver&nbsp;Control/Status&nbsp;Register&nbsp;(RXCSR)<br>
-&nbsp;&nbsp;17.2.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DUP:&nbsp;Received&nbsp;Data&nbsp;Buffer&nbsp;(RXDBUF)<br>
-&nbsp;&nbsp;17.2.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DUP:&nbsp;Parameter&nbsp;Control/Status&nbsp;Register&nbsp;(PARCSR)<br>
-&nbsp;&nbsp;17.2.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DUP:&nbsp;Transmitter&nbsp;Control/Status&nbsp;Register&nbsp;(TXCSR)<br>
-&nbsp;&nbsp;17.2.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DUP:&nbsp;Transmitter&nbsp;Data&nbsp;Buffer&nbsp;(TXDBUF)<br>
-&nbsp;&nbsp;17.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DUP:&nbsp;Interrupts<br>
-&nbsp;&nbsp;17.3.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DUP:&nbsp;Receiver&nbsp;Interrupt<br>
-&nbsp;&nbsp;17.3.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DUP:&nbsp;Transmitter&nbsp;Interrupt<br>
-&nbsp;&nbsp;17.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DUP:&nbsp;DSDUA&nbsp;Transcript<br>
-&nbsp;&nbsp;17.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DUP:&nbsp;FPGA&nbsp;Status<br>
-&nbsp;&nbsp;18&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;KMC11&nbsp;Microprocessor<br>
-&nbsp;&nbsp;18.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;KMC11&nbsp;Register&nbsp;Summary<br>
-&nbsp;&nbsp;18.1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;Control&nbsp;and&nbsp;Status&nbsp;Registers<br>
-&nbsp;&nbsp;18.1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;Maintenance&nbsp;Register<br>
-&nbsp;&nbsp;18.1.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;Maintenance&nbsp;Address&nbsp;Register<br>
-&nbsp;&nbsp;18.1.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;Maintenance&nbsp;Instruction&nbsp;Register<br>
-&nbsp;&nbsp;18.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;Microprocessor&nbsp;Registers<br>
-&nbsp;&nbsp;18.2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;NPR&nbsp;Input&nbsp;Data&nbsp;(NPRID)&nbsp;Register<br>
-&nbsp;&nbsp;18.2.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;NPR&nbsp;Output&nbsp;Data&nbsp;(NPROD)&nbsp;Register<br>
-&nbsp;&nbsp;18.2.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;NPR&nbsp;Input&nbsp;Address&nbsp;(NPRIA)&nbsp;Register<br>
-&nbsp;&nbsp;18.2.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;NPR&nbsp;Output&nbsp;Address&nbsp;(NPROA)&nbsp;Register<br>
-&nbsp;&nbsp;18.2.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;CSR0&nbsp;Register<br>
-&nbsp;&nbsp;18.2.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;CSR1&nbsp;Register<br>
-&nbsp;&nbsp;18.2.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;CSR2&nbsp;Register<br>
-&nbsp;&nbsp;18.2.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;CSR3&nbsp;Register<br>
-&nbsp;&nbsp;18.2.9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;CSR4&nbsp;Register<br>
-&nbsp;&nbsp;18.2.10&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;CSR5&nbsp;Register<br>
-&nbsp;&nbsp;18.2.11&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;CSR6&nbsp;Register<br>
-&nbsp;&nbsp;18.2.12&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;CSR7&nbsp;Register<br>
-&nbsp;&nbsp;18.2.13&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;NPR&nbsp;Control&nbsp;Register&nbsp;(KMCNPRC)<br>
-&nbsp;&nbsp;18.2.14&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;MISC&nbsp;Register&nbsp;(KMCMISC)<br>
-&nbsp;&nbsp;18.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;DSKMA&nbsp;Transcript<br>
-&nbsp;&nbsp;18.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KMC:&nbsp;Status<br>
-&nbsp;&nbsp;19&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBE:&nbsp;Unibus&nbsp;Adapter&nbsp;Exerciser<br>
-&nbsp;&nbsp;19.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBE:&nbsp;Interface&nbsp;Registers<br>
-&nbsp;&nbsp;19.1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBE:&nbsp;Data&nbsp;Buffer&nbsp;Register&nbsp;(UBEDB)<br>
-&nbsp;&nbsp;19.1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBE:&nbsp;Cycle&nbsp;Count&nbsp;Register&nbsp;(UBECC)<br>
-&nbsp;&nbsp;19.1.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBE:&nbsp;Buffer&nbsp;Address&nbsp;Register&nbsp;(UBEBA)<br>
-&nbsp;&nbsp;19.1.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBE:&nbsp;Control/Status&nbsp;Register&nbsp;#1&nbsp;(UBECSR1)<br>
-&nbsp;&nbsp;19.1.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBE:&nbsp;Clear&nbsp;Error&nbsp;Register&nbsp;(UBECLR)<br>
-&nbsp;&nbsp;19.1.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBE:&nbsp;Control/Status&nbsp;Register&nbsp;#2&nbsp;(UBECSR2)<br>
-&nbsp;&nbsp;19.1.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBE:&nbsp;Simultaneous&nbsp;GO&nbsp;Register&nbsp;(SIMGO)<br>
-&nbsp;&nbsp;19.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBE:&nbsp;DSUBA&nbsp;Transcript<br>
-&nbsp;&nbsp;19.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UBE:&nbsp;Status<br>
-&nbsp;&nbsp;20&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DSKFAA0&nbsp;Benchmark&nbsp;Summary<br>
-&nbsp;&nbsp;21&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Creating&nbsp;the&nbsp;REDPACK<br>
-&nbsp;&nbsp;22&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exploring&nbsp;the&nbsp;REDPACK<br>
-&nbsp;&nbsp;23&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Building&nbsp;the&nbsp;Microcode<br>
+<p style="font-family:'Consolas', monospace">
+  1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1The-KS10-FPGA-Project">The KS10 FPGA Project</a><br>
+  1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#11Project-Goals">Project Goals</a><br>
+  1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#12The-DEC-KS10">The DEC KS10</a><br>
+  1.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#13The-KS10-FPGA">The KS10 FPGA</a><br>
+  1.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#14KS10-FPGA-Status">KS10 FPGA Status</a><br>
+  1.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#15DEC-KS10-Documentation">DEC KS10 Documentation</a><br>
+  2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#2The-Host-Computer-System">The Host Computer System</a><br>
+  2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#21Cloning-the-KS10-FPGA-Github-Repository">Cloning the KS10 FPGA Github Repository</a><br>
+  2.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#22The-Installation-Tree">The Installation Tree</a><br>
+  2.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#23Building-the-Console-Processor-Executable">Building the Console Processor Executable</a><br>
+  2.3.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#231Cygwin-Software-Build">Cygwin Software Build</a><br>
+  2.3.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#232Windows-Subsystem-for-Linux-(WSL)-Software-Build">Windows Subsystem for Linux (WSL) Software Build</a><br>
+  2.3.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#233On-Target-Software-Build">On Target Software Build</a><br>
+  2.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#24FPGA-Firmware-Tooling">FPGA Firmware Tooling</a><br>
+  2.4.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#241Quartus-18.1-for-Windows-FPGA-Firmware-Build-Process">Quartus 18.1 for Windows FPGA Firmware Build Process</a><br>
+  2.4.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#242Quartus-21.1-for-Windows-FPGA-Firmware-Build-Process">Quartus 21.1 for Windows FPGA Firmware Build Process</a><br>
+  2.4.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#243Quartus-21.1-for-Linux/WSL-FPGA-Firmware-Build-Process">Quartus 21.1 for Linux/WSL FPGA Firmware Build Process</a><br>
+  2.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#25Building-the-FPGA-Firmware">Building the FPGA Firmware</a><br>
+  2.5.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#251FPGA-Firmware-Build-Rules">FPGA Firmware Build Rules</a><br>
+  2.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#26Building-the-Custom-KS10-Development-Tools">Building the Custom KS10 Development Tools</a><br>
+  2.6.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#261asm10">asm10</a><br>
+  2.6.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#262tapeutils">tapeutils</a><br>
+  2.6.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#263sav2verilog">sav2verilog</a><br>
+  2.6.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#264Merge18-and-merge36">Merge18 and merge36</a><br>
+  2.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#27Co-simulating-the-FPGA-RTL-and-PDP-10-Software">Co-simulating the FPGA RTL and PDP-10 Software</a><br>
+  2.7.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#271Simulating-with-ModelSim">Simulating with ModelSim</a><br>
+  2.7.1.1&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#2711ModelSim-Limitations">ModelSim Limitations</a><br>
+  2.7.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#272Simulating-with-QuestaSim">Simulating with QuestaSim</a><br>
+  2.7.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#273Simulation-using-Icarus-Verilog">Simulation using Icarus Verilog</a><br>
+  2.7.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#274Co-simulating-FPGA-and-PDP-10-Software">Co-simulating FPGA and PDP-10 Software</a><br>
+  2.7.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#275Extracting-the-RED-PACK-from-Magtape">Extracting the RED PACK from Magtape</a><br>
+  2.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#28Extracting-the-KS10-Diagnostics-from-Magtape">Extracting the KS10 Diagnostics from Magtape</a><br>
+  2.9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#29Initializing-the-RP06-Disk-Drives">Initializing the RP06 Disk Drives</a><br>
+  2.9.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#291Background">Background</a><br>
+  2.9.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#292Disk-Partitioning">Disk Partitioning</a><br>
+  2.9.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#293Disk-Formatting">Disk Formatting</a><br>
+  2.9.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#294Cygwin-Programming-Procedure">Cygwin Programming Procedure</a><br>
+  2.9.4.1&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#2941Step-1:-Select-the-disk-device">Step 1: Select the disk device</a><br>
+  2.9.4.2&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#2942Step-2:-Programming-the-selected-disk-device">Step 2: Programming the selected disk device</a><br>
+  2.9.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#295WSL-Programming-Procedure">WSL Programming Procedure</a><br>
+  2.9.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#296Linux-Programming-Procedure">Linux Programming Procedure</a><br>
+  3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#3Console-Processor">Console Processor</a><br>
+  3.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#31Status">Status</a><br>
+  4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#4Console-Hardware">Console Hardware</a><br>
+  4.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#41Target-Hardware">Target Hardware</a><br>
+  4.1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#411DE10-NANO-Development-Kit">DE10-NANO Development Kit</a><br>
+  4.1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#412Intel-Cyclone-5-System-on-a-Chip">Intel Cyclone 5 System on a Chip</a><br>
+  4.1.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#413KS10-FPGA-Daughter-Board">KS10 FPGA Daughter Board</a><br>
+  4.1.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#414USB-Hub">USB Hub</a><br>
+  4.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#42Schematic-and-PWB-Layout-Design-Information">Schematic and PWB Layout Design Information</a><br>
+  4.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#43My-Target-Configuration">My Target Configuration</a><br>
+  4.3.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#431WiFi">WiFi</a><br>
+  4.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#44Other-Issues-that-needed-to-be-solved.">Other Issues that needed to be solved.</a><br>
+  4.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#45Hardware-Status">Hardware Status</a><br>
+  5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#5BUS:-KS10-Backplane-Bus-Cycles">BUS: KS10 Backplane Bus Cycles</a><br>
+  5.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#51BUS:-KS10-Address-Bus">BUS: KS10 Address Bus</a><br>
+  5.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#52BUS:-KS10-Data-Bus">BUS: KS10 Data Bus</a><br>
+  5.2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#521BUS:-KS10-Bus-Cycles">BUS: KS10 Bus Cycles</a><br>
+  5.2.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#522BUS:-KS10-Memory-Read-and-Write-Cycles">BUS: KS10 Memory Read and Write Cycles</a><br>
+  5.2.2.1&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#5221BUS:-KS10-Memory-Read-Cycle">BUS: KS10 Memory Read Cycle</a><br>
+  5.2.2.2&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#5222BUS:-KS10-Memory-Write-Cycle">BUS: KS10 Memory Write Cycle</a><br>
+  5.2.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#523BUS:-KS10-IO-Read-and-Write-Cycle">BUS: KS10 IO Read and Write Cycle</a><br>
+  5.2.3.1&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#5231BUS:-KS10-Word-IO-Read-Cycle-(36-bit-or-16-bit)">BUS: KS10 Word IO Read Cycle (36-bit or 16-bit)</a><br>
+  5.2.3.2&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#5232BUS:-KS10-Byte-IO-Read-Cycle">BUS: KS10 Byte IO Read Cycle</a><br>
+  5.2.3.3&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#5233BUS:-KS10-Word-IO-Write-Cycle-(36-bit-or-16-bit)">BUS: KS10 Word IO Write Cycle (36-bit or 16-bit)</a><br>
+  5.2.3.4&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#5234BUS:-KS10-Byte-IO-Write-Cycle">BUS: KS10 Byte IO Write Cycle</a><br>
+  5.2.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#524BUS:-KS10-Who-Are-You-(WRU)-Cycle">BUS: KS10 Who Are You (WRU) Cycle</a><br>
+  5.2.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#525BUS:-KS10-Interrupt-Vector-Cycle">BUS: KS10 Interrupt Vector Cycle</a><br>
+  5.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#53BUS:-KS10-Interrupt-Sequence">BUS: KS10 Interrupt Sequence</a><br>
+  6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#6CON:-KS10-Console-Interface">CON: KS10 Console Interface</a><br>
+  6.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#61CON:-KS10-Interface-Register-Set">CON: KS10 Interface Register Set</a><br>
+  6.1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#611CON:-KS10-Console-Address-Register-(CONAR)">CON: KS10 Console Address Register (CONAR)</a><br>
+  6.1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#612CON:-KS10-Console-Data-Register-(CONDR)">CON: KS10 Console Data Register (CONDR)</a><br>
+  6.1.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#613CON:-KS10-Console-Instruction-Register-(CONIR)">CON: KS10 Console Instruction Register (CONIR)</a><br>
+  6.1.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#614CON:-KS10-Console-Control/Status-Register-(CONCSR)">CON: KS10 Console Control/Status Register (CONCSR)</a><br>
+  6.1.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#615CON:-DZ11-Console-Control-Register-(DZCCR)">CON: DZ11 Console Control Register (DZCCR)</a><br>
+  6.1.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#616CON:-LP20-Console-Control-Register-(LPCCR)">CON: LP20 Console Control Register (LPCCR)</a><br>
+  6.1.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#617CON:-Magtape-Console-Control-Register-(MTCCR)">CON: Magtape Console Control Register (MTCCR)</a><br>
+  6.1.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#618CON:-RP-Console-Control-Register-(RPCCR)">CON: RP Console Control Register (RPCCR)</a><br>
+  6.1.9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#619CON:-DUP11-Console-Control-Register-(DUPCCR)">CON: DUP11 Console Control Register (DUPCCR)</a><br>
+  6.1.10&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#6110CON:-KMC11-Control-Register-(KMCCCR)">CON: KMC11 Control Register (KMCCCR)</a><br>
+  6.1.11&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#6111CON:-KS10-Breakpoint-Address-Registers-(BRAR[0:3])">CON: KS10 Breakpoint Address Registers (BRAR[0:3])</a><br>
+  6.1.12&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#6112CON:-KS10-Breakpoint-Mask-Registers-(BRMR[0:3])">CON: KS10 Breakpoint Mask Registers (BRMR[0:3])</a><br>
+  6.1.13&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#6113CON:-KS10-Instruction-Trace-Register-(ITR)">CON: KS10 Instruction Trace Register (ITR)</a><br>
+  6.1.14&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#6114CON:-PC-and-IR-(PCIR)-Registers">CON: PC and IR (PCIR) Registers</a><br>
+  6.1.15&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#6115CON:-MT-Data-Interface-Register-(MTDIR)">CON: MT Data Interface Register (MTDIR)</a><br>
+  6.1.16&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#6116CON:-MT-Debug-Register-(MTDEBUG)">CON: MT Debug Register (MTDEBUG)</a><br>
+  6.1.17&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#6117CON:-RP-Debug-Register-(RPDEBUG)">CON: RP Debug Register (RPDEBUG)</a><br>
+  6.1.18&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#6118CON:-KS10-Firmware-Version-Register-(FVR)">CON: KS10 Firmware Version Register (FVR)</a><br>
+  6.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#62CON:-KS10-Control-Interface">CON: KS10 Control Interface</a><br>
+  6.2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#621CON:-The-RUN-bit">CON: The RUN bit</a><br>
+  6.2.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#622CON:-The-CONT-bit">CON: The CONT bit</a><br>
+  6.2.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#623CON:-The-EXEC-bit">CON: The EXEC bit</a><br>
+  6.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#63CON:-KS10-Console-Communications-Area">CON: KS10 Console Communications Area</a><br>
+  6.3.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#631CON:-KS10-Halt-Switch">CON: KS10 Halt Switch</a><br>
+  6.3.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#632CON:-KS10-Keep-Alive-Word">CON: KS10 Keep Alive Word</a><br>
+  6.3.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#633CON:-KS10-CTY-Input-Word">CON: KS10 CTY Input Word</a><br>
+  6.3.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#634CON:-KS10-CTY-Output-Word">CON: KS10 CTY Output Word</a><br>
+  6.3.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#635CON:-KS10-KLINIK-Input-Word">CON: KS10 KLINIK Input Word</a><br>
+  6.3.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#636CON:-KS10-KLINIK-Output-Word">CON: KS10 KLINIK Output Word</a><br>
+  6.3.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#637CON:-KS10-Boot-RH11-Address">CON: KS10 Boot RH11 Address</a><br>
+  6.3.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#638CON:-KS10-Boot-Unit-Number">CON: KS10 Boot Unit Number</a><br>
+  6.3.9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#639CON:-Magtape-Parameters">CON: Magtape Parameters</a><br>
+  6.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#64CON:-Console-Status">CON: Console Status</a><br>
+  7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#7KS10:-The-KS10-FPGA-Block-Diagram">KS10: The KS10 FPGA Block Diagram</a><br>
+  8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#8CPU:-The-KS10-CPU">CPU: The KS10 CPU</a><br>
+  8.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#81CPU:-Functional-Blocks">CPU: Functional Blocks</a><br>
+  8.1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#811CPU:-Arithmetic-Logic-Unit-(ALU)">CPU: Arithmetic Logic Unit (ALU)</a><br>
+  8.1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#812CPU:-Arithmetic-Processor-Flags-(APR)">CPU: Arithmetic Processor Flags (APR)</a><br>
+  8.1.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#813CPU:-Backplane-Bus-Interface-(BUS)">CPU: Backplane Bus Interface (BUS)</a><br>
+  8.1.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#814CPU:-DBM-Multiplexer-(DBM)">CPU: DBM Multiplexer (DBM)</a><br>
+  8.1.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#815CPU:-DBUS-Multiplexer-(DBUS)">CPU: DBUS Multiplexer (DBUS)</a><br>
+  8.1.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#816CPU:-Byte-Dispatch-(DISP_BYTE)">CPU: Byte Dispatch (DISP_BYTE)</a><br>
+  8.1.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#817CPU:-Next-Instruction-Dispatch-(DISP_NI)">CPU: Next Instruction Dispatch (DISP_NI)</a><br>
+  8.1.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#818CPU:-Page-Fail-/-Interrupt-Dispatch-(DISP_PF)">CPU: Page Fail / Interrupt Dispatch (DISP_PF)</a><br>
+  8.1.9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#819CPU:-Console-Interface-(INTF)">CPU: Console Interface (INTF)</a><br>
+  8.1.10&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#8110CPU:-Microsequencer-(USEQ)">CPU: Microsequencer (USEQ)</a><br>
+  8.1.10.1&nbsp;&nbsp; <a href="wiki/wiki#81101CPU:-Microsequencer-Dispatch-(DISPATCH)">CPU: Microsequencer Dispatch (DISPATCH)</a><br>
+  8.1.10.2&nbsp;&nbsp; <a href="wiki/wiki#81102CPU:-Microsequencer-Skip-(SKIP)">CPU: Microsequencer Skip (SKIP)</a><br>
+  8.1.10.3&nbsp;&nbsp; <a href="wiki/wiki#81103CPU:-Microsequencer-Stack-(STACK)">CPU: Microsequencer Stack (STACK)</a><br>
+  8.1.10.4&nbsp;&nbsp; <a href="wiki/wiki#81104CPU:-Microsequencer-Control-ROM-(CROM)">CPU: Microsequencer Control ROM (CROM)</a><br>
+  8.1.10.5&nbsp;&nbsp; <a href="wiki/wiki#81105CPU:-Microsequencer-Dispatch-ROM-(DROM)">CPU: Microsequencer Dispatch ROM (DROM)</a><br>
+  8.1.11&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#8111CPU:-Non-existent-Device-(NXD)">CPU: Non-existent Device (NXD)</a><br>
+  8.1.12&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#8112CPU:-Non-existent-Memory-(NXM)">CPU: Non-existent Memory (NXM)</a><br>
+  8.1.13&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#8113CPU:-Pager-(PAGER)">CPU: Pager (PAGER)</a><br>
+  8.1.14&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#8114CPU:-PC-Flags-(PCFLAGS)">CPU: PC Flags (PCFLAGS)</a><br>
+  8.1.15&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#8115CPU:-Priority-Interrupt-(PI)">CPU: Priority Interrupt (PI)</a><br>
+  8.1.16&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#8116CPU:-Previous-Context-(PXCT)">CPU: Previous Context (PXCT)</a><br>
+  8.1.17&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#8117CPU:-KS10-RAM-File-(RAMFILE)">CPU: KS10 RAM File (RAMFILE)</a><br>
+  8.1.18&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#8118CPU:-Instruction-Register-(IR)">CPU: Instruction Register (IR)</a><br>
+  8.1.19&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#8119CPU:-Step-Count-Adder-(SCAD)">CPU: Step Count Adder (SCAD)</a><br>
+  8.1.20&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#8120CPU:-Interval-Timer-(TIMER)">CPU: Interval Timer (TIMER)</a><br>
+  8.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#82CPU:-Performance-/-DSKFAA0-Benchmark-Summary">CPU: Performance / DSKFAA0 Benchmark Summary</a><br>
+  8.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#83CPU:-Status">CPU: Status</a><br>
+  9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#9MEM:-DEC-KS10-Memory-Controller-">MEM: DEC KS10 Memory Controller </a><br>
+  9.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#91MEM:-ADP-Modifications-to-Memory-Controller">MEM: ADP Modifications to Memory Controller</a><br>
+  9.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#92MEM:-Memory-Controller-Register-Set">MEM: Memory Controller Register Set</a><br>
+  9.2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#921MEM:-Memory-Status-Register-(MSR)">MEM: Memory Status Register (MSR)</a><br>
+  9.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#93MEM:-SSRAM-Memory-Interface">MEM: SSRAM Memory Interface</a><br>
+  9.3.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#931MEM:-x18-bit-SSRAM-Interface">MEM: x18-bit SSRAM Interface</a><br>
+  9.3.1.1&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#9311MEM:-SSRAM-Read-and-Write-Cycles">MEM: SSRAM Read and Write Cycles</a><br>
+  9.3.1.1.1&nbsp; <a href="wiki/wiki#93111MEM:-SSRAM-Read-Cycle">MEM: SSRAM Read Cycle</a><br>
+  9.3.1.2&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#9312MEM:-SSRAM-Write-Cycle">MEM: SSRAM Write Cycle</a><br>
+  9.3.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#932MEM:-36-bit-SSRAM-Interface">MEM: 36-bit SSRAM Interface</a><br>
+  9.3.2.1&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#9321MEM:-SSRAM-Read-Cycle">MEM: SSRAM Read Cycle</a><br>
+  9.3.2.2&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#9322MEM:-SSRAM-Write-Cycle">MEM: SSRAM Write Cycle</a><br>
+  9.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#94MEM:-Status">MEM: Status</a><br>
+  10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#10UBA:-IO-Bus-Bridge">UBA: IO Bus Bridge</a><br>
+  10.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#101UBA:-Register-Set">UBA: Register Set</a><br>
+  10.1.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1011UBA:-Status-Register-(UBASR)">UBA: Status Register (UBASR)</a><br>
+  10.1.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1012UBA:-Maintenance-Register-(UBAMR)">UBA: Maintenance Register (UBAMR)</a><br>
+  10.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#102UBA:-Address-Translation-(Paging)">UBA: Address Translation (Paging)</a><br>
+  10.2.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1021UBA:-Paging-Memory-(UBAPAG)">UBA: Paging Memory (UBAPAG)</a><br>
+  10.2.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1022UBA:-Page-Failure">UBA: Page Failure</a><br>
+  10.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#103UBA:-IO-Data-Translation">UBA: IO Data Translation</a><br>
+  10.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#104UBA:-DSUBA-Transcripts">UBA: DSUBA Transcripts</a><br>
+  10.4.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1041UBA:-DSUBA-Transcript-With-No-UBEs-Attached">UBA: DSUBA Transcript With No UBEs Attached</a><br>
+  10.4.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1042UBA:-DSUBA-Transcript-With-UBEs-Attached">UBA: DSUBA Transcript With UBEs Attached</a><br>
+  10.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#105UBA:-Status">UBA: Status</a><br>
+  11&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#11RH:-Massbus-Controller">RH: Massbus Controller</a><br>
+  11.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#111RH:-Register-Set-Summary">RH: Register Set Summary</a><br>
+  11.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#112RH:-Massbus-Register-Set">RH: Massbus Register Set</a><br>
+  11.2.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1121RH:-Control-and-Status-#1-(RHCS1)-Register">RH: Control and Status #1 (RHCS1) Register</a><br>
+  11.2.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1122RH:-Word-Count-(RHWC)-Register">RH: Word Count (RHWC) Register</a><br>
+  11.2.3&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1123RH:-Bus-Address-(RHBA)-Register">RH: Bus Address (RHBA) Register</a><br>
+  11.2.4&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1124RH:-Control-and-Status-#2-(RHCS2)-Register">RH: Control and Status #2 (RHCS2) Register</a><br>
+  11.2.5&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1125RH:-Data-Buffer-(RHDB)-Register">RH: Data Buffer (RHDB) Register</a><br>
+  11.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#113RH:-Interrupts">RH: Interrupts</a><br>
+  11.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#114RH:-Status">RH: Status</a><br>
+  12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#12RP:-Massbus-Disk-Controller-(RP)">RP: Massbus Disk Controller (RP)</a><br>
+  12.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#121RP:-Massbus-Disk-Controller-Implementation">RP: Massbus Disk Controller Implementation</a><br>
+  12.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#122RP:-Disk-Parameters">RP: Disk Parameters</a><br>
+  12.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#123RP:-Compatibility-between-Massbus-Disk-Drives-and-the-SD-Card">RP: Compatibility between Massbus Disk Drives and the SD Card</a><br>
+  12.3.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1231RP:-Sector-Size">RP: Sector Size</a><br>
+  12.3.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1232RP:-Sector-Addressing">RP: Sector Addressing</a><br>
+  12.3.3&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1233RP:-Data-Transfer-Rates">RP: Data Transfer Rates</a><br>
+  12.3.4&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1234RP:-Seek-time-and-Search-Time">RP: Seek time and Search Time</a><br>
+  12.3.5&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1235RP:-Partial-Reads-and-Writes">RP: Partial Reads and Writes</a><br>
+  12.3.6&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1236RP:-The-RP06-Disk-in-Detail">RP: The RP06 Disk in Detail</a><br>
+  12.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#124RP:-Device-Registers-Summary">RP: Device Registers Summary</a><br>
+  12.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#125RP:-Register-Set">RP: Register Set</a><br>
+  12.5.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1251RP:-Control-and-Status-#1-Register-(RPCS1)">RP: Control and Status #1 Register (RPCS1)</a><br>
+  12.5.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1252RP:-Disk-Address-Register-(RPDA)">RP: Disk Address Register (RPDA)</a><br>
+  12.5.3&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1253RP:-Drive-Status-Register-(RPDS)">RP: Drive Status Register (RPDS)</a><br>
+  12.5.4&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1254RP:-Error-#1-Register-(RPER1)">RP: Error #1 Register (RPER1)</a><br>
+  12.5.5&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1255RP:-Attention-Summary-Register-(RPAS)">RP: Attention Summary Register (RPAS)</a><br>
+  12.5.6&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1256RP:-Look-Ahead-Register-(RPLA)">RP: Look Ahead Register (RPLA)</a><br>
+  12.5.7&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1257RP:-Maintenance-Register-(RPMR)">RP: Maintenance Register (RPMR)</a><br>
+  12.5.8&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1258RP:-Drive-Type-Register-(RPDT)">RP: Drive Type Register (RPDT)</a><br>
+  12.5.9&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1259RP:-Serial-Number-Register-(RPSN)">RP: Serial Number Register (RPSN)</a><br>
+  12.5.10&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#12510RP:-Offset-Register-(RPOF)">RP: Offset Register (RPOF)</a><br>
+  12.5.11&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#12511RP:-Desired-Cylinder-Register-(RPDC)">RP: Desired Cylinder Register (RPDC)</a><br>
+  12.5.12&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#12512RP:-Current-Cylinder-Register-(RPCC)">RP: Current Cylinder Register (RPCC)</a><br>
+  12.5.13&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#12513RP:-Error-Status-#2-Register-(RPER2)">RP: Error Status #2 Register (RPER2)</a><br>
+  12.5.14&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#12514RP:-Error-Status-#3-Register-(RPER3)">RP: Error Status #3 Register (RPER3)</a><br>
+  12.5.15&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#12515RP:-Error-Position-Register-(RPEC1)">RP: Error Position Register (RPEC1)</a><br>
+  12.5.16&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#12516RP:-Error-Pattern-Register-(RPEC2)">RP: Error Pattern Register (RPEC2)</a><br>
+  12.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#126RP:-Functions">RP: Functions</a><br>
+  12.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#127RP:-Status">RP: Status</a><br>
+  12.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#128RP:-Emulated-Disk-Benchmarks">RP: Emulated Disk Benchmarks</a><br>
+  13&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#13MT:-Massbus-Tape-Controller-(MT)">MT: Massbus Tape Controller (MT)</a><br>
+  13.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#131MT:-Device-Registers-Summary">MT: Device Registers Summary</a><br>
+  13.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#132MT:-Register-Set">MT: Register Set</a><br>
+  13.2.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1321MT:-Control-and-Status-#1-Register-(MTCS1)">MT: Control and Status #1 Register (MTCS1)</a><br>
+  13.2.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1322MT:-Frame-Count-Register-(MTFC)">MT: Frame Count Register (MTFC)</a><br>
+  13.2.3&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1323MT:-Drive-Status-Register-(MTDS)">MT: Drive Status Register (MTDS)</a><br>
+  13.2.4&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1324MT:-Error-Register-(MTER)">MT: Error Register (MTER)</a><br>
+  13.2.5&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1325MT:-Attention-Summary-Register-(MTAS)">MT: Attention Summary Register (MTAS)</a><br>
+  13.2.6&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1326MT:-Character-Check-Register-(MTCC)">MT: Character Check Register (MTCC)</a><br>
+  13.2.7&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1327MT:-Maintenance-Register-(MTMR)">MT: Maintenance Register (MTMR)</a><br>
+  13.2.8&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1328MT:-Drive-Type-Register-(MTDT)">MT: Drive Type Register (MTDT)</a><br>
+  13.2.9&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1329MT:-Serial-Number-Register-(MTSN)">MT: Serial Number Register (MTSN)</a><br>
+  13.2.10&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#13210MT:-Tape-Control-Register-(MTTC)">MT: Tape Control Register (MTTC)</a><br>
+  13.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#133MT:-Functions">MT: Functions</a><br>
+  13.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#134MT:-Data-Interface-Register-(MTDIR)">MT: Data Interface Register (MTDIR)</a><br>
+  13.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#135MT:-Timing-Parameters">MT: Timing Parameters</a><br>
+  13.6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#136MT:-Console-Processor-Software">MT: Console Processor Software</a><br>
+  13.6.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1361MT:-Beginning-of-Tape-(BOT)">MT: Beginning of Tape (BOT)</a><br>
+  13.6.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1362MT:-End-of-Tape-(EOT)">MT: End of Tape (EOT)</a><br>
+  13.7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#137MT:-Tape-Formatting">MT: Tape Formatting</a><br>
+  13.7.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1371MT:-Tape-Format:-PDP-10-Core-Dump-Format">MT: Tape Format: PDP-10 Core Dump Format</a><br>
+  13.7.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1372MT:-Tape-Format:-PDP-10-Seven-Track-Format">MT: Tape Format: PDP-10 Seven Track Format</a><br>
+  13.7.3&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1373MT:-Tape-Format:-PDP-10-ASCII-Format">MT: Tape Format: PDP-10 ASCII Format</a><br>
+  13.7.4&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1374MT:-Tape-Format:-PDP-10-Compatible-Format">MT: Tape Format: PDP-10 Compatible Format</a><br>
+  13.7.5&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1375MT:-Tape-Format:-PDP-11-Normal-Tape-Format">MT: Tape Format: PDP-11 Normal Tape Format</a><br>
+  13.7.6&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1376MT:-Tape-Format:-PDP-15-Normal-Tape">MT: Tape Format: PDP-15 Normal Tape</a><br>
+  13.8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#138MT:-RH11/TM03/TU45-Status">MT: RH11/TM03/TU45 Status</a><br>
+  13.8.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1381MT:-Diagnostic-Transcripts">MT: Diagnostic Transcripts</a><br>
+  13.8.1.1&nbsp;&nbsp; <a href="wiki/wiki#13811MT:-DSTUA-Basic-Device-Diagnostic-Results">MT: DSTUA Basic Device Diagnostic Results</a><br>
+  13.8.1.2&nbsp;&nbsp; <a href="wiki/wiki#13812MT:-DSTUB-Reliability-Diagnostic-Results">MT: DSTUB Reliability Diagnostic Results</a><br>
+  13.8.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1382MT:-Status">MT: Status</a><br>
+  14&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#14DZ:-Terminal-Multiplexer">DZ: Terminal Multiplexer</a><br>
+  14.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#141DZ:-DZ11-Register-Set">DZ: DZ11 Register Set</a><br>
+  14.1.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1411DZ:-Control-and-Status-Register-(DZCSR)">DZ: Control and Status Register (DZCSR)</a><br>
+  14.1.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1412DZ:-Receiver-Buffer-Register-(DZRBUF)">DZ: Receiver Buffer Register (DZRBUF)</a><br>
+  14.1.3&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1413DZ:-Line-Parameter-Register-(DZLPR)">DZ: Line Parameter Register (DZLPR)</a><br>
+  14.1.4&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1414DZ:-Transmit-Control-Register-(DZTCR)">DZ: Transmit Control Register (DZTCR)</a><br>
+  14.1.5&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1415DZ:-Modem-Status-Register-(DZMSR)">DZ: Modem Status Register (DZMSR)</a><br>
+  14.1.6&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1416DZ:-Transmit-Data-Register-(DZTDR)">DZ: Transmit Data Register (DZTDR)</a><br>
+  14.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#142DZ:-Interrupts">DZ: Interrupts</a><br>
+  14.2.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1421DZ:-Transmitter-Interrupt">DZ: Transmitter Interrupt</a><br>
+  14.2.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1422DZ:-Receiver-Interrupt">DZ: Receiver Interrupt</a><br>
+  14.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#143DZ:-Status">DZ: Status</a><br>
+  15&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#15LP:-LP20-Printer-Controller">LP: LP20 Printer Controller</a><br>
+  15.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#151LP:-LP20-Registers">LP: LP20 Registers</a><br>
+  15.1.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1511LP:-Control/Status-A-Register-(LPCSRA)">LP: Control/Status A Register (LPCSRA)</a><br>
+  15.1.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1512LP:-Control/Status-B-Register-(LPCSRB)">LP: Control/Status B Register (LPCSRB)</a><br>
+  15.1.3&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1513LP:-Bus-Address-Register-(LPBAR)">LP: Bus Address Register (LPBAR)</a><br>
+  15.1.4&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1514LP:-Byte-Count-Register-(LPBCTR)">LP: Byte Count Register (LPBCTR)</a><br>
+  15.1.5&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1515LP:-Page-Count-Register-(LPPCTR)">LP: Page Count Register (LPPCTR)</a><br>
+  15.1.6&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1516LP:-RAM-Data-Register-(LPRAMD)">LP: RAM Data Register (LPRAMD)</a><br>
+  15.1.7&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1517LP:-Column-Counter-Register-(LPCCTR)-/-Character-Buffer-Register-(LPCBUF)">LP: Column Counter Register (LPCCTR) / Character Buffer Register (LPCBUF)</a><br>
+  15.1.8&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1518LP:-Checksum-Register-(LPCKSM)-/-Printer-Data-Register-(LPPDAT)">LP: Checksum Register (LPCKSM) / Printer Data Register (LPPDAT)</a><br>
+  15.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#152LP:-Interrupts">LP: Interrupts</a><br>
+  15.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#153LP:-Modes">LP: Modes</a><br>
+  15.3.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1531LP:-Print-Mode">LP: Print Mode</a><br>
+  15.3.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1532LP:-Test-Mode">LP: Test Mode</a><br>
+  15.3.3&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1533LP:-Normal-Test-Mode">LP: Normal Test Mode</a><br>
+  15.3.4&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1534LP:-Demand-Timeout-Test-Mode">LP: Demand Timeout Test Mode</a><br>
+  15.3.5&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1535LP:-SSYN-Timeout-Test-Mode">LP: SSYN Timeout Test Mode</a><br>
+  15.3.6&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1536LP:-RAM-Parity-Test-Mode">LP: RAM Parity Test Mode</a><br>
+  15.3.7&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1537LP:-Memory-Parity-Test-Mode">LP: Memory Parity Test Mode</a><br>
+  15.3.8&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1538LP:-Line-Printer-Parity-Test-Mode">LP: Line Printer Parity Test Mode</a><br>
+  15.3.9&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1539LP:-Page-Counter-Test-Mode">LP: Page Counter Test Mode</a><br>
+  15.3.10&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#15310LP:-Load-DAVFU-Mode">LP: Load DAVFU Mode</a><br>
+  15.3.11&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#15311LP:-Load-Translation-RAM-Mode">LP: Load Translation RAM Mode</a><br>
+  15.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#154LP:-DSLPA-Transcript">LP: DSLPA Transcript</a><br>
+  15.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#155LP:-FPGA-Status">LP: FPGA Status</a><br>
+  16&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#16LP:-LP26-Printer">LP: LP26 Printer</a><br>
+  16.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#161LP:-LP26-Characteristics">LP: LP26 Characteristics</a><br>
+  16.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#162LP:-LP26-Vertical-Format-Units">LP: LP26 Vertical Format Units</a><br>
+  16.2.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1621LP:-LP26-Tape-Controlled-Vertical-Format-Unit-(TCVFU)">LP: LP26 Tape Controlled Vertical Format Unit (TCVFU)</a><br>
+  16.2.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1622LP:-LP26-Direct-Access-Vertical-Format-Unit-(DAVFU)">LP: LP26 Direct Access Vertical Format Unit (DAVFU)</a><br>
+  16.2.2.1&nbsp;&nbsp; <a href="wiki/wiki#16221LP:-LP26-DAVFU-Loading">LP: LP26 DAVFU Loading</a><br>
+  16.2.2.1.1 <a href="wiki/wiki#162211LP:-LP26-DAVFU-Start-Load-Codes">LP: LP26 DAVFU Start Load Codes</a><br>
+  16.2.2.1.2 <a href="wiki/wiki#162212LP:-LP26-DAVFU-Stop-Load-Codes">LP: LP26 DAVFU Stop Load Codes</a><br>
+  16.2.2.2&nbsp;&nbsp; <a href="wiki/wiki#16222LP:-LP26-DAVFU-Use">LP: LP26 DAVFU Use</a><br>
+  16.2.2.2.1 <a href="wiki/wiki#162221LP:-LP26-DAVFU-Absolute-Motion-(Channel-Codes)">LP: LP26 DAVFU Absolute Motion (Channel Codes)</a><br>
+  16.2.2.2.2 <a href="wiki/wiki#162222LP:-LP26-DAVFU-Relative-Motion-(Slew)">LP: LP26 DAVFU Relative Motion (Slew)</a><br>
+  16.2.3&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1623LP:-LP26-Error-Conditions">LP: LP26 Error Conditions</a><br>
+  17&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#17DUP:-DUP11-Synchronous-Serial-Interface">DUP: DUP11 Synchronous Serial Interface</a><br>
+  17.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#171DUP:-Synchronous-Serial-Protocols">DUP: Synchronous Serial Protocols</a><br>
+  17.1.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1711DUP:-SDLC/ADCCP-Protocol">DUP: SDLC/ADCCP Protocol</a><br>
+  17.1.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1712DUP:-DDCMP/BISYNC-Protocol">DUP: DDCMP/BISYNC Protocol</a><br>
+  17.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#172DUP:-DUP11-Registers">DUP: DUP11 Registers</a><br>
+  17.2.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1721DUP:-Receiver-Control/Status-Register-(RXCSR)">DUP: Receiver Control/Status Register (RXCSR)</a><br>
+  17.2.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1722DUP:-Received-Data-Buffer-(RXDBUF)">DUP: Received Data Buffer (RXDBUF)</a><br>
+  17.2.3&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1723DUP:-Parameter-Control/Status-Register-(PARCSR)">DUP: Parameter Control/Status Register (PARCSR)</a><br>
+  17.2.4&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1724DUP:-Transmitter-Control/Status-Register-(TXCSR)">DUP: Transmitter Control/Status Register (TXCSR)</a><br>
+  17.2.5&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1725DUP:-Transmitter-Data-Buffer-(TXDBUF)">DUP: Transmitter Data Buffer (TXDBUF)</a><br>
+  17.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#173DUP:-Interrupts">DUP: Interrupts</a><br>
+  17.3.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1731DUP:-Receiver-Interrupt">DUP: Receiver Interrupt</a><br>
+  17.3.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1732DUP:-Transmitter-Interrupt">DUP: Transmitter Interrupt</a><br>
+  17.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#174DUP:-DSDUA-Transcript">DUP: DSDUA Transcript</a><br>
+  17.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#175DUP:-FPGA-Status">DUP: FPGA Status</a><br>
+  18&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#18KMC:-KMC11-Microprocessor">KMC: KMC11 Microprocessor</a><br>
+  18.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#181KMC:-KMC11-Register-Summary">KMC: KMC11 Register Summary</a><br>
+  18.1.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1811KMC:-Control-and-Status-Registers">KMC: Control and Status Registers</a><br>
+  18.1.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1812KMC:-Maintenance-Register">KMC: Maintenance Register</a><br>
+  18.1.3&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1813KMC:-Maintenance-Address-Register">KMC: Maintenance Address Register</a><br>
+  18.1.4&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1814KMC:-Maintenance-Instruction-Register">KMC: Maintenance Instruction Register</a><br>
+  18.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#182KMC:-Microprocessor-Registers">KMC: Microprocessor Registers</a><br>
+  18.2.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1821KMC:-NPR-Input-Data-(NPRID)-Register">KMC: NPR Input Data (NPRID) Register</a><br>
+  18.2.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1822KMC:-NPR-Output-Data-(NPROD)-Register">KMC: NPR Output Data (NPROD) Register</a><br>
+  18.2.3&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1823KMC:-NPR-Input-Address-(NPRIA)-Register">KMC: NPR Input Address (NPRIA) Register</a><br>
+  18.2.4&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1824KMC:-NPR-Output-Address-(NPROA)-Register">KMC: NPR Output Address (NPROA) Register</a><br>
+  18.2.5&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1825KMC:-CSR0-Register">KMC: CSR0 Register</a><br>
+  18.2.6&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1826KMC:-CSR1-Register">KMC: CSR1 Register</a><br>
+  18.2.7&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1827KMC:-CSR2-Register">KMC: CSR2 Register</a><br>
+  18.2.8&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1828KMC:-CSR3-Register">KMC: CSR3 Register</a><br>
+  18.2.9&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1829KMC:-CSR4-Register">KMC: CSR4 Register</a><br>
+  18.2.10&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#18210KMC:-CSR5-Register">KMC: CSR5 Register</a><br>
+  18.2.11&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#18211KMC:-CSR6-Register">KMC: CSR6 Register</a><br>
+  18.2.12&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#18212KMC:-CSR7-Register">KMC: CSR7 Register</a><br>
+  18.2.13&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#18213KMC:-NPR-Control-Register-(KMCNPRC)">KMC: NPR Control Register (KMCNPRC)</a><br>
+  18.2.14&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#18214KMC:-MISC-Register-(KMCMISC)">KMC: MISC Register (KMCMISC)</a><br>
+  18.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#183KMC:-DSKMA-Transcript">KMC: DSKMA Transcript</a><br>
+  18.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#184KMC:-Status">KMC: Status</a><br>
+  19&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#19UBE:-Unibus-Adapter-Exerciser">UBE: Unibus Adapter Exerciser</a><br>
+  19.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#191UBE:-Interface-Registers">UBE: Interface Registers</a><br>
+  19.1.1&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1911UBE:-Data-Buffer-Register-(UBEDB)">UBE: Data Buffer Register (UBEDB)</a><br>
+  19.1.2&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1912UBE:-Cycle-Count-Register-(UBECC)">UBE: Cycle Count Register (UBECC)</a><br>
+  19.1.3&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1913UBE:-Buffer-Address-Register-(UBEBA)">UBE: Buffer Address Register (UBEBA)</a><br>
+  19.1.4&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1914UBE:-Control/Status-Register-#1-(UBECSR1)">UBE: Control/Status Register #1 (UBECSR1)</a><br>
+  19.1.5&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1915UBE:-Clear-Error-Register-(UBECLR)">UBE: Clear Error Register (UBECLR)</a><br>
+  19.1.6&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1916UBE:-Control/Status-Register-#2-(UBECSR2)">UBE: Control/Status Register #2 (UBECSR2)</a><br>
+  19.1.7&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#1917UBE:-Simultaneous-GO-Register-(SIMGO)">UBE: Simultaneous GO Register (SIMGO)</a><br>
+  19.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#192UBE:-DSUBA-Transcript">UBE: DSUBA Transcript</a><br>
+  19.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#193UBE:-Status">UBE: Status</a><br>
+  20&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#20DSKFAA0-Benchmark-Summary">DSKFAA0 Benchmark Summary</a><br>
+  21&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#21Creating-the-REDPACK">Creating the REDPACK</a><br>
+  22&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#22Exploring-the-REDPACK">Exploring the REDPACK</a><br>
+  23&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#23Building-the-Microcode">Building the Microcode</a><br>
 </p>
 
 <table border="0" align="center">
