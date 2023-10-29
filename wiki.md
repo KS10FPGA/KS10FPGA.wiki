@@ -374,1342 +374,1342 @@ Filename: TOC.md
   23&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="wiki/wiki#23-building-the-microcode">Building the Microcode</a><br>
 </p>
 
-<table border="0" align="center">
+<table border="0" align="left">
   <caption>Table of Contents</caption>
   <thead>
   </thead>
   <tbody>
     <tr>
       <td align="left">1</td>
-      <td align="left">The KS10 FPGA Project</td>
+      <td align="left"><a href="wiki/wiki#1-the-ks10-fpga-project">The KS10 FPGA Project</a></td>
     </tr>
     <tr>
       <td align="left">1.1</td>
-      <td align="left">Project Goals</td>
+      <td align="left"><a href="wiki/wiki#11-project-goals">Project Goals</a></td>
     </tr>
     <tr>
       <td align="left">1.2</td>
-      <td align="left">The DEC KS10</td>
+      <td align="left"><a href="wiki/wiki#12-the-dec-ks10">The DEC KS10</a></td>
     </tr>
     <tr>
       <td align="left">1.3</td>
-      <td align="left">The KS10 FPGA</td>
+      <td align="left"><a href="wiki/wiki#13-the-ks10-fpga">The KS10 FPGA</a></td>
     </tr>
     <tr>
       <td align="left">1.4</td>
-      <td align="left">KS10 FPGA Status</td>
+      <td align="left"><a href="wiki/wiki#14-ks10-fpga-status">KS10 FPGA Status</a></td>
     </tr>
     <tr>
       <td align="left">1.5</td>
-      <td align="left">DEC KS10 Documentation</td>
+      <td align="left"><a href="wiki/wiki#15-dec-ks10-documentation">DEC KS10 Documentation</a></td>
     </tr>
     <tr>
       <td align="left">2</td>
-      <td align="left">The Host Computer System</td>
+      <td align="left"><a href="wiki/wiki#2-the-host-computer-system">The Host Computer System</a></td>
     </tr>
     <tr>
       <td align="left">2.1</td>
-      <td align="left">Cloning the KS10 FPGA Github Repository</td>
+      <td align="left"><a href="wiki/wiki#21-cloning-the-ks10-fpga-github-repository">Cloning the KS10 FPGA Github Repository</a></td>
     </tr>
     <tr>
       <td align="left">2.2</td>
-      <td align="left">The Installation Tree</td>
+      <td align="left"><a href="wiki/wiki#22-the-installation-tree">The Installation Tree</a></td>
     </tr>
     <tr>
       <td align="left">2.3</td>
-      <td align="left">Building the Console Processor Executable</td>
+      <td align="left"><a href="wiki/wiki#23-building-the-console-processor-executable">Building the Console Processor Executable</a></td>
     </tr>
     <tr>
       <td align="left">2.3.1</td>
-      <td align="left">Cygwin Software Build</td>
+      <td align="left"><a href="wiki/wiki#231-cygwin-software-build">Cygwin Software Build</a></td>
     </tr>
     <tr>
       <td align="left">2.3.2</td>
-      <td align="left">Windows Subsystem for Linux (WSL) Software Build</td>
+      <td align="left"><a href="wiki/wiki#232-windows-subsystem-for-linux-(wsl)-software-build">Windows Subsystem for Linux (WSL) Software Build</a></td>
     </tr>
     <tr>
       <td align="left">2.3.3</td>
-      <td align="left">On Target Software Build</td>
+      <td align="left"><a href="wiki/wiki#233-on-target-software-build">On Target Software Build</a></td>
     </tr>
     <tr>
       <td align="left">2.4</td>
-      <td align="left">FPGA Firmware Tooling</td>
+      <td align="left"><a href="wiki/wiki#24-fpga-firmware-tooling">FPGA Firmware Tooling</a></td>
     </tr>
     <tr>
       <td align="left">2.4.1</td>
-      <td align="left">Quartus 18.1 for Windows FPGA Firmware Build Process</td>
+      <td align="left"><a href="wiki/wiki#241-quartus-18.1-for-windows-fpga-firmware-build-process">Quartus 18.1 for Windows FPGA Firmware Build Process</a></td>
     </tr>
     <tr>
       <td align="left">2.4.2</td>
-      <td align="left">Quartus 21.1 for Windows FPGA Firmware Build Process</td>
+      <td align="left"><a href="wiki/wiki#242-quartus-21.1-for-windows-fpga-firmware-build-process">Quartus 21.1 for Windows FPGA Firmware Build Process</a></td>
     </tr>
     <tr>
       <td align="left">2.4.3</td>
-      <td align="left">Quartus 21.1 for Linux/WSL FPGA Firmware Build Process</td>
+      <td align="left"><a href="wiki/wiki#243-quartus-21.1-for-linux/wsl-fpga-firmware-build-process">Quartus 21.1 for Linux/WSL FPGA Firmware Build Process</a></td>
     </tr>
     <tr>
       <td align="left">2.5</td>
-      <td align="left">Building the FPGA Firmware</td>
+      <td align="left"><a href="wiki/wiki#25-building-the-fpga-firmware">Building the FPGA Firmware</a></td>
     </tr>
     <tr>
       <td align="left">2.5.1</td>
-      <td align="left">FPGA Firmware Build Rules</td>
+      <td align="left"><a href="wiki/wiki#251-fpga-firmware-build-rules">FPGA Firmware Build Rules</a></td>
     </tr>
     <tr>
       <td align="left">2.6</td>
-      <td align="left">Building the Custom KS10 Development Tools</td>
+      <td align="left"><a href="wiki/wiki#26-building-the-custom-ks10-development-tools">Building the Custom KS10 Development Tools</a></td>
     </tr>
     <tr>
       <td align="left">2.6.1</td>
-      <td align="left">asm10</td>
+      <td align="left"><a href="wiki/wiki#261-asm10">asm10</a></td>
     </tr>
     <tr>
       <td align="left">2.6.2</td>
-      <td align="left">tapeutils</td>
+      <td align="left"><a href="wiki/wiki#262-tapeutils">tapeutils</a></td>
     </tr>
     <tr>
       <td align="left">2.6.3</td>
-      <td align="left">sav2verilog</td>
+      <td align="left"><a href="wiki/wiki#263-sav2verilog">sav2verilog</a></td>
     </tr>
     <tr>
       <td align="left">2.6.4</td>
-      <td align="left">Merge18 and merge36</td>
+      <td align="left"><a href="wiki/wiki#264-merge18-and-merge36">Merge18 and merge36</a></td>
     </tr>
     <tr>
       <td align="left">2.7</td>
-      <td align="left">Co-simulating the FPGA RTL and PDP-10 Software</td>
+      <td align="left"><a href="wiki/wiki#27-co-simulating-the-fpga-rtl-and-pdp-10-software">Co-simulating the FPGA RTL and PDP-10 Software</a></td>
     </tr>
     <tr>
       <td align="left">2.7.1</td>
-      <td align="left">Simulating with ModelSim</td>
+      <td align="left"><a href="wiki/wiki#271-simulating-with-modelsim">Simulating with ModelSim</a></td>
     </tr>
     <tr>
       <td align="left">2.7.1.1</td>
-      <td align="left">ModelSim Limitations</td>
+      <td align="left"><a href="wiki/wiki#2711-modelsim-limitations">ModelSim Limitations</a></td>
     </tr>
     <tr>
       <td align="left">2.7.2</td>
-      <td align="left">Simulating with QuestaSim</td>
+      <td align="left"><a href="wiki/wiki#272-simulating-with-questasim">Simulating with QuestaSim</a></td>
     </tr>
     <tr>
       <td align="left">2.7.3</td>
-      <td align="left">Simulation using Icarus Verilog</td>
+      <td align="left"><a href="wiki/wiki#273-simulation-using-icarus-verilog">Simulation using Icarus Verilog</a></td>
     </tr>
     <tr>
       <td align="left">2.7.4</td>
-      <td align="left">Co-simulating FPGA and PDP-10 Software</td>
+      <td align="left"><a href="wiki/wiki#274-co-simulating-fpga-and-pdp-10-software">Co-simulating FPGA and PDP-10 Software</a></td>
     </tr>
     <tr>
       <td align="left">2.7.5</td>
-      <td align="left">Extracting the RED PACK from Magtape</td>
+      <td align="left"><a href="wiki/wiki#275-extracting-the-red-pack-from-magtape">Extracting the RED PACK from Magtape</a></td>
     </tr>
     <tr>
       <td align="left">2.8</td>
-      <td align="left">Extracting the KS10 Diagnostics from Magtape</td>
+      <td align="left"><a href="wiki/wiki#28-extracting-the-ks10-diagnostics-from-magtape">Extracting the KS10 Diagnostics from Magtape</a></td>
     </tr>
     <tr>
       <td align="left">2.9</td>
-      <td align="left">Initializing the RP06 Disk Drives</td>
+      <td align="left"><a href="wiki/wiki#29-initializing-the-rp06-disk-drives">Initializing the RP06 Disk Drives</a></td>
     </tr>
     <tr>
       <td align="left">2.9.1</td>
-      <td align="left">Background</td>
+      <td align="left"><a href="wiki/wiki#291-background">Background</a></td>
     </tr>
     <tr>
       <td align="left">2.9.2</td>
-      <td align="left">Disk Partitioning</td>
+      <td align="left"><a href="wiki/wiki#292-disk-partitioning">Disk Partitioning</a></td>
     </tr>
     <tr>
       <td align="left">2.9.3</td>
-      <td align="left">Disk Formatting</td>
+      <td align="left"><a href="wiki/wiki#293-disk-formatting">Disk Formatting</a></td>
     </tr>
     <tr>
       <td align="left">2.9.4</td>
-      <td align="left">Cygwin Programming Procedure</td>
+      <td align="left"><a href="wiki/wiki#294-cygwin-programming-procedure">Cygwin Programming Procedure</a></td>
     </tr>
     <tr>
       <td align="left">2.9.4.1</td>
-      <td align="left">Step 1: Select the disk device</td>
+      <td align="left"><a href="wiki/wiki#2941-step-1-select-the-disk-device">Step 1: Select the disk device</a></td>
     </tr>
     <tr>
       <td align="left">2.9.4.2</td>
-      <td align="left">Step 2: Programming the selected disk device</td>
+      <td align="left"><a href="wiki/wiki#2942-step-2-programming-the-selected-disk-device">Step 2: Programming the selected disk device</a></td>
     </tr>
     <tr>
       <td align="left">2.9.5</td>
-      <td align="left">WSL Programming Procedure</td>
+      <td align="left"><a href="wiki/wiki#295-wsl-programming-procedure">WSL Programming Procedure</a></td>
     </tr>
     <tr>
       <td align="left">2.9.6</td>
-      <td align="left">Linux Programming Procedure</td>
+      <td align="left"><a href="wiki/wiki#296-linux-programming-procedure">Linux Programming Procedure</a></td>
     </tr>
     <tr>
       <td align="left">3</td>
-      <td align="left">Console Processor</td>
+      <td align="left"><a href="wiki/wiki#3-console-processor">Console Processor</a></td>
     </tr>
     <tr>
       <td align="left">3.1</td>
-      <td align="left">Status</td>
+      <td align="left"><a href="wiki/wiki#31-status">Status</a></td>
     </tr>
     <tr>
       <td align="left">4</td>
-      <td align="left">Console Hardware</td>
+      <td align="left"><a href="wiki/wiki#4-console-hardware">Console Hardware</a></td>
     </tr>
     <tr>
       <td align="left">4.1</td>
-      <td align="left">Target Hardware</td>
+      <td align="left"><a href="wiki/wiki#41-target-hardware">Target Hardware</a></td>
     </tr>
     <tr>
       <td align="left">4.1.1</td>
-      <td align="left">DE10-NANO Development Kit</td>
+      <td align="left"><a href="wiki/wiki#411-de10-nano-development-kit">DE10-NANO Development Kit</a></td>
     </tr>
     <tr>
       <td align="left">4.1.2</td>
-      <td align="left">Intel Cyclone 5 System on a Chip</td>
+      <td align="left"><a href="wiki/wiki#412-intel-cyclone-5-system-on-a-chip">Intel Cyclone 5 System on a Chip</a></td>
     </tr>
     <tr>
       <td align="left">4.1.3</td>
-      <td align="left">KS10 FPGA Daughter Board</td>
+      <td align="left"><a href="wiki/wiki#413-ks10-fpga-daughter-board">KS10 FPGA Daughter Board</a></td>
     </tr>
     <tr>
       <td align="left">4.1.4</td>
-      <td align="left">USB Hub</td>
+      <td align="left"><a href="wiki/wiki#414-usb-hub">USB Hub</a></td>
     </tr>
     <tr>
       <td align="left">4.2</td>
-      <td align="left">Schematic and PWB Layout Design Information</td>
+      <td align="left"><a href="wiki/wiki#42-schematic-and-pwb-layout-design-information">Schematic and PWB Layout Design Information</a></td>
     </tr>
     <tr>
       <td align="left">4.3</td>
-      <td align="left">My Target Configuration</td>
+      <td align="left"><a href="wiki/wiki#43-my-target-configuration">My Target Configuration</a></td>
     </tr>
     <tr>
       <td align="left">4.3.1</td>
-      <td align="left">WiFi</td>
+      <td align="left"><a href="wiki/wiki#431-wifi">WiFi</a></td>
     </tr>
     <tr>
       <td align="left">4.4</td>
-      <td align="left">Other Issues that needed to be solved.</td>
+      <td align="left"><a href="wiki/wiki#44-other-issues-that-needed-to-be-solved.">Other Issues that needed to be solved.</a></td>
     </tr>
     <tr>
       <td align="left">4.5</td>
-      <td align="left">Hardware Status</td>
+      <td align="left"><a href="wiki/wiki#45-hardware-status">Hardware Status</a></td>
     </tr>
     <tr>
       <td align="left">5</td>
-      <td align="left">BUS: KS10 Backplane Bus Cycles</td>
+      <td align="left"><a href="wiki/wiki#5-bus-ks10-backplane-bus-cycles">BUS: KS10 Backplane Bus Cycles</a></td>
     </tr>
     <tr>
       <td align="left">5.1</td>
-      <td align="left">BUS: KS10 Address Bus</td>
+      <td align="left"><a href="wiki/wiki#51-bus-ks10-address-bus">BUS: KS10 Address Bus</a></td>
     </tr>
     <tr>
       <td align="left">5.2</td>
-      <td align="left">BUS: KS10 Data Bus</td>
+      <td align="left"><a href="wiki/wiki#52-bus-ks10-data-bus">BUS: KS10 Data Bus</a></td>
     </tr>
     <tr>
       <td align="left">5.2.1</td>
-      <td align="left">BUS: KS10 Bus Cycles</td>
+      <td align="left"><a href="wiki/wiki#521-bus-ks10-bus-cycles">BUS: KS10 Bus Cycles</a></td>
     </tr>
     <tr>
       <td align="left">5.2.2</td>
-      <td align="left">BUS: KS10 Memory Read and Write Cycles</td>
+      <td align="left"><a href="wiki/wiki#522-bus-ks10-memory-read-and-write-cycles">BUS: KS10 Memory Read and Write Cycles</a></td>
     </tr>
     <tr>
       <td align="left">5.2.2.1</td>
-      <td align="left">BUS: KS10 Memory Read Cycle</td>
+      <td align="left"><a href="wiki/wiki#5221-bus-ks10-memory-read-cycle">BUS: KS10 Memory Read Cycle</a></td>
     </tr>
     <tr>
       <td align="left">5.2.2.2</td>
-      <td align="left">BUS: KS10 Memory Write Cycle</td>
+      <td align="left"><a href="wiki/wiki#5222-bus-ks10-memory-write-cycle">BUS: KS10 Memory Write Cycle</a></td>
     </tr>
     <tr>
       <td align="left">5.2.3</td>
-      <td align="left">BUS: KS10 IO Read and Write Cycle</td>
+      <td align="left"><a href="wiki/wiki#523-bus-ks10-io-read-and-write-cycle">BUS: KS10 IO Read and Write Cycle</a></td>
     </tr>
     <tr>
       <td align="left">5.2.3.1</td>
-      <td align="left">BUS: KS10 Word IO Read Cycle (36-bit or 16-bit)</td>
+      <td align="left"><a href="wiki/wiki#5231-bus-ks10-word-io-read-cycle-(36-bit-or-16-bit)">BUS: KS10 Word IO Read Cycle (36-bit or 16-bit)</a></td>
     </tr>
     <tr>
       <td align="left">5.2.3.2</td>
-      <td align="left">BUS: KS10 Byte IO Read Cycle</td>
+      <td align="left"><a href="wiki/wiki#5232-bus-ks10-byte-io-read-cycle">BUS: KS10 Byte IO Read Cycle</a></td>
     </tr>
     <tr>
       <td align="left">5.2.3.3</td>
-      <td align="left">BUS: KS10 Word IO Write Cycle (36-bit or 16-bit)</td>
+      <td align="left"><a href="wiki/wiki#5233-bus-ks10-word-io-write-cycle-(36-bit-or-16-bit)">BUS: KS10 Word IO Write Cycle (36-bit or 16-bit)</a></td>
     </tr>
     <tr>
       <td align="left">5.2.3.4</td>
-      <td align="left">BUS: KS10 Byte IO Write Cycle</td>
+      <td align="left"><a href="wiki/wiki#5234-bus-ks10-byte-io-write-cycle">BUS: KS10 Byte IO Write Cycle</a></td>
     </tr>
     <tr>
       <td align="left">5.2.4</td>
-      <td align="left">BUS: KS10 Who Are You (WRU) Cycle</td>
+      <td align="left"><a href="wiki/wiki#524-bus-ks10-who-are-you-(wru)-cycle">BUS: KS10 Who Are You (WRU) Cycle</a></td>
     </tr>
     <tr>
       <td align="left">5.2.5</td>
-      <td align="left">BUS: KS10 Interrupt Vector Cycle</td>
+      <td align="left"><a href="wiki/wiki#525-bus-ks10-interrupt-vector-cycle">BUS: KS10 Interrupt Vector Cycle</a></td>
     </tr>
     <tr>
       <td align="left">5.3</td>
-      <td align="left">BUS: KS10 Interrupt Sequence</td>
+      <td align="left"><a href="wiki/wiki#53-bus-ks10-interrupt-sequence">BUS: KS10 Interrupt Sequence</a></td>
     </tr>
     <tr>
       <td align="left">6</td>
-      <td align="left">CON: KS10 Console Interface</td>
+      <td align="left"><a href="wiki/wiki#6-con-ks10-console-interface">CON: KS10 Console Interface</a></td>
     </tr>
     <tr>
       <td align="left">6.1</td>
-      <td align="left">CON: KS10 Interface Register Set</td>
+      <td align="left"><a href="wiki/wiki#61-con-ks10-interface-register-set">CON: KS10 Interface Register Set</a></td>
     </tr>
     <tr>
       <td align="left">6.1.1</td>
-      <td align="left">CON: KS10 Console Address Register (CONAR)</td>
+      <td align="left"><a href="wiki/wiki#611-con-ks10-console-address-register-(conar)">CON: KS10 Console Address Register (CONAR)</a></td>
     </tr>
     <tr>
       <td align="left">6.1.2</td>
-      <td align="left">CON: KS10 Console Data Register (CONDR)</td>
+      <td align="left"><a href="wiki/wiki#612-con-ks10-console-data-register-(condr)">CON: KS10 Console Data Register (CONDR)</a></td>
     </tr>
     <tr>
       <td align="left">6.1.3</td>
-      <td align="left">CON: KS10 Console Instruction Register (CONIR)</td>
+      <td align="left"><a href="wiki/wiki#613-con-ks10-console-instruction-register-(conir)">CON: KS10 Console Instruction Register (CONIR)</a></td>
     </tr>
     <tr>
       <td align="left">6.1.4</td>
-      <td align="left">CON: KS10 Console Control/Status Register (CONCSR)</td>
+      <td align="left"><a href="wiki/wiki#614-con-ks10-console-control/status-register-(concsr)">CON: KS10 Console Control/Status Register (CONCSR)</a></td>
     </tr>
     <tr>
       <td align="left">6.1.5</td>
-      <td align="left">CON: DZ11 Console Control Register (DZCCR)</td>
+      <td align="left"><a href="wiki/wiki#615-con-dz11-console-control-register-(dzccr)">CON: DZ11 Console Control Register (DZCCR)</a></td>
     </tr>
     <tr>
       <td align="left">6.1.6</td>
-      <td align="left">CON: LP20 Console Control Register (LPCCR)</td>
+      <td align="left"><a href="wiki/wiki#616-con-lp20-console-control-register-(lpccr)">CON: LP20 Console Control Register (LPCCR)</a></td>
     </tr>
     <tr>
       <td align="left">6.1.7</td>
-      <td align="left">CON: Magtape Console Control Register (MTCCR)</td>
+      <td align="left"><a href="wiki/wiki#617-con-magtape-console-control-register-(mtccr)">CON: Magtape Console Control Register (MTCCR)</a></td>
     </tr>
     <tr>
       <td align="left">6.1.8</td>
-      <td align="left">CON: RP Console Control Register (RPCCR)</td>
+      <td align="left"><a href="wiki/wiki#618-con-rp-console-control-register-(rpccr)">CON: RP Console Control Register (RPCCR)</a></td>
     </tr>
     <tr>
       <td align="left">6.1.9</td>
-      <td align="left">CON: DUP11 Console Control Register (DUPCCR)</td>
+      <td align="left"><a href="wiki/wiki#619-con-dup11-console-control-register-(dupccr)">CON: DUP11 Console Control Register (DUPCCR)</a></td>
     </tr>
     <tr>
       <td align="left">6.1.10</td>
-      <td align="left">CON: KMC11 Control Register (KMCCCR)</td>
+      <td align="left"><a href="wiki/wiki#6110-con-kmc11-control-register-(kmcccr)">CON: KMC11 Control Register (KMCCCR)</a></td>
     </tr>
     <tr>
       <td align="left">6.1.11</td>
-      <td align="left">CON: KS10 Breakpoint Address Registers (BRAR[0:3])</td>
+      <td align="left"><a href="wiki/wiki#6111-con-ks10-breakpoint-address-registers-(brar[03])">CON: KS10 Breakpoint Address Registers (BRAR[0:3])</a></td>
     </tr>
     <tr>
       <td align="left">6.1.12</td>
-      <td align="left">CON: KS10 Breakpoint Mask Registers (BRMR[0:3])</td>
+      <td align="left"><a href="wiki/wiki#6112-con-ks10-breakpoint-mask-registers-(brmr[03])">CON: KS10 Breakpoint Mask Registers (BRMR[0:3])</a></td>
     </tr>
     <tr>
       <td align="left">6.1.13</td>
-      <td align="left">CON: KS10 Instruction Trace Register (ITR)</td>
+      <td align="left"><a href="wiki/wiki#6113-con-ks10-instruction-trace-register-(itr)">CON: KS10 Instruction Trace Register (ITR)</a></td>
     </tr>
     <tr>
       <td align="left">6.1.14</td>
-      <td align="left">CON: PC and IR (PCIR) Registers</td>
+      <td align="left"><a href="wiki/wiki#6114-con-pc-and-ir-(pcir)-registers">CON: PC and IR (PCIR) Registers</a></td>
     </tr>
     <tr>
       <td align="left">6.1.15</td>
-      <td align="left">CON: MT Data Interface Register (MTDIR)</td>
+      <td align="left"><a href="wiki/wiki#6115-con-mt-data-interface-register-(mtdir)">CON: MT Data Interface Register (MTDIR)</a></td>
     </tr>
     <tr>
       <td align="left">6.1.16</td>
-      <td align="left">CON: MT Debug Register (MTDEBUG)</td>
+      <td align="left"><a href="wiki/wiki#6116-con-mt-debug-register-(mtdebug)">CON: MT Debug Register (MTDEBUG)</a></td>
     </tr>
     <tr>
       <td align="left">6.1.17</td>
-      <td align="left">CON: RP Debug Register (RPDEBUG)</td>
+      <td align="left"><a href="wiki/wiki#6117-con-rp-debug-register-(rpdebug)">CON: RP Debug Register (RPDEBUG)</a></td>
     </tr>
     <tr>
       <td align="left">6.1.18</td>
-      <td align="left">CON: KS10 Firmware Version Register (FVR)</td>
+      <td align="left"><a href="wiki/wiki#6118-con-ks10-firmware-version-register-(fvr)">CON: KS10 Firmware Version Register (FVR)</a></td>
     </tr>
     <tr>
       <td align="left">6.2</td>
-      <td align="left">CON: KS10 Control Interface</td>
+      <td align="left"><a href="wiki/wiki#62-con-ks10-control-interface">CON: KS10 Control Interface</a></td>
     </tr>
     <tr>
       <td align="left">6.2.1</td>
-      <td align="left">CON: The RUN bit</td>
+      <td align="left"><a href="wiki/wiki#621-con-the-run-bit">CON: The RUN bit</a></td>
     </tr>
     <tr>
       <td align="left">6.2.2</td>
-      <td align="left">CON: The CONT bit</td>
+      <td align="left"><a href="wiki/wiki#622-con-the-cont-bit">CON: The CONT bit</a></td>
     </tr>
     <tr>
       <td align="left">6.2.3</td>
-      <td align="left">CON: The EXEC bit</td>
+      <td align="left"><a href="wiki/wiki#623-con-the-exec-bit">CON: The EXEC bit</a></td>
     </tr>
     <tr>
       <td align="left">6.3</td>
-      <td align="left">CON: KS10 Console Communications Area</td>
+      <td align="left"><a href="wiki/wiki#63-con-ks10-console-communications-area">CON: KS10 Console Communications Area</a></td>
     </tr>
     <tr>
       <td align="left">6.3.1</td>
-      <td align="left">CON: KS10 Halt Switch</td>
+      <td align="left"><a href="wiki/wiki#631-con-ks10-halt-switch">CON: KS10 Halt Switch</a></td>
     </tr>
     <tr>
       <td align="left">6.3.2</td>
-      <td align="left">CON: KS10 Keep Alive Word</td>
+      <td align="left"><a href="wiki/wiki#632-con-ks10-keep-alive-word">CON: KS10 Keep Alive Word</a></td>
     </tr>
     <tr>
       <td align="left">6.3.3</td>
-      <td align="left">CON: KS10 CTY Input Word</td>
+      <td align="left"><a href="wiki/wiki#633-con-ks10-cty-input-word">CON: KS10 CTY Input Word</a></td>
     </tr>
     <tr>
       <td align="left">6.3.4</td>
-      <td align="left">CON: KS10 CTY Output Word</td>
+      <td align="left"><a href="wiki/wiki#634-con-ks10-cty-output-word">CON: KS10 CTY Output Word</a></td>
     </tr>
     <tr>
       <td align="left">6.3.5</td>
-      <td align="left">CON: KS10 KLINIK Input Word</td>
+      <td align="left"><a href="wiki/wiki#635-con-ks10-klinik-input-word">CON: KS10 KLINIK Input Word</a></td>
     </tr>
     <tr>
       <td align="left">6.3.6</td>
-      <td align="left">CON: KS10 KLINIK Output Word</td>
+      <td align="left"><a href="wiki/wiki#636-con-ks10-klinik-output-word">CON: KS10 KLINIK Output Word</a></td>
     </tr>
     <tr>
       <td align="left">6.3.7</td>
-      <td align="left">CON: KS10 Boot RH11 Address</td>
+      <td align="left"><a href="wiki/wiki#637-con-ks10-boot-rh11-address">CON: KS10 Boot RH11 Address</a></td>
     </tr>
     <tr>
       <td align="left">6.3.8</td>
-      <td align="left">CON: KS10 Boot Unit Number</td>
+      <td align="left"><a href="wiki/wiki#638-con-ks10-boot-unit-number">CON: KS10 Boot Unit Number</a></td>
     </tr>
     <tr>
       <td align="left">6.3.9</td>
-      <td align="left">CON: Magtape Parameters</td>
+      <td align="left"><a href="wiki/wiki#639-con-magtape-parameters">CON: Magtape Parameters</a></td>
     </tr>
     <tr>
       <td align="left">6.4</td>
-      <td align="left">CON: Console Status</td>
+      <td align="left"><a href="wiki/wiki#64-con-console-status">CON: Console Status</a></td>
     </tr>
     <tr>
       <td align="left">7</td>
-      <td align="left">KS10: The KS10 FPGA Block Diagram</td>
+      <td align="left"><a href="wiki/wiki#7-ks10-the-ks10-fpga-block-diagram">KS10: The KS10 FPGA Block Diagram</a></td>
     </tr>
     <tr>
       <td align="left">8</td>
-      <td align="left">CPU: The KS10 CPU</td>
+      <td align="left"><a href="wiki/wiki#8-cpu-the-ks10-cpu">CPU: The KS10 CPU</a></td>
     </tr>
     <tr>
       <td align="left">8.1</td>
-      <td align="left">CPU: Functional Blocks</td>
+      <td align="left"><a href="wiki/wiki#81-cpu-functional-blocks">CPU: Functional Blocks</a></td>
     </tr>
     <tr>
       <td align="left">8.1.1</td>
-      <td align="left">CPU: Arithmetic Logic Unit (ALU)</td>
+      <td align="left"><a href="wiki/wiki#811-cpu-arithmetic-logic-unit-(alu)">CPU: Arithmetic Logic Unit (ALU)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.2</td>
-      <td align="left">CPU: Arithmetic Processor Flags (APR)</td>
+      <td align="left"><a href="wiki/wiki#812-cpu-arithmetic-processor-flags-(apr)">CPU: Arithmetic Processor Flags (APR)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.3</td>
-      <td align="left">CPU: Backplane Bus Interface (BUS)</td>
+      <td align="left"><a href="wiki/wiki#813-cpu-backplane-bus-interface-(bus)">CPU: Backplane Bus Interface (BUS)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.4</td>
-      <td align="left">CPU: DBM Multiplexer (DBM)</td>
+      <td align="left"><a href="wiki/wiki#814-cpu-dbm-multiplexer-(dbm)">CPU: DBM Multiplexer (DBM)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.5</td>
-      <td align="left">CPU: DBUS Multiplexer (DBUS)</td>
+      <td align="left"><a href="wiki/wiki#815-cpu-dbus-multiplexer-(dbus)">CPU: DBUS Multiplexer (DBUS)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.6</td>
-      <td align="left">CPU: Byte Dispatch (DISP_BYTE)</td>
+      <td align="left"><a href="wiki/wiki#816-cpu-byte-dispatch-(disp_byte)">CPU: Byte Dispatch (DISP_BYTE)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.7</td>
-      <td align="left">CPU: Next Instruction Dispatch (DISP_NI)</td>
+      <td align="left"><a href="wiki/wiki#817-cpu-next-instruction-dispatch-(disp_ni)">CPU: Next Instruction Dispatch (DISP_NI)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.8</td>
-      <td align="left">CPU: Page Fail / Interrupt Dispatch (DISP_PF)</td>
+      <td align="left"><a href="wiki/wiki#818-cpu-page-fail-/-interrupt-dispatch-(disp_pf)">CPU: Page Fail / Interrupt Dispatch (DISP_PF)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.9</td>
-      <td align="left">CPU: Console Interface (INTF)</td>
+      <td align="left"><a href="wiki/wiki#819-cpu-console-interface-(intf)">CPU: Console Interface (INTF)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.10</td>
-      <td align="left">CPU: Microsequencer (USEQ)</td>
+      <td align="left"><a href="wiki/wiki#8110-cpu-microsequencer-(useq)">CPU: Microsequencer (USEQ)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.10.1</td>
-      <td align="left">CPU: Microsequencer Dispatch (DISPATCH)</td>
+      <td align="left"><a href="wiki/wiki#81101-cpu-microsequencer-dispatch-(dispatch)">CPU: Microsequencer Dispatch (DISPATCH)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.10.2</td>
-      <td align="left">CPU: Microsequencer Skip (SKIP)</td>
+      <td align="left"><a href="wiki/wiki#81102-cpu-microsequencer-skip-(skip)">CPU: Microsequencer Skip (SKIP)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.10.3</td>
-      <td align="left">CPU: Microsequencer Stack (STACK)</td>
+      <td align="left"><a href="wiki/wiki#81103-cpu-microsequencer-stack-(stack)">CPU: Microsequencer Stack (STACK)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.10.4</td>
-      <td align="left">CPU: Microsequencer Control ROM (CROM)</td>
+      <td align="left"><a href="wiki/wiki#81104-cpu-microsequencer-control-rom-(crom)">CPU: Microsequencer Control ROM (CROM)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.10.5</td>
-      <td align="left">CPU: Microsequencer Dispatch ROM (DROM)</td>
+      <td align="left"><a href="wiki/wiki#81105-cpu-microsequencer-dispatch-rom-(drom)">CPU: Microsequencer Dispatch ROM (DROM)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.11</td>
-      <td align="left">CPU: Non-existent Device (NXD)</td>
+      <td align="left"><a href="wiki/wiki#8111-cpu-non-existent-device-(nxd)">CPU: Non-existent Device (NXD)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.12</td>
-      <td align="left">CPU: Non-existent Memory (NXM)</td>
+      <td align="left"><a href="wiki/wiki#8112-cpu-non-existent-memory-(nxm)">CPU: Non-existent Memory (NXM)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.13</td>
-      <td align="left">CPU: Pager (PAGER)</td>
+      <td align="left"><a href="wiki/wiki#8113-cpu-pager-(pager)">CPU: Pager (PAGER)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.14</td>
-      <td align="left">CPU: PC Flags (PCFLAGS)</td>
+      <td align="left"><a href="wiki/wiki#8114-cpu-pc-flags-(pcflags)">CPU: PC Flags (PCFLAGS)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.15</td>
-      <td align="left">CPU: Priority Interrupt (PI)</td>
+      <td align="left"><a href="wiki/wiki#8115-cpu-priority-interrupt-(pi)">CPU: Priority Interrupt (PI)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.16</td>
-      <td align="left">CPU: Previous Context (PXCT)</td>
+      <td align="left"><a href="wiki/wiki#8116-cpu-previous-context-(pxct)">CPU: Previous Context (PXCT)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.17</td>
-      <td align="left">CPU: KS10 RAM File (RAMFILE)</td>
+      <td align="left"><a href="wiki/wiki#8117-cpu-ks10-ram-file-(ramfile)">CPU: KS10 RAM File (RAMFILE)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.18</td>
-      <td align="left">CPU: Instruction Register (IR)</td>
+      <td align="left"><a href="wiki/wiki#8118-cpu-instruction-register-(ir)">CPU: Instruction Register (IR)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.19</td>
-      <td align="left">CPU: Step Count Adder (SCAD)</td>
+      <td align="left"><a href="wiki/wiki#8119-cpu-step-count-adder-(scad)">CPU: Step Count Adder (SCAD)</a></td>
     </tr>
     <tr>
       <td align="left">8.1.20</td>
-      <td align="left">CPU: Interval Timer (TIMER)</td>
+      <td align="left"><a href="wiki/wiki#8120-cpu-interval-timer-(timer)">CPU: Interval Timer (TIMER)</a></td>
     </tr>
     <tr>
       <td align="left">8.2</td>
-      <td align="left">CPU: Performance / DSKFAA0 Benchmark Summary</td>
+      <td align="left"><a href="wiki/wiki#82-cpu-performance-/-dskfaa0-benchmark-summary">CPU: Performance / DSKFAA0 Benchmark Summary</a></td>
     </tr>
     <tr>
       <td align="left">8.3</td>
-      <td align="left">CPU: Status</td>
+      <td align="left"><a href="wiki/wiki#83-cpu-status">CPU: Status</a></td>
     </tr>
     <tr>
       <td align="left">9</td>
-      <td align="left">MEM: DEC KS10 Memory Controller </td>
+      <td align="left"><a href="wiki/wiki#9-mem-dec-ks10-memory-controller-">MEM: DEC KS10 Memory Controller </a></td>
     </tr>
     <tr>
       <td align="left">9.1</td>
-      <td align="left">MEM: ADP Modifications to Memory Controller</td>
+      <td align="left"><a href="wiki/wiki#91-mem-adp-modifications-to-memory-controller">MEM: ADP Modifications to Memory Controller</a></td>
     </tr>
     <tr>
       <td align="left">9.2</td>
-      <td align="left">MEM: Memory Controller Register Set</td>
+      <td align="left"><a href="wiki/wiki#92-mem-memory-controller-register-set">MEM: Memory Controller Register Set</a></td>
     </tr>
     <tr>
       <td align="left">9.2.1</td>
-      <td align="left">MEM: Memory Status Register (MSR)</td>
+      <td align="left"><a href="wiki/wiki#921-mem-memory-status-register-(msr)">MEM: Memory Status Register (MSR)</a></td>
     </tr>
     <tr>
       <td align="left">9.3</td>
-      <td align="left">MEM: SSRAM Memory Interface</td>
+      <td align="left"><a href="wiki/wiki#93-mem-ssram-memory-interface">MEM: SSRAM Memory Interface</a></td>
     </tr>
     <tr>
       <td align="left">9.3.1</td>
-      <td align="left">MEM: x18-bit SSRAM Interface</td>
+      <td align="left"><a href="wiki/wiki#931-mem-x18-bit-ssram-interface">MEM: x18-bit SSRAM Interface</a></td>
     </tr>
     <tr>
       <td align="left">9.3.1.1</td>
-      <td align="left">MEM: SSRAM Read and Write Cycles</td>
+      <td align="left"><a href="wiki/wiki#9311-mem-ssram-read-and-write-cycles">MEM: SSRAM Read and Write Cycles</a></td>
     </tr>
     <tr>
       <td align="left">9.3.1.1.1</td>
-      <td align="left">MEM: SSRAM Read Cycle</td>
+      <td align="left"><a href="wiki/wiki#93111-mem-ssram-read-cycle">MEM: SSRAM Read Cycle</a></td>
     </tr>
     <tr>
       <td align="left">9.3.1.2</td>
-      <td align="left">MEM: SSRAM Write Cycle</td>
+      <td align="left"><a href="wiki/wiki#9312-mem-ssram-write-cycle">MEM: SSRAM Write Cycle</a></td>
     </tr>
     <tr>
       <td align="left">9.3.2</td>
-      <td align="left">MEM: 36-bit SSRAM Interface</td>
+      <td align="left"><a href="wiki/wiki#932-mem-36-bit-ssram-interface">MEM: 36-bit SSRAM Interface</a></td>
     </tr>
     <tr>
       <td align="left">9.3.2.1</td>
-      <td align="left">MEM: SSRAM Read Cycle</td>
+      <td align="left"><a href="wiki/wiki#9321-mem-ssram-read-cycle">MEM: SSRAM Read Cycle</a></td>
     </tr>
     <tr>
       <td align="left">9.3.2.2</td>
-      <td align="left">MEM: SSRAM Write Cycle</td>
+      <td align="left"><a href="wiki/wiki#9322-mem-ssram-write-cycle">MEM: SSRAM Write Cycle</a></td>
     </tr>
     <tr>
       <td align="left">9.4</td>
-      <td align="left">MEM: Status</td>
+      <td align="left"><a href="wiki/wiki#94-mem-status">MEM: Status</a></td>
     </tr>
     <tr>
       <td align="left">10</td>
-      <td align="left">UBA: IO Bus Bridge</td>
+      <td align="left"><a href="wiki/wiki#10-uba-io-bus-bridge">UBA: IO Bus Bridge</a></td>
     </tr>
     <tr>
       <td align="left">10.1</td>
-      <td align="left">UBA: Register Set</td>
+      <td align="left"><a href="wiki/wiki#101-uba-register-set">UBA: Register Set</a></td>
     </tr>
     <tr>
       <td align="left">10.1.1</td>
-      <td align="left">UBA: Status Register (UBASR)</td>
+      <td align="left"><a href="wiki/wiki#1011-uba-status-register-(ubasr)">UBA: Status Register (UBASR)</a></td>
     </tr>
     <tr>
       <td align="left">10.1.2</td>
-      <td align="left">UBA: Maintenance Register (UBAMR)</td>
+      <td align="left"><a href="wiki/wiki#1012-uba-maintenance-register-(ubamr)">UBA: Maintenance Register (UBAMR)</a></td>
     </tr>
     <tr>
       <td align="left">10.2</td>
-      <td align="left">UBA: Address Translation (Paging)</td>
+      <td align="left"><a href="wiki/wiki#102-uba-address-translation-(paging)">UBA: Address Translation (Paging)</a></td>
     </tr>
     <tr>
       <td align="left">10.2.1</td>
-      <td align="left">UBA: Paging Memory (UBAPAG)</td>
+      <td align="left"><a href="wiki/wiki#1021-uba-paging-memory-(ubapag)">UBA: Paging Memory (UBAPAG)</a></td>
     </tr>
     <tr>
       <td align="left">10.2.2</td>
-      <td align="left">UBA: Page Failure</td>
+      <td align="left"><a href="wiki/wiki#1022-uba-page-failure">UBA: Page Failure</a></td>
     </tr>
     <tr>
       <td align="left">10.3</td>
-      <td align="left">UBA: IO Data Translation</td>
+      <td align="left"><a href="wiki/wiki#103-uba-io-data-translation">UBA: IO Data Translation</a></td>
     </tr>
     <tr>
       <td align="left">10.4</td>
-      <td align="left">UBA: DSUBA Transcripts</td>
+      <td align="left"><a href="wiki/wiki#104-uba-dsuba-transcripts">UBA: DSUBA Transcripts</a></td>
     </tr>
     <tr>
       <td align="left">10.4.1</td>
-      <td align="left">UBA: DSUBA Transcript With No UBEs Attached</td>
+      <td align="left"><a href="wiki/wiki#1041-uba-dsuba-transcript-with-no-ubes-attached">UBA: DSUBA Transcript With No UBEs Attached</a></td>
     </tr>
     <tr>
       <td align="left">10.4.2</td>
-      <td align="left">UBA: DSUBA Transcript With UBEs Attached</td>
+      <td align="left"><a href="wiki/wiki#1042-uba-dsuba-transcript-with-ubes-attached">UBA: DSUBA Transcript With UBEs Attached</a></td>
     </tr>
     <tr>
       <td align="left">10.5</td>
-      <td align="left">UBA: Status</td>
+      <td align="left"><a href="wiki/wiki#105-uba-status">UBA: Status</a></td>
     </tr>
     <tr>
       <td align="left">11</td>
-      <td align="left">RH: Massbus Controller</td>
+      <td align="left"><a href="wiki/wiki#11-rh-massbus-controller">RH: Massbus Controller</a></td>
     </tr>
     <tr>
       <td align="left">11.1</td>
-      <td align="left">RH: Register Set Summary</td>
+      <td align="left"><a href="wiki/wiki#111-rh-register-set-summary">RH: Register Set Summary</a></td>
     </tr>
     <tr>
       <td align="left">11.2</td>
-      <td align="left">RH: Massbus Register Set</td>
+      <td align="left"><a href="wiki/wiki#112-rh-massbus-register-set">RH: Massbus Register Set</a></td>
     </tr>
     <tr>
       <td align="left">11.2.1</td>
-      <td align="left">RH: Control and Status #1 (RHCS1) Register</td>
+      <td align="left"><a href="wiki/wiki#1121-rh-control-and-status-#1-(rhcs1)-register">RH: Control and Status #1 (RHCS1) Register</a></td>
     </tr>
     <tr>
       <td align="left">11.2.2</td>
-      <td align="left">RH: Word Count (RHWC) Register</td>
+      <td align="left"><a href="wiki/wiki#1122-rh-word-count-(rhwc)-register">RH: Word Count (RHWC) Register</a></td>
     </tr>
     <tr>
       <td align="left">11.2.3</td>
-      <td align="left">RH: Bus Address (RHBA) Register</td>
+      <td align="left"><a href="wiki/wiki#1123-rh-bus-address-(rhba)-register">RH: Bus Address (RHBA) Register</a></td>
     </tr>
     <tr>
       <td align="left">11.2.4</td>
-      <td align="left">RH: Control and Status #2 (RHCS2) Register</td>
+      <td align="left"><a href="wiki/wiki#1124-rh-control-and-status-#2-(rhcs2)-register">RH: Control and Status #2 (RHCS2) Register</a></td>
     </tr>
     <tr>
       <td align="left">11.2.5</td>
-      <td align="left">RH: Data Buffer (RHDB) Register</td>
+      <td align="left"><a href="wiki/wiki#1125-rh-data-buffer-(rhdb)-register">RH: Data Buffer (RHDB) Register</a></td>
     </tr>
     <tr>
       <td align="left">11.3</td>
-      <td align="left">RH: Interrupts</td>
+      <td align="left"><a href="wiki/wiki#113-rh-interrupts">RH: Interrupts</a></td>
     </tr>
     <tr>
       <td align="left">11.4</td>
-      <td align="left">RH: Status</td>
+      <td align="left"><a href="wiki/wiki#114-rh-status">RH: Status</a></td>
     </tr>
     <tr>
       <td align="left">12</td>
-      <td align="left">RP: Massbus Disk Controller (RP)</td>
+      <td align="left"><a href="wiki/wiki#12-rp-massbus-disk-controller-(rp)">RP: Massbus Disk Controller (RP)</a></td>
     </tr>
     <tr>
       <td align="left">12.1</td>
-      <td align="left">RP: Massbus Disk Controller Implementation</td>
+      <td align="left"><a href="wiki/wiki#121-rp-massbus-disk-controller-implementation">RP: Massbus Disk Controller Implementation</a></td>
     </tr>
     <tr>
       <td align="left">12.2</td>
-      <td align="left">RP: Disk Parameters</td>
+      <td align="left"><a href="wiki/wiki#122-rp-disk-parameters">RP: Disk Parameters</a></td>
     </tr>
     <tr>
       <td align="left">12.3</td>
-      <td align="left">RP: Compatibility between Massbus Disk Drives and the SD Card</td>
+      <td align="left"><a href="wiki/wiki#123-rp-compatibility-between-massbus-disk-drives-and-the-sd-card">RP: Compatibility between Massbus Disk Drives and the SD Card</a></td>
     </tr>
     <tr>
       <td align="left">12.3.1</td>
-      <td align="left">RP: Sector Size</td>
+      <td align="left"><a href="wiki/wiki#1231-rp-sector-size">RP: Sector Size</a></td>
     </tr>
     <tr>
       <td align="left">12.3.2</td>
-      <td align="left">RP: Sector Addressing</td>
+      <td align="left"><a href="wiki/wiki#1232-rp-sector-addressing">RP: Sector Addressing</a></td>
     </tr>
     <tr>
       <td align="left">12.3.3</td>
-      <td align="left">RP: Data Transfer Rates</td>
+      <td align="left"><a href="wiki/wiki#1233-rp-data-transfer-rates">RP: Data Transfer Rates</a></td>
     </tr>
     <tr>
       <td align="left">12.3.4</td>
-      <td align="left">RP: Seek time and Search Time</td>
+      <td align="left"><a href="wiki/wiki#1234-rp-seek-time-and-search-time">RP: Seek time and Search Time</a></td>
     </tr>
     <tr>
       <td align="left">12.3.5</td>
-      <td align="left">RP: Partial Reads and Writes</td>
+      <td align="left"><a href="wiki/wiki#1235-rp-partial-reads-and-writes">RP: Partial Reads and Writes</a></td>
     </tr>
     <tr>
       <td align="left">12.3.6</td>
-      <td align="left">RP: The RP06 Disk in Detail</td>
+      <td align="left"><a href="wiki/wiki#1236-rp-the-rp06-disk-in-detail">RP: The RP06 Disk in Detail</a></td>
     </tr>
     <tr>
       <td align="left">12.4</td>
-      <td align="left">RP: Device Registers Summary</td>
+      <td align="left"><a href="wiki/wiki#124-rp-device-registers-summary">RP: Device Registers Summary</a></td>
     </tr>
     <tr>
       <td align="left">12.5</td>
-      <td align="left">RP: Register Set</td>
+      <td align="left"><a href="wiki/wiki#125-rp-register-set">RP: Register Set</a></td>
     </tr>
     <tr>
       <td align="left">12.5.1</td>
-      <td align="left">RP: Control and Status #1 Register (RPCS1)</td>
+      <td align="left"><a href="wiki/wiki#1251-rp-control-and-status-#1-register-(rpcs1)">RP: Control and Status #1 Register (RPCS1)</a></td>
     </tr>
     <tr>
       <td align="left">12.5.2</td>
-      <td align="left">RP: Disk Address Register (RPDA)</td>
+      <td align="left"><a href="wiki/wiki#1252-rp-disk-address-register-(rpda)">RP: Disk Address Register (RPDA)</a></td>
     </tr>
     <tr>
       <td align="left">12.5.3</td>
-      <td align="left">RP: Drive Status Register (RPDS)</td>
+      <td align="left"><a href="wiki/wiki#1253-rp-drive-status-register-(rpds)">RP: Drive Status Register (RPDS)</a></td>
     </tr>
     <tr>
       <td align="left">12.5.4</td>
-      <td align="left">RP: Error #1 Register (RPER1)</td>
+      <td align="left"><a href="wiki/wiki#1254-rp-error-#1-register-(rper1)">RP: Error #1 Register (RPER1)</a></td>
     </tr>
     <tr>
       <td align="left">12.5.5</td>
-      <td align="left">RP: Attention Summary Register (RPAS)</td>
+      <td align="left"><a href="wiki/wiki#1255-rp-attention-summary-register-(rpas)">RP: Attention Summary Register (RPAS)</a></td>
     </tr>
     <tr>
       <td align="left">12.5.6</td>
-      <td align="left">RP: Look Ahead Register (RPLA)</td>
+      <td align="left"><a href="wiki/wiki#1256-rp-look-ahead-register-(rpla)">RP: Look Ahead Register (RPLA)</a></td>
     </tr>
     <tr>
       <td align="left">12.5.7</td>
-      <td align="left">RP: Maintenance Register (RPMR)</td>
+      <td align="left"><a href="wiki/wiki#1257-rp-maintenance-register-(rpmr)">RP: Maintenance Register (RPMR)</a></td>
     </tr>
     <tr>
       <td align="left">12.5.8</td>
-      <td align="left">RP: Drive Type Register (RPDT)</td>
+      <td align="left"><a href="wiki/wiki#1258-rp-drive-type-register-(rpdt)">RP: Drive Type Register (RPDT)</a></td>
     </tr>
     <tr>
       <td align="left">12.5.9</td>
-      <td align="left">RP: Serial Number Register (RPSN)</td>
+      <td align="left"><a href="wiki/wiki#1259-rp-serial-number-register-(rpsn)">RP: Serial Number Register (RPSN)</a></td>
     </tr>
     <tr>
       <td align="left">12.5.10</td>
-      <td align="left">RP: Offset Register (RPOF)</td>
+      <td align="left"><a href="wiki/wiki#12510-rp-offset-register-(rpof)">RP: Offset Register (RPOF)</a></td>
     </tr>
     <tr>
       <td align="left">12.5.11</td>
-      <td align="left">RP: Desired Cylinder Register (RPDC)</td>
+      <td align="left"><a href="wiki/wiki#12511-rp-desired-cylinder-register-(rpdc)">RP: Desired Cylinder Register (RPDC)</a></td>
     </tr>
     <tr>
       <td align="left">12.5.12</td>
-      <td align="left">RP: Current Cylinder Register (RPCC)</td>
+      <td align="left"><a href="wiki/wiki#12512-rp-current-cylinder-register-(rpcc)">RP: Current Cylinder Register (RPCC)</a></td>
     </tr>
     <tr>
       <td align="left">12.5.13</td>
-      <td align="left">RP: Error Status #2 Register (RPER2)</td>
+      <td align="left"><a href="wiki/wiki#12513-rp-error-status-#2-register-(rper2)">RP: Error Status #2 Register (RPER2)</a></td>
     </tr>
     <tr>
       <td align="left">12.5.14</td>
-      <td align="left">RP: Error Status #3 Register (RPER3)</td>
+      <td align="left"><a href="wiki/wiki#12514-rp-error-status-#3-register-(rper3)">RP: Error Status #3 Register (RPER3)</a></td>
     </tr>
     <tr>
       <td align="left">12.5.15</td>
-      <td align="left">RP: Error Position Register (RPEC1)</td>
+      <td align="left"><a href="wiki/wiki#12515-rp-error-position-register-(rpec1)">RP: Error Position Register (RPEC1)</a></td>
     </tr>
     <tr>
       <td align="left">12.5.16</td>
-      <td align="left">RP: Error Pattern Register (RPEC2)</td>
+      <td align="left"><a href="wiki/wiki#12516-rp-error-pattern-register-(rpec2)">RP: Error Pattern Register (RPEC2)</a></td>
     </tr>
     <tr>
       <td align="left">12.6</td>
-      <td align="left">RP: Functions</td>
+      <td align="left"><a href="wiki/wiki#126-rp-functions">RP: Functions</a></td>
     </tr>
     <tr>
       <td align="left">12.7</td>
-      <td align="left">RP: Status</td>
+      <td align="left"><a href="wiki/wiki#127-rp-status">RP: Status</a></td>
     </tr>
     <tr>
       <td align="left">12.8</td>
-      <td align="left">RP: Emulated Disk Benchmarks</td>
+      <td align="left"><a href="wiki/wiki#128-rp-emulated-disk-benchmarks">RP: Emulated Disk Benchmarks</a></td>
     </tr>
     <tr>
       <td align="left">13</td>
-      <td align="left">MT: Massbus Tape Controller (MT)</td>
+      <td align="left"><a href="wiki/wiki#13-mt-massbus-tape-controller-(mt)">MT: Massbus Tape Controller (MT)</a></td>
     </tr>
     <tr>
       <td align="left">13.1</td>
-      <td align="left">MT: Device Registers Summary</td>
+      <td align="left"><a href="wiki/wiki#131-mt-device-registers-summary">MT: Device Registers Summary</a></td>
     </tr>
     <tr>
       <td align="left">13.2</td>
-      <td align="left">MT: Register Set</td>
+      <td align="left"><a href="wiki/wiki#132-mt-register-set">MT: Register Set</a></td>
     </tr>
     <tr>
       <td align="left">13.2.1</td>
-      <td align="left">MT: Control and Status #1 Register (MTCS1)</td>
+      <td align="left"><a href="wiki/wiki#1321-mt-control-and-status-#1-register-(mtcs1)">MT: Control and Status #1 Register (MTCS1)</a></td>
     </tr>
     <tr>
       <td align="left">13.2.2</td>
-      <td align="left">MT: Frame Count Register (MTFC)</td>
+      <td align="left"><a href="wiki/wiki#1322-mt-frame-count-register-(mtfc)">MT: Frame Count Register (MTFC)</a></td>
     </tr>
     <tr>
       <td align="left">13.2.3</td>
-      <td align="left">MT: Drive Status Register (MTDS)</td>
+      <td align="left"><a href="wiki/wiki#1323-mt-drive-status-register-(mtds)">MT: Drive Status Register (MTDS)</a></td>
     </tr>
     <tr>
       <td align="left">13.2.4</td>
-      <td align="left">MT: Error Register (MTER)</td>
+      <td align="left"><a href="wiki/wiki#1324-mt-error-register-(mter)">MT: Error Register (MTER)</a></td>
     </tr>
     <tr>
       <td align="left">13.2.5</td>
-      <td align="left">MT: Attention Summary Register (MTAS)</td>
+      <td align="left"><a href="wiki/wiki#1325-mt-attention-summary-register-(mtas)">MT: Attention Summary Register (MTAS)</a></td>
     </tr>
     <tr>
       <td align="left">13.2.6</td>
-      <td align="left">MT: Character Check Register (MTCC)</td>
+      <td align="left"><a href="wiki/wiki#1326-mt-character-check-register-(mtcc)">MT: Character Check Register (MTCC)</a></td>
     </tr>
     <tr>
       <td align="left">13.2.7</td>
-      <td align="left">MT: Maintenance Register (MTMR)</td>
+      <td align="left"><a href="wiki/wiki#1327-mt-maintenance-register-(mtmr)">MT: Maintenance Register (MTMR)</a></td>
     </tr>
     <tr>
       <td align="left">13.2.8</td>
-      <td align="left">MT: Drive Type Register (MTDT)</td>
+      <td align="left"><a href="wiki/wiki#1328-mt-drive-type-register-(mtdt)">MT: Drive Type Register (MTDT)</a></td>
     </tr>
     <tr>
       <td align="left">13.2.9</td>
-      <td align="left">MT: Serial Number Register (MTSN)</td>
+      <td align="left"><a href="wiki/wiki#1329-mt-serial-number-register-(mtsn)">MT: Serial Number Register (MTSN)</a></td>
     </tr>
     <tr>
       <td align="left">13.2.10</td>
-      <td align="left">MT: Tape Control Register (MTTC)</td>
+      <td align="left"><a href="wiki/wiki#13210-mt-tape-control-register-(mttc)">MT: Tape Control Register (MTTC)</a></td>
     </tr>
     <tr>
       <td align="left">13.3</td>
-      <td align="left">MT: Functions</td>
+      <td align="left"><a href="wiki/wiki#133-mt-functions">MT: Functions</a></td>
     </tr>
     <tr>
       <td align="left">13.4</td>
-      <td align="left">MT: Data Interface Register (MTDIR)</td>
+      <td align="left"><a href="wiki/wiki#134-mt-data-interface-register-(mtdir)">MT: Data Interface Register (MTDIR)</a></td>
     </tr>
     <tr>
       <td align="left">13.5</td>
-      <td align="left">MT: Timing Parameters</td>
+      <td align="left"><a href="wiki/wiki#135-mt-timing-parameters">MT: Timing Parameters</a></td>
     </tr>
     <tr>
       <td align="left">13.6</td>
-      <td align="left">MT: Console Processor Software</td>
+      <td align="left"><a href="wiki/wiki#136-mt-console-processor-software">MT: Console Processor Software</a></td>
     </tr>
     <tr>
       <td align="left">13.6.1</td>
-      <td align="left">MT: Beginning of Tape (BOT)</td>
+      <td align="left"><a href="wiki/wiki#1361-mt-beginning-of-tape-(bot)">MT: Beginning of Tape (BOT)</a></td>
     </tr>
     <tr>
       <td align="left">13.6.2</td>
-      <td align="left">MT: End of Tape (EOT)</td>
+      <td align="left"><a href="wiki/wiki#1362-mt-end-of-tape-(eot)">MT: End of Tape (EOT)</a></td>
     </tr>
     <tr>
       <td align="left">13.7</td>
-      <td align="left">MT: Tape Formatting</td>
+      <td align="left"><a href="wiki/wiki#137-mt-tape-formatting">MT: Tape Formatting</a></td>
     </tr>
     <tr>
       <td align="left">13.7.1</td>
-      <td align="left">MT: Tape Format: PDP-10 Core Dump Format</td>
+      <td align="left"><a href="wiki/wiki#1371-mt-tape-format-pdp-10-core-dump-format">MT: Tape Format: PDP-10 Core Dump Format</a></td>
     </tr>
     <tr>
       <td align="left">13.7.2</td>
-      <td align="left">MT: Tape Format: PDP-10 Seven Track Format</td>
+      <td align="left"><a href="wiki/wiki#1372-mt-tape-format-pdp-10-seven-track-format">MT: Tape Format: PDP-10 Seven Track Format</a></td>
     </tr>
     <tr>
       <td align="left">13.7.3</td>
-      <td align="left">MT: Tape Format: PDP-10 ASCII Format</td>
+      <td align="left"><a href="wiki/wiki#1373-mt-tape-format-pdp-10-ascii-format">MT: Tape Format: PDP-10 ASCII Format</a></td>
     </tr>
     <tr>
       <td align="left">13.7.4</td>
-      <td align="left">MT: Tape Format: PDP-10 Compatible Format</td>
+      <td align="left"><a href="wiki/wiki#1374-mt-tape-format-pdp-10-compatible-format">MT: Tape Format: PDP-10 Compatible Format</a></td>
     </tr>
     <tr>
       <td align="left">13.7.5</td>
-      <td align="left">MT: Tape Format: PDP-11 Normal Tape Format</td>
+      <td align="left"><a href="wiki/wiki#1375-mt-tape-format-pdp-11-normal-tape-format">MT: Tape Format: PDP-11 Normal Tape Format</a></td>
     </tr>
     <tr>
       <td align="left">13.7.6</td>
-      <td align="left">MT: Tape Format: PDP-15 Normal Tape</td>
+      <td align="left"><a href="wiki/wiki#1376-mt-tape-format-pdp-15-normal-tape">MT: Tape Format: PDP-15 Normal Tape</a></td>
     </tr>
     <tr>
       <td align="left">13.8</td>
-      <td align="left">MT: RH11/TM03/TU45 Status</td>
+      <td align="left"><a href="wiki/wiki#138-mt-rh11/tm03/tu45-status">MT: RH11/TM03/TU45 Status</a></td>
     </tr>
     <tr>
       <td align="left">13.8.1</td>
-      <td align="left">MT: Diagnostic Transcripts</td>
+      <td align="left"><a href="wiki/wiki#1381-mt-diagnostic-transcripts">MT: Diagnostic Transcripts</a></td>
     </tr>
     <tr>
       <td align="left">13.8.1.1</td>
-      <td align="left">MT: DSTUA Basic Device Diagnostic Results</td>
+      <td align="left"><a href="wiki/wiki#13811-mt-dstua-basic-device-diagnostic-results">MT: DSTUA Basic Device Diagnostic Results</a></td>
     </tr>
     <tr>
       <td align="left">13.8.1.2</td>
-      <td align="left">MT: DSTUB Reliability Diagnostic Results</td>
+      <td align="left"><a href="wiki/wiki#13812-mt-dstub-reliability-diagnostic-results">MT: DSTUB Reliability Diagnostic Results</a></td>
     </tr>
     <tr>
       <td align="left">13.8.2</td>
-      <td align="left">MT: Status</td>
+      <td align="left"><a href="wiki/wiki#1382-mt-status">MT: Status</a></td>
     </tr>
     <tr>
       <td align="left">14</td>
-      <td align="left">DZ: Terminal Multiplexer</td>
+      <td align="left"><a href="wiki/wiki#14-dz-terminal-multiplexer">DZ: Terminal Multiplexer</a></td>
     </tr>
     <tr>
       <td align="left">14.1</td>
-      <td align="left">DZ: DZ11 Register Set</td>
+      <td align="left"><a href="wiki/wiki#141-dz-dz11-register-set">DZ: DZ11 Register Set</a></td>
     </tr>
     <tr>
       <td align="left">14.1.1</td>
-      <td align="left">DZ: Control and Status Register (DZCSR)</td>
+      <td align="left"><a href="wiki/wiki#1411-dz-control-and-status-register-(dzcsr)">DZ: Control and Status Register (DZCSR)</a></td>
     </tr>
     <tr>
       <td align="left">14.1.2</td>
-      <td align="left">DZ: Receiver Buffer Register (DZRBUF)</td>
+      <td align="left"><a href="wiki/wiki#1412-dz-receiver-buffer-register-(dzrbuf)">DZ: Receiver Buffer Register (DZRBUF)</a></td>
     </tr>
     <tr>
       <td align="left">14.1.3</td>
-      <td align="left">DZ: Line Parameter Register (DZLPR)</td>
+      <td align="left"><a href="wiki/wiki#1413-dz-line-parameter-register-(dzlpr)">DZ: Line Parameter Register (DZLPR)</a></td>
     </tr>
     <tr>
       <td align="left">14.1.4</td>
-      <td align="left">DZ: Transmit Control Register (DZTCR)</td>
+      <td align="left"><a href="wiki/wiki#1414-dz-transmit-control-register-(dztcr)">DZ: Transmit Control Register (DZTCR)</a></td>
     </tr>
     <tr>
       <td align="left">14.1.5</td>
-      <td align="left">DZ: Modem Status Register (DZMSR)</td>
+      <td align="left"><a href="wiki/wiki#1415-dz-modem-status-register-(dzmsr)">DZ: Modem Status Register (DZMSR)</a></td>
     </tr>
     <tr>
       <td align="left">14.1.6</td>
-      <td align="left">DZ: Transmit Data Register (DZTDR)</td>
+      <td align="left"><a href="wiki/wiki#1416-dz-transmit-data-register-(dztdr)">DZ: Transmit Data Register (DZTDR)</a></td>
     </tr>
     <tr>
       <td align="left">14.2</td>
-      <td align="left">DZ: Interrupts</td>
+      <td align="left"><a href="wiki/wiki#142-dz-interrupts">DZ: Interrupts</a></td>
     </tr>
     <tr>
       <td align="left">14.2.1</td>
-      <td align="left">DZ: Transmitter Interrupt</td>
+      <td align="left"><a href="wiki/wiki#1421-dz-transmitter-interrupt">DZ: Transmitter Interrupt</a></td>
     </tr>
     <tr>
       <td align="left">14.2.2</td>
-      <td align="left">DZ: Receiver Interrupt</td>
+      <td align="left"><a href="wiki/wiki#1422-dz-receiver-interrupt">DZ: Receiver Interrupt</a></td>
     </tr>
     <tr>
       <td align="left">14.3</td>
-      <td align="left">DZ: Status</td>
+      <td align="left"><a href="wiki/wiki#143-dz-status">DZ: Status</a></td>
     </tr>
     <tr>
       <td align="left">15</td>
-      <td align="left">LP: LP20 Printer Controller</td>
+      <td align="left"><a href="wiki/wiki#15-lp-lp20-printer-controller">LP: LP20 Printer Controller</a></td>
     </tr>
     <tr>
       <td align="left">15.1</td>
-      <td align="left">LP: LP20 Registers</td>
+      <td align="left"><a href="wiki/wiki#151-lp-lp20-registers">LP: LP20 Registers</a></td>
     </tr>
     <tr>
       <td align="left">15.1.1</td>
-      <td align="left">LP: Control/Status A Register (LPCSRA)</td>
+      <td align="left"><a href="wiki/wiki#1511-lp-control/status-a-register-(lpcsra)">LP: Control/Status A Register (LPCSRA)</a></td>
     </tr>
     <tr>
       <td align="left">15.1.2</td>
-      <td align="left">LP: Control/Status B Register (LPCSRB)</td>
+      <td align="left"><a href="wiki/wiki#1512-lp-control/status-b-register-(lpcsrb)">LP: Control/Status B Register (LPCSRB)</a></td>
     </tr>
     <tr>
       <td align="left">15.1.3</td>
-      <td align="left">LP: Bus Address Register (LPBAR)</td>
+      <td align="left"><a href="wiki/wiki#1513-lp-bus-address-register-(lpbar)">LP: Bus Address Register (LPBAR)</a></td>
     </tr>
     <tr>
       <td align="left">15.1.4</td>
-      <td align="left">LP: Byte Count Register (LPBCTR)</td>
+      <td align="left"><a href="wiki/wiki#1514-lp-byte-count-register-(lpbctr)">LP: Byte Count Register (LPBCTR)</a></td>
     </tr>
     <tr>
       <td align="left">15.1.5</td>
-      <td align="left">LP: Page Count Register (LPPCTR)</td>
+      <td align="left"><a href="wiki/wiki#1515-lp-page-count-register-(lppctr)">LP: Page Count Register (LPPCTR)</a></td>
     </tr>
     <tr>
       <td align="left">15.1.6</td>
-      <td align="left">LP: RAM Data Register (LPRAMD)</td>
+      <td align="left"><a href="wiki/wiki#1516-lp-ram-data-register-(lpramd)">LP: RAM Data Register (LPRAMD)</a></td>
     </tr>
     <tr>
       <td align="left">15.1.7</td>
-      <td align="left">LP: Column Counter Register (LPCCTR) / Character Buffer Register (LPCBUF)</td>
+      <td align="left"><a href="wiki/wiki#1517-lp-column-counter-register-(lpcctr)-/-character-buffer-register-(lpcbuf)">LP: Column Counter Register (LPCCTR) / Character Buffer Register (LPCBUF)</a></td>
     </tr>
     <tr>
       <td align="left">15.1.8</td>
-      <td align="left">LP: Checksum Register (LPCKSM) / Printer Data Register (LPPDAT)</td>
+      <td align="left"><a href="wiki/wiki#1518-lp-checksum-register-(lpcksm)-/-printer-data-register-(lppdat)">LP: Checksum Register (LPCKSM) / Printer Data Register (LPPDAT)</a></td>
     </tr>
     <tr>
       <td align="left">15.2</td>
-      <td align="left">LP: Interrupts</td>
+      <td align="left"><a href="wiki/wiki#152-lp-interrupts">LP: Interrupts</a></td>
     </tr>
     <tr>
       <td align="left">15.3</td>
-      <td align="left">LP: Modes</td>
+      <td align="left"><a href="wiki/wiki#153-lp-modes">LP: Modes</a></td>
     </tr>
     <tr>
       <td align="left">15.3.1</td>
-      <td align="left">LP: Print Mode</td>
+      <td align="left"><a href="wiki/wiki#1531-lp-print-mode">LP: Print Mode</a></td>
     </tr>
     <tr>
       <td align="left">15.3.2</td>
-      <td align="left">LP: Test Mode</td>
+      <td align="left"><a href="wiki/wiki#1532-lp-test-mode">LP: Test Mode</a></td>
     </tr>
     <tr>
       <td align="left">15.3.3</td>
-      <td align="left">LP: Normal Test Mode</td>
+      <td align="left"><a href="wiki/wiki#1533-lp-normal-test-mode">LP: Normal Test Mode</a></td>
     </tr>
     <tr>
       <td align="left">15.3.4</td>
-      <td align="left">LP: Demand Timeout Test Mode</td>
+      <td align="left"><a href="wiki/wiki#1534-lp-demand-timeout-test-mode">LP: Demand Timeout Test Mode</a></td>
     </tr>
     <tr>
       <td align="left">15.3.5</td>
-      <td align="left">LP: SSYN Timeout Test Mode</td>
+      <td align="left"><a href="wiki/wiki#1535-lp-ssyn-timeout-test-mode">LP: SSYN Timeout Test Mode</a></td>
     </tr>
     <tr>
       <td align="left">15.3.6</td>
-      <td align="left">LP: RAM Parity Test Mode</td>
+      <td align="left"><a href="wiki/wiki#1536-lp-ram-parity-test-mode">LP: RAM Parity Test Mode</a></td>
     </tr>
     <tr>
       <td align="left">15.3.7</td>
-      <td align="left">LP: Memory Parity Test Mode</td>
+      <td align="left"><a href="wiki/wiki#1537-lp-memory-parity-test-mode">LP: Memory Parity Test Mode</a></td>
     </tr>
     <tr>
       <td align="left">15.3.8</td>
-      <td align="left">LP: Line Printer Parity Test Mode</td>
+      <td align="left"><a href="wiki/wiki#1538-lp-line-printer-parity-test-mode">LP: Line Printer Parity Test Mode</a></td>
     </tr>
     <tr>
       <td align="left">15.3.9</td>
-      <td align="left">LP: Page Counter Test Mode</td>
+      <td align="left"><a href="wiki/wiki#1539-lp-page-counter-test-mode">LP: Page Counter Test Mode</a></td>
     </tr>
     <tr>
       <td align="left">15.3.10</td>
-      <td align="left">LP: Load DAVFU Mode</td>
+      <td align="left"><a href="wiki/wiki#15310-lp-load-davfu-mode">LP: Load DAVFU Mode</a></td>
     </tr>
     <tr>
       <td align="left">15.3.11</td>
-      <td align="left">LP: Load Translation RAM Mode</td>
+      <td align="left"><a href="wiki/wiki#15311-lp-load-translation-ram-mode">LP: Load Translation RAM Mode</a></td>
     </tr>
     <tr>
       <td align="left">15.4</td>
-      <td align="left">LP: DSLPA Transcript</td>
+      <td align="left"><a href="wiki/wiki#154-lp-dslpa-transcript">LP: DSLPA Transcript</a></td>
     </tr>
     <tr>
       <td align="left">15.5</td>
-      <td align="left">LP: FPGA Status</td>
+      <td align="left"><a href="wiki/wiki#155-lp-fpga-status">LP: FPGA Status</a></td>
     </tr>
     <tr>
       <td align="left">16</td>
-      <td align="left">LP: LP26 Printer</td>
+      <td align="left"><a href="wiki/wiki#16-lp-lp26-printer">LP: LP26 Printer</a></td>
     </tr>
     <tr>
       <td align="left">16.1</td>
-      <td align="left">LP: LP26 Characteristics</td>
+      <td align="left"><a href="wiki/wiki#161-lp-lp26-characteristics">LP: LP26 Characteristics</a></td>
     </tr>
     <tr>
       <td align="left">16.2</td>
-      <td align="left">LP: LP26 Vertical Format Units</td>
+      <td align="left"><a href="wiki/wiki#162-lp-lp26-vertical-format-units">LP: LP26 Vertical Format Units</a></td>
     </tr>
     <tr>
       <td align="left">16.2.1</td>
-      <td align="left">LP: LP26 Tape Controlled Vertical Format Unit (TCVFU)</td>
+      <td align="left"><a href="wiki/wiki#1621-lp-lp26-tape-controlled-vertical-format-unit-(tcvfu)">LP: LP26 Tape Controlled Vertical Format Unit (TCVFU)</a></td>
     </tr>
     <tr>
       <td align="left">16.2.2</td>
-      <td align="left">LP: LP26 Direct Access Vertical Format Unit (DAVFU)</td>
+      <td align="left"><a href="wiki/wiki#1622-lp-lp26-direct-access-vertical-format-unit-(davfu)">LP: LP26 Direct Access Vertical Format Unit (DAVFU)</a></td>
     </tr>
     <tr>
       <td align="left">16.2.2.1</td>
-      <td align="left">LP: LP26 DAVFU Loading</td>
+      <td align="left"><a href="wiki/wiki#16221-lp-lp26-davfu-loading">LP: LP26 DAVFU Loading</a></td>
     </tr>
     <tr>
       <td align="left">16.2.2.1.1</td>
-      <td align="left">LP: LP26 DAVFU Start Load Codes</td>
+      <td align="left"><a href="wiki/wiki#162211-lp-lp26-davfu-start-load-codes">LP: LP26 DAVFU Start Load Codes</a></td>
     </tr>
     <tr>
       <td align="left">16.2.2.1.2</td>
-      <td align="left">LP: LP26 DAVFU Stop Load Codes</td>
+      <td align="left"><a href="wiki/wiki#162212-lp-lp26-davfu-stop-load-codes">LP: LP26 DAVFU Stop Load Codes</a></td>
     </tr>
     <tr>
       <td align="left">16.2.2.2</td>
-      <td align="left">LP: LP26 DAVFU Use</td>
+      <td align="left"><a href="wiki/wiki#16222-lp-lp26-davfu-use">LP: LP26 DAVFU Use</a></td>
     </tr>
     <tr>
       <td align="left">16.2.2.2.1</td>
-      <td align="left">LP: LP26 DAVFU Absolute Motion (Channel Codes)</td>
+      <td align="left"><a href="wiki/wiki#162221-lp-lp26-davfu-absolute-motion-(channel-codes)">LP: LP26 DAVFU Absolute Motion (Channel Codes)</a></td>
     </tr>
     <tr>
       <td align="left">16.2.2.2.2</td>
-      <td align="left">LP: LP26 DAVFU Relative Motion (Slew)</td>
+      <td align="left"><a href="wiki/wiki#162222-lp-lp26-davfu-relative-motion-(slew)">LP: LP26 DAVFU Relative Motion (Slew)</a></td>
     </tr>
     <tr>
       <td align="left">16.2.3</td>
-      <td align="left">LP: LP26 Error Conditions</td>
+      <td align="left"><a href="wiki/wiki#1623-lp-lp26-error-conditions">LP: LP26 Error Conditions</a></td>
     </tr>
     <tr>
       <td align="left">17</td>
-      <td align="left">DUP: DUP11 Synchronous Serial Interface</td>
+      <td align="left"><a href="wiki/wiki#17-dup-dup11-synchronous-serial-interface">DUP: DUP11 Synchronous Serial Interface</a></td>
     </tr>
     <tr>
       <td align="left">17.1</td>
-      <td align="left">DUP: Synchronous Serial Protocols</td>
+      <td align="left"><a href="wiki/wiki#171-dup-synchronous-serial-protocols">DUP: Synchronous Serial Protocols</a></td>
     </tr>
     <tr>
       <td align="left">17.1.1</td>
-      <td align="left">DUP: SDLC/ADCCP Protocol</td>
+      <td align="left"><a href="wiki/wiki#1711-dup-sdlc/adccp-protocol">DUP: SDLC/ADCCP Protocol</a></td>
     </tr>
     <tr>
       <td align="left">17.1.2</td>
-      <td align="left">DUP: DDCMP/BISYNC Protocol</td>
+      <td align="left"><a href="wiki/wiki#1712-dup-ddcmp/bisync-protocol">DUP: DDCMP/BISYNC Protocol</a></td>
     </tr>
     <tr>
       <td align="left">17.2</td>
-      <td align="left">DUP: DUP11 Registers</td>
+      <td align="left"><a href="wiki/wiki#172-dup-dup11-registers">DUP: DUP11 Registers</a></td>
     </tr>
     <tr>
       <td align="left">17.2.1</td>
-      <td align="left">DUP: Receiver Control/Status Register (RXCSR)</td>
+      <td align="left"><a href="wiki/wiki#1721-dup-receiver-control/status-register-(rxcsr)">DUP: Receiver Control/Status Register (RXCSR)</a></td>
     </tr>
     <tr>
       <td align="left">17.2.2</td>
-      <td align="left">DUP: Received Data Buffer (RXDBUF)</td>
+      <td align="left"><a href="wiki/wiki#1722-dup-received-data-buffer-(rxdbuf)">DUP: Received Data Buffer (RXDBUF)</a></td>
     </tr>
     <tr>
       <td align="left">17.2.3</td>
-      <td align="left">DUP: Parameter Control/Status Register (PARCSR)</td>
+      <td align="left"><a href="wiki/wiki#1723-dup-parameter-control/status-register-(parcsr)">DUP: Parameter Control/Status Register (PARCSR)</a></td>
     </tr>
     <tr>
       <td align="left">17.2.4</td>
-      <td align="left">DUP: Transmitter Control/Status Register (TXCSR)</td>
+      <td align="left"><a href="wiki/wiki#1724-dup-transmitter-control/status-register-(txcsr)">DUP: Transmitter Control/Status Register (TXCSR)</a></td>
     </tr>
     <tr>
       <td align="left">17.2.5</td>
-      <td align="left">DUP: Transmitter Data Buffer (TXDBUF)</td>
+      <td align="left"><a href="wiki/wiki#1725-dup-transmitter-data-buffer-(txdbuf)">DUP: Transmitter Data Buffer (TXDBUF)</a></td>
     </tr>
     <tr>
       <td align="left">17.3</td>
-      <td align="left">DUP: Interrupts</td>
+      <td align="left"><a href="wiki/wiki#173-dup-interrupts">DUP: Interrupts</a></td>
     </tr>
     <tr>
       <td align="left">17.3.1</td>
-      <td align="left">DUP: Receiver Interrupt</td>
+      <td align="left"><a href="wiki/wiki#1731-dup-receiver-interrupt">DUP: Receiver Interrupt</a></td>
     </tr>
     <tr>
       <td align="left">17.3.2</td>
-      <td align="left">DUP: Transmitter Interrupt</td>
+      <td align="left"><a href="wiki/wiki#1732-dup-transmitter-interrupt">DUP: Transmitter Interrupt</a></td>
     </tr>
     <tr>
       <td align="left">17.4</td>
-      <td align="left">DUP: DSDUA Transcript</td>
+      <td align="left"><a href="wiki/wiki#174-dup-dsdua-transcript">DUP: DSDUA Transcript</a></td>
     </tr>
     <tr>
       <td align="left">17.5</td>
-      <td align="left">DUP: FPGA Status</td>
+      <td align="left"><a href="wiki/wiki#175-dup-fpga-status">DUP: FPGA Status</a></td>
     </tr>
     <tr>
       <td align="left">18</td>
-      <td align="left">KMC: KMC11 Microprocessor</td>
+      <td align="left"><a href="wiki/wiki#18-kmc-kmc11-microprocessor">KMC: KMC11 Microprocessor</a></td>
     </tr>
     <tr>
       <td align="left">18.1</td>
-      <td align="left">KMC: KMC11 Register Summary</td>
+      <td align="left"><a href="wiki/wiki#181-kmc-kmc11-register-summary">KMC: KMC11 Register Summary</a></td>
     </tr>
     <tr>
       <td align="left">18.1.1</td>
-      <td align="left">KMC: Control and Status Registers</td>
+      <td align="left"><a href="wiki/wiki#1811-kmc-control-and-status-registers">KMC: Control and Status Registers</a></td>
     </tr>
     <tr>
       <td align="left">18.1.2</td>
-      <td align="left">KMC: Maintenance Register</td>
+      <td align="left"><a href="wiki/wiki#1812-kmc-maintenance-register">KMC: Maintenance Register</a></td>
     </tr>
     <tr>
       <td align="left">18.1.3</td>
-      <td align="left">KMC: Maintenance Address Register</td>
+      <td align="left"><a href="wiki/wiki#1813-kmc-maintenance-address-register">KMC: Maintenance Address Register</a></td>
     </tr>
     <tr>
       <td align="left">18.1.4</td>
-      <td align="left">KMC: Maintenance Instruction Register</td>
+      <td align="left"><a href="wiki/wiki#1814-kmc-maintenance-instruction-register">KMC: Maintenance Instruction Register</a></td>
     </tr>
     <tr>
       <td align="left">18.2</td>
-      <td align="left">KMC: Microprocessor Registers</td>
+      <td align="left"><a href="wiki/wiki#182-kmc-microprocessor-registers">KMC: Microprocessor Registers</a></td>
     </tr>
     <tr>
       <td align="left">18.2.1</td>
-      <td align="left">KMC: NPR Input Data (NPRID) Register</td>
+      <td align="left"><a href="wiki/wiki#1821-kmc-npr-input-data-(nprid)-register">KMC: NPR Input Data (NPRID) Register</a></td>
     </tr>
     <tr>
       <td align="left">18.2.2</td>
-      <td align="left">KMC: NPR Output Data (NPROD) Register</td>
+      <td align="left"><a href="wiki/wiki#1822-kmc-npr-output-data-(nprod)-register">KMC: NPR Output Data (NPROD) Register</a></td>
     </tr>
     <tr>
       <td align="left">18.2.3</td>
-      <td align="left">KMC: NPR Input Address (NPRIA) Register</td>
+      <td align="left"><a href="wiki/wiki#1823-kmc-npr-input-address-(npria)-register">KMC: NPR Input Address (NPRIA) Register</a></td>
     </tr>
     <tr>
       <td align="left">18.2.4</td>
-      <td align="left">KMC: NPR Output Address (NPROA) Register</td>
+      <td align="left"><a href="wiki/wiki#1824-kmc-npr-output-address-(nproa)-register">KMC: NPR Output Address (NPROA) Register</a></td>
     </tr>
     <tr>
       <td align="left">18.2.5</td>
-      <td align="left">KMC: CSR0 Register</td>
+      <td align="left"><a href="wiki/wiki#1825-kmc-csr0-register">KMC: CSR0 Register</a></td>
     </tr>
     <tr>
       <td align="left">18.2.6</td>
-      <td align="left">KMC: CSR1 Register</td>
+      <td align="left"><a href="wiki/wiki#1826-kmc-csr1-register">KMC: CSR1 Register</a></td>
     </tr>
     <tr>
       <td align="left">18.2.7</td>
-      <td align="left">KMC: CSR2 Register</td>
+      <td align="left"><a href="wiki/wiki#1827-kmc-csr2-register">KMC: CSR2 Register</a></td>
     </tr>
     <tr>
       <td align="left">18.2.8</td>
-      <td align="left">KMC: CSR3 Register</td>
+      <td align="left"><a href="wiki/wiki#1828-kmc-csr3-register">KMC: CSR3 Register</a></td>
     </tr>
     <tr>
       <td align="left">18.2.9</td>
-      <td align="left">KMC: CSR4 Register</td>
+      <td align="left"><a href="wiki/wiki#1829-kmc-csr4-register">KMC: CSR4 Register</a></td>
     </tr>
     <tr>
       <td align="left">18.2.10</td>
-      <td align="left">KMC: CSR5 Register</td>
+      <td align="left"><a href="wiki/wiki#18210-kmc-csr5-register">KMC: CSR5 Register</a></td>
     </tr>
     <tr>
       <td align="left">18.2.11</td>
-      <td align="left">KMC: CSR6 Register</td>
+      <td align="left"><a href="wiki/wiki#18211-kmc-csr6-register">KMC: CSR6 Register</a></td>
     </tr>
     <tr>
       <td align="left">18.2.12</td>
-      <td align="left">KMC: CSR7 Register</td>
+      <td align="left"><a href="wiki/wiki#18212-kmc-csr7-register">KMC: CSR7 Register</a></td>
     </tr>
     <tr>
       <td align="left">18.2.13</td>
-      <td align="left">KMC: NPR Control Register (KMCNPRC)</td>
+      <td align="left"><a href="wiki/wiki#18213-kmc-npr-control-register-(kmcnprc)">KMC: NPR Control Register (KMCNPRC)</a></td>
     </tr>
     <tr>
       <td align="left">18.2.14</td>
-      <td align="left">KMC: MISC Register (KMCMISC)</td>
+      <td align="left"><a href="wiki/wiki#18214-kmc-misc-register-(kmcmisc)">KMC: MISC Register (KMCMISC)</a></td>
     </tr>
     <tr>
       <td align="left">18.3</td>
-      <td align="left">KMC: DSKMA Transcript</td>
+      <td align="left"><a href="wiki/wiki#183-kmc-dskma-transcript">KMC: DSKMA Transcript</a></td>
     </tr>
     <tr>
       <td align="left">18.4</td>
-      <td align="left">KMC: Status</td>
+      <td align="left"><a href="wiki/wiki#184-kmc-status">KMC: Status</a></td>
     </tr>
     <tr>
       <td align="left">19</td>
-      <td align="left">UBE: Unibus Adapter Exerciser</td>
+      <td align="left"><a href="wiki/wiki#19-ube-unibus-adapter-exerciser">UBE: Unibus Adapter Exerciser</a></td>
     </tr>
     <tr>
       <td align="left">19.1</td>
-      <td align="left">UBE: Interface Registers</td>
+      <td align="left"><a href="wiki/wiki#191-ube-interface-registers">UBE: Interface Registers</a></td>
     </tr>
     <tr>
       <td align="left">19.1.1</td>
-      <td align="left">UBE: Data Buffer Register (UBEDB)</td>
+      <td align="left"><a href="wiki/wiki#1911-ube-data-buffer-register-(ubedb)">UBE: Data Buffer Register (UBEDB)</a></td>
     </tr>
     <tr>
       <td align="left">19.1.2</td>
-      <td align="left">UBE: Cycle Count Register (UBECC)</td>
+      <td align="left"><a href="wiki/wiki#1912-ube-cycle-count-register-(ubecc)">UBE: Cycle Count Register (UBECC)</a></td>
     </tr>
     <tr>
       <td align="left">19.1.3</td>
-      <td align="left">UBE: Buffer Address Register (UBEBA)</td>
+      <td align="left"><a href="wiki/wiki#1913-ube-buffer-address-register-(ubeba)">UBE: Buffer Address Register (UBEBA)</a></td>
     </tr>
     <tr>
       <td align="left">19.1.4</td>
-      <td align="left">UBE: Control/Status Register #1 (UBECSR1)</td>
+      <td align="left"><a href="wiki/wiki#1914-ube-control/status-register-#1-(ubecsr1)">UBE: Control/Status Register #1 (UBECSR1)</a></td>
     </tr>
     <tr>
       <td align="left">19.1.5</td>
-      <td align="left">UBE: Clear Error Register (UBECLR)</td>
+      <td align="left"><a href="wiki/wiki#1915-ube-clear-error-register-(ubeclr)">UBE: Clear Error Register (UBECLR)</a></td>
     </tr>
     <tr>
       <td align="left">19.1.6</td>
-      <td align="left">UBE: Control/Status Register #2 (UBECSR2)</td>
+      <td align="left"><a href="wiki/wiki#1916-ube-control/status-register-#2-(ubecsr2)">UBE: Control/Status Register #2 (UBECSR2)</a></td>
     </tr>
     <tr>
       <td align="left">19.1.7</td>
-      <td align="left">UBE: Simultaneous GO Register (SIMGO)</td>
+      <td align="left"><a href="wiki/wiki#1917-ube-simultaneous-go-register-(simgo)">UBE: Simultaneous GO Register (SIMGO)</a></td>
     </tr>
     <tr>
       <td align="left">19.2</td>
-      <td align="left">UBE: DSUBA Transcript</td>
+      <td align="left"><a href="wiki/wiki#192-ube-dsuba-transcript">UBE: DSUBA Transcript</a></td>
     </tr>
     <tr>
       <td align="left">19.3</td>
-      <td align="left">UBE: Status</td>
+      <td align="left"><a href="wiki/wiki#193-ube-status">UBE: Status</a></td>
     </tr>
     <tr>
       <td align="left">20</td>
-      <td align="left">DSKFAA0 Benchmark Summary</td>
+      <td align="left"><a href="wiki/wiki#20-dskfaa0-benchmark-summary">DSKFAA0 Benchmark Summary</a></td>
     </tr>
     <tr>
       <td align="left">21</td>
-      <td align="left">Creating the REDPACK</td>
+      <td align="left"><a href="wiki/wiki#21-creating-the-redpack">Creating the REDPACK</a></td>
     </tr>
     <tr>
       <td align="left">22</td>
-      <td align="left">Exploring the REDPACK</td>
+      <td align="left"><a href="wiki/wiki#22-exploring-the-redpack">Exploring the REDPACK</a></td>
     </tr>
     <tr>
       <td align="left">23</td>
-      <td align="left">Building the Microcode</td>
+      <td align="left"><a href="wiki/wiki#23-building-the-microcode">Building the Microcode</a></td>
     </tr>
   </tbody>
 </table>
