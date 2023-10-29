@@ -2022,7 +2022,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <figure align="center">
   <img align="center" src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mini_itx.png" width="375" height="106">
-  <p><b>Figure 3 - KS10 FPGA in Mini-ITX chassis</b></p>
+  <p align="center"><b>Figure 3 - KS10 FPGA in Mini-ITX chassis</b></p>
 </figure>
 
 <h2>1.1 Project Goals</h1>
