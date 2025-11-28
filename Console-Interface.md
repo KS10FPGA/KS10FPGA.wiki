@@ -395,10 +395,19 @@ SPDX-License-Identifier: GPL-2.0
   the Console Address Register.
 </p>
 
+<!---
+
 <figure align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car.png">
   <figcaption><b>CON: KS10 Console Address Register (CONAR)</b></figcaption>
 </figure>
+
+-->
+
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car.png">
+  Control/Status Register A (CSRA)
+</p>
 
 <p>
   The address register definition is identical to the backplane bus
