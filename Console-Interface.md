@@ -417,7 +417,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car_def.png">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car_def.png"><br>
   <figcaption><b>CON: KS10 Console Address Register (CONAR) Bit Definitions</b></figcaption>
 </figure>
 
