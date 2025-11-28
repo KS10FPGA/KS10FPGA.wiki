@@ -405,8 +405,8 @@ SPDX-License-Identifier: GPL-2.0
 -->
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car.png">
-  Control/Status Register A (CSRA)
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car.png"><br>
+  <b>Control/Status Register A (CSRA)</b>
 </p>
 
 <p>
