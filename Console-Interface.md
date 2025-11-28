@@ -395,14 +395,6 @@ SPDX-License-Identifier: GPL-2.0
   the Console Address Register.
 </p>
 
-<!---
-
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car.png">
-  <figcaption><b>CON: KS10 Console Address Register (CONAR)</b></figcaption>
-</figure>
-
--->
 
 <p align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car.png"><br>
@@ -416,10 +408,10 @@ SPDX-License-Identifier: GPL-2.0
   bus of the backplane. This is illustrated below:
 </p>
 
-<figure align="center">
+<p align="center">
   <img align="center" src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car_def.png"><br>
-  <figcaption align="center"><b>CON: KS10 Console Address Register (CONAR) Bit Definitions</b></figcaption>
-</figure>
+  <b>CON: KS10 Console Address Register (CONAR) Bit Definitions</b>
+</p>
 
 <h3>CON: KS10 Console Data Register (CONDR)</h3>
 
@@ -452,10 +444,10 @@ SPDX-License-Identifier: GPL-2.0
    transaction.
 </p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cdr.png">
-  <figcaption><b>CON: KS10 Console Data Register (CONDR)</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cdr.png"><br>
+  <b>CON: KS10 Console Data Register (CONDR)</b>
+</p>
 
 <h3>CON: KS10 Console Instruction Register (CONIR)</h3>
 
@@ -472,10 +464,10 @@ SPDX-License-Identifier: GPL-2.0
   o254.
 </p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cir.png">
-  <figcaption><b>CON: KS10 Console Instruction Register (CONIR)</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cir.png"><br>
+  <b>CON: KS10 Console Instruction Register (CONIR)</b>
+</p>
 
 <h3>CON: KS10 Console Control/Status Register (CONCSR)</h3>
 
@@ -484,10 +476,10 @@ SPDX-License-Identifier: GPL-2.0
   and to obtain status from the KS10 FPGA.
 </p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ccsr.png">
-  <figcaption><b>CON: KS10 Console Control/Status Register (CONCSR)</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ccsr.png"><br>
+  <b>CON: KS10 Console Control/Status Register (CONCSR)</b>
+</p>
 
 <table border="1" align="center">
   <thead>
@@ -690,10 +682,10 @@ SPDX-License-Identifier: GPL-2.0
   This register is unique to the KS10 FPGA.
 </p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dz11ccr.png">
-  <figcaption><b>CON: DZ11 Console Control Register (DZCCR)</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dz11ccr.png"><br>
+  <b>CON: DZ11 Console Control Register (DZCCR)</b>
+</p>
 
 <table border="1" align="center">
   <thead>
@@ -758,10 +750,10 @@ SPDX-License-Identifier: GPL-2.0
   This register is unique to the KS10 FPGA.
 </p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/lpccr.png">
-  <figcaption><b>CON: LP Console Control Register (LPCCR)</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/lpccr.png"><br>
+  <b>CON: LP Console Control Register (LPCCR)</b>
+</p>
 
 <table border="1" align="center">
   <thead>
@@ -1015,10 +1007,10 @@ SPDX-License-Identifier: GPL-2.0
   This register is unique to the KS10 FPGA.
 </p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/mtccr.png">
-  <figcaption><b>CON: MT Console Control Register (MTCCR)</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/mtccr.png"><br>
+  <b>CON: MT Console Control Register (MTCCR)</b>
+</p>
 
 <table border="1" align="center">
   <thead>
@@ -1206,10 +1198,10 @@ SPDX-License-Identifier: GPL-2.0
   This register is unique to the KS10 FPGA.
 </p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/rpccr.png">
-  <figcaption><b>CON: RP Console Control Register (RPCCR)</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/rpccr.png"><br>
+  <b>CON: RP Console Control Register (RPCCR)</b>
+</p>
 
 <table border="1" align="center">
   <thead>
@@ -1396,10 +1388,10 @@ SPDX-License-Identifier: GPL-2.0
   This register is unique to the KS10 FPGA.
 </p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dupccr.png">
-  <figcaption><b>CON: DUP11 Console Control Register (DUPCCR)</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dupccr.png"><br>
+  <b>CON: DUP11 Console Control Register (DUPCCR)</b>
+</p>
 
 <table border="1" align="center">
   <thead>
@@ -1584,10 +1576,10 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>The Breakpoint Address Register is illustrated below:</p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbar.png">
-  <figcaption><b>CON: KS10 Breakpoint Address Register (BRAR[0:3])</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbar.png"><br>
+  <b>CON: KS10 Breakpoint Address Register (BRAR[0:3])</b>
+</p>
 
 <p>
   The bit definitions of the Breakpoint Address Register
@@ -1707,10 +1699,10 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>The Breakpoint Mask Register (BRMR[0:3])is illustrated below:</p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbmr.png">
-  <figcaption><b>CON: KS10 Breakpoint Mask Register (BRMR[0:3])</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbmr.png"><br>
+  <b>CON: KS10 Breakpoint Mask Register (BRMR[0:3])</b>
+</p>
 
 <p>
   The bit definitions of the Breakpoint Mask Register (BRMR[0:3])
@@ -1824,10 +1816,10 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>The Instruction Trace Register is defined below:</p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/itr.png">
-  <figcaption><b>CON: KS10 Instruction Trace Register (ITR)</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/itr.png"><br>
+  <b>CON: KS10 Instruction Trace Register (ITR)</b>
+</p>
 
 <table border="1" align="center">
   <thead>
@@ -1940,10 +1932,10 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>The Program Counter and Instruction Register is defined below:</p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/pcir.png">
-  <figcaption><b>CON: KS10 Program Counter and Instruction Register (PCIR)</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/pcir.png"><br>
+  <b>CON: KS10 Program Counter and Instruction Register (PCIR)</b>
+</p>
 
 <table border="1" align="center">
   <thead>
@@ -2267,10 +2259,10 @@ SPDX-License-Identifier: GPL-2.0
   It is present only to facilitate debugging the KS10 FPGA MT Tape Controller.
 </p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/mtdebug.png">
-  <figcaption><b>CON: MT Debug Register (MTDEBUG)</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/mtdebug.png"><br>
+  <b>CON: MT Debug Register (MTDEBUG)</b>
+</p>
 
 <p>The bit definitions of the MT Debug Register is defined below.</p>
 
@@ -2355,10 +2347,10 @@ SPDX-License-Identifier: GPL-2.0
   This register also provides Disk Drive blinking lights.
 </p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/rpdebug.png">
-  <figcaption><b>CON: RP Debug Register (RPDEBUG)</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/rpdebug.png"><br>
+  <b>CON: RP Debug Register (RPDEBUG)</b>
+</p>
 
 <p>The bit definitions of the RP Debug Register is defined below.</p>
 
@@ -2510,10 +2502,10 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>The format of the Firmware Version Register is summarized below.</p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/fvr.png">
-  <figcaption><b>CON: KS10 Firmware Version Register (FVR)</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/fvr.png"><br>
+  <b>CON: KS10 Firmware Version Register (FVR)</b>
+</p>
 
 <p>The bit definitions of the Firmware Version Register is defined below.</p>
 
@@ -2621,10 +2613,10 @@ SPDX-License-Identifier: GPL-2.0
   <code>EXEC</code> bit control the KS10 operation as illustrated below:
 </p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ks10_ctrl.png">
-  <figcaption><b>CON: KS10 Control State Diagram</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ks10_ctrl.png"><br>
+  <b>CON: KS10 Control State Diagram</b>
+</p>
 
 <p>
   When in the <code>HALT State</code>, the table below enumerates the
@@ -3236,10 +3228,10 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>This is illustrated below:</p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ctyin.png">
-  <figcaption><b>CON: KS10 CTY Input Word (KS10 Memory Address 000032)</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ctyin.png"><br>
+  <b>CON: KS10 CTY Input Word (KS10 Memory Address 000032)</b>
+</p>
 
 <table border="1" align="center">
   <thead>
@@ -3326,10 +3318,10 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>This is illustrated below:</p>
 
-<figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ctyout.png">
-  <figcaption><b>CON: KS10 CTY Output Word (KS10 Memory Address 000033)</b></figcaption>
-</figure>
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ctyout.png"><br>
+  <b>CON: KS10 CTY Output Word (KS10 Memory Address 000033)</b>
+</p>
 
 <table border="1" align="center">
   <thead>
