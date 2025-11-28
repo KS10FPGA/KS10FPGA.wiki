@@ -406,7 +406,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <p align="center">
   <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car.png"><br>
-  <b>Control/Status Register A (CSRA)</b>
+  <b>CON: KS10 Console Address Register (CONAR)</b>
 </p>
 
 <p>
@@ -417,8 +417,8 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <figure align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car_def.png"><br>
-  <figcaption><b>CON: KS10 Console Address Register (CONAR) Bit Definitions</b></figcaption>
+  <img align="center" src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car_def.png"><br>
+  <figcaption align="center"><b>CON: KS10 Console Address Register (CONAR) Bit Definitions</b></figcaption>
 </figure>
 
 <h3>CON: KS10 Console Data Register (CONDR)</h3>
