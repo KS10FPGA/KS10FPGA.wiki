@@ -1,72 +1,143 @@
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ks10.png" width="317" height="593"/></p>
-<p align="center">The DEC KS10 - A classic look</p>
+<!--
+Copyright 2023 Rob Doyle
+SPDX-License-Identifier: GPL-2.0
+-->
 
-<p align="center"><img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mini_itx.png" width="375" height="106"/></p>
-<p align="center">KS10 FPGA in Mini-ITX chassis</p>
+<h1>The KS10 FPGA Project</h1>
 
-# Project Goals
+<p>The Digital Equipment Corporation (DEC) KS10 was a low cost implementation
+  of the popular PDP-10 mainframe computer.
+  I learned to how to program computers while typing on a VT52 on the
+  Penn State KA10 - and I’ve always wanted to own a PDP-10.
+  That'll never happen, but maybe I can build my own...
+</p>
 
-The goal of this project is to re-implement the DEC KS10 using modern components
-and technology. It is intended that this will closely, but not exactly,
-replicate the KS10 design in FPGA hardware.  I have no desire to exactly
-replicate the KS10 timing: there are too many places where the logic is
-difficult to replicate.  The DEC KS10 used a lot of asynchronous parts
-(asynchronous memory, asynchronous logic, FIFOs/SILOs, one-shots, delay lines,
-RC delays, etc) that don't map very well to modern components - especially
-FPGAs. I've elected to redesign circuitry as necessary to use the FPGA
-resources. This project _will_ retain microcode compatibility with the DEC KS10.
+<p>Some photos of a KS10 are illustrated below:</p>
 
-# The DEC KS10
+<table align="center">
+  <td>
+    <p align="center">
+      <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ks10.png" width="317" height="593"><br>
+      <b>The DEC KS10</figcaption></b><br>
+      <b>(Photo from LCM)</b>
+    </p>
+  </td>
+  <td>
+    <p align="center">
+      <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/ks10-open.png" width="317" height="593"><br>
+      <b>The DEC KS10 with Covers Removed</b><br>
+      <b>(Photo from RICM)</b>
+    </p>
+  </td>
+</table>
 
-The DEC KS10 was implemented in 1978 using AMD am29xx TTL bit-slice device and
-74LSxx SSI and MSI devices.   The DEC KS10 had a 6.66 MHz clock cycle.
+<!--
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/mini_itx.png" width="375" height="106"><br>
+  <b>KS10 FPGA in Mini-ITX chassis</b>
+</p>
+-->
 
-The DEC KS10 consisted of the following circuit boards:
-* 4 board CPU set
-* Console based on Intel 8080 microprocessor
-* Memory Controller
-* 8 Memory boards (64K x 36 with ECC)
-* 2 (or more) Unibus Adapters
-* Disk IO (RH11/RP)
-* TTY IO (DZ11)
-* Tape Unit (RH11/TM03/TU)
-* Power Supply
+<h2>Project Goals</h1>
 
-In addition to implementing these basic functions, the KS10 FPGA implements:
+<p>The goal of this project is to re-implement the DEC KS10 using
+  modern components and technology.
+  It is intended that this will closely, but not exactly, replicate the
+  KS10 design in FPGA hardware.  I have no desire to exactly replicate
+  the KS10 timing: there are too many places where the logic is
+  difficult to replicate.
+  The DEC KS10 used a lot of asynchronous parts (asynchronous memory,
+  asynchronous logic, FIFOs/SILOs, one-shots, delay lines, RC delays,
+  etc) that don't map very well to modern components - especially FPGAs.
+  I've elected to redesign circuitry as necessary to use the FPGA
+  resources.
+  This project <em>will</em> retain microcode compatibility with the
+  DEC KS10.
+</p>
 
-* Synchronous COM Unit (DUP11)
-* General Purpose Processor (KMC11)
-* Printer controller and printer (LP20/LP26)
-* 3rd Unibus Adapter (UBA4)
-* Unibus Exercisers
+<h2>The DEC KS10</h1>
 
-The CPU, Console, Memory Controller, and Unibus Adapters boards are all
-interconnected by the KS10 backplane bus.
+<p>The DEC KS10 was implemented in 1978 using AMD am29xx TTL bit-slice
+  device and 74LSxx SSI and MSI devices.
+  The DEC KS10 had a 6.66 MHz clock cycle.
+</p>
 
-# The KS10 FPGA
+<p>The DEC KS10 consisted of the following circuit boards:
+  <ul>
+    <li>4 board CPU set</li>
+    <li>Console based on Intel 8080 microprocessor</li>
+    <li>Memory Controller</li>
+    <li>8 Memory boards (64K x 36 with ECC)</li>
+    <li>2 (or more) Unibus Adapters containing:</li>
+    <ul>
+      <li>Disk IO (RH11/RP)</li>
+      <li>Tape Unit (RH11/TM03/TU)</li>
+      <li>TTY IO (DZ11)</li>
+    </ul>
+    <li>Power Supply</li>
+  </ul>
+</p>
 
-The Console Processor and the entire KS10 Central Processing Unit (CPU) is
-implemented in a single Intel Cyclone 5 System on a Chip (SoC) Field
-Programmable Gate Array (FPGA). In addition to the FPGA, this SoC includes a
-dual core ARM processor which provides the platform for the Console Processor
-and provides capabilities for modern networking. The FPGA is firmware is
-written in Verilog and currently consists of about 33,000 lines of code plus comments.
-The Console Software is multi-threaded Linux application that is written in C++.
+<p>In addition to implementing these basic functions, the KS10
+  FPGA implements the following Unibus peripherals:
+  <ul>
+    <li>Synchronous COM Unit (DUP11)</li>
+    <li>General Purpose Processor (KMC11)</li>
+    <li>Printer controller and printer (LP20/LP26)</li>
+    <li>3rd Unibus Adapter (UBA4)</li>
+    <li>Unibus Exercisers</li>
+  </ul>
+</p>
 
-The KS10 FPGA peripherals are significantly different than the legacy DEC KS10
-peripherals. Modern peripherals like Secure Digital High-Capacity (SDHC)
-solid-state disk drives replace the Moving Head RP06 disk drives and TU77
-9-track magtape drives. Even though the physical devices are different, the
-original hardware interfaces have been retained. The disk drives use the same
-bits-on-disk formatting as the SIMH simulator so that files and disk images may
-be moved between SIMH and the target hardware without modification. Universal
-Serial Bus (USB) and Ethernet devices are provided in addition to standard
-legacy RS-232 devices.
+<p>The CPU, Console, Memory Controller, and Unibus Adapters boards
+  are all interconnected by the KS10 backplane bus.
+</p>
 
-The latest revision of the KS10 FPGA Processor Manual is available from: [KS10 FPGA Processor Manual (Rev 47)](https://github.com/KS10FPGA/KS10FPGA/wiki/ks10_manual_rd47.pdf)</a>  Please note that the Processor Manual is
-not actively maintained as most of the documentation has been shifted to this WIKI.
+<h2>The KS10 FPGA</h1>
 
-# KS10 FPGA Status
+<p>The Console Processor and the entire KS10 Central Processing Unit
+  (CPU) is implemented in a single Intel Cyclone 5 System on a Chip (SoC)
+  Field Programmable Gate Array (FPGA).
+  In addition to the FPGA, this SoC includes a dual core ARM processor
+  which provides the platform for the Console Processor and provides
+  capabilities for modern networking.
+  The FPGA is firmware is written in Verilog and currently consists of
+  about 33,000 lines of code plus comments.
+  The Console Software is multi-threaded Linux application that is
+  written in C++.
+</p>
+
+<p>The KS10 FPGA peripherals are significantly different than the
+  legacy DEC KS10 peripherals.
+  Modern peripherals like Secure Digital High-Capacity (SDHC) solid-state
+  disk drives replace the Moving Head RP06 disk drives and TU77
+  9-track magtape drives.
+  Even though the physical devices are different, the original hardware
+  interfaces have been retained.
+  The disk drives use the same bits-on-disk formatting as the SIMH
+  simulator so that files and disk images may be moved between SIMH
+  and the target hardware without modification.
+  Universal Serial Bus (USB) and Ethernet devices are provided in
+  addition to standard legacy RS-232 devices.
+</p>
+
+<p>A block diagram of the KS10 FPGA is presented below:</p>
+
+<p align="center">
+  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/KS10blk.png"/><br>
+  <b>KS10 FPGA Block Diagram</b>
+</p
+
+<p>The latest revision of the KS10 FPGA Processor Manual is available from:
+  <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/ks10_manual_rd47.pdf">
+    KS10 FPGA Processor Manual (Rev 47)]
+  </a>
+  Please note that the Processor Manual is not actively maintained as most of
+  the documentation has been shifted to this WIKI.
+</p>
+
+<h2>KS10 FPGA Status</h2>
+
 <pre>
 DSKAAA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 1) . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKABA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 2) . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
@@ -111,18 +182,27 @@ DSTUB   DECSYSTEM 2020 RH11-TM02/03-TU16/TU45/TU77 RELIABILITY DIAGNOSTIC(DSTUB)
 DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ] . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 </pre>
 
-\* This includes expected failures because the cache is not implemented. The
-FPGA main memory uses very fast Synchronous SRAM that can perform reads and
-writes in a single CPU clock cycle - just like a cache.
+<p>* This includes expected failures because the cache is not implemented.
+  The FPGA main memory uses very fast Synchronous SRAM that can perform
+  reads and writes in a single CPU clock cycle - just like a cache.
+</p>
 
-\*\* This includes expected failures because parts of the RP06 Diagnostic Mode
-is not implemented. The RP06 Diagnostic Mode is only used by the diagnostic
-program and is not required for any of the Monitor programs.
+<p>** This includes expected failures because parts of the RP06
+  Diagnostic Mode is not implemented.
+  The RP06 Diagnostic Mode is only used by the diagnostic program
+  and is not required for any of the Monitor programs.
+</p>
 
-# DEC KS10 Documentation
+<h2>DEC KS10 Documentation</h1>
 
-The KS10 Hardware Documents (schematics) are available from:
-[http://www.bitsavers.org/pdf/dec/pdp10/KS10/](http://www.bitsavers.org/pdf/dec/pdp10/KS10/)
+<p>The KS10 Hardware Documents (schematics) are available from:
+  <a href="http://www.bitsavers.org/pdf/dec/pdp10/KS10/">
+    http://www.bitsavers.org/pdf/dec/pdp10/KS10/
+  </a>
+</p>
 
-KS10 Software is available from:
-[http://pdp-10.trailing-edge.com/](http://pdp-10.trailing-edge.com/)
+<p>KS10 Software is available from:
+  <a href="http://pdp-10.trailing-edge.com/">
+    http://pdp-10.trailing-edge.com/
+  </a>
+</p>
