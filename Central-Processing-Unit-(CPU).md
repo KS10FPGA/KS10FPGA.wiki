@@ -58,7 +58,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/alu_dec.png"><br>
+  <img src="images/cpu/alu_dec.png"><br>
   <b>CPU: ALU Implementation (DEC KS10)</b>
 </p>
 
@@ -76,7 +76,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/alu_fpga.png"><br>
+  <img src="images/cpu/alu_fpga.png"><br>
   <b>CPU: ALU Implementation (KS10 FPGA)</b>
 </p>
 
@@ -140,22 +140,22 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/extd_addr.png"><br>
+  <img src="images/cpu/extd_addr.png"><br>
   <b>CPU: Extended Addressing</b>
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/phys_addr.png"><br>
+  <img src="images/cpu/phys_addr.png"><br>
   <b>CPU: Physical Addressing</b>
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/paged_addr.png"><br>
+  <img src="images/cpu/paged_addr.png"><br>
   <b>CPU: Paged Addressing</b>
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/wru_addr.png"><br>
+  <img src="images/cpu/wru_addr.png"><br>
   <b>CPU: WRU Addressing</b>
 </p>
 
@@ -167,7 +167,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>The Bus Interface Block diagram is illustrated below:</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/bus.png"><br>
+  <img src="images/cpu/bus.png"><br>
   <b>CPU: Bus Interface Block Diagram</b>
 </p>
 
@@ -196,7 +196,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>The DBM Block diagram is illustrated below:</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/dbm.png"><br>
+  <img src="images/cpu/dbm.png"><br>
   <b>CPU: DBM Block Diagram</b>
 </p>
 
@@ -238,7 +238,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>The Block Diagram of the DBUS Multiplexer is illustrated below:</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/dbus.png"><br>
+  <img src="images/cpu/dbus.png"><br>
   <b>CPU: DBUS Block Diagram</b>
 </p>
 
@@ -349,7 +349,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>A block diagram of the Microsequencer is illustrated below.</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/useq.png"><br>
+  <img src="images/cpu/useq.png"><br>
   <b>CPU: Microsequencer Block Diagram</b>
 </p>
 
@@ -471,7 +471,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>A block diagram of the microseqencer stack is illustrated below.</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/stack.png"><br>
+  <img src="images/cpu/stack.png"><br>
   <b>CPU: Microseqencer Stack</b>
 </p>
 
@@ -824,7 +824,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>The address translation is illustrated below:</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/pager_translation.png"><br>
+  <img src="images/cpu/pager_translation.png"><br>
   <b>CPU: Pager Address Translation</b>
 </p>
 
@@ -885,7 +885,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/pager.png"><br>
+  <img src="images/cpu/pager.png"><br>
   <b>CPU: Pager Block Diagram</b>
 </p>
 
@@ -965,7 +965,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/pi_reg.png"><br>
+  <img src="images/cpu/pi_reg.png"><br>
   <b>CPU: Priority Interrupt Register</b>
 </p>
 
@@ -975,7 +975,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/pi_block.png">
+  <img src="images/cpu/pi_block.png">
   <b>CPU: Priority Interrupt Block Diagram</b>
 </p>
 
@@ -1147,7 +1147,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/scad.png"><br>
+  <img src="images/cpu/scad.png"><br>
   <b>CPU: SCAD Block Diagram</b>
 </p>
 
@@ -1192,7 +1192,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/timer_reg.png"><br>
+  <img src="images/cpu/timer_reg.png"><br>
   <b>CPU: Interval Timer Register</b>
 </p>
 
@@ -1241,7 +1241,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu/timer_blk.png"><br>
+  <img src="images/cpu/timer_blk.png"><br>
   <b>CPU: Interval Timer Block Diagram</b>
 </p>
 
