@@ -2277,7 +2277,7 @@ SPDX-License-Identifier: GPL-2.0
       (SIGST) pattern only.
       All other tests pass.
     </p>
-    <p>See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/4">
+    <p>See <a href="../issues/4">
         https://github.com/KS10FPGA/KS10FPGA/issues/4
       </a>
       for additional information.
@@ -2288,7 +2288,7 @@ SPDX-License-Identifier: GPL-2.0
       be interruptable and is not due to a Pager issue.
       All other tests pass.
     </p>
-    <p>See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/5">
+    <p>See <a href="../issues/5">
         https://github.com/KS10FPGA/KS10FPGA/issues/5
       </a>
       for additional information.
@@ -2301,7 +2301,7 @@ SPDX-License-Identifier: GPL-2.0
       speed with the cache enable - which doesn't occur.
       DSKEB fails as expected. This is as intended and will not be fixed.
     </p>
-    <p>See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/6">
+    <p>See <a href="../issues/6">
         https://github.com/KS10FPGA/KS10FPGA/issues/6
       </a>
       for additional information.
@@ -2344,11 +2344,11 @@ DSKCCA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (3) . . . <span style="co
 DSKCDA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (4) . . . <span style="color: #00b050">Pass</span>
 DSKCEA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (5) . . . <span style="color: #00b050">Pass</span>
 DSKCFC0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (6) . . . <span style="color: #00b050">Pass</span>
-DSKCGB0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (7) . . .   <a href="https://github.com/KS10FPGA/KS10FPGA/issues/4"><span style="color: #ff0000"><u>Fail</u></span></a>
-DSKDAB0 DECSYSTEM 2020 CPU AND MEMORY RELIABILITY DIAGNOSTIC . .   <a href="https://github.com/KS10FPGA/KS10FPGA/issues/5"><span style="color: #ff0000"><u>Fail</u></span></a>
-DSKEAA0 DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC  . . . . . . .   <a href="https://github.com/KS10FPGA/KS10FPGA/issues/1"><span style="color: #ff0000"><u>Fail</u></span></a>
-DSKEBA0 KS10 - CACHE DIAGNOSTIC  . . . . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/issues/6"><span style="color: #00b050"><u>Pass</u></span></a>
-DSKECB0 KS10 - KL-PAGING DIAGNOSTIC  . . . . . . . . . . . . . .   <a href="https://github.com/KS10FPGA/KS10FPGA/issues/7"><span style="color: #ff0000"><u>Fail</u></span></a>
+DSKCGB0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (7) . . .   <a href="../issues/4"><span style="color: #ff0000"><u>Fail</u></span></a>
+DSKDAB0 DECSYSTEM 2020 CPU AND MEMORY RELIABILITY DIAGNOSTIC . .   <a href="../issues/5"><span style="color: #ff0000"><u>Fail</u></span></a>
+DSKEAA0 DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC  . . . . . . .   <a href="../issues/1"><span style="color: #ff0000"><u>Fail</u></span></a>
+DSKEBA0 KS10 - CACHE DIAGNOSTIC  . . . . . . . . . . . . . . . . <a href="../issues/6"><span style="color: #00b050"><u>Pass</u></span></a>
+DSKECB0 KS10 - KL-PAGING DIAGNOSTIC  . . . . . . . . . . . . . .   <a href="../issues/7"><span style="color: #ff0000"><u>Fail</u></span></a>
 DSKFAA0 DECSYSTEM 2020 INSTRUCTION TIMING DIAGNOSTIC . . . . . . <span style="color: #00b050">Pass</span>
 
 </pre>
