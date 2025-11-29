@@ -644,7 +644,7 @@ SPDX-License-Identifier: GPL-2.0
     </tr>
     <tr align="center">
       <td>NOCST=0</td>
-      <td align="left">Include support for writing the CST></td>
+      <td align="left">Include support for writing the CST</td>
     </tr>
     <tr align="center">
       <td>NONSTD=0</td>
