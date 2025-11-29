@@ -124,14 +124,14 @@ SPDX-License-Identifier: GPL-2.0
 <h3>DUP: SDLC/ADCCP Protocol</h3>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/sdlc_protocol.png"><br>
+  <img src="images/dup11/sdlc_protocol.png"><br>
   <b>DUP: SDLC/ADCCP Protocol</b>
 </p>
 
 <h3>DUP: DDCMP/BISYNC Protocol</h3>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/ddcmp_protocol.png"><br>
+  <img src="images/dup11/ddcmp_protocol.png"><br>
   <b>DUP: DDCMP/BISYNC Protocol</b>
 </p>
 
@@ -152,7 +152,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>The RXCSR is read/write and is word- and byte-addressable.</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/rxcsr.png"><br>
+  <img src="images/dup11/rxcsr.png"><br>
   <b>DUP: Receiver Control/Status Register (RXCSR)</b>
 </p>
 
@@ -561,7 +561,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>The RXDBUF is read-only and word-addressable.</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/rxdbuf.png"><br>
+  <img src="images/dup11/rxdbuf.png"><br>
   <b>DUP: Received Data Buffer (RXDBUF)</b>
 </p>
 
@@ -812,7 +812,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/parcsr.png"><br>
+  <img src="images/dup11/parcsr.png"><br>
   <b>DUP: Parameter Control/Status Register (PARCSR)</b>
 </p>
 
@@ -967,7 +967,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>The TXCSR is read/write and is byte addressable.</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/txcsr.png"><br>
+  <img src="images/dup11/txcsr.png"><br>
   <b>DUP: Transmitter Control/Status Register (TXCSR)</b>
 </p>
 
@@ -1366,7 +1366,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>The TXDBUF is read/write and is byte addressable.</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/dup11/txdbuf.png"><br>
+  <img src="images/dup11/txdbuf.png"><br>
   <b>DUP: Transmitter Data Buffer (TXDBUF)</b>
 </p>
 
