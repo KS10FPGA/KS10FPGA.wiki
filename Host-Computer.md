@@ -1,30 +1,42 @@
 <!--
-Copyright 2022 Rob Doyle
+Copyright 2023 Rob Doyle
 SPDX-License-Identifier: GPL-2.0
 -->
 
-# The Host Computer System
+<h1>The Host Computer System</h1>
 
-All software development and FPGA firmware development is performed on a host
-computer that is attached to the KS10 FPGA target device.
+<p>
+  All software development and FPGA firmware development is performed
+  on a host computer that is attached to the KS10 FPGA target device.
+</p>
 
-Currently most of the development is performed on a Cygwin (Windows) system,
-for now. Gradually, the build system is being expanded to build the KS10
-project using Linux tools and/or using the Windows System for Linux (WSL)
-tools. This tool expansion is on-going.
+<p>
+  Currently most of the development is performed on a Cygwin (Windows)
+  system, for now.
+  Gradually, the build system is being expanded to build the KS10
+  project using Linux tools and/or using the Windows System for Linux (WSL)
+  tools. This tool expansion is on-going.
+</p>
 
-Numerous unix utilities are employed to automate the build processes.
-Performing these tasks manually would be onerous and prone to mistakes.
-There are no plan to expand the development tooling to use non-unix -like
-tools.
+<p>
+  Numerous unix utilities are employed to automate the build processes.
+  Performing these tasks manually would be onerous and prone to mistakes.
+  There are no plan to expand the development tooling to use non-unix -like
+  tools.
+</p>
 
-The Host Computer system is used to build the software, to build the FPGA
-firmware, and to build and run the simulation tooling.
+<p>
+  The Host Computer system is used to build the software, to build
+  the FPGA firmware, and to build and run the simulation tooling.
+</p>
 
-# Cloning the KS10 FPGA Github Repository
+<h2>Cloning the KS10 FPGA Github Repository</h2>
 
-The KS10 FPGA software uses some submodules that are maintained outside of the
-KS10 FPGA repository. You <b>must</b> clone the repository as follows:
+<p>
+  The KS10 FPGA software uses some submodules that are maintained
+  outside of the KS10 FPGA repository.
+  You <b>must</b> clone the repository as follows:
+</p>
 
 <pre>
   <b>
@@ -33,11 +45,16 @@ KS10 FPGA repository. You <b>must</b> clone the repository as follows:
   </b>
 </pre>
 
-# The Installation Tree
+<h2>The Installation Tree</h2>
 
-For your reference I've illustrated the directory structure of my build tree below.
+<p>
+  For your reference I've illustrated the directory structure of my
+  build tree below.
+</p>
 
-Note: Some directories are private (for now) have been not been exported to github.
+<p>Note: Some directories are private (for now) have been not been
+  exported to github.
+</p>
 
 <pre>
 <b>$ tree -d</b>
@@ -112,12 +129,14 @@ Note: Some directories are private (for now) have been not been exported to gith
         └── uba
 </pre>
 
-# Building the Console Processor Executable
+<h2>Building the Console Processor Executable</h2>
 
-The KS10 Console Processor application is a multi-threaded Linux application
-that controls and interacts with the the KS10 processor.
+<p>
+  The KS10 Console Processor application is a multi-threaded Linux
+  application that controls and interacts with the the KS10 processor.
+</p>
 
-The console software can be built four different ways:
+<p>The console software can be built four different ways:</p>
 
 <ul>
   <li>cross-compiled on a Cygwin host, or</li>
@@ -126,26 +145,40 @@ The console software can be built four different ways:
   <li>compiled natively on the target.</li>
 </ul>
 
-Of all the options, cross-compiling the software is definitely the fastest.
+<p>
+  Of all the options, cross-compiling the software is definitely the
+  fastest.
+</p>
 
-These build processes are illustrated below.
+<p>These build processes are illustrated below.</p>
 
-Yes I know that I run the DE10-Nano target as root. Yes I'm aware that there
-are good reasons not to do that.
+<p>
+  Yes I know that I run the DE10-Nano target as root.
+  Yes I'm aware that there are good reasons not to do that.
+</p>
 
-## Cygwin Software Build
+<h3>Cygwin Software Build</h3>
 
-The Cygwin build uses an ARM cross-compiler to buld the target software and then
-transfers the binary executable to the DE10-Nano target using Secure Copy (scp).
+<p>
+  The Cygwin build uses an ARM cross-compiler to buld the target
+  software and then transfers the binary executable to the DE10-Nano
+  target using Secure Copy (scp).
+</p>
 
-The installation procedure for the ARM cross-compiler is detailed in the
-<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Hardware#host-software">Host Software</a>
-section of this wiki.
+<p>
+  The installation procedure for the ARM cross-compiler is detailed in the
+  <a href="Hardware#host-software">
+    Host Software
+  </a>
+  section of this wiki.
+</p>
 
-Note: The executable is statically linked so that the libraries on the DE10-Nano
-don't have to match the libraries on the host system.
+<p>
+  Note: The executable is statically linked so that the libraries
+  on the DE10-Nano don't have to match the libraries on the host system.
+</p>
 
-The software is built in the <code>code</code> directory as follows:
+<p>The software is built in the <code>code</code> directory as follows:</p>
 
 <pre>
 <b>$ cd code</b>
@@ -158,18 +191,28 @@ console                                                                         
 make[1]: Leaving directory '/cygdrive/f/pdpx/pdp10/ks10/code'
 </pre>
 
-## Windows Subsystem for Linux (WSL) Software Build
+<h3>Windows Subsystem for Linux (WSL) Software Build</h3>
 
-The WSL build uses an ARM cross-compiler to buld the target software and then
-transfers the binary executable to the DE10-Nano target using Secure Copy (scp).
+<p>
+  The WSL build uses an ARM cross-compiler to buld the target
+  software and then transfers the binary executable to the
+  DE10-Nano target using Secure Copy (scp).
+</p>
 
-The installation procedure for the ARM cross-compiler is detailed in the
-<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Hardware#host-software">Host Software</a>
-section of this wiki.
+<p>
+  The installation procedure for the ARM cross-compiler is detailed in the
+  <a href="Hardware#host-software">
+    Host Software
+  </a>
+  section of this wiki.
+</p>
 
-Note: The executable is statically linked so that the libraries on the DE10-Nano don't have to match the libraries on the host system.
+<p>
+  Note: The executable is statically linked so that the libraries
+  on the DE10-Nano don't have to match the libraries on the host system.
+</p>
 
-The software is built in the <code>code</code> directory as follows:
+<p>The software is built in the <code>code</code> directory as follows:</p>
 
 <pre>
 <b>$ cd code</b>
@@ -182,9 +225,12 @@ console                                                                         
 make[1]: Leaving directory '/mnt/f/pdpx/pdp10/ks10/code'
 </pre>
 
-## On Target Software Build
+<h3>On Target Software Build</h3>
 
-The source files may be copied to the DE10-Nano target and compiled natively as follows:
+<p>
+  The source files may be copied to the DE10-Nano target and compiled
+  natively as follows:
+</p>
 
 <pre>
 <b>$ make</b>
@@ -195,61 +241,82 @@ make[1]: Nothing to be done for 'xfer'.
 make[1]: Leaving directory '/home/root'
 </pre>
 
-# FPGA Firmware Tooling
+<h2>FPGA Firmware Tooling</h2>
 
-For now, the FPGA build process <em>requires</em> the Cygwin environment using
-Quartus 18.1.
+<p>
+  For now, the FPGA build process <em>requires</em> the Cygwin environment
+  using Quartus 18.1.
+</p>
 
-## Quartus 18.1 for Windows FPGA Firmware Build Process
+<h3>Quartus 18.1 for Windows FPGA Firmware Build Process</h3>
 
-As stated above, the FPGA build process <em>requires</em> the Cygwin environment
-using Quartus 18.1.
+<p>
+  As stated above, the FPGA build process <em>requires</em> the
+  Cygwin environment using Quartus 18.1.
+</p>
 
-## Quartus 21.1 for Windows FPGA Firmware Build Process
+<h3>Quartus 21.1 for Windows FPGA Firmware Build Process</h3>
 
-I have Quartus 21.1 for Windows installed but the <code>qsys-generate</code>
-build fails using my scripts as well as when using the Quartus IDE. Apparently
-it is a known issue and the workaround is to use Linux. I tried the workaround described at:
-https://forum.rocketboards.org/t/de10-nano-manual-instructions-fail-to-compile-ghrd-on-ubuntu-solved/1282
-and didn't have any success - but I haven't spent much time debugging this.
-All of the other Quartus 21.1 executables work properly.
+<p>
+  I have Quartus 21.1 for Windows installed but the
+  <code>qsys-generate</code> build fails using my scripts as
+  well as when using the Quartus IDE.
+  Apparently it is a known issue and the workaround is to use Linux.
+  I tried the workaround described at:
+  https://forum.rocketboards.org/t/de10-nano-manual-instructions-fail-to-compile-ghrd-on-ubuntu-solved/1282
+  and didn't have any success - but I haven't spent much time debugging this.
+  All of the other Quartus 21.1 executables work properly.
+</p>
 
-## Quartus 21.1 for Linux/WSL FPGA Firmware Build Process
+<h3>Quartus 21.1 for Linux/WSL FPGA Firmware Build Process</h3>
 
-I also have Quartus 21.1 for Linux using WSL installed.  The <code>qsys-generate</code>
-build also fails using my script as well as when using the Quartus IDE.  It
-fails differently -- it hangs forever with no progress after a certain point.
+<p>
+  I also have Quartus 21.1 for Linux using WSL installed.  The <code>qsys-generate</code>
+  build also fails using my script as well as when using the Quartus IDE.  It
+  fails differently -- it hangs forever with no progress after a certain point.
+</p>
 
-Both Quartus 21.1 for Windows and Quartus 21.1 for Linux both build the
-the rest of the FPGA firmware which is everything but the SOC. It is only
-<code>qsys-generate</code> that is broken.
+<p>
+  Both Quartus 21.1 for Windows and Quartus 21.1 for Linux both build the
+  the rest of the FPGA firmware which is everything but the SOC. It is only
+  <code>qsys-generate</code> that is broken.
+</p>
 
-I was also unable to make the Quartus Linux tool recognize the USB
-Programmer. It fails with a
-<code>
-Error (213013): Programming hardware cable not detected
-</code>
-message.
+<p>
+  I was also unable to make the Quartus Linux tool recognize the USB
+  Programmer. It fails with a
+  <code>
+    Error (213013): Programming hardware cable not detected
+  </code>
+  message.
+</p>
 
-I tried all the fixes at:
-[https://www.jackenhack.com/quartus-prime-fpga-usb-blaster-problems-ubuntu-18-04/](https://www.jackenhack.com/quartus-prime-fpga-usb-blaster-problems-ubuntu-18-04/).  Nothing affected this issue.  I think the issue is related to WSL not forwarding the USB device into the virtual machine and is not related to Linux.  See below:
-
+<p>
+  I tried all the fixes at:
+  <a href="https://www.jackenhack.com/quartus-prime-fpga-usb-blaster-problems-ubuntu-18-04/">https://www.jackenhack.com/quartus-prime-fpga-usb-blaster-problems-ubuntu-18-04/</a>
+  Nothing affected this issue.
+  I think the issue is related to WSL not forwarding the USB device into the virtual machine and is not related to Linux.
+  See below:
+</p>
+   
 <pre>
 <b>$ lsusb</b>
 Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
 Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 </pre>
 
-# Building the FPGA Firmware
+<h2>Building the FPGA Firmware</h2>
 
-The FPGA Firmware build process is rather elaborate and roughly proceeds
-as follows:
+<p>
+  The FPGA Firmware build process is rather elaborate and roughly proceeds
+  as follows:
+</p>
 
 <ol>
   <li>Extract the microcode from the DEC microcode listing files.
       The KS10 FPGA contains two microcode ROMS: the Dispatch ROM and the
       Control ROM which are both part of the
-      <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Central-Processing-Unit%20(CPU)#microsequencer-useq">microsequencer</a>.
+      <a href="Central-Processing-Unit%20(CPU)#microsequencer-useq">microsequencer</a>.
       A pair of awk scripts
       (<a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.awk">crom.awk</a> and
       <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.awk">drom.awk</a>)
@@ -289,41 +356,53 @@ as follows:
   </li>
 </ol>
 
-## FPGA Firmware Build Rules
+<h3>FPGA Firmware Build Rules</h3>
 
-The <code>fpga/makefile</code> has several targets that are useful when
-building the FPGA firmware.
+<p>
+  The <code>fpga/makefile</code> has several targets that are useful when
+  building the FPGA firmware.
+</p>
 
-The default target simply builds the FPGA firmware and creates the
-"de10_ks10.sof" SRAM Object File. The "de10_ks10.sof" file is used later to
-program the FPGA. This is illustrated below:
+<p>
+  The default target simply builds the FPGA firmware and creates the
+  "de10_ks10.sof" SRAM Object File. The "de10_ks10.sof" file is used later to
+  program the FPGA. This is illustrated below:
+</p>
 
 <pre>
 <b>$ make</b>
 </pre>
 
-The "pgm1" target will load whatever firmware is already built into the FPGA via
-the JTAG interface.
+<p>
+  The "pgm1" target will load whatever firmware is already built into the FPGA via
+  the JTAG interface.
+</p>
 
 <pre>
 <b>$ make pgm1</b>
 </pre>
 
-The "pgm" target builds the FPGA firmware, creates the "de10_ks10.sof" file,
-and loads the firmware into the FPGA via the JTAG interface as follows:
+<p>
+  The "pgm" target builds the FPGA firmware, creates the "de10_ks10.sof" file,
+  and loads the firmware into the FPGA via the JTAG interface as follows:
+</p>
 
 <pre>
 <b>$ make pgm</b>
 </pre>
 
-A transcript of today's build of the FPGA is shown below.  Obviously this just
-a 'snapshot' of the state of the design and will change as the design evolves.
+<p>
+  A transcript of today's build of the FPGA is shown below.  Obviously this just
+  a 'snapshot' of the state of the design and will change as the design evolves.
+</p>
 
-Quartus is notorious for emitting a ton of "less than useful" (annoying)
-warnings and information messages during the build process. In general there is
-so junk in the output that it is difficult to find important messages that
-should not be ignored.  I've done my best to filter out the noise and leave
-the genuinely interesting messages in the output transcript.
+<p>
+  Quartus is notorious for emitting a ton of "less than useful" (annoying)
+  warnings and information messages during the build process. In general there is
+  so junk in the output that it is difficult to find important messages that
+  should not be ignored.  I've done my best to filter out the noise and leave
+  the genuinely interesting messages in the output transcript.
+</p>
 
 <pre>
 <b>$ make pgm</b>
@@ -680,33 +759,40 @@ Info: Quartus Prime Programmer was successful. 0 errors, 0 warnings
 
 </pre>
 
-For now, the FPGA firmware is volatile - it is not stored in the Target Flash
-Memory and must be programmed each time the DE10-Nano is reset.  This keeps the
-development platform in a factory default configuration during development. I
-have a tool that is close to complete that will will allow the KS10 software to
-load its own firmware into the FPGA at startup. Right now, it will load the FPGA
-firmware after the Quartus tool has loaded the FPGA firmware once.  I suspect
-that there is a register that is uninitialized in my programming software.
+<p>
+  For now, the FPGA firmware is volatile - it is not stored in the Target Flash
+  Memory and must be programmed each time the DE10-Nano is reset.  This keeps the
+  development platform in a factory default configuration during development. I
+  have a tool that is close to complete that will will allow the KS10 software to
+  load its own firmware into the FPGA at startup. Right now, it will load the FPGA
+  firmware after the Quartus tool has loaded the FPGA firmware once.  I suspect
+  that there is a register that is uninitialized in my programming software.
+</p>
 
-Or we can program the Target Flash Memory when things are stable enough.
+<p>Or we can program the Target Flash Memory when things are stable enough.</p>
 
-# Building the Custom KS10 Development Tools
+<h2>Building the Custom KS10 Development Tools</h2>
 
-I generally try to use scripts (like awk) that don't require compiling in the
-build tooling.  However, the are a few tools that require a host-based C/C++
-complier to build.  These tools, usage, and build process are listed below.
+<p>
+  I generally try to use scripts (like awk) that don't require compiling in the
+  build tooling.  However, the are a few tools that require a host-based C/C++
+  complier to build.  These tools, usage, and build process are listed below.
+</p>
 
-## asm10
+<h3>asm10</h3>
 
-Asm10 is a tiny, very basic, nearly useless PDP10 assembler. I use it to
-create small standalone diagnostic programs. This program was authored by
-David Bridgham. It was slightly modified by me and is included here with
-his permission.
+<p>
+  Asm10 is a tiny, very basic, nearly useless PDP10 assembler. I use it to
+  create small standalone diagnostic programs. This program was authored by
+  David Bridgham. It was slightly modified by me and is included here with
+  his permission.
+</p>
 
-The asm10 documentation is located at:<br>
-<a href="https://github.com/KS10FPGA/KS10FPGA/tree/master/tools/asm10#readme">https://github.com/KS10FPGA/KS10FPGA/tree/master/tools/asm10#readme</a>
+<p>The asm10 documentation is located at:<br>
+  <a href="https://github.com/KS10FPGA/KS10FPGA/tree/master/tools/asm10#readme">https://github.com/KS10FPGA/KS10FPGA/tree/master/tools/asm10#readme</a>
+</p>
 
-Build the <code>asm10</code> tool as follows:
+<p>uild the <code>asm10</code> tool as follows:</p>
 
 <pre>
 $ <b>cd &lt;install_directory&gt;/tools/asm10</b>
@@ -716,16 +802,20 @@ $
 
 </pre>
 
-<code>asm10</code> is used to build the disk and tape bootloaders as well as test software.
+<p>
+  <code>asm10</code> is used to build the disk and tape bootloaders as well as test software.
+</p>
 
-## tapeutils
+<h3>tapeutils</h3>
 
-The <code>tapeutils</code> are a group of programs that can read and write
-various types of PDP10 tape files. These originally were originally unix
-programs and is maintained externally to the KS10 project at:
-<a href="https://github.com/brouhaha/tapeutils">https://github.com/brouhaha/tapeutils</a>
-and is configured as a submodule of the KS10 FPGA git module.  Think of this as a
-git repository inside of a git repository.
+<p>
+  The <code>tapeutils</code> are a group of programs that can read and write
+  various types of PDP10 tape files. These originally were originally unix
+  programs and is maintained externally to the KS10 project at:
+  <a href="https://github.com/brouhaha/tapeutils">https://github.com/brouhaha/tapeutils</a>
+  and is configured as a submodule of the KS10 FPGA git module.  Think of this as a
+  git repository inside of a git repository.
+</p>
 
 <!--
 This has been fixed...
@@ -754,10 +844,12 @@ index 92ee00a..b152bf7 100644<br>
 -->
 
 
-For example, the RTL simulation tooling uses the <code>t10backup</code> program
-to extract diagnostic programs from diagnostic tape images.
+<p>
+  For example, the RTL simulation tooling uses the <code>t10backup</code> program
+  to extract diagnostic programs from diagnostic tape images.
+</p>
 
-Build <code>tapeutils</code> tool as follows:
+<p>Build <code>tapeutils</code> tool as follows:</p>
 
 <pre>
 $ <b>cd &lt;install_directory&gt;/tools/tapeutils</b>
@@ -809,28 +901,38 @@ cc -g  tapex.o tapeio.o   -o tapex
 $
 </pre>
 
-The tapeutils compilation will generate some warnings with modern compilers.
-You can safely ignore the warnings.
+<p>
+  The tapeutils compilation will generate some warnings with modern compilers.
+  You can safely ignore the warnings.
+</p>
 
-<code>t10backup</code> is used to extract the diagnostic programs from the
-diagnostic tape.
+<p>
+  <code>t10backup</code> is used to extract the diagnostic programs from the
+  diagnostic tape.
+</p>
 
-## sav2verilog
+<h3>sav2verilog</h3>
 
-When used in a simulation environment, the "sav2verilog" utility reads a PDP10
-Save File (.SAV file), and creates verilog code that can be used to initalize
-the simulated KS10 SSRAM memory to the contents of the .SAV file. This allows
-the simulation to immediately beging executing the program without having to
-simulate reading the executable from the disk drive or tape drive. This
-significantly speeds up the simulation.
+<p>
+  When used in a simulation environment, the "sav2verilog" utility reads a PDP10
+  Save File (.SAV file), and creates verilog code that can be used to initalize
+  the simulated KS10 SSRAM memory to the contents of the .SAV file. This allows
+  the simulation to immediately beging executing the program without having to
+  simulate reading the executable from the disk drive or tape drive. This
+  significantly speeds up the simulation.
+</p>
 
-Specifically, "sav2verilog" program creates verilog 36-bit memory initialization
-code that can be read by the <code>$readmemh()</code> function.
+<p>
+  Specifically, "sav2verilog" program creates verilog 36-bit memory initialization
+  code that can be read by the <code>$readmemh()</code> function.
+</p>
 
-The sav2verilog documentation is located at:
-<a href="https://github.com/KS10FPGA/KS10FPGA/tree/master/tools/sav2verilog#readme">https://github.com/KS10FPGA/KS10FPGA/tree/master/tools/sav2verilog#readme</a>
+<p>
+  The sav2verilog documentation is located at:
+  <a href="https://github.com/KS10FPGA/KS10FPGA/tree/master/tools/sav2verilog#readme">https://github.com/KS10FPGA/KS10FPGA/tree/master/tools/sav2verilog#readme</a>
+</p>
 
-Build <code>sav2verilog</code> tool as follows:
+<p>Build <code>sav2verilog</code> tool as follows:</p>
 
 <pre>
 $ <b>cd &lt;install_directory&gt;/tools/sav2verilog</b>
@@ -839,8 +941,10 @@ gcc -O2 -W -Wall -Dx36 sav2verilog.c -o sav2verilog
 $
 </pre>
 
-An example of the output of the <code>sav2verilog</code>utility is illustrated
-below.
+<p>
+  An example of the output of the <code>sav2verilog</code>utility is illustrated
+  below.
+</p>
 
 <pre>
 //
@@ -880,19 +984,29 @@ fffffffff		// mem[001007] = 777777777777
 562000210		// mem[001020] = 254200001020
 </pre>
 
-When the <code>$readmemh()</code> function is invoked, it starts reading data
-records and address records.
+<p>
+  When the <code>$readmemh()</code> function is invoked, it starts reading data
+  records and address records.
+</p>
 
-In this case, a data record is simply a 36-bit (9 hex digit) hexadecimal value
-that is to be stored at the current address. When the data record is read the
-current address is incremented.
+<p>
+  In this case, a data record is simply a 36-bit (9 hex digit) hexadecimal value
+  that is to be stored at the current address. When the data record is read the
+  current address is incremented.
+</p>
 
-An address record begins with an '@' (at) character and is followed by a
-hexadecimal address.
+<p>
+  An address record begins with an '@' (at) character and is followed by a
+  hexadecimal address.
+</p>
 
-Both data records and address records can contain comments.
+<p>
+  Both data records and address records can contain comments.
+</p>
 
-In summary, the information in the output file has two parts:
+<p>
+  In summary, the information in the output file has two parts:
+</p>
 
 <ul>
   <li>
@@ -907,217 +1021,253 @@ In summary, the information in the output file has two parts:
   </li>
 </ul>
 
-For more information about the <code>$readmemh()</code> function, consult a
-good verilog reference.
+<p>
+  For more information about the <code>$readmemh()</code> function, consult a
+  good verilog reference.
+</p>
 
-<code>sav2verilog</code> is used to convert the .SAV files that are extracted
-from the diagnostic tape into a format that can be merged and loaded into
-the SSRAM memory.
+<p>
+  <code>sav2verilog</code> is used to convert the .SAV files that are extracted
+  from the diagnostic tape into a format that can be merged and loaded into
+  the SSRAM memory.
+</p>
 
-## Merge18 and merge36
+<h3>Merge18 and merge36</h3>
 
-These are awk scripts that concatinate diagnostic files together.
+<p>
+  These are awk scripts that concatinate diagnostic files together.
+</p>
 
-There are two versions: they both read 18-bit and 36-bit files; but
-merge18 emits an 18-bit file and merge36 emits a 36-bit file.
+<p>
+  There are two versions: they both read 18-bit and 36-bit files; but
+  merge18 emits an 18-bit file and merge36 emits a 36-bit file.
+</p>
 
-# Co-simulating the FPGA RTL and PDP-10 Software
+<h2>Co-simulating the FPGA RTL and PDP-10 Software</h2>
 
-## Simulating with ModelSim
+<h3>Simulating with ModelSim</h3>
 
-A 'free' version of ModelSim is available with the older Quartus tools from the
-Intel website. I've done most of my simulation using ModelSim.
+<p>
+  A 'free' version of ModelSim is available with the older Quartus tools from the
+  Intel website. I've done most of my simulation using ModelSim.
+</p>
 
-### ModelSim Limitations
+<h4>ModelSim Limitations</h4>
 
-The 'free' version of ModelSim is limited to 10,000 lines of code. When the
-design exceeds 10,000 lines of code, the simualtor slows down by a factor of
-10 (my guess) and becomes useless.  The complete KS10 FPGA with all peripherals
-included exceeded that line count a long time ago.
+<p>
+  The 'free' version of ModelSim is limited to 10,000 lines of code. When the
+  design exceeds 10,000 lines of code, the simualtor slows down by a factor of
+  10 (my guess) and becomes useless.  The complete KS10 FPGA with all peripherals
+  included exceeded that line count a long time ago.
+</p>
 
-In order to simulate the design, some of the peripherals need to be elided from
-the design.  The `fpga/makefile` makes adding and deleting peripherals simple.
-Note: there is absolutely no issue fitting the entire design with all the
-peripherals in the FPGA - the FPGA is less than 25 percent utilized.
+<p>
+  In order to simulate the design, some of the peripherals need to be elided from
+  the design.  The `fpga/makefile` makes adding and deleting peripherals simple.
+  Note: there is absolutely no issue fitting the entire design with all the
+  peripherals in the FPGA - the FPGA is less than 25 percent utilized.
+</p>
 
-## Simulating with QuestaSim
+<h3>Simulating with QuestaSim</h3>
 
-A 'free' version of QuestaSim is available with the newer Quartus tools from the
-Intel website. I've made a few changes to the makefile to support QuestaSim,
-but I have not used it very much.
+<p>
+  A 'free' version of QuestaSim is available with the newer Quartus tools from the
+  Intel website. I've made a few changes to the makefile to support QuestaSim,
+  but I have not used it very much.
+</p>
 
-## Simulation using Icarus Verilog
+<h3>Simulation using Icarus Verilog</h3>
 
-I don't use Icarus Verilog for simulation very much anymore. It is slower than
-ModelSim.  I do occasionally verify that "iverilog" can 'parse and elaborate'
-the design and I will fix syntax errors that might sneek into the design.
+<p>
+  I don't use Icarus Verilog for simulation very much anymore. It is slower than
+  ModelSim.  I do occasionally verify that "iverilog" can 'parse and elaborate'
+  the design and I will fix syntax errors that might sneek into the design.
+</p>
 
-The advantage of Icarus Verilog is that it is Open Source and free to use.
+<p>
+  The advantage of Icarus Verilog is that it is Open Source and free to use.
+</p>
 
-## Co-simulating FPGA and PDP-10 Software
+<h3>Co-simulating FPGA and PDP-10 Software</h3>
 
-It is often necessary to simulate the KS10 FPGA executing PDP-10 diagnostic
-software while simultaneously observing the FPGA behavior. Fortunately it has
-been a long time since the KS10 executed an diagnostic program incorrectly -
-excluding the known pager issues. At this point of time, most of the debugging
-involves peripheral devices that fail diagnostic tests.
+<p>
+  It is often necessary to simulate the KS10 FPGA executing PDP-10 diagnostic
+  software while simultaneously observing the FPGA behavior. Fortunately it has
+  been a long time since the KS10 executed an diagnostic program incorrectly -
+  excluding the known pager issues. At this point of time, most of the debugging
+  involves peripheral devices that fail diagnostic tests.
+</p>
 
-The simulation is started in one of two ways:
-
-<ol>
-   <li>
-     The simulator can be configured to boot the KS10 just like on the target
-     by copying the boot loader into memory and executing it. The boot loader
-     will access the simulated RP06 boot disk and load the diagnostic monitor
-     from the RP06 disk drive.  This is generally the slower option of the two
+<p>
+  The simulation is started in one of two ways:
+  <ol>
+    <li>
+      The simulator can be configured to boot the KS10 just like on the target
+      by copying the boot loader into memory and executing it. The boot loader
+      will access the simulated RP06 boot disk and load the diagnostic monitor
+      from the RP06 disk drive.  This is generally the slower option of the two
      since the boot process spends a lot of time waiting for the disk drives.
-   </li>
-   <li>
-     The simulator can load the diagnostic monitor and the diagnostic program
-     directly into simulated memory before the simulation is started. The
-     'make' tooling automates much of this process - but not all. The 'make'
-     rules control scripts that extract the executables from tape files,
-     merge executables together, and format the executable in a manner that
-     way that verilog can used to initialize the simulated memory. Having
-     gone to all the effort, the simulation startup is much faster.
-   </li>
-</ol>
+    </li>
+    <li>
+      The simulator can load the diagnostic monitor and the diagnostic program
+      directly into simulated memory before the simulation is started. The
+      'make' tooling automates much of this process - but not all. The 'make'
+      rules control scripts that extract the executables from tape files,
+      merge executables together, and format the executable in a manner that
+      way that verilog can used to initialize the simulated memory. Having
+      gone to all the effort, the simulation startup is much faster.
+    </li>
+  </ol>
+</p>
 
-I will illustrate how I simulate the KS10 FPGA and execute the diagnostics
-using method (2) above.
+<p>
+  I will illustrate how I simulate the KS10 FPGA and execute the diagnostics
+  using method (2) above.
+</p>
 
-First, build all the tools described above. They are required for the
-simulation environment to build properly. I use a cygwin development
-environment and that will be used here.
+<p>
+  First, build all the tools described above. They are required for the
+  simulation environment to build properly. I use a cygwin development
+  environment and that will be used here.
+</p>
 
-During simulation, the KS10 FPGA RTL code emits a lot of debugging
-output that is written to files in the FPGA directory. In general,
-each devices provides it's own debugging stream this is directed
-to an output file.
-
-Lets assume that I want to debug the RH11/TM03/TU45 tape system using
-the DSTUB diagostic. These are the steps I would follow:
-
-<ol>
-  <li>Open a cygwin terminal. Issue the following commands:</li>
-  <ul>
-    <li><code>$ <b>cd &lt;project directory&gt;/fpga</code></li></b>
-    <li><code>$ <b>touch cty_out.txt</b></code></li>
-    <li><code>$ <b>tail -f cty_out.txt</code></b></li>
+<p>
+  During simulation, the KS10 FPGA RTL code emits a lot of debugging
+  output that is written to files in the FPGA directory. In general,
+  each devices provides it's own debugging stream this is directed
+  to an output file.
+</p>
+  
+<p>
+  Lets assume that I want to debug the RH11/TM03/TU45 tape system using
+  the DSTUB diagostic. These are the steps I would follow:
+  <ol>
+    <li>Open a cygwin terminal. Issue the following commands:</li>
+    <ul>
+      <li><code>$ <b>cd &lt;project directory&gt;/fpga</code></li></b>
+      <li><code>$ <b>touch cty_out.txt</b></code></li>
+      <li><code>$ <b>tail -f cty_out.txt</code></b></li>
+      <p>
+	Note: you only need to <code>touch</code> the "cty_out.txt" file once to create the file.
+      </p>
+    </ul>
     <p>
-      Note: you only need to <code>touch</code> the "cty_out.txt" file once to create the file.
+      The simulator outputs the KS10 Console (CTY) to the file "cty_out.txt".
+      The <code>tail</code> command will follow the KS10 Console output,
+      character-by-character, on the cygwin terminal.
     </p>
-  </ul>
-  <p>
-    The simulator outputs the KS10 Console (CTY) to the file "cty_out.txt".
-    The <code>tail</code> command will follow the KS10 Console output,
-    character-by-character, on the cygwin terminal.
-  </p>
-  <li>Open a second cygwin terminal. Issue the following commands:</li>
-  <ul>
-    <li><code>$ <b>cd &lt;project directory&gt;/fpga</code></b>
-    <li><code>$ <b>touch mtstatus.txt</b></code></li>
-    <li><code>$ <b>tail -f mtstatus.txt</code></b>
+    <li>Open a second cygwin terminal. Issue the following commands:</li>
+    <ul>
+      <li><code>$ <b>cd &lt;project directory&gt;/fpga</code></b>
+      <li><code>$ <b>touch mtstatus.txt</b></code></li>
+      <li><code>$ <b>tail -f mtstatus.txt</code></b>
+	<p>
+	  Note: you only need to <code>touch</code> the "mtstatus.txt" file once to create the file.
+	</p>
+    </ul>
     <p>
-      Note: you only need to <code>touch</code> the "mtstatus.txt" file once to create the file.
+      The simulator outputs various types of magtape status information
+      to the file "mtstatus.txt". The <code>tail</code> command will follow
+      the file output, character by character, on the cygwin terminal.
     </p>
-  </ul>
-  <p>
-    The simulator outputs various types of magtape status information
-    to the file "mtstatus.txt". The <code>tail</code> command will follow
-    the file output, character by character, on the cygwin terminal.
-  </p>
-  <li>Open a third cygwin terminal. Issue the following commands:</li>
-  <ul>
-    <li><code>$ <b>cd &lt;project directory&gt;/fpga</code></b>
-    <li><code>$ <b>make DIAG=DSTUB vsim</code></b><br>
+    <li>Open a third cygwin terminal. Issue the following commands:</li>
+    <ul>
+      <li><code>$ <b>cd &lt;project directory&gt;/fpga</code></b>
+      <li><code>$ <b>make DIAG=DSTUB vsim</code></b><br>
+	<p>
+	  When the <a href="Host-Computer-(Sim-Transcript)">build script (click to view)</a>
+	  has completed, the Modelsim application will open in a new window. The
+	  modelsim transcript window will constantly update with the Time and the
+	  Program Counter (PC). Other less useful information will scroll by quickly.<br>
+	</p>
+	<p>
+	  Beware: Some of the diagnostic programs take more than a week to simulate from
+	  start to finish on my fastest computer. I usually use the KS10 FPGA target to
+	  isolate problems and then patch the diagnostic to start at the failing test
+	  instead of at starting the beginning of the diagnostic tests.
+	</p>
+	<p>
+	  A screen capture of the terminals are shown below:
+	</p>
+	<table>
+	  <td>
+            <img src="images/simulation/mtstatus.txt.png" width="550">
+	  </td>
+	  <td>
+            <img src="images/simulation/cty_out.txt.png" width="550">
+	  </td>
+	</table>
+	<p>
+	  A screen capture of Modelsim application is shown below:
+	</p>
+	<img src="images/simulation/Modelsim.png">
+    </ul>
     <p>
-      When the <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Host-Computer-(Sim-Transcript)">build script (click to view)</a>
-      has completed, the Modelsim application will open in a new window. The
-      modelsim transcript window will constantly update with the Time and the
-      Program Counter (PC). Other less useful information will scroll by quickly.<br>
+      Note: The supported diagnostic names (and descriptions) are:
+      <pre>
+	DSKAA - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 1)
+	DSKAB - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 2)
+	DSKAC - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 3)
+	DSKAD - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 4)
+	DSKAE - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 5)
+	DSKAF - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 6)
+	DSKAG - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 7)
+	DSKAH - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 8)
+	DSKAI - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 9)
+	DSKAJ - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (10)
+	DSKAK - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (11)
+	DSKAL - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (12)
+	DSKAM - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (13)
+	DSKBA - DECSYSTEM 2020 BASIC INSTRUCTION RELIABILITY DIAGNOSTIC
+	DSKCA - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (1)
+	DSKCB - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (2)
+	DSKCC - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (3)
+	DSKCD - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (4)
+	DSKCE - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (5)
+	DSKCF - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (6)
+	DSKCG - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (7)
+	DSKDA - DECSYSTEM 2020 CPU AND MEMORY RELIABILITY DIAGNOSTIC
+	DSKEA - DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC
+	DSKEB - KS10 - CACHE DIAGNOSTIC
+	DSKEC - KS10 - KL-PAGING DIAGNOSTIC
+	DSKFA - DECSYSTEM 2020 INSTRUCTION TIMING DIAGNOSTIC
+	DSDUA - DSDUA DECSYSTEM 2020 DUP-11 DIAGNOSTICS
+	DSDZA - DECSYSTEM 2020 DZ11 ASYNC
+	DSKMA - DECSYSTEM 2020 KMC11 DIAGNOSTICS
+	DSLPA - DECSYSTEM 2020 LINE PRINTER DIAGNOSTIC [DSLPA]
+	DSLTA - DECSYSTEM 2020 TELETYPE TEST
+	DSMMA - DECSYSTEM 2020 KS10 1024K MEMORY DIAGNOSTIC (DSMMA)
+	DSMMB - DECSYSTEM 2020 BLT/FLOATING 1-0 MEMORY EXERCISER TEST (DSMMB)
+	DSMMC - DECSYSTEM 2020 FAST AC DIAGNOSTIC (DSMMC)
+	DSMMD - DECSYSTEM 2020 MEMORY DIAGNOSTIC (DSMMD)
+	DSRMA - DECSYSTEM 2020 RM03-RH11 BASIC DRIVE DIAGNOSTIC
+	DSRMB - DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC
+	DSRPA - DECSYSTEM 2020 RP06-RH11 BASIC DRIVE DIAGNOSTIC [DSRPA]
+	DSTUA - DECSYSTEM 2020 RH11-TM02/03-TU45/TU77 BASIC DEVICE DIAGNOSTIC (DSTUA)
+	DSTUB - DECSYSTEM 2020 RH11-TM02/03-TU16/TU45/TU77 RELIABILITY DIAGNOSTIC(DSTUB)
+	DSUBA - DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ]
+      </pre>
     </p>
-    <p>
-      Beware: Some of the diagnostic programs take more than a week to simulate from
-      start to finish on my fastest computer. I usually use the KS10 FPGA target to
-      isolate problems and then patch the diagnostic to start at the failing test
-      instead of at starting the beginning of the diagnostic tests.
-    </p>
-    <p>
-      A screen capture of the terminals are shown below:
-    </p>
-    <table>
-      <td>
-        <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/simulation/mtstatus.txt.png" width="550">
-      </td>
-      <td>
-        <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/simulation/cty_out.txt.png" width="550">
-      </td>
-    </table>
-    <p>
-      A screen capture of Modelsim application is shown below:
-    </p>
-    <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/simulation/Modelsim.png">
-  </ul>
-  <p>
-    Note: The supported diagnostic names (and descriptions) are:
-    <pre>
-  DSKAA - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 1)
-  DSKAB - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 2)
-  DSKAC - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 3)
-  DSKAD - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 4)
-  DSKAE - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 5)
-  DSKAF - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 6)
-  DSKAG - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 7)
-  DSKAH - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 8)
-  DSKAI - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 9)
-  DSKAJ - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (10)
-  DSKAK - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (11)
-  DSKAL - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (12)
-  DSKAM - DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (13)
-  DSKBA - DECSYSTEM 2020 BASIC INSTRUCTION RELIABILITY DIAGNOSTIC
-  DSKCA - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (1)
-  DSKCB - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (2)
-  DSKCC - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (3)
-  DSKCD - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (4)
-  DSKCE - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (5)
-  DSKCF - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (6)
-  DSKCG - DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (7)
-  DSKDA - DECSYSTEM 2020 CPU AND MEMORY RELIABILITY DIAGNOSTIC
-  DSKEA - DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC
-  DSKEB - KS10 - CACHE DIAGNOSTIC
-  DSKEC - KS10 - KL-PAGING DIAGNOSTIC
-  DSKFA - DECSYSTEM 2020 INSTRUCTION TIMING DIAGNOSTIC
-  DSDUA - DSDUA DECSYSTEM 2020 DUP-11 DIAGNOSTICS
-  DSDZA - DECSYSTEM 2020 DZ11 ASYNC
-  DSKMA - DECSYSTEM 2020 KMC11 DIAGNOSTICS
-  DSLPA - DECSYSTEM 2020 LINE PRINTER DIAGNOSTIC [DSLPA]
-  DSLTA - DECSYSTEM 2020 TELETYPE TEST
-  DSMMA - DECSYSTEM 2020 KS10 1024K MEMORY DIAGNOSTIC (DSMMA)
-  DSMMB - DECSYSTEM 2020 BLT/FLOATING 1-0 MEMORY EXERCISER TEST (DSMMB)
-  DSMMC - DECSYSTEM 2020 FAST AC DIAGNOSTIC (DSMMC)
-  DSMMD - DECSYSTEM 2020 MEMORY DIAGNOSTIC (DSMMD)
-  DSRMA - DECSYSTEM 2020 RM03-RH11 BASIC DRIVE DIAGNOSTIC
-  DSRMB - DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC
-  DSRPA - DECSYSTEM 2020 RP06-RH11 BASIC DRIVE DIAGNOSTIC [DSRPA]
-  DSTUA - DECSYSTEM 2020 RH11-TM02/03-TU45/TU77 BASIC DEVICE DIAGNOSTIC (DSTUA)
-  DSTUB - DECSYSTEM 2020 RH11-TM02/03-TU16/TU45/TU77 RELIABILITY DIAGNOSTIC(DSTUB)
-  DSUBA - DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ]
-    </pre>
-  </p>
-</ol>
+  </ol>
+</p>
 
-# Extracting the RED PACK from Magtape
+<h3>Extracting the RED PACK from Magtape</h3>
 
-The DE10-Nano Console Program expects to find the RED PACK tape in the same
-directory and the console executable.
+<p>
+  The DE10-Nano Console Program expects to find the RED PACK tape in the same
+  directory and the console executable.
+</p>
 
-"red405a2.tap" is a magtape image of the diagnostics. It doesn't quite work
-yet, but the console will whine if it doesn't find the file.  Because of
-the pager issues, the magtape will boot past the <code>MTBOOT></code> prompt
-and BUGHLT.
+<p>
+  "red405a2.tap" is a magtape image of the diagnostics. It doesn't quite work
+  yet, but the console will whine if it doesn't find the file.  Because of
+  the pager issues, the magtape will boot past the <code>MTBOOT></code> prompt
+  and BUGHLT.
+</p>
 
-Unzip the "red405a2.tap" tape file and copy it to the DE10 Nano as follows:
+<p>
+  Unzip the "red405a2.tap" tape file and copy it to the DE10 Nano as follows:
+</p>
 
 <pre>
   <b>
@@ -1127,30 +1277,40 @@ $ scp red405a2.tap root@ks10:
   </b>
 </pre>
 
-Your process to copy the "red405a2.tap" file from the repository to the
-DE10 Nano will probably be different than what is illustrated above. For
-example, the secure copy command above assumes that the DE10-Nano's host
-name is "ks10", a root user name, and a password.
+<p>
+  Your process to copy the "red405a2.tap" file from the repository to the
+  DE10 Nano will probably be different than what is illustrated above. For
+  example, the secure copy command above assumes that the DE10-Nano's host
+  name is "ks10", a root user name, and a password.
+</p>
 
-# Extracting the KS10 Diagnostics from Magtape
+<h2>Extracting the KS10 Diagnostics from Magtape</h2>
 
-The DE10-Nano Console Program also expects to find various diagnostic
-programs in the "diag" subdirectory of the directory where the console
-executable is located.
+<p>
+  The DE10-Nano Console Program also expects to find various diagnostic
+  programs in the "diag" subdirectory of the directory where the console
+  executable is located.
+</p>
 
-On the DE10-Nano, you will need to create a 'diag' sub-directory of the
-directory where the console application is located.  I used the <code>ssh</code>
-command below to accomplish this.
+<p>
+  On the DE10-Nano, you will need to create a 'diag' sub-directory of the
+  directory where the console application is located.  I used the <code>ssh</code>
+  command below to accomplish this.
+</p>
+  
+<p>
+  Next, the "extract.sh" bash script unzips the tape file and uses the 't10backup'
+  tape utility (described above) to extract all of the diagnostic programs from
+  the "ks_diag_gs.tap.gz" tape file. All of the diagnostic programs are put in the
+  "files" sub-directory on the host computer. If you didn't build the tape utilities
+  above, this will fail.
+</p>
 
-Next, the "extract.sh" bash script unzips the tape file and uses the 't10backup'
-tape utility (described above) to extract all of the diagnostic programs from
- the "ks_diag_gs.tap.gz" tape file. All of the diagnostic programs are put in the
-"files" sub-directory on the host computer. If you didn't build the tape utilities
-above, this will fail.
-
-Lastly, I use the <code>scp</code> command below to copy all the diagnostics
-from the 'files' directory on the host to the 'diag' directory on the DE10-Nano
-target.
+<p>
+  Lastly, I use the <code>scp</code> command below to copy all the diagnostics
+  from the 'files' directory on the host to the 'diag' directory on the DE10-Nano
+  target.
+</p>
 
 <pre>
   <b>
@@ -1263,7 +1423,7 @@ zdpea0.bin       100% 7650   471.2KB/s   00:00
 zdpfb0.bin       100% 2550   138.2KB/s   00:00
 </pre>
 
-Summary: My DE10-Nano directory tree looks like:
+<p>Summary: My DE10-Nano directory tree looks like:</p>
 
 <pre>
 $ tree -a
@@ -1409,118 +1569,159 @@ $ tree -a
 └── vt100.hpp
 </pre>
 
-# Initializing the RP06 Disk Drives
+<h2>Initializing the RP06 Disk Drives</h2>
 
-The KS10 FPGA currently supports an array of eight RP06 disk drives that uses a
-single SD Card as storage media for all eight disk drives. As such, the SD Card
-that is used by the RP06 Disk Array must be partitioned for the eight disk
-drives and each partition must be formatted with a PDP-10 filesystem.
+<p>
+  The KS10 FPGA currently supports an array of eight RP06 disk drives that uses a
+  single SD Card as storage media for all eight disk drives. As such, the SD Card
+  that is used by the RP06 Disk Array must be partitioned for the eight disk
+  drives and each partition must be formatted with a PDP-10 filesystem.
+</p>
 
-In order to keep things simple, the Massbus Disk Controller uses the same
-'bits-on-disk' format as SIMH. This allows SIMH to be used to create disk
-images. Unlike SIMH, the PDP-10 filesystem is NOT a file inside a
-FAT32/NTFS/HPFS or some other recognizable filesystem; the PDP-10 filesystem
-is just raw data that is binary transferred to the SD Card.
+<p>
+  In order to keep things simple, the Massbus Disk Controller uses the same
+  'bits-on-disk' format as SIMH. This allows SIMH to be used to create disk
+  images. Unlike SIMH, the PDP-10 filesystem is NOT a file inside a
+  FAT32/NTFS/HPFS or some other recognizable filesystem; the PDP-10 filesystem
+  is just raw data that is binary transferred to the SD Card.
+</p>
 
-Your host computer will see the PDP-10 formatted SD Card as an unformatted
-SD Card and may even offer to format it for you. Don't do that.
+<p>
+  Your host computer will see the PDP-10 formatted SD Card as an unformatted
+  SD Card and may even offer to format it for you. Don't do that.
+</p>
 
-Because there are many generations of somewhat compatible SD Cards, each
-with somewhat different characteristics, the Massbus Disk Controller firmware
-only supports 8 GB to 32 GB SDHC cards.  In general, SDSC-type cards are too
-small to support the disk array and 64 GB (and larger) SDXC-type cards have
-a different electrical interface.
+<p>
+  Because there are many generations of somewhat compatible SD Cards, each
+  with somewhat different characteristics, the Massbus Disk Controller firmware
+  only supports 8 GB to 32 GB SDHC cards.  In general, SDSC-type cards are too
+  small to support the disk array and 64 GB (and larger) SDXC-type cards have
+  a different electrical interface.
+</p>
 
-Although the system seems work with many difference different brands of SD
-Cards, I generally do all my testing with SanDisk brand cards.
+<p>
+  Although the system seems work with many difference different brands of SD
+  Cards, I generally do all my testing with SanDisk brand cards.
+</p>
 
-## Background
+<h3>Background</h3>
 
-By default, the Massbus Disk Controller is configured to support eight RP06
-Massbus disk drives. The RP06 Massbus Disk Drive is the largest disk that
-is generally supported by all available versions of DEC TOPS-10 and TOPS-20.
+<p>
+  By default, the Massbus Disk Controller is configured to support eight RP06
+  Massbus disk drives. The RP06 Massbus Disk Drive is the largest disk that
+  is generally supported by all available versions of DEC TOPS-10 and TOPS-20.
+</p>
 
-Although the Massbus Disk Controller could in theory be configured for other DEC
-disk drives, I've only tested it using the RP06 configuration.
+<p>
+  Although the Massbus Disk Controller could in theory be configured for other DEC
+  disk drives, I've only tested it using the RP06 configuration.
+</p>
 
-The description of the Massbus Disk Controller is available from
-<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator">
-https://github.com/KS10FPGA/KS10FPGA/wiki/RPxx-Disk-Simulator</a>.
+<p>
+  The description of the Massbus Disk Controller is available from
+  <a href="RPxx-Disk-Simulator">RPxx-Disk-Simulator</a>.
+</p>
 
-## Disk Partitioning
+<h3>Disk Partitioning</h3>
 
-At this point it is necessary to explain the SDHC Card partitioning - which is
-very simple. The SD Card stores data in sectors that are addressed using a
-Linear Sector Address. Each RP06 disk drive is allocated a 1 GB address space
-and storage on the SDHC Card. The first RP06 disk, UNIT 0, occupies the first
-1 GB of storage. The second RP06 disk, UNIT 1, occupies the second 1 GB of
-storage, etc. The fixed-sized 1 GB partitions makes the disk addressing
-simple and allows this partitioning scheme to work with the largest Massbus
-disk drives like the RP07.
+<p>
+  At this point it is necessary to explain the SDHC Card partitioning - which is
+  very simple. The SD Card stores data in sectors that are addressed using a
+  Linear Sector Address. Each RP06 disk drive is allocated a 1 GB address space
+  and storage on the SDHC Card. The first RP06 disk, UNIT 0, occupies the first
+  1 GB of storage. The second RP06 disk, UNIT 1, occupies the second 1 GB of
+  storage, etc. The fixed-sized 1 GB partitions makes the disk addressing
+  simple and allows this partitioning scheme to work with the largest Massbus
+  disk drives like the RP07.
+</p>
 
-In this case, efficiency is complicated and storage is cheap.
+<p>In this case, efficiency is complicated and storage is cheap.</p>
 
-## Disk Formatting
+<h3>Disk Formatting</h3>
 
-The github repository has 3 compressed (.gz) RP06 disk images that reside in the
-<code>fpga/testbench</code> directory.  When unzipped, these images are used by
-the SD Card Simulator when simulating the KS10 FPGA and are also used as the
-source for the disk images on the target SD Card.  These compressed disk images
-are: <code>dskb.rp06.gz</code>, <code>dskc.rp06.gz</code>, and
-<code>red405a2.rp06.gz</code>.
+<p>
+  The github repository has 3 compressed (.gz) RP06 disk images that reside in the
+  <code>fpga/testbench</code> directory.  When unzipped, these images are used by
+  the SD Card Simulator when simulating the KS10 FPGA and are also used as the
+  source for the disk images on the target SD Card.  These compressed disk images
+  are: <code>dskb.rp06.gz</code>, <code>dskc.rp06.gz</code>, and
+  <code>red405a2.rp06.gz</code>.
+</p>
 
-I think I got the TOPS-10 V7.4 DSKB image and the DSKC image from:
-<a href="http://www.steubentech.com/~talon/pdp10/">http://www.steubentech.com/~talon/pdp10/</a>
+<p>
+  I think I got the TOPS-10 V7.4 DSKB image and the DSKC image from:
+  <a href="http://www.steubentech.com/~talon/pdp10/">http://www.steubentech.com/~talon/pdp10/</a>
+</p>
 
-The TOPS-20 RED405A2 image is a RED Pack image that I created as using the
-procedure described in the WIKI section entitled
-"<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Creating-the-REDPACK">Creating the REDPACK</a>".
+<p>
+  The TOPS-20 RED405A2 image is a RED Pack image that I created as using the
+  procedure described in the WIKI section entitled
+  "<a href="Creating-the-REDPACK">Creating the REDPACK</a>".
+</p>
 
-Until the pager issues are resolved, I just use the REDPACK image.
+<p>Until the pager issues are resolved, I just use the REDPACK image.</p>
 
-The formatting procedure simply copies these disk images to the correct
-locations on the SD Card.
+<p>
+  The formatting procedure simply copies these disk images to the correct
+  locations on the SD Card.
+</p>
 
-## Cygwin Programming Procedure
+<h3>Cygwin Programming Procedure</h2>
 
-To program the RP06 Disk Array, you will need an SD Card Reader/Writer for your
-host computer. I use a very inexpensive
-<a href="https://www.sabrent.com/product/CR-BMC3/4-slot-usb-3-0-super-speed-memory-card-reader/#description">
-Sabrent CR-BMC3</a> Reader/Writer - but surely every Reader/Writer will work.
+<p>
+  To program the RP06 Disk Array, you will need an SD Card Reader/Writer for your
+  host computer. I use a very inexpensive
+  <a href="https://www.sabrent.com/product/CR-BMC3/4-slot-usb-3-0-super-speed-memory-card-reader/#description">Sabrent CR-BMC3</a>
+  Reader/Writer - but surely every Reader/Writer will work.
+</p>
 
-Please read the following section very carefully.
+<p>Please read the following section very carefully.</p>
 
-Selecting the correct device for the SD Card is a little tricky under Cygwin.
+<p>Selecting the correct device for the SD Card is a little tricky under Cygwin.</p>
 
-### Step 1: Select the disk device
+<h4>Step 1: Select the disk device</h4>
 
-Open a cygwin shell with administrator privledges.
+<p>Open a cygwin shell with administrator privledges.</p>
 
-<b>The escalated privledges should be a warning that 'really bad things will
-happen' if you are careless following this procedure.</b>
+<p>
+  <b>The escalated privledges should be a warning that 'really bad things will
+    happen' if you are careless following this procedure.</b>
+</p>
 
-First, we need to determine the device to which the PDP-10 data will be written.
+<p>
+  First, we need to determine the device to which the PDP-10 data will be written.
+</p>
 
-<b>If you select the wrong device, this procedure will corrupt the destination
-disk drive and perhaps make your host computer unusable. You will certainly lose
-all of the data on that device. Be very careful.</b>
+<p>
+  <b>If you select the wrong device, this procedure will corrupt the destination
+    disk drive and perhaps make your host computer unusable. You will certainly lose
+    all of the data on that device. Be very careful.</b>
+</p>
 
-To lessen the probability of doing something stupid that I will regret, I've
-created some rules in the <code>Makefile</code> that formalizes and semi-automates
-this process.
+<p>
+  To lessen the probability of doing something stupid that I will regret, I've
+  created some rules in the <code>Makefile</code> that formalizes and semi-automates
+  this process.
+</p>
 
-Lastly, be aware that disk devices are not static. They move around especially
-if you plug the SD Card Reader into a different USB Port. Use this procedure
-every time you program the SD Card.
+<p>
+  Lastly, be aware that disk devices are not static. They move around especially
+  if you plug the SD Card Reader into a different USB Port. Use this procedure
+  every time you program the SD Card.
+</p>
 
-To start, navigate to the <code>fpga/testbench</code> directory as follows:
-
+<p>
+  To start, navigate to the <code>fpga/testbench</code> directory as follows:
+</p>
+  
 <pre>
 $ cd &lt;directory&gt;/fpga/testbench
 </pre>
 
-Install the SD Card in a USB-based SD Card reader and type the <code>make check</code> command.
-My host computer responds as follows.  Yours will be different.
+<p>
+  Install the SD Card in a USB-based SD Card reader and type the <code>make check</code> command.
+  My host computer responds as follows.  Yours will be different.
+</p>
 
 <pre>
 <b>$ make check</b>
@@ -1548,21 +1749,29 @@ major minor  #blocks  name   win-mounts
 Device is currently /dev/sde
 </pre>
 
-Because an 16 GB SD Card was inserted into the reader, it is <em>plausible</em>
-that <code>/dev/sdf</code> is the device of interest by examining the size of
-the storage associated with the device.
+<p>
+  Because an 16 GB SD Card was inserted into the reader, it is <em>plausible</em>
+  that <code>/dev/sdf</code> is the device of interest by examining the size of
+  the storage associated with the device.
+</p>
 
-The last line also indicates that the <code>Makefile</code> is configured to
-program the <code>/dev/sde</code>disk device - which is probably the wrong
-device.
+<p>
+  The last line also indicates that the <code>Makefile</code> is configured to
+  program the <code>/dev/sde</code>disk device - which is probably the wrong
+  device.
+</p>
 
-I don't know about you - but I'm not willing to destroy one of my computer's
-filesystems by accidently writing a PDP-10 filesystem over the top of it.
+<p>
+  I don't know about you - but I'm not willing to destroy one of my computer's
+  filesystems by accidently writing a PDP-10 filesystem over the top of it.
+</p>
 
-We need to change the makefile to use the correct device and we need to verify
-the assumption that <code>/dev/sdf</code> is the correct device to use.
+<p>
+  We need to change the makefile to use the correct device and we need to verify
+  the assumption that <code>/dev/sdf</code> is the correct device to use.
+</p>
 
-Edit the makefile and change the line:
+<p>Edit the makefile and change the line:</p>
 
 <pre>
 DEV   := sde
@@ -1574,10 +1783,14 @@ to
 DEV   := sdf
 </pre>
 
-Editing the makefile will configure the makefile such that the device to be
-programmed is now <code>/dev/sdf</code>.
+<p>
+  Editing the makefile will configure the makefile such that the device to be
+  programmed is now <code>/dev/sdf</code>.
+</p>
 
-Next, unplug the SD Card from the reader and re-issue the same command:
+<p>
+  Next, unplug the SD Card from the reader and re-issue the same command:
+</p>
 
 <pre>
 <b>$ make check</b>
@@ -1604,32 +1817,46 @@ major minor  #blocks  name   win-mounts
 Device is currently /dev/sdf
 </pre>
 
-Note that size of <code>/dev/sdf</code> is now zero. That makes me more
-confident that <code>/dev/sdf</code> is the correct device to write the
-PDP-10 filesystem image to.
+<p>
+  Note that size of <code>/dev/sdf</code> is now zero. That makes me more
+  confident that <code>/dev/sdf</code> is the correct device to write the
+  PDP-10 filesystem image to.
+</p>
 
-Verify that the last line of the output of this command,
-<code>Device is currently /dev/sdf</code> in this example, is correct for your
-installation.
+<p>
+  Verify that the last line of the output of this command,
+  <code>Device is currently /dev/sdf</code> in this example, is correct for your
+  installation.
+</p>
 
-Remove and replace your SD Card as often as necessary to convince yourself
-beyond doubt that you've identified the proper disk device.
+<p>
+  Remove and replace your SD Card as often as necessary to convince yourself
+  beyond doubt that you've identified the proper disk device.
+</p>
 
-### Step 2: Programming the selected disk device
+<h4>Step 2: Programming the selected disk device</h4>
 
-If you are not completely certain that you've selected the correct disk device -
-<b>Stop Now!</b>
+<p>
+  If you are not completely certain that you've selected the correct disk device -
+  <b>Stop Now!</b>
+</p>
 
-Reinstall the SD Card into the reader.
+p>Reinstall the SD Card into the reader.</p>
 
-For now, the <code>Makefile</code> rule will only program UNIT0, UNIT1, and UNIT2.
-UNIT3 through UNIT7 are not programmed.
+<p>
+  For now, the <code>Makefile</code> rule will only program UNIT0, UNIT1, and UNIT2.
+  UNIT3 through UNIT7 are not programmed.
+</p>
 
-Type the following command. Read all the warnings. If you are OK with proceeding,
-type <b>YES</b> at the prompt.
+<p>
+  Type the following command. Read all the warnings. If you are OK with proceeding,
+  type <b>YES</b> at the prompt.
+</p>
 
-This procedure takes about 35 minutes on my very fast host computer mostly
-because the SD Card is very slow.
+<p>
+  This procedure takes about 35 minutes on my very fast host computer mostly
+  because the SD Card is very slow.
+</p>
 
 <pre>
 <b>$ make rp06_disk</b>
@@ -1666,14 +1893,15 @@ Programming UNIT2:
 218943488 bytes (219 MB, 209 MiB) copied, 541.389 s, 404 kB/s
 </pre>
 
-Install this SD Card into the KS10 IO Board's SD Card slot.
+<p>Install this SD Card into the KS10 IO Board's SD Card slot.</p>
 
-## WSL Programming Procedure
+<h3>WSL Programming Procedure</h3>
 
-I haven't figure out how to access an unformatted SD Card. It doesn't
-show up as a device in the <code>/dev</code> directory.
+<p>
+  I haven't figure out how to access an unformatted SD Card.
+  It doesn't show up as a device in the <code>/dev</code> directory.
+</p>
 
-## Linux Programming Procedure
+<h3>Linux Programming Procedure</h3>
 
-This will be very similar to Cygwin.
-
+<p>This will be very similar to Cygwin.</p>
