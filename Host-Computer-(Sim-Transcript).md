@@ -1,9 +1,9 @@
 <!--
-Copyright 2022 Rob Doyle
+Copyright 2023 Rob Doyle
 SPDX-License-Identifier: GPL-2.0
 -->
 
-# Simulator Build Transcript
+<h1>Simulator Build Transcript</h1>
 
 <pre>
 $ <b>make DIAG=DSTUB vsim</b>
