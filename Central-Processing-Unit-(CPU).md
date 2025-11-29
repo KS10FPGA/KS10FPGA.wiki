@@ -579,11 +579,13 @@ SPDX-License-Identifier: GPL-2.0
 <p>The various types of microcode are detailed below:</p>
 
 <table border="1" align="center">
-  <caption>CPU: KS10 Microcode Variations</caption>
   <thead>
     <col width="150">
     <col width="150">
     <col width="450">
+    <tr>
+      <td colspan="3" align="center"><b>CPU: KS10 Microcode Variations</b></td>
+    </tr>
     <tr>
       <th>Filename</th>
       <th colspan="2">Description</th>
@@ -1000,10 +1002,12 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <table border="1" align="center">
-  <caption>CPU: KS10 RAMFILE Addressing</caption>
   <thead>
     <col width="200">
     <col width="350">
+    <tr>
+      <td colspan="5" align="center"><b>CPU: KS10 RAMFILE Addressing</b></td>
+    </tr>
     <tr>
       <th>Address (octal)</th>
       <th>Description</th>
