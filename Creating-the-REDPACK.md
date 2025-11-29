@@ -1,4 +1,6 @@
 
+<h1>Creating the REDPACK</h1>
+
 The Reliability Exerciser and Diagnostic Pack (RED PACK) is a very useful
 diagnostic tool that DEC provided to its Field Service Engineers to help
 maintain and repair the KS10.
@@ -39,7 +41,7 @@ Start SIMH as follows:
 <pre>
 $ <b><u>./pdp10 red405a2.cmd</u></b>
 </pre>
- 
+
 PDP-10 simulator V4.0-0 Beta        git commit id: 8204a203<br>
 sim> <b><u>boot tua0</u></b><br>
 
@@ -52,7 +54,7 @@ positioned at the second file on the tape, which is MTBOOT:
 Simulation stopped, PC: 775451<br>
 sim> <b><u>boot tua0</u></b><br>
 <br>
-MTBOOT ><b><u>/L</l></b>
+MTBOOT ><b><u>/L</u></b>
 
 The /G143 is used to load the initial monitor.  Note: the parameters are
 set per the instructions in “red20.hlp” file that was downloaded.
@@ -85,7 +87,7 @@ ON WHICH "CHANNEL,UNIT" IS LOGICAL PACK # 0 MOUNTED: <b><u>0,0</u></b><br>
 <br>
 DO YOU WANT THE DEFAULT SWAPPING SPACE? <b><u>N</u></b><br>
 <br>
-HOW MANY PAGES FOR SWAPPING? <b><u>5000</b><br>
+HOW MANY PAGES FOR SWAPPING? <b><u>5000</u></b><br>
 <br>
 DO YOU WANT THE DEFAULT SIZE FRONT END FILE SYSTEM? <b><u>N</u></b><br>
 <br>
@@ -374,8 +376,8 @@ Simulation stopped, PC: 000003 (SOJG 2,3)<br>
 
 Ask TOPS-20 to shut down.
 
-sim> <b><u>set cty stop</b><br>
-sim> <b><u>c</b><br>
+sim> <b><u>set cty stop</u></b><br>
+sim> <b><u>c</u></b><br>
 \*\*HALTED\*\*
 
 HALT instruction, PC: 010612 (JSR 0,5210)
