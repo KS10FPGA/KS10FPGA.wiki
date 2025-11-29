@@ -98,7 +98,7 @@
 <p>
 
 <p align="center">
-  <img src="images/KS10blk.png"><br>
+  <img src="images/ks10blk.png"><br>
   <b>BUS: KS10 FPGA Block Diagram</b>
 </p>
 
