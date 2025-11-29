@@ -3808,7 +3808,7 @@ SPDX-License-Identifier: GPL-2.0
 <pre>
   DIAGNOSTIC                            Result
   ---------------------------------------------------------------- ------
-  DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  <a href="issues/8"><span style="color: #00b050"><u>Pass</u></span></a>
+  DSRPAC0 DECSYSTEM 2020 KS10/RH11 - RP06 BASIC DEVICE DIAGNOSTIC  <a href="../issues/8"><span style="color: #00b050"><u>Pass</u></span></a>
   DSRMB0  DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC <span style="color: #ff0000">Fail</span>
 </pre>
 
