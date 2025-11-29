@@ -19,13 +19,15 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <table border="1" align="center">
-  <caption>DUP: DUP11 Configuration</caption>
   <thead>
     <col width="200">
     <col width="200">
     <col width="200">
     <col width="200">
     <col width="200">
+    <tr>
+      <td colspan="5" align="center"><b>DUP: DUP11 Configuration</b></td>
+    </tr>
     <tr align="center">
       <th>Device</th>
       <th>UBA</th>
@@ -55,14 +57,16 @@ SPDX-License-Identifier: GPL-2.0
 <p>A summary of DUP11 registers is shown below:</p>
 
 <table border="1" align="center">
-  <caption>DUP: DUP11 Register Summary</caption>
   <thead>
     <col width="100">
     <col width="100">
     <col width="100">
     <col width="100">
     <col width="600">
-    <tr align="center">
+    <tr>
+      <td colspan="5" align="center"><b>DUP: DUP11 Register Summary</b></td>
+    </tr>
+     <tr align="center">
       <th>IO Addr<br>(Dev 1)</th>
       <th>IO Addr<br>(Dev 2)</th>
       <th>Register<br>Name</th>
@@ -153,12 +157,14 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <table border="1" align="center">
-  <caption>DUP: RX Control/Status Register (RXCSR) – IO Address 760300</caption>
   <thead>
     <col width="51">
     <col width="79">
     <col width="41">
     <col width="855">
+    <tr>
+      <td colspan="4" align="center"><b>DUP: RX Control/Status Register (RXCSR) – IO Address 760300</b></td>
+    </tr>
     <tr align="center">
       <th>Bit(s)</th>
       <th>Mnemonic</th>
@@ -560,12 +566,14 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <table border="1" align="center">
-  <caption>DUP: RX Data Buffer Register (RXDBUF) – IO Address 760302</caption>
   <thead>
     <col width="51">
     <col width="79">
     <col width="41">
     <col width="855">
+    <tr>
+      <td colspan="4" align="center"><b>DUP: RX Data Buffer Register (RXDBUF) – IO Address 760302</b></td>
+    </tr>
     <tr align="center">
       <th>Bit(s)</th>
       <th>Mnemonic</th>
@@ -809,12 +817,14 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <table border="1" align="center">
-  <caption>DUP: Param Control/Status Register (PARCSR) - IO Address 760302</caption>
   <thead>
     <col width="51">
     <col width="79">
     <col width="41">
     <col width="855">
+    <tr>
+      <td colspan="4" align="center"><b>DUP: Param Control/Status Register (PARCSR) - IO Address 760302</b></td>
+    </tr>
     <tr align="center">
       <th>Bit(s)</th>
       <th>Mnemonic</th>
@@ -962,13 +972,15 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <table border="1" align="center">
-  <caption>DUP: TX Control/Status Register (TXCSR) - IO Address 760304</caption>
   <thead>
     <col width="51">
     <col width="79">
     <col width="41">
     <col width="41">
     <col width="814">
+    <tr>
+      <td colspan="5" align="center"><b>DUP: TX Control/Status Register (TXCSR) - IO Address 760304</b></td>
+    </tr>
     <tr align="center">
       <th>Bit(s)</th>
       <th>Mnemonic</th>
@@ -1359,12 +1371,14 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <table border="1" align="center">
-  <caption>DUP: TX Data Buffer (TXDBUF) - IO Address 760306</caption>
   <thead>
     <col width="51">
     <col width="79">
     <col width="41">
     <col width="855">
+    <tr>
+      <td colspan="4" align="center"><b>DUP: TX Data Buffer (TXDBUF) - IO Address 760306</b></td>
+    </tr>
     <tr align="center">
       <th>Bit(s)</th>
       <th>Mnemonic</th>
