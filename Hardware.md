@@ -119,8 +119,7 @@
 </p>
 
 <p align="center">
-  <!-- <img src="images/KS10_bd_front.jpg"> -->
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/KS10_bd_front.jpg"><br>
+  <img src="images/ks10_bd_front.jpg"><br>
   <b>KS10 FPGA Hardware (Front View)</b>
 </p>
 
