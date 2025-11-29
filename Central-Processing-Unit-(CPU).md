@@ -12,7 +12,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/cpu.png"><br>
+  <img src="images/cpu.png"><br>
   <b>CPU: Block Diagram</b>
 </p>
 
