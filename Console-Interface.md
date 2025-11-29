@@ -69,7 +69,7 @@ SPDX-License-Identifier: GPL-2.0
     <col width="450">
     <tr>
       <td colspan="5" align="center"><b>CON: KS10 Interface Register Inventory</b></td>
-    </tr>
+    </tr> 
     <tr>
       <th>Address</th>
       <th>Width(Bits)</th>
@@ -81,61 +81,61 @@ SPDX-License-Identifier: GPL-2.0
     <tr align="center">
       <td>0x00</td>
       <td>36</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#console-address-register-conar">CONAR</a></td>
+      <td><a href="Console-Interface#console-address-register-conar">CONAR</a></td>
       <td align="left">Console Address Register</td>
     </tr>
     <tr align="center">
       <td>0x08</td>
       <td>36</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#console-data-register-condr">CONDR</a></td>
+      <td><a href="Console-Interface#console-data-register-condr">CONDR</a></td>
       <td align="left">Console Data Register</td>
     </tr>
     <tr align="center">
       <td>0x10</td>
       <td>36</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#console-instruction-register-conir">CONIR</a></td>
+      <td><a href="Console-Interface#console-instruction-register-conir">CONIR</a></td>
       <td align="left">Console Instruction Register</td>
     </tr>
     <tr align="center">
       <td>0x18</td>
       <td>32</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#console-controlstatus-register-concsr">CONCSR</a></td>
+      <td><a href="Console-Interface#console-controlstatus-register-concsr">CONCSR</a></td>
       <td align="left">Console Control/Status Register</td>
     </tr>
     <tr align="center">
       <td>0x1c</td>
       <td>32</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#dz11-console-control-register-dzccr">DZCCR</a></td>
+      <td><a href="Console-Interface#dz11-console-control-register-dzccr">DZCCR</a></td>
       <td align="left">DZ11 Console Control Register </td>
     </tr>
     <tr align="center">
       <td>0x20</td>
       <td>32</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#lp20-console-control-register-lpccr">LPCCR</a></td>
+      <td><a href="Console-Interface#lp20-console-control-register-lpccr">LPCCR</a></td>
       <td align="left">LP20 Console Control Register</td>
     </tr>
     <tr align="center">
       <td>0x24</td>
       <td>32</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rp-console-control-register-rpccr">RPCCR</a></td>
+      <td><a href="Console-Interface#rp-console-control-register-rpccr">RPCCR</a></td>
       <td align="left">RPxx Console Control Register </td>
     </tr>
     <tr align="center">
       <td>0x28</td>
       <td>32</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#magtape-console-control-register-mtccr">MTCCR</a></td>
+      <td><a href="Console-Interface#magtape-console-control-register-mtccr">MTCCR</a></td>
       <td align="left">MT Console Control Register </td>
     </tr>
     <tr align="center">
       <td>0x2c</td>
       <td>32</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#dup11-console-control-register-dupccr">DUPCCR</a></td>
+      <td><a href="Console-Interface#dup11-console-control-register-dupccr">DUPCCR</a></td>
       <td align="left">DUP11 Console Control Register </td>
     </tr>
     <tr align="center">
       <td>0x30</td>
       <td>32</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#kmc11-console-control-register-kmcccr">KMCCCR</a></td>
+      <td><a href="Console-Interface#kmc11-console-control-register-kmcccr">KMCCCR</a></td>
       <td align="left">KMC11 Console Control Register (not implemented)</td>
     </tr>
     <tr align="center">
@@ -183,31 +183,31 @@ SPDX-License-Identifier: GPL-2.0
     <tr align="center">
       <td>0x50</td>
       <td>64</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#instruction-trace-register-itr">ITR</a></td>
+      <td><a href="Console-Interface#instruction-trace-register-itr">ITR</a></td>
       <td align="left">Instruction Trace Register</td>
     </tr>
     <tr align="center">
       <td>0x58</td>
       <td>64</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#pc-and-ir-pcir-registers">PCIR</a></td>
+      <td><a href="Console-Interface#pc-and-ir-pcir-registers">PCIR</a></td>
       <td align="left">PC and IR Registers</td>
     </tr>
     <tr align="center">
       <td>0x60</td>
       <td>64</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#mt-data-interface-register">MTDIR</a></td>
+      <td><a href="Console-Interface#mt-data-interface-register">MTDIR</a></td>
       <td align="left">MT Data Interface Register</td>
     </tr>
     <tr align="center">
       <td>0x68</td>
       <td>64</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#mt-debug-register">MTDEBUG</a></td>
+      <td><a href="Console-Interface#mt-debug-register">MTDEBUG</a></td>
       <td align="left">MT Debug Register</td>
     </tr>
     <tr align="center">
       <td>0x70</td>
       <td>64</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rp-debug-register">RPDEBUG</a></td>
+      <td><a href="Console-Interface#rp-debug-register">RPDEBUG</a></td>
       <td align="left">RP Debug Register</td>
     </tr>
     <tr align="center">
@@ -225,49 +225,49 @@ SPDX-License-Identifier: GPL-2.0
     <tr align="center">
       <td>0x80</td>
       <td>36</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-registers-brar03">BRAR[0]</a></td>
+      <td><a href="Console-Interface#breakpoint-address-registers-brar03">BRAR[0]</a></td>
       <td align="left">Breakpoint Address Register #0</td>
     </tr>
     <tr align="center">
       <td>0x88</td>
       <td>36</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-registers-brmr03">BRMR[0]</a></td>
+      <td><a href="Console-Interface#breakpoint-mask-registers-brmr03">BRMR[0]</a></td>
       <td align="left">Breakpoint Mask Register #0</td>
     </tr>
     <tr align="center">
       <td>0x90</td>
       <td>36</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-registers-brar03">BRAR[1]</a></td>
+      <td><a href="Console-Interface#breakpoint-address-registers-brar03">BRAR[1]</a></td>
       <td align="left">Breakpoint Address Register #1</td>
     </tr>
     <tr align="center">
       <td>0x98</td>
       <td>36</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-registers-brmr03">BRMR[1]</a></td>
+      <td><a href="Console-Interface#breakpoint-mask-registers-brmr03">BRMR[1]</a></td>
       <td align="left">Breakpoint Mask Register #1</td>
     </tr>
     <tr align="center">
       <td>0xa0</td>
       <td>36</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-registers-brar03">BRAR[2]</a></td>
+      <td><a href="Console-Interface#breakpoint-address-registers-brar03">BRAR[2]</a></td>
       <td align="left">Breakpoint Address Register #2</td>
     </tr>
     <tr align="center">
       <td>0xa8</td>
       <td>36</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-registers-brmr03">BRMR[2]</a></td>
+      <td><a href="Console-Interface#breakpoint-mask-registers-brmr03">BRMR[2]</a></td>
       <td align="left">Breakpoint Mask Register #2</td>
     </tr>
     <tr align="center">
       <td>0xb0</td>
       <td>36</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-address-registers-brar03">BRAR[3]</a></td>
+      <td><a href="Console-Interface#breakpoint-address-registers-brar03">BRAR[3]</a></td>
       <td align="left">Breakpoint Address Register #3</td>
     </tr>
     <tr align="center">
       <td>0xb8</td>
       <td>36</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#breakpoint-mask-registers-brmr03">BRMR[3]</a></td>
+      <td><a href="Console-Interface#breakpoint-mask-registers-brmr03">BRMR[3]</a></td>
       <td align="left">Breakpoint Mask Register #3</td>
     </tr>
     <tr align="center">
@@ -363,7 +363,7 @@ SPDX-License-Identifier: GPL-2.0
     <tr align="center">
       <td>0xf8</td>
       <td>64</td>
-      <td><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#firmware-version-register-fvr">FVR</a></td>
+      <td><a href="Console-Interface#firmware-version-register-fvr">FVR</a></td>
       <td align="left">Firmware Version Register</td>
     </tr>
   </tbody>
@@ -397,7 +397,7 @@ SPDX-License-Identifier: GPL-2.0
 
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car.png"><br>
+  <img src="images/csl/car.png"><br>
   <b>CON: KS10 Console Address Register (CONAR)</b>
 </p>
 
@@ -409,7 +409,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img align="center" src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/car_def.png"><br>
+  <img align="center" src="images/csl/car_def.png"><br>
   <b>CON: KS10 Console Address Register (CONAR) Bit Definitions</b>
 </p>
 
@@ -445,7 +445,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cdr.png"><br>
+  <img src="images/csl/cdr.png"><br>
   <b>CON: KS10 Console Data Register (CONDR)</b>
 </p>
 
@@ -465,7 +465,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/cir.png"><br>
+  <img src="images/csl/cir.png"><br>
   <b>CON: KS10 Console Instruction Register (CONIR)</b>
 </p>
 
@@ -477,7 +477,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ccsr.png"><br>
+  <img src="images/csl/ccsr.png"><br>
   <b>CON: KS10 Console Control/Status Register (CONCSR)</b>
 </p>
 
@@ -569,7 +569,7 @@ SPDX-License-Identifier: GPL-2.0
         <p>The RUN bit is negated automatically by the KS10 microcode when a HALT condition occurs.</p>
         <p>
 	  See the section entitled
-          <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#controlling-the-ks10">"Controlling the KS10"</a>
+          <a href="Console-Interface#controlling-the-ks10">"Controlling the KS10"</a>
           for additional information about the RUN bit.
 	</p>
       </td>
@@ -585,7 +585,7 @@ SPDX-License-Identifier: GPL-2.0
         <p>The CONT bit is automatically cleared by the KS10 microcode once it is sampled and is always read as zero.</p>
         <p>
 	  See the section entitled
-          <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#controlling-the-ks10">"Controlling the KS10"</a>
+          <a href="Console-Interface#controlling-the-ks10">"Controlling the KS10"</a>
           for additional information about the CONT bit.
 	</p>
       </td>
@@ -604,7 +604,7 @@ SPDX-License-Identifier: GPL-2.0
         <p>The EXEC bit is automatically cleared by the KS10 microcode once it is sampled and is always read as zero.</p>
         <p>
 	  See the section entitled
-          <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#controlling-the-ks10">"Controlling the KS10"</a>
+          <a href="Console-Interface#controlling-the-ks10">"Controlling the KS10"</a>
           for additional information about the EXEC bit.
 	</p>
       </td>
@@ -683,7 +683,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dz11ccr.png"><br>
+  <img src="images/csl/dz11ccr.png"><br>
   <b>CON: DZ11 Console Control Register (DZCCR)</b>
 </p>
 
@@ -751,7 +751,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/lpccr.png"><br>
+  <img src="images/csl/lpccr.png"><br>
   <b>CON: LP Console Control Register (LPCCR)</b>
 </p>
 
@@ -1008,7 +1008,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/mtccr.png"><br>
+  <img src="images/csl/mtccr.png"><br>
   <b>CON: MT Console Control Register (MTCCR)</b>
 </p>
 
@@ -1199,7 +1199,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/rpccr.png"><br>
+  <img src="images/csl/rpccr.png"><br>
   <b>CON: RP Console Control Register (RPCCR)</b>
 </p>
 
@@ -1389,7 +1389,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dupccr.png"><br>
+  <img src="images/csl/dupccr.png"><br>
   <b>CON: DUP11 Console Control Register (DUPCCR)</b>
 </p>
 
@@ -1577,7 +1577,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>The Breakpoint Address Register is illustrated below:</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbar.png"><br>
+  <img src="images/csl/dbar.png"><br>
   <b>CON: KS10 Breakpoint Address Register (BRAR[0:3])</b>
 </p>
 
@@ -1700,7 +1700,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>The Breakpoint Mask Register (BRMR[0:3])is illustrated below:</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/dbmr.png"><br>
+  <img src="images/csl/dbmr.png"><br>
   <b>CON: KS10 Breakpoint Mask Register (BRMR[0:3])</b>
 </p>
 
@@ -1817,7 +1817,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>The Instruction Trace Register is defined below:</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/itr.png"><br>
+  <img src="images/csl/itr.png"><br>
   <b>CON: KS10 Instruction Trace Register (ITR)</b>
 </p>
 
@@ -1933,7 +1933,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>The Program Counter and Instruction Register is defined below:</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/pcir.png"><br>
+  <img src="images/csl/pcir.png"><br>
   <b>CON: KS10 Program Counter and Instruction Register (PCIR)</b>
 </p>
 
@@ -2260,7 +2260,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/mtdebug.png"><br>
+  <img src="images/csl/mtdebug.png"><br>
   <b>CON: MT Debug Register (MTDEBUG)</b>
 </p>
 
@@ -2348,7 +2348,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/rpdebug.png"><br>
+  <img src="images/csl/rpdebug.png"><br>
   <b>CON: RP Debug Register (RPDEBUG)</b>
 </p>
 
@@ -2503,7 +2503,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>The format of the Firmware Version Register is summarized below.</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/fvr.png"><br>
+  <img src="images/csl/fvr.png"><br>
   <b>CON: KS10 Firmware Version Register (FVR)</b>
 </p>
 
@@ -2614,7 +2614,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ks10_ctrl.png"><br>
+  <img src="images/csl/ks10_ctrl.png"><br>
   <b>CON: KS10 Control State Diagram</b>
 </p>
 
@@ -2789,7 +2789,7 @@ SPDX-License-Identifier: GPL-2.0
       <td>000030</td>
       <td>000000_000000</td>
       <td align="left">
-        <p><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#halt-switch">Halt Switch</a></p>
+        <p><a href="Console-Interface#halt-switch">Halt Switch</a></p>
         <p>
 	  The Halt Switch memory location is used by the console processor
           to shutdown or restart the monitor program.
@@ -2800,7 +2800,7 @@ SPDX-License-Identifier: GPL-2.0
       <td>000031</td>
       <td>003740_000000</td>
       <td align="left">
-        <p><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#keep-alive">Keep Alive</a></p>
+        <p><a href="Console-Interface#keep-alive">Keep Alive</a></p>
         <p>
 	  The Keep Alive memory location is used by the console processor
           to periodically check the status of the monitor program executing
@@ -2815,7 +2815,7 @@ SPDX-License-Identifier: GPL-2.0
       <td>000032</td>
       <td></td>
       <td align="left">
-        <p><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#cty-input-word">CTY Input Word</a></p>
+        <p><a href="Console-Interface#cty-input-word">CTY Input Word</a></p>
         <p>
 	  This memory location contains the CTY Input Word.
           This is used to send characters from the console processor to
@@ -2827,7 +2827,7 @@ SPDX-License-Identifier: GPL-2.0
       <td>000033</td>
       <td></td>
       <td align="left">
-        <p><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#cty-output-word">CTY Output Word</a></p>
+        <p><a href="Console-Interface#cty-output-word">CTY Output Word</a></p>
         <p>
 	  This memory location contains the CTY Output Word.
           This is used by the KS10 to send characters to the console
@@ -2839,7 +2839,7 @@ SPDX-License-Identifier: GPL-2.0
       <td>000034</td>
       <td></td>
       <td align="left">
-        <p><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#klinik-input-word">KLINIK Input Word</a>
+        <p><a href="Console-Interface#klinik-input-word">KLINIK Input Word</a>
         <p>KLINIK Input Word. KLINIK is not implemented.</p>
       </td>
     </tr>
@@ -2847,7 +2847,7 @@ SPDX-License-Identifier: GPL-2.0
       <td>000035</td>
       <td></td>
       <td align="left">
-        <p><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#klinik-output-word">KLINIK Output Word</a></p>
+        <p><a href="Console-Interface#klinik-output-word">KLINIK Output Word</a></p>
         <p>KLINIK Output Word. KLINIK is not implemented.</p></td>
     </tr>
     <tr align="center">
@@ -2857,7 +2857,7 @@ SPDX-License-Identifier: GPL-2.0
         <p>MT Tape: 3772440</p>
       </td>
       <td align="left">
-        <p><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#rh11-address">RH11 Address</a></p>
+        <p><a href="Console-Interface#rh11-address">RH11 Address</a></p>
         <p>
 	  This memory location contains to address of the RH11 Massbus
           Controller for the boot device. The RH11 address includes
@@ -2869,7 +2869,7 @@ SPDX-License-Identifier: GPL-2.0
       <td>000037</td>
       <td></td>
       <td align="left">
-        <p><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#unit-number">Unit Number</a></p>
+        <p><a href="Console-Interface#unit-number">Unit Number</a></p>
         <p>This memory location contains the unit number of the boot device.</p>
       </td>
     </tr>
@@ -2877,7 +2877,7 @@ SPDX-License-Identifier: GPL-2.0
       <td>000040</td>
       <td>000000_002000</td>
       <td align="left">
-        <p><a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Console-Interface#magtape-parameters">Magtape Parameters</a></p>
+        <p><a href="Console-Interface#magtape-parameters">Magtape Parameters</a></p>
         <p>
 	  This memory location contains the magtape parameters of the
           boot device. The contents of this memory location is used to
@@ -3229,7 +3229,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>This is illustrated below:</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ctyin.png"><br>
+  <img src="images/csl/ctyin.png"><br>
   <b>CON: KS10 CTY Input Word (KS10 Memory Address 000032)</b>
 </p>
 
@@ -3319,7 +3319,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>This is illustrated below:</p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/csl/ctyout.png"><br>
+  <img src="images/csl/ctyout.png"><br>
   <b>CON: KS10 CTY Output Word (KS10 Memory Address 000033)</b>
 </p>
 
