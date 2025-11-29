@@ -263,7 +263,7 @@ make[1]: Leaving directory '/home/root'
   well as when using the Quartus IDE.
   Apparently it is a known issue and the workaround is to use Linux.
   I tried the workaround described at:
-  https://forum.rocketboards.org/t/de10-nano-manual-instructions-fail-to-compile-ghrd-on-ubuntu-solved/1282
+  <a href="https://forum.rocketboards.org/t/de10-nano-manual-instructions-fail-to-compile-ghrd-on-ubuntu-solved/1282">https://forum.rocketboards.org/t/de10-nano-manual-instructions-fail-to-compile-ghrd-on-ubuntu-solved/1282</a>
   and didn't have any success - but I haven't spent much time debugging this.
   All of the other Quartus 21.1 executables work properly.
 </p>
@@ -321,7 +321,7 @@ Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
       (<a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.awk">crom.awk</a> and
       <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.awk">drom.awk</a>)
       extract the microcode from the
-      <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/ks10.mcr">DEC microcode listing file</a>
+      <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/microcode/V130R1/cram4k.mcr">DEC microcode listing file</a>
       and generate files that are used to initialize the two ROMS. Lastly, the
       KS10 CPU Serial Number is built into the microcode. The "crom.awk"
       microcode extraction tool also edits the microcode to store a non-default
