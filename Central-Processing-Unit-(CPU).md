@@ -18,8 +18,8 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The CPU Code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/cpu.v">
-    https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/cpu.v
+  <a href="../blob/master/fpga/ks10/cpu/cpu.sv">
+    https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/cpu.sv
   </a>
 </p>
 
