@@ -3,117 +3,127 @@ Copyright 2023 Rob Doyle
 SPDX-License-Identifier: GPL-2.0
 -->
 
-The Unibus Adapter Exerciser (UBE) is a device that is used to test the KS10
-Unibus Adapter. As such, the UBE has been implemented as required to test the
-functionality of the UBA.
+<h1>UBE: Unibus Adapter Exerciser</h1>
 
-There is virtually no engineering information available for the UBE available.
-The information provided here is reverse engineered from the DSUBA software
-and documentation.
+<p>
+  The Unibus Adapter Exerciser (UBE) is a device that is used to test
+  the KS10 Unibus Adapter.
+  As such, the UBE has been implemented as required to test the
+  functionality of the UBA.
+</p>
 
-There are 12 known UBE devices. The UBE device is fully parameterized and can
-be configured as any of the UBE devices. The current firmware implements the
-first 4 UBE devices attached to UBA4. The DSUBA diagnostic searches for the
-UBE devices from the lowest IO address to the highest IO address and calls
-the first device to UBA1, calls the next device to UBA2. Therefore the IO
-assignments in the table below do not necessarily match the names that UBE
-inventory performs.
+<p>
+  There is virtually no engineering information available for the
+  UBE available.
+  The information provided here is reverse engineered from the DSUBA
+  software and documentation.
+</p>
+
+<p>
+  There are 12 known UBE devices. The UBE device is fully parameterized
+  and can be configured as any of the UBE devices.
+  The current firmware implements the first 4 UBE devices attached to UBA4.
+  The DSUBA diagnostic searches for the UBE devices from the lowest
+  IO address to the highest IO address and calls the first device to UBA1,
+  calls the next device to UBA2. Therefore the IO assignments in the table
+  below do not necessarily match the names that UBE inventory performs.
+</p>
 
 <table border="1" align="center">
   <thead>
-    <col width="200">
-    <col width="200">
-    <col width="200">
-    <col width="200">
+    <col width="187">
+    <col width="187">
+    <col width="187">
+    <col width="187">
     <tr>
-      <td colspan="4"><p align="center"><strong>Unibus Adapter Exerciser Configuration</strong></p></td>
+      <td colspan="4"><p align="center"><b>UBE: Unibus Adapter Exerciser Configuration</b></p></td>
     </tr>
     <tr>
-      <td><p align="center"><strong>Device</strong></p></td>
-      <td><p align="center"><strong>Interrupt<br>(BR)</strong></p></td>
-      <td><p align="center"><strong>Interrupt<br>Vector</strong></p></td>
-      <td><p align="center"><strong>Base<br>Address</strong></p></td>
+      <th>Device</th>
+      <th>Interrupt (BR)</th>
+      <th>Interrupt Vector</th>
+      <th>Base Address</th>
     </tr>
   </thead>
-  <tr>
-    <td><p align="center">UBE #1</p></td>
-    <td><p align="center">Programmable</p></td>
-    <td><p align="center">000510</p></td>
-    <td><p align="center">770000</p></td>
+  <tr align="center">
+    <td>UBE #1</td>
+    <td>Programmable</td>
+    <td>000510</td>
+    <td>770000</td>
   </tr>
-  <tr>
-    <td><p align="center">UBE #2</p></td>
-    <td><p align="center">Programmable</p></td>
-    <td><p align="center">000520</p></td>
-    <td><p align="center">770020</p></td>
+  <tr align="center">
+    <td>UBE #2</td>
+    <td>Programmable</td>
+    <td>000520</td>
+    <td>770020</td>
   </tr>
-  <tr>
-    <td><p align="center">UBE #3</p></td>
-    <td><p align="center">Programmable</p></td>
-    <td><p align="center">000530</p></td>
-    <td><p align="center">770040</p></td>
+  <tr align="center">
+    <td>UBE #3</td>
+    <td>Programmable</td>
+    <td>000530</td>
+    <td>770040</td>
   </tr>
-  <tr>
-    <td><p align="center">UBE #4</p></td>
-    <td><p align="center">Programmable</p></td>
-    <td><p align="center">000540</p></td>
-    <td><p align="center">770060</p></td>
+  <tr align="center">
+    <td>UBE #4</td>
+    <td>Programmable</td>
+    <td>000540</td>
+    <td>770060</td>
   </tr>
-  <tr>
-    <td><p align="center">UBE #5</p></td>
-    <td><p align="center">Programmable</p></td>
-    <td><p align="center">000550</p></td>
-    <td><p align="center">770100</p></td>
+  <tr align="center">
+    <td>UBE #5</td>
+    <td>Programmable</td>
+    <td>000550</td>
+    <td>770100</td>
   </tr>
-  <tr>
-    <td><p align="center">UBE #6</p></td>
-    <td><p align="center">Programmable</p></td>
-    <td><p align="center">000560</p></td>
-    <td><p align="center">770120</p></td>
+  <tr align="center">
+    <td>UBE #6</td>
+    <td>Programmable</td>
+    <td>000560</td>
+    <td>770120</td>
   </tr>
-  <tr>
-    <td><p align="center">UBE #7</p></td>
-    <td><p align="center">Programmable</p></td>
-    <td><p align="center">000570</p></td>
-    <td><p align="center">770140</p></td>
+  <tr align="center">
+    <td>UBE #7</td>
+    <td>Programmable</td>
+    <td>000570</td>
+    <td>770140</td>
   </tr>
-  <tr>
-    <td><p align="center">UBE #8</p></td>
-    <td><p align="center">Programmable</p></td>
-    <td><p align="center">000600</p></td>
-    <td><p align="center">770160</p></td>
+  <tr align="center">
+    <td>UBE #8</td>
+    <td>Programmable</td>
+    <td>000600</td>
+    <td>770160</td>
   </tr>
-  <tr>
-    <td><p align="center">UBE #9</p></td>
-    <td><p align="center">Programmable</p></td>
-    <td><p align="center">000610</p></td>
-    <td><p align="center">770200</p></td>
+  <tr align="center">
+    <td>UBE #9</td>
+    <td>Programmable</td>
+    <td>000610</td>
+    <td>770200</td>
   </tr>
-  <tr>
-    <td><p align="center">UBE #10</p></td>
-    <td><p align="center">Programmable</p></td>
-    <td><p align="center">000620</p></td>
-    <td><p align="center">770220</p></td>
+  <tr align="center">
+    <td>UBE #10</td>
+    <td>Programmable</td>
+    <td>000620</td>
+    <td>770220</td>
   </tr>
-  <tr>
-    <td><p align="center">UBE #11</p></td>
-    <td><p align="center">Programmable</p></td>
-    <td><p align="center">000630</p></td>
-    <td><p align="center">770240</p></td>
+  <tr align="center">
+    <td>UBE #11</td>
+    <td>Programmable</td>
+    <td>000630</td>
+    <td>770240</td>
   </tr>
-  <tr>
-    <td><p align="center">UBE #12</p></td>
-    <td><p align="center">Programmable</p></td>
-    <td><p align="center">000640</p></td>
-    <td><p align="center">770260</p></td>
+  <tr align="center">
+    <td>UBE #12</td>
+    <td>Programmable</td>
+    <td>000640</td>
+    <td>770260</td>
   </tr>
 </table>
 
-# UBE Interface Registers
+<h2>UBE: Interface Registers</h2>
 
-These registers are visible to the KS10 processor
+<p>These registers are visible to the KS10 processor</p>
 
-A summary of UBE interface registers is summarized below:
+<p>A summary of UBE interface registers is summarized below:</p>
 
 <table border="1" align="center">
   <thead>
@@ -122,97 +132,94 @@ A summary of UBE interface registers is summarized below:
     <col width="100">
     <col width="350">
     <tr>
-      <td colspan="5"><p align="center"><strong>UBE Register Summary</strong></p></td>
+      <td colspan="5"><p align="center"><b>UBE: Register Summary</b></p></td>
     </tr>
     <tr>
-      <td><p align="center"><strong>IO Addr</strong></p></td>
-      <td><p align="center"><strong>Register<br>Name</strong></p></td>
-      <td><p align="center"><strong>Access</strong></p></td>
-      <td><p align="center"><strong>Register Description</strong></p></td>
+      <th>IO Addr</th>
+      <th>Register Name</th>
+      <th>Access</th>
+      <th>Register Description</th>
     </tr>
   </thead>
-  <tr>
-    <td><p align="center">Base + 0</p></td>
+  <tr align="center">
+    <td>Base + 0</td>
     <td>
-      <p align="center">
-        <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-data-buffer-register-ubedb">UBEDB</a><br>
-        <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-data-buffer-register-ubedb">UBEDB1</a>
-      </p>
+      <a href="Unibus-Adapter-Exerciser#ube-data-buffer-register-ubedb">UBEDB</a><br>
+      <a href="Unibus-Adapter-Exerciser#ube-data-buffer-register-ubedb">UBEDB1</a>
     </td>
-    <td><p align="center">Byte (R/W)</p></td>
-    <td><p>UBE Data Buffer Register</p></td>
+    <td>Byte (R/W)</td>
+    <td align="left">UBE Data Buffer Register</td>
   </tr>
-  <tr>
-    <td><p align="center">Base + 2</p></td>
+  <tr align="center">
+    <td>Base + 2</td>
     <td>
-      <p align="center">
-        <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-cycle-count-register-ubecc">UBECC</a><br>
-        <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-cycle-count-register-ubecc">UBECC1</a>
-      </p>
+        <a href="Unibus-Adapter-Exerciser#ube-cycle-count-register-ubecc">UBECC</a><br>
+        <a href="Unibus-Adapter-Exerciser#ube-cycle-count-register-ubecc">UBECC1</a>
     </td>
-    <td><p align="center">Byte (R/W)</p></td>
-    <td><p>UBE Cycle Count Register</p></td>
+    <td>Byte (R/W)</td>
+    <td align="left">UBE Cycle Count Register</td>
   </tr>
-  <tr>
-    <td><p align="center">Base + 4</p></td>
+  <tr align="center">
+    <td>Base + 4</td>
     <td>
-      <p align="center">
-        <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-buffer-address-register-ubeba">UBEBA</a><br>
-        <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-buffer-address-register-ubeba">UBEBA1</a>
-      </p>
+        <a href="Unibus-Adapter-Exerciser#ube-buffer-address-register-ubeba">UBEBA</a><br>
+        <a href="Unibus-Adapter-Exerciser#ube-buffer-address-register-ubeba">UBEBA1</a>
     </td>
-    <td><p align="center">Byte (R/W)</p></td>
-    <td><p>UBE Buffer Address Register</p></td>
+    <td>Byte (R/W)</td>
+    <td align="left">UBE Buffer Address Register</td>
   </tr>
-  <tr>
-    <td><p align="center">Base + 6</p></td>
+  <tr align="center">
+    <td>Base + 6</td>
     <td>
-      <p align="center">
-        <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-controlstatus-register-1-ubecsr1">UBECSR1</a><br>
-        <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-controlstatus-register-1-ubecsr1">UBEC1A</a>
-      </p>
+        <a href="Unibus-Adapter-Exerciser#ube-controlstatus-register-1-ubecsr1">UBECSR1</a><br>
+        <a href="Unibus-Adapter-Exerciser#ube-controlstatus-register-1-ubecsr1">UBEC1A</a>
     </td>
-    <td><p align="center">Byte (R/W)</p></td>
-    <td><p>UBE Control/Status Register #1</p></td>
+    <td>Byte (R/W)</td>
+    <td align="left">UBE Control/Status Register #1</td>
   </tr>
-  <tr>
-    <td><p align="center">Base + o10</p></td>
+  <tr align="center">
+    <td>Base + o10</td>
     <td>
-      <p align="center">
-        <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-clear-error-register-ubeclr">UBECLR</a>
-      </p>
+        <a href="Unibus-Adapter-Exerciser#ube-clear-error-register-ubeclr">UBECLR</a>
     </td>
-    <td><p align="center">Byte (R/W)</p></td>
-    <td><p>UBE Clear Error Register</p></td>
+    <td>Byte (R/W)</td>
+    <td align="left">UBE Clear Error Register</td>
+  </tr align="left">
+  <tr align="center">
+    <td>Base + o16</td>
+    <td>
+        <a href="Unibus-Adapter-Exerciser#ube-controlstatus-register-2-ubecsr2">UBECSR2</a>
+        <a href="Unibus-Adapter-Exerciser#ube-controlstatus-register-2-ubecsr2">UBEC1B</a>
+    </td>
+    <td>Byte (R/W)</td>
+    <td align="left">UBE Control/Status Register #2</td>
   </tr>
-  <tr>
-    <td><p align="center">Base + o16</p></td>
+  <tr align="center">
+    <td>770014</td>
     <td>
-      <p align="center">
-        <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-controlstatus-register-2-ubecsr2">UBECSR2</a>
-        <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-controlstatus-register-2-ubecsr2">UBEC1B</a>
-      </p>
+        <a href="Unibus-Adapter-Exerciser#ube-simultaneous-go-register-simgo">SIMGO</a>
     </td>
-    <td><p align="center">Byte (R/W)</td>
-    <td><p>UBE Control/Status Register #2</p></td>
-  </tr>
-  <tr>
-    <td><p align="center">770014</p></td>
-    <td>
-      <p align="center">
-        <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/Unibus-Adapter-Exerciser#ube-simultaneous-go-register-simgo">SIMGO</a>
-      </p>
-    </td>
-    <td><p align="center">Byte (R/W)</p></td>
-    <td><p>Simultaneous GO Register</p></td>
+    <td>Byte (R/W)</td>
+    <td align="left">Simultaneous GO Register</td>
   </tr>
 </table>
 
-## UBE Data Buffer Register (UBEDB)
+<h3>UBE: Data Buffer Register (UBEDB)</h3>
 
-The DB register is a data source or data sink for UBE NPR transfers.
+<p>
+  The UBE can test Unibus NPR (DMA) transfers between the UBE and KS10
+  memory.
+  When testing NPR transfers, the DB register is either a data source
+  or data sink for the operation - depending on the direction of the transfer.
+  The UBE can perform byte or word, input or output NPR operations.
+</p>
 
-This register may be accessed as a byte or a word.
+<p>This register may be accessed as a byte or a word.</p>
+
+<p align="center">
+  <img src="images/ube/ubedb.png"><br>
+  <b>UBE: Data Buffer Register (UBEDB)</b>
+</p>
 
 <table border="1" align="center">
   <thead>
@@ -221,21 +228,21 @@ This register may be accessed as a byte or a word.
     <col width="100">
     <col width="450">
     <tr>
-      <td colspan="4"><p align="center"><strong>UBE Data Buffer Register (UBEDB) – IO Offset 0</strong></p></td>
+      <td colspan="4"><p align="center"><b>UBE: Data Buffer Register (UBEDB) – IO Offset 0</b></p></td>
     </tr>
     <tr>
-      <td><p align="center"><strong>Bit(s)</strong></p></td>
-      <td><p align="center"><strong>Mnemonic</strong></p></td>
-      <td><p align="center"><strong>R/W</strong></p></td>
-      <td><p align="center"><strong>Description</strong></p></td>
+      <th>Bit(s)</th>
+      <th>Mnemonic</th>
+      <th>R/W</th>
+      <th>Description</th>
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td><p align="center">15-0</p></td>
-      <td><p align="center">DB</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>15-0</td>
+      <td>DB</td>
+      <td>R/W</td>
+      <td align="left">
         <p>Data Buffer</p>
         <p>This register is modified by writing to this register.</p>
         <p>The DB register is cleared by issuing an
@@ -246,19 +253,30 @@ This register may be accessed as a byte or a word.
   </tbody>
 </table>
 
-## UBE Cycle Count Register (UBECC)
+<h3>UBE: Cycle Count Register (UBECC)</h3>
 
-The Cycle Count register is loaded with the two's complement of the number of
-NPR transfers to perform.
+<p>
+  The Cycle Count register is loaded with the two's complement of the
+  number of NPR transfers to perform.
+</p>
 
-The Cycle Count register is incremented by one each time an 16-bit or 18-bit
-word NPR occurs. The Cycle register is incremented by two every time a 36-bit
-(Fast Transfer Mode) NPR operation occurs.
+<p>
+  The Cycle Count register is incremented by one each time an 16-bit
+  or 18-bit word NPR occurs. The Cycle Count register is incremented
+  by two every time a 36-bit (Fast Transfer Mode) NPR operation occurs.
+</p>
 
-When the Cycle Count register is incremented to zero, the NPR operation is
-complete.
+<p>
+  When the Cycle Count register is incremented to zero, the NPR
+  operation is complete.
+</p>
 
-This register may be accessed as a byte or a word.
+<p>This register may be accessed as a byte or a word.</p>
+
+<p align="center">
+  <img src="images/ube/ubecc.png"><br>
+  <b>UBE: Cycle Count Register (UBECC)</b>
+</p>
 
 <table border="1" align="center">
   <thead>
@@ -267,21 +285,21 @@ This register may be accessed as a byte or a word.
     <col width="100">
     <col width="450">
     <tr>
-      <td colspan="4"><p align="center"><strong>UBE Data Buffer Register (UBEDB) – IO Offset 2</strong></p></td>
+      <td colspan="4"><p align="center"><b>UBE: Cycle Count Register (UBECC) – IO Offset 2</b></p></td>
     </tr>
     <tr>
-      <td><p align="center"><strong>Bit(s)</strong></p></td>
-      <td><p align="center"><strong>Mnemonic</strong></p></td>
-      <td><p align="center"><strong>R/W</strong></p></td>
-      <td><p align="center"><strong>Description</strong></p></td>
+      <th>Bit(s)</th>
+      <th>Mnemonic</th>
+      <th>R/W</th>
+      <th>Description</th>
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td><p align="center">15-0</p></td>
-      <td><p align="center">CC</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>15-0</td>
+      <td>CC</td>
+      <td>R/W</td>
+      <td align="left">
         <p>Cycle Count</p>
         <p>The Cycle Count register is modified by writing to this register
           and is incremented by one each time an 16-bit or 18-bit word NPR
@@ -296,19 +314,32 @@ This register may be accessed as a byte or a word.
   </tbody>
 </table>
 
-## UBE Buffer Address Register (UBEBA)
+<h3>UBE: Buffer Address Register (UBEBA)</h3>
 
-The program loads the starting address (virtual address) of source memory
-(for writes) or the destination memory (for reads).
+<p>
+  The Buffer Address Register provides the starting virtual address of the
+  KS10 memory for NPR reads and writes. The UBA Paging mechanisim converts
+  this virtual address into the physical address for accessing the KS10 memory.
+</p>
 
-Each time a 16-bit or 18-bit word is transferred, the address is incremented
-by two. Each time a 36-bit word is transferred in Fast Transfer Mode (FTM),
-the address is incremented by four. In Fast Transfer Mode, the 2 LSBs must
-be zero, or the UBA will generate an IO Page Fault as described in the
-section that details
-<a href="https://github.com/KS10FPGA/KS10FPGA/wiki/IO-Bus-Bridge#page-failure">IO Bridge Page Failures</a>.
+<p
+   >After each 16-bit or 18-bit word is transferred, the address is
+  incremented by two.
+  After each 36-bit word is transferred in Fast Transfer Mode (FTM),
+  the address is incremented by four.
+  In Fast Transfer Mode, the 2 LSBs must be zero, or the UBA will
+  generate an IO Page Fault as described in the section that details
+  <a href="IO-Bus-Bridge#page-failure">
+    IO Bridge Page Failures
+  </a>.
+</p>
 
-This register may be accessed as a byte or a word.
+<p>This register may be accessed as a byte or a word.</p>
+
+<p align="center">
+  <img src="images/ube/ubeba.png"><br>
+  <b>UBE: Buffer Address Register (UBEBA</b>
+</p>
 
 <table border="1" align="center">
   <thead>
@@ -317,21 +348,21 @@ This register may be accessed as a byte or a word.
     <col width="100">
     <col width="450">
     <tr>
-      <td colspan="4"><p align="center"><strong>UBE Buffer Address Register (UBEBA) – IO Offset 4</strong></p></td>
+      <td colspan="4"><p align="center"><b>UBE: Buffer Address Register (UBEBA) – IO Offset 4</b></p></td>
     </tr>
     <tr>
-      <td><p align="center"><strong>Bit(s)</strong></p></td>
-      <td><p align="center"><strong>Mnemonic</strong></p></td>
-      <td><p align="center"><strong>R/W</strong></p></td>
-      <td><p align="center"><strong>Description</strong></p></td>
+      <th>Bit(s)</th>
+      <th>Mnemonic</th>
+      <th>R/W</th>
+      <th>Description</th>
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td><p align="center">15-0</p></td>
-      <td><p align="center">BA</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>15-0</td>
+      <td>BA</td>
+      <td>R/W</td>
+      <td align="left">
         <p>Buffer Address</p>
         <p>The Buffer Address register is modified by writing to this
           register and incremented by two each time a 16-bit or 18-bit
@@ -347,12 +378,31 @@ This register may be accessed as a byte or a word.
   </tbody>
 </table>
 
-## UBE Control/Status Register #1 (UBECSR1)
+<h3>UBE: Control/Status Register #1 (UBECSR1)</h3>
 
-The UBE Control/Status Register #1 is the primary register that is used to
-control the operation of the UBE.
+<p>
+  The UBE Control/Status Register #1 is the primary register that is
+  used to control the operation of the UBE.
+</p>
 
-This register may be accessed as a byte or a word.
+<p>
+  This register controls NPR operations and controls the testing of
+  various types interrupt operations.
+</p>
+
+<p
+   >Some bits in the UBECSR1 are unknown: they either have no function or
+  they are not tested by the DZUBA diagnostic. This is the best that
+  can be done at this time. In some cases, I've made up names for the
+  register bits in the register definition.
+</p>
+
+<p>This register may be accessed as a byte or a word.</p>
+
+<p align="center">
+  <img src="images/ube/ubecsr1.png"><br>
+  <b>UBE: Control/Status Register #1 (UBECSR1)</b>
+</p>
 
 <table border="1" align="center">
   <thead>
@@ -361,30 +411,30 @@ This register may be accessed as a byte or a word.
     <col width="100">
     <col width="450">
     <tr>
-      <td colspan="4"><p align="center"><strong>UBE Control/Status Register #1 (UBECSR1) – IO Offset 6</strong></p></td>
+      <td colspan="4"><p align="center"><b>UBE: Control/Status Register #1 (UBECSR1) – IO Offset 6</b></p></td>
     </tr>
     <tr>
-      <td><p align="center"><strong>Bit(s)</strong></p></td>
-      <td><p align="center"><strong>Mnemonic</strong></p></td>
-      <td><p align="center"><strong>R/W</strong></p></td>
-      <td><p align="center"><strong>Description</strong></p></td>
+      <th>Bit(s)</th>
+      <th>Mnemonic</th>
+      <th>R/W</th>
+      <th>Description</th>
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td><p align="center">15</p></td>
-      <td><p align="center">ERR</p></td>
-      <td><p align="center">R</p></td>
-      <td>
+    <tr align="center">
+      <td>15</td>
+      <td>ERR</td>
+      <td>R</td>
+      <td align="left">
         <p>Error</p>
         <p>The purpose of this bit is unknown.</p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">14</p></td>
-      <td><p align="center">UNK5</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>14</td>
+      <td>UNK5</td>
+      <td>R/W</td>
+      <td align="left">
         <p>Unknown</p>
         <p>The purpose of this bit is unknown.</p>
         <p>The UNK5 register is asserted by writing a '1' to UNK5.</p>
@@ -396,11 +446,11 @@ This register may be accessed as a byte or a word.
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">13</p></td>
-      <td><p align="center">UNK4</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>13</td>
+      <td>UNK4</td>
+      <td>R/W</td>
+      <td align="left">
         <p>Unknown</p>
         <p>The purpose of this bit is unknown.</p>
         <p>The UNK4 register is asserted by writing a '1' to UNK4.</p>
@@ -412,11 +462,11 @@ This register may be accessed as a byte or a word.
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">12</p></td>
-      <td><p align="center">UNK3</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>12</td>
+      <td>UNK3</td>
+      <td>R/W</td>
+      <td align="left">
         <p>Unknown</p>
         <p>The purpose of this bit is unknown.</p>
         <p>The UNK3 register is asserted by writing a '1' to UNK3.</p>
@@ -428,11 +478,11 @@ This register may be accessed as a byte or a word.
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">11</p></td>
-      <td><p align="center">FTM</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>11</td>
+      <td>FTM</td>
+      <td>R/W</td>
+      <td align="left">
         <p>Fast Transfer Mode</p>
         <p>In Fast Transfer Mode (FTM), even word transfers on Unibus are
           stored in the UBA and not immediately transferred to memory.
@@ -447,11 +497,11 @@ This register may be accessed as a byte or a word.
           </ol>
         </p>
       </td>
-    <tr>
-      <td><p align="center">10</p></td>
-      <td><p align="center">XTCCO</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>10</td>
+      <td>XTCCO</td>
+      <td>R/W</td>
+      <td align="left">
         <p>Transfer Until Cycle Count Register Overflow</p>
         <p>When this bit is asserted, the UBE performs NPR operations until
           the UBECC register increments to zero or overflow.
@@ -472,11 +522,11 @@ This register may be accessed as a byte or a word.
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">9</p></td>
-      <td><p align="center">NPRO</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>9</td>
+      <td>NPRO</td>
+      <td>R/W</td>
+      <td align="left">
         <p>NPR Out</p>
         <p>When asserted, NPR operations are output from the UBE to KS10 memory.
           Otherwise, NPR operations are from KS10 memory to the UBE.
@@ -490,11 +540,11 @@ This register may be accessed as a byte or a word.
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">8</p></td>
-      <td><p align="center">BYTE</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>8</td>
+      <td>BYTE</td>
+      <td>R/W</td>
+      <td align="left">
         <p>Byte Operation</p>
         <p>When BYTE is asserted, NPR operations are byte operations.
           Otherwise, NPR operations are either 16-bit or 18-bit word
@@ -509,21 +559,21 @@ This register may be accessed as a byte or a word.
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">7</p></td>
-      <td><p align="center">UNK2</p></td>
-      <td><p align="center">R</p></td>
-      <td>
+    <tr align="center">
+      <td>7</td>
+      <td>UNK2</td>
+      <td>R</td>
+      <td align="left">
         <p>Unknown</p>
         <p>The purpose of this bit is unknown.</p>
         <p>UNK2 is always read as zero.</p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">6</p></td>
-      <td><p align="center">UNK1</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>6</td>
+      <td>UNK1</td>
+      <td>R/W</td>
+      <td align="left">
         <p>Unknown</p>
         <p>The purpose of this bit is unknown.</p>
         <p>The UNK1 register is asserted by writing a '1' to UNK1.</p>
@@ -535,11 +585,11 @@ This register may be accessed as a byte or a word.
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">5</p></td>
-      <td><p align="center">NPRS</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>5</td>
+      <td>NPRS</td>
+      <td>R/W</td>
+      <td align="left">
         <p>Simulate NPR Cycles</p>
         <p>When NPRS is asserted and GO is asserted (UBECSR1[GO] = '1'),
           the UBE will start an NPR operation.
@@ -555,11 +605,11 @@ This register may be accessed as a byte or a word.
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">4</p></td>
-      <td><p align="center">BR7</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>4</td>
+      <td>BR7</td>
+      <td>R/W</td>
+      <td align="left">
         <p>Interrupt Request 7</p>
         <p>When BR7 is asserted and GO is asserted (UBECSR1[GO] = '1'),
           the UBE genterate a BR7 interrupt.
@@ -573,11 +623,11 @@ This register may be accessed as a byte or a word.
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">3</p></td>
-      <td><p align="center">BR6</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>3</td>
+      <td>BR6</td>
+      <td>R/W</td>
+      <td align="left">
         <p>Interrupt Request 6</p>
         <p>When BR6 is asserted and GO is asserted (UBECSR1[GO] = '1'),
           the UBE genterate a BR6 interrupt.
@@ -591,11 +641,11 @@ This register may be accessed as a byte or a word.
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">2</p></td>
-      <td><p align="center">BR5</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>2</td>
+      <td>BR5</td>
+      <td>R/W</td>
+      <td align="left">
         <p>Interrupt Request 5</p>
         <p>When BR5 is asserted and GO is asserted (UBECSR1[GO] = '1'),
           the UBE genterate a BR5 interrupt.
@@ -609,11 +659,11 @@ This register may be accessed as a byte or a word.
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">1</p></td>
-      <td><p align="center">BR4</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>1</td>
+      <td>BR4</td>
+      <td>R/W</td>
+      <td align="left">
         <p>Interrupt Request 4</p>
         <p>When BR4 is asserted and GO is asserted (UBECSR1[GO] = '1'),
           the UBE genterate a BR4 interrupt.
@@ -627,11 +677,11 @@ This register may be accessed as a byte or a word.
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">0</p></td>
-      <td><p align="center">GO</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>0</td>
+      <td>GO</td>
+      <td>R/W</td>
+      <td align="left">
         <p>GO</p>
         <p>When GO is asserted and depending on the other bits in UBECSR1,
           the state machine will generate an interrupt or an NPR operation.
@@ -642,12 +692,19 @@ This register may be accessed as a byte or a word.
   </tbody>
 </table>
 
-## UBE Clear Error Register (UBECLR)
+<h3>UBE: Clear Error Register (UBECLR)</h3>
 
-The UBECLR register is used to clear error status in UBECSR2 and to clear the
-state machine that generates NPR operations and interrupts.
+<p>
+  The UBECLR register is used to clear error status in UBECSR2 and to
+  clear the state machine that generates NPR operations and interrupts.
+</p>
 
-This register may be accessed as a byte or a word.
+<p>This register may be accessed as a byte or a word.</p>
+
+<p align="center">
+  <img src="images/ube/ubeclr.png"><br>
+  <b>UBE: Clear Error Register (UBECLR)</b>
+</p>
 
 <table border="1" align="center">
   <thead>
@@ -656,31 +713,31 @@ This register may be accessed as a byte or a word.
     <col width="100">
     <col width="450">
     <tr>
-      <td colspan="4"><p align="center"><strong>UBE Clear Error Register (UBEBA) – IO Offset o10</strong></p></td>
+      <td colspan="4"><p align="center"><b>UBE; Clear Error Register (UBEBA) – IO Offset o10</b></p></td>
     </tr>
     <tr>
-      <td><p align="center"><strong>Bit(s)</strong></p></td>
-      <td><p align="center"><strong>Mnemonic</strong></p></td>
-      <td><p align="center"><strong>R/W</strong></p></td>
-      <td><p align="center"><strong>Description</strong></p></td>
+      <th>Bit(s)</th>
+      <th>Mnemonic</th>
+      <th>R/W</th>
+      <th>Description</th>
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td><p align="center">15-1</p></td>
-      <td><p align="center">-</p></td>
-      <td><p align="center">W</p></td>
-      <td>
+    <tr align="center">
+      <td>15-1</td>
+      <td>-</td>
+      <td>W</td>
+      <td align="left">
         <p>Reserved</p>
         <p>Writes ignored.<p>
         <p>Always read as zero.</p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">0</p></td>
-      <td><p align="center">CLR</p></td>
-      <td><p align="center">W</p></td>
-      <td>
+    <tr align="center">
+      <td>0</td>
+      <td>CLR</td>
+      <td>W</td>
+      <td align="left">
         <p>Clear Error</p>
         <p>Asserting CLR resets the state machine that generates Interrupts
           and NPR operations.
@@ -692,156 +749,169 @@ This register may be accessed as a byte or a word.
   </tbody>
 </table>
 
-## UBE Control/Status Register #2 (UBECSR2)
+<h3>UBE: Control/Status Register #2 (UBECSR2)</h3>
 
-The UBE Control/Status Register #2 is the primary register that is used to
-check the error status of the UBE.
+<p>The UBE Control/Status Register #2 is used to report the error status
+  of the UBE.
+</p>
 
-This register may be accessed as a byte or a word.
+<p>Some bits in the UBECSR2 are unknown: they either have no function or
+  they are not tested by the DZUBA diagnostic. This is the best that
+  can be done at this time. In some cases, I've made up names for the
+  register bits in the register definition.
+</p>
+
+<p>This register may be accessed as a byte or a word.</p>
+
+<p align="center">
+  <img src="images/ube/ubecsr2.png"><br>
+  <b>UBE: Control/Status Register #2 (UBECSR2)</b>
+</p>
 
 <table border="1" align="center">
+  <caption>UBE: Control/Status Register #2 (UBECSR2) – IO Offset o16</caption>
   <thead>
     <col width="100">
     <col width="100">
     <col width="100">
     <col width="450">
     <tr>
-      <td colspan="4"><p align="center"><strong>UBE Control/Status Register #2 (UBECSR2) – IO Offset o16</strong></p></td>
+      <td colspan="4"><p align="center"><b>UBE Control/Status Register #2 (UBECSR2) – IO Offset o16</b></p></td>
     </tr>
     <tr>
-      <td><p align="center"><strong>Bit(s)</strong></p></td>
-      <td><p align="center"><strong>Mnemonic</strong></p></td>
-      <td><p align="center"><strong>R/W</strong></p></td>
-      <td><p align="center"><strong>Description</strong></p></td>
+      <th>Bit(s)/th>
+      <th>Mnemonic</th>
+      <th>R/W</th>
+      <th>Description</th>
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td><p align="center">15</p></td>
-      <td><p align="center">TIMEOUT</p></td>
-      <td><p align="center">R</p></td>
-      <td>
+    <tr align="center">
+      <td>15</td>
+      <td>TIMEOUT</td>
+      <td>R</td>
+      <td align="left">
         <p>Timeout</p>
         <p>The purpose of this bit is unknown and is not implemented.</p>
         <p>Writes ignored.</p>
         <p>Always read as zero.</p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">14</p></td>
-      <td><p align="center">BMD</p></td>
-      <td><p align="center">R</p></td>
-      <td>
+    <tr align="center">
+      <td>14</td>
+      <td>BMD</td>
+      <td>R</td>
+      <td align="left">
         <p>Bad Memory Data</p>
         <p>The purpose of this bit is unknown and is not implemented.</p>
         <p>Writes ignored.</p>
         <p>Always read as zero.</p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">13</p></td>
-      <td><p align="center">BPE</p></td>
-      <td><p align="center">R</p></td>
-      <td>
+    <tr align="center">
+      <td>13</td>
+      <td>BPE</td>
+      <td>R</td>
+      <td align="left">
         <p>Bus Parity Error</p>
         <p>The purpose of this bit is unknown and is not implemented.</p>
         <p>Writes ignored.</p>
         <p>Always read as zero.</p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">12</p></td>
-      <td><p align="center">NXD</p></td>
-      <td><p align="center">R</p></td>
-      <td>
+    <tr align="center">
+      <td>12</td>
+      <td>NXD</td>
+      <td>R</td>
+      <td align="left">
         <p>Non Existent Device</p>
         <p>The purpose of this bit is unknown and is not implemented.</p>
         <p>Writes ignored.</p>
         <p>Always read as zero.</p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">11</p></td>
-      <td><p align="center">USSE</p></td>
-      <td><p align="center">R</p></td>
-      <td>
+    <tr align="center">
+      <td>11</td>
+      <td>USSE</td>
+      <td>R</td>
+      <td align="left">
         <p>Unibus No Interrupt Slave SSYNC Error</p>
         <p>The purpose of this bit is unknown and is not implemented.</p>
         <p>Writes ignored.</p>
         <p>Always read as zero.</p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">10</p></td>
-      <td><p align="center">UNGG</p></td>
-      <td><p align="center">R</p></td>
-      <td>
+    <tr align="center">
+      <td>10</td>
+      <td>UNGG</td>
+      <td>R</td>
+      <td align="left">
         <p>Unibus Not Grant or Not One Grant</p>
         <p>The purpose of this bit is unknown and is not implemented.</p>
         <p>Writes ignored.</p>
         <p>Always read as zero.</p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">9</p></td>
-      <td><p align="center">UWAL</p></td>
-      <td><p align="center">R</p></td>
-      <td>
+    <tr align="center">
+      <td>9</td>
+      <td>UWAL</td>
+      <td>R</td>
+      <td align="left">
         <p>Unibus Wrong A Lines</p>
         <p>The purpose of this bit is unknown and is not implemented.</p>
         <p>Writes ignored.</p>
         <p>Always read as zero.</p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">8</p></td>
-      <td><p align="center">UNSE</p></td>
-      <td><p align="center">R</p></td>
-      <td>
+    <tr align="center">
+      <td>8</td>
+      <td>UNSE</td>
+      <td>R</td>
+      <td align="left">
         <p>Unibus No SSYN Error</p>
         <p>The purpose of this bit is unknown and is not implemented.</p>
         <p>Writes ignored.</p>
         <p>Always read as zero.</p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">7</p></td>
-      <td><p align="center">UNST</p></td>
-      <td><p align="center">R</p></td>
-      <td>
+    <tr align="center">
+      <td>7</td>
+      <td>UNST</td>
+      <td>R</td>
+      <td align="left">
         <p>Unibus No No SACK Timeout</p>
         <p>The purpose of this bit is unknown and is not implemented.</p>
         <p>Writes ignored.</p>
         <p>Always read as zero.</p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">6</p></td>
-      <td><p align="center">UMLE</p></td>
-      <td><p align="center">R</p></td>
-      <td>
+    <tr align="center">
+      <td>6</td>
+      <td>UMLE</td>
+      <td>R</td>
+      <td align="left">
         <p>Unibus Max Late Error</p>
         <p>The purpose of this bit is unknown and is not implemented.</p>
         <p>Writes ignored.</p>
         <p>Always read as zero.</p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">5</p></td>
-      <td><p align="center">UWGB</p></td>
-      <td><p align="center">R</p></td>
-      <td>
+    <tr align="center">
+      <td>5</td>
+      <td>UWGB</td>
+      <td>R</td>
+      <td align="left">
         <p>Unibus Wrong Grant Back</p>
         <p>The purpose of this bit is unknown and is not implemented.</p>
         <p>Writes ignored.</p>
         <p>Always read as zero.</p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">4</p></td>
-      <td><p align="center">ACLO</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
+    <tr align="center">
+      <td>4</td>
+      <td>ACLO</td>
+      <td>R/W</td>
+      <td align="left">
         <p>AC Low</p>
         <p>This bit indicates to the UBA that the power is off for this
           device. This is used to test UBASR[PWR].
@@ -855,65 +925,65 @@ This register may be accessed as a byte or a word.
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">3</p></td>
-      <td><p align="center">USED3</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
-        <p>USED3</p>
+    <tr align="center">
+      <td>3</td>
+      <td>UNK3</td>
+      <td>R/W</td>
+      <td align="left">
+        <p>UNK3</p>
         <p>The purpose of this bit is unknown and is not implemented.</p>
-        <p>The USED3 register is asserted by writing a '1' to USED3.</p>
-        <p>The USED3 register is negated by:
+        <p>The UNK3 register is asserted by writing a '1' to UNK3.</p>
+        <p>The UNK3 register is negated by:
           <ol>
-            <li>Writing a '0' to USED3, or</li>
+            <li>Writing a '0' to UNK3, or</li>
             <li>Asserting <em>IO Bridge Clear</em> (UBACSR[INI] = '1').</li>
           </ol>
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">2</p></td>
-      <td><p align="center">USED2</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
-        <p>USED2</p>
+    <tr align="center">
+      <td>2</td>
+      <td>UNK2</td>
+      <td>R/W</td>
+      <td align="left">
+        <p>UNK2</p>
         <p>The purpose of this bit is unknown and is not implemented.</p>
-        <p>The USED2 register is asserted by writing a '1' to USED2.</p>
-        <p>The USED2 register is negated by:
+        <p>The UNK2 register is asserted by writing a '1' to UNK2.</p>
+        <p>The UNK2 register is negated by:
           <ol>
-            <li>Writing a '0' to USED2, or</li>
+            <li>Writing a '0' to UNK2, or</li>
             <li>Asserting <em>IO Bridge Clear</em> (UBACSR[INI] = '1').</li>
           </ol>
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">1</p></td>
-      <td><p align="center">USED1</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
-        <p>USED1</p>
+    <tr align="center">
+      <td>1</td>
+      <td>UNK1</td>
+      <td>R/W</td>
+      <td align="left">
+        <p>UNK1</p>
         <p>The purpose of this bit is unknown and is not implemented.</p>
-        <p>The USED1 register is asserted by writing a '1' to USED1.</p>
-        <p>The USED1 register is negated by:
+        <p>The UNK1 register is asserted by writing a '1' to UNK1.</p>
+        <p>The UNK1 register is negated by:
           <ol>
-            <li>Writing a '0' to USED1, or</li>
+            <li>Writing a '0' to UNK1, or</li>
             <li>Asserting <em>IO Bridge Clear</em> (UBACSR[INI] = '1').</li>
           </ol>
         </p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">0</p></td>
-      <td><p align="center">USED0</p></td>
-      <td><p align="center">R/W</p></td>
-      <td>
-        <p>USED0</p>
+    <tr align="center">
+      <td>0</td>
+      <td>UNK0</td>
+      <td>R/W</td>
+      <td align="left">
+        <p>UNK0</p>
         <p>The purpose of this bit is unknown and is not implemented.</p>
-        <p>The USED0 register is asserted by writing a '1' to USED0.</p>
-        <p>The USED0 register is negated by:
+        <p>The UNK0 register is asserted by writing a '1' to UNK0.</p>
+        <p>The UNK0 register is negated by:
           <ol>
-            <li>Writing a '0' to USED0, or</li>
+            <li>Writing a '0' to UNK0, or</li>
             <li>Asserting <em>IO Bridge Clear</em> (UBACSR[INI] = '1').</li>
           </ol>
         </p>
@@ -922,30 +992,42 @@ This register may be accessed as a byte or a word.
   </tbody>
 </table>
 
-## UBE Simultaneous GO Register (SIMGO)
+<h3>UBE: Simultaneous GO Register (SIMGO)</h3>
 
-This register is very different than all of the other UBE registers as it is
-affects every UBE. In other words, every UBE device decodes this address and
-has an identical copy of this register.
+<p>
+  This register is very different than all of the other UBE registers
+  as it is affects every UBE simultaneously.
+  In other words, every UBE device decodes this address and has an
+  identical copy of this register.
+</p>
 
-Writes to this register has the same effect as if every UBECSR1[GO] on every
-UBE was asserted simultaneously.
+<p>
+  Writes to this register has the same effect as if ever UBECSR1[GO]
+  on every UBE was asserted simultaneously.
+</p>
 
-The software uses this feature for several tests:
-<ul>
-  <li>The DSUBA software configures several UBE devices with different
-    interrupt priorities, then asserts SIMGO to simultaneously cause each
-    of the UBEs to generate an interrupt. The software verifies that the
-    interrupts were handled in the proper order according to priority.
-  </li>
-  <li>The DSUBA software configures a UBE to generate an NPR operation and
+<p>
+  The software uses this feature for several tests:
+  <ul>
+    <li>The DSUBA software configures several UBE devices with different
+      interrupt priorities, then asserts SIMGO to simultaneously cause each
+      of the UBEs to generate an interrupt. The software verifies that the
+      interrupts were handled in the proper order according to priority.
+    </li>
+    <li>The DSUBA software configures a UBE to generate an NPR operation and
       configures another UBE to generate an interrupt operation. The software
       verifies that the NPR operation is handled before the interrupt
-    operation.
-  </li>
-</ul>
+      operation.
+    </li>
+  </ul>
+</p>
 
-This register may be accessed as a byte or a word.
+<p>This register may be accessed as a byte or a word.</p>
+
+<p align="center">
+  <img src="images/ube/ubesimgo.png"><br>
+  <b>UBE: Simultaneous GO Register (SIMGO)</b>
+</p>
 
 <table border="1" align="center">
   <thead>
@@ -954,35 +1036,35 @@ This register may be accessed as a byte or a word.
     <col width="100">
     <col width="450">
     <tr>
-      <td colspan="4"><p align="center"><strong>UBE SIMGO Register (SIMGO) – IO Address 770014</strong></p></td>
+      <td colspan="4"><p align="center"><b>UBE: SIMGO Register (SIMGO) – IO Address 770014</b></p></td>
     </tr>
     <tr>
-      <td><p align="center"><strong>Bit(s)</strong></p></td>
-      <td><p align="center"><strong>Mnemonic</strong></p></td>
-      <td><p align="center"><strong>R/W</strong></p></td>
-      <td><p align="center"><strong>Description</strong></p></td>
+      <th>Bit(s)</th>
+      <th>Mnemonic</th>
+      <th>R/W</th>
+      <th>Description</th>
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td><p align="center">15-1</p></td>
-      <td><p align="center">-</p></td>
-      <td><p align="center">W</p></td>
-      <td>
+    <tr align="center">
+      <td>15-1</td>
+      <td>-</td>
+      <td>W</td>
+      <td align="left">
         <p>Reserved</p>
         <p>Writes ignored.</p>
         <p>Always read as zero.</p>
       </td>
     </tr>
-    <tr>
-      <td><p align="center">0</p></td>
-      <td><p align="center">SIMGO</p></td>
-      <td><p align="center">W</p></td>
-      <td>
+    <tr align="center">
+      <td>0</td>
+      <td>SIMGO</td>
+      <td>W</td>
+      <td align="left">
         <p>Simultaneous GO</p>
-        <p>Asserting SIMGO has the same effect as if every UBECSR1[GO]
-          on every UBE was asserted simultaneously.
-        <p>
+        <p>Asserting SIMGO has the same effect as if UBECSR1[GO] on every
+          UBE was asserted simultaneously.
+        </p>
         <p>Negating SIMGO has no effect.</p>
         <p>SIMGO is always read as zero.</p>
       </td>
@@ -990,7 +1072,7 @@ This register may be accessed as a byte or a word.
   </tbody>
 </table>
 
-# DSUBA Transcript
+<h2>UBE: DSUBA Transcript</h1>
 
 <pre>
 SMMON CMD - <b>DSUBA</b>
@@ -1018,11 +1100,11 @@ ______________________________
 END PASS 1.
 </pre>
 
-# UBE Status
+<h2>UBE: Status</h1>
 
-The UBE is fully debugged and stable.
+<p>The UBE is fully debugged and stable.</p>
 
-The diagnostic status is summarized below:
+<p>The diagnostic status is summarized below:</p>
 
 <pre>
                            DIAGNOSTIC                            Result
