@@ -78,7 +78,7 @@ SPDX-License-Identifier: GPL-2.0
     <tr align="center">
       <td>760300</td>
       <td>760310</td>
-      <td>RXCSR</td>
+      <td><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-receiver-controlstatus-register-rxcsr">RXCSR</a></td>
       <td>Byte (R/W)</td>
       <td align="left">Receiver Control/Status Register</td>
     </tr>
