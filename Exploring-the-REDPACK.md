@@ -29,16 +29,16 @@ SPDX-License-Identifier: GPL-2.0
 
     * SMMON [DSQDC] - DECSYSTEM 2020 DIAGNOSTIC MONITOR - VER 0.3 *
 
-    SMMON CMD - <b><u>R&lt;CR&gt</u></b>
+    SMMON CMD - <b><u>R&lt;CR&gt;</u></b>
 
-    UBA # - <b>0&lt;CR&gt</b>
-    DISK:<DIRECTORY> OR DISK:[P,PN] - <b><u>?&lt;CR&gt</u></b>
+    UBA # - <b>0&lt;CR&gt;</b>
+    DISK:<DIRECTORY> OR DISK:[P,PN] - <b><u>?&lt;CR&gt;</u></b>
 
     DSKB    RP06    TOPS10
     DSKC    RP06    TOPS10
     PS      1,0     RP06    TOPS20
 
-    DISK:<DIRECTORY> OR DISK:[P,PN] - <b><u>PS:?&lt;CR&gt</u></b>
+    DISK:<DIRECTORY> OR DISK:[P,PN] - <b><u>PS:?&lt;CR&gt;</u></b>
 
     ACCOUNTS.DIRECTORY
     BACKUP-COPY-OF-ROOT-DIRECTORY.IMAGE
@@ -60,9 +60,9 @@ SPDX-License-Identifier: GPL-2.0
     UETP.DIRECTORY
     UNSUPPORTED.DIRECTORY
 
-    DISK:<DIRECTORY> OR DISK:[P,PN] - <b><u>PS:&lt;CR&gt</b></u>
+    DISK:<DIRECTORY> OR DISK:[P,PN] - <b><u>PS:&lt;CR&gt;</b></u>
 
-    SMMON CMD - <b><u>H&lt;CR&gt</b></u>
+    SMMON CMD - <b><u>H&lt;CR&gt;</b></u>
 
     NORMAL START = 20000
     RESTART/ABORT = 20001
@@ -99,7 +99,7 @@ SPDX-License-Identifier: GPL-2.0
       # = UBA ADDRESS
     ?= IDENTIFY DISKS, DSK:?= MASTER DIRECTORY
 
-    SMMON CMD - <b><u>F&lt;CR&gt</b></u>
+    SMMON CMD - <b><u>F&lt;CR&gt;</b></u>
 
     BEWARE.TXT      2       CONVRT.SAV      32
     CZDLDD.BIN      26      CZDLDG.BIN      27
@@ -159,9 +159,9 @@ SPDX-License-Identifier: GPL-2.0
     ZDPBBX.BIN      26      ZDPCBX.BIN      22
     ZDPDBX.BIN      22      ZDPEA0.BIN      12
     ZDPFB0.BIN      4
-    SMMON CMD - <b><u>L&lt;CR&gt</b></u>
+    SMMON CMD - <b><u>L&lt;CR&gt;</b></u>
 
-    FILE.EXT - <b><u>BEWARE.TXT&lt;CR&gt</b></u>
+    FILE.EXT - <b><u>BEWARE.TXT&lt;CR&gt;</b></u>
 
                     JULY 1981 KS10 DIAGNOSTIC UPDATE
                     ---------------------------------
@@ -203,7 +203,7 @@ SPDX-License-Identifier: GPL-2.0
     ***************************************************
     DSTUA.SAV 0.3 FAILS TEST 132 IF STOP HITCH GAP ECO
     IS INSTALLED.
-    SMMON CMD - <b><u>T&lt;CR&gt</b></u>
+    SMMON CMD - <b><u>T&lt;CR&gt;</b></u>
 
     NAME    PASSES  RH SWS  ITERATIONS
     DSKAA   10      0       1
@@ -235,7 +235,7 @@ SPDX-License-Identifier: GPL-2.0
     SMMON PASS 8
 
     CMD'S REQUIRED
-    SMMON CMD - <b><u>T&lt;CR&gt</b></u>
+    SMMON CMD - <b><u>T&lt;CR&gt;</b></u>
 
     NAME    PASSES  RH SWS  ITERATIONS
     DSKAB   10      0       1
