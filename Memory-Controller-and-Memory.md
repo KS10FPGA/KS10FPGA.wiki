@@ -630,6 +630,8 @@ SPDX-License-Identifier: GPL-2.0
 
 <h4>MEM: SSRAM Write Cycle</h4>
 
+<p>The SSRAM Write Cycle is similar to the Read Cycle</p>
+
 <p align="center">
   <img src="images/mem/ssram_write.png"><br>
   <b>MEM: SSRAM Write Cycle</b>
