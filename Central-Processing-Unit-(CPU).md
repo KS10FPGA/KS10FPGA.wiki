@@ -112,7 +112,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The ALU Code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/alu.v">
+  <a href="../blob/master/fpga/ks10/cpu/alu.v">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/alu.v
   </a>
 </p>
@@ -173,7 +173,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The Bus Interface Code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/bus.v">
+  <a href="../blob/master/fpga/ks10/cpu/bus.v">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/bus.v
   </a>
 </p>
@@ -202,7 +202,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The DBM Code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/dbm.v">
+  <a href="../blob/master/fpga/ks10/cpu/dbm.v">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/dbm.v
   </a>
 </p>
@@ -244,7 +244,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The DBUS Code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/dbus.v">
+  <a href="../blob/master/fpga/ks10/cpu/dbus.v">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/dbus.v
   </a>
 </p>
@@ -360,7 +360,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The Microsequencer Code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/useq.v">
+  <a href="../blob/master/fpga/ks10/cpu/useq/useq.v">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/useq.v
   </a>
 </p>
@@ -415,7 +415,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The Microsequencer Dispatch Code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/dispatch.v">
+  <a href="../blob/master/fpga/ks10/cpu/useq/dispatch.v">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/dispatch.v
   </a>
 </p>
@@ -439,7 +439,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The Microseqencer Skip Code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/skip.v">
+  <a href="../blob/master/fpga/ks10/cpu/useq/skip.v">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/skip.v
   </a>
 </p>
@@ -514,7 +514,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The Microseqencer Stack Code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/stack.v">
+  <a href="../blob/master/fpga/ks10/cpu/useq/stack.v">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/stack.v
   </a>
 </p>
@@ -716,14 +716,14 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The Control ROM Code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.v">
+  <a href="../blob/master/fpga/ks10/cpu/useq/crom.v">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.v
   </a>
 </p>
 
 <p>
   The microcode output listing is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/ks10.mcr">
+  <a href="../blob/master/fpga/ks10/cpu/useq/ks10.mcr">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/ks10.mcr
   </a>
 </p>
@@ -731,7 +731,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>
   The microcode field definitions of the Control ROM is located in
   the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.vh">
+  <a href="../blob/master/fpga/ks10/cpu/useq/crom.vh">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/crom.vh
   </a>
 </p>
@@ -779,21 +779,21 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The Dispatch ROM Code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.v">
+  <a href="../blob/master/fpga/ks10/cpu/useq/drom.v">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.v
   </a>
 </p>
 
 <p>
   The microcode output listing is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/ks10.mcr">
+  <a href="../blob/master/fpga/ks10/cpu/useq/ks10.mcr">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/ks10.mcr
   </a>
 </p>
 
 <p>
   The microcode field definitions of the Dispatch ROM is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.vh">
+  <a href="../blob/master/fpga/ks10/cpu/useq/drom.vh">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/useq/drom.vh
   </a>
 </p>
@@ -910,7 +910,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The Pager Code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/pager.sv">
+  <a href="../blob/master/fpga/ks10/cpu/pager.sv">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/pager.sv
   </a>
 </p>
@@ -981,7 +981,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The Priority Interrupt code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/pi.v">
+  <a href="../blob/master/fpga/ks10/cpu/pi.v">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/pi.v
   </a>
 </p>
@@ -1101,7 +1101,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The RAMFILE Code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/ramfile.v">
+  <a href="../blob/master/fpga/ks10/cpu/ramfile.v">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/ramfile.v
   </a>
 </p>
@@ -1153,7 +1153,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The SCAD Code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/scad.v">
+  <a href="../blob/master/fpga/ks10/cpu/scad.v">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/scad.v
   </a>
 </p>
@@ -1247,7 +1247,7 @@ SPDX-License-Identifier: GPL-2.0
 
 <p>
   The TIMER Code is located in the repository at:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/timer.v">
+  <a href="../blob/master/fpga/ks10/cpu/timer.v">
     https://github.com/KS10FPGA/KS10FPGA/blob/master/fpga/ks10/cpu/timer.v
   </a>
 </p>
