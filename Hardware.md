@@ -154,16 +154,16 @@
 <p>
   A document that provides schematics, PWB layout information,
   Bill of Material, and Assembly Information is available from:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04.pdf">
-    https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04.pdf
+  <a href="DE10-Nano-IO_RD04.pdf">
+    DE10-Nano-IO_RD04.pdf
   </a>
 </p>
 
 <p>
   A zip file containing ExpressPCB Schematic and PWB Layout files
   is also available from:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04-order.zip">
-    https://github.com/KS10FPGA/KS10FPGA/wiki/DE10-Nano-IO_RD04-order.zip
+  <a href="DE10-Nano-IO_RD04-order.zip">
+    DE10-Nano-IO_RD04-order.zip
   </a>
 </p>
 
@@ -181,7 +181,7 @@
 </p>
 
 <p align="center">
-  <img src="https://github.com/KS10FPGA/KS10FPGA/wiki/images/hardware.png"><br>
+  <img src="images/hardware.png"><br>
   <b>KS10 FPGA Hardware Configuration</b>
 </p>
 
