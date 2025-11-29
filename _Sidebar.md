@@ -1,7 +1,9 @@
-<!---
-Copyright 2022 Rob Doyle
+<!--
+Copyright 2023 Rob Doyle
 SPDX-License-Identifier: GPL-2.0
 -->
+
+<h1>The KS10 FPGA Project</h1>
 
 <ul style="list-style: none;">
 
