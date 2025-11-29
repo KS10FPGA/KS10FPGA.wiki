@@ -636,7 +636,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="images/mem/ssram_write_timing.png">
+  <img src="images/mem/ssram_write_timing.png"><br>
   <b>MEM: SSRAM Write Cycle Timing Parameters</b>
 </p>
 
