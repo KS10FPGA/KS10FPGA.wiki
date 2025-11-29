@@ -1776,7 +1776,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="images/rpxx/la.png"><br>
+  <img src="images/rp/la.png"><br>
   <b>RP: Look Ahead Register (RPLA)</b>
 </p>
 
@@ -1898,7 +1898,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="images/rpxx/mr.png"><br>
+  <img src="images/rp/mr.png"><br>
   <b>RP: Maintenance Register (RPMR)</b>
 </p>
 
@@ -2157,7 +2157,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="images/rpxx/dt.png"><br>
+  <img src="images/rp/dt.png"><br>
   <b>RP: Drive Type Register (RPDT)</b>
 </p>
 
@@ -2264,7 +2264,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="images/rpxx/sn.png"><br>
+  <img src="images/rp/sn.png"><br>
   <b>RP: Serial Number Register (RPSN)</b>
 </p>
 
@@ -2335,7 +2335,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="images/rpxx/of.png"><br>
+  <img src="images/rp/of.png"><br>
   <b>RP: Offset Register (RPOF)</b>
 </p>
 
@@ -2535,7 +2535,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="images/rpxx/dc.png"><br>
+  <img src="images/rp/dc.png"><br>
   <b>RP: Desired Cylinder Register (RPDC)</b>
 </p>
 
@@ -2595,7 +2595,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>This register contains the current head position.</p>
 
 <p align="center">
-  <img src="images/rpxx/cc.png"><br>
+  <img src="images/rp/cc.png"><br>
   <b>RP: Current Cylinder Register (RPCC)</b>
 </p>
 
@@ -2670,7 +2670,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="images/rpxx/er2.png"><br>
+  <img src="images/rp/er2.png"><br>
   <b>RP: Error Status #2 (RPER2)</b>
 </p>
 
@@ -2974,7 +2974,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="images/rpxx/er3.png"><br>
+  <img src="images/rp/er3.png"><br>
   <b>RP: Error Status #3 (RPER3)</b>
 </p>
 
@@ -3209,7 +3209,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="images/rpxx/ec1.png"><br>
+  <img src="images/rp/ec1.png"><br>
   <b>RP: Error Position Register (RPEC1)</b>
 </p>
 
@@ -3260,7 +3260,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="images/rpxx/ec2.png"><br>
+  <img src="images/rp/ec2.png"><br>
   <b>RP: Error Pattern Register (RPEC2)</b>
 </p>
 
