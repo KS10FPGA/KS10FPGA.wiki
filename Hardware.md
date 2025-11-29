@@ -113,7 +113,7 @@
 <p>Some photographs of the KS10 FPGA Daughter Board are presented below:</p>
 
 <p align="center">
-  <img src="images/KS10_bd_side.jpg"><br>
+  <img src="images/ks10_bd_side.jpg"><br>
   <b>KS10 FPGA Hardware (Side View)</b>
 </p>
 
