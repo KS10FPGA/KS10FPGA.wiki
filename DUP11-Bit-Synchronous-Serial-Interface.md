@@ -85,29 +85,29 @@ SPDX-License-Identifier: GPL-2.0
     <tr align="center">
       <td>760302</td>
       <td>760312</td>
-      <td>RXDBUF</td>
+      <td><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-received-data-buffer-rxdbuf">RXDBUF</a></td>
       <td>Word (R/O)</td>
       <td align="left">Receiver Buffer Register</td>
     </tr>
     <tr align="center">
       <td>760302</td>
       <td>760312</td>
-      <td>PARCSR</td>
+      <td><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-parameter-controlstatus-register-parcsr">PARCSR</a></td>
       <td>Word (W/O)</td>
       <td align="left">Parameter Control/Status Register</td>
     </tr>
     <tr align="center">
       <td>760304</td>
       <td>760314</td>
-      <td>TXCSR</td>
+      <td><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-transmitter-controlstatus-register-txcsr">TXCSR</a></td>
       <td>Byte (R/W)</td>
       <td align="left">Transmitter Control/Status Register</td>
     </tr>
     <tr align="center">
       <td>760306</td>
       <td>760316</td>
-      <td>TXDBUF</td>
-    <td>Byte (R/W)</td>
+      <td><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-transmitter-data-buffer-txdbuf">TXDBUF</a></td>
+      <td>Byte (R/W)</td>
       <td align="left">Transmitter Data Buffer</td>
     </tr>
   </tbody>
