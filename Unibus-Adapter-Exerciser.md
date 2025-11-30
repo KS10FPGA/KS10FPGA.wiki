@@ -769,7 +769,6 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <table border="1" align="center">
-  <caption>UBE: Control/Status Register #2 (UBECSR2) – IO Offset o16</caption>
   <thead>
     <col width="100">
     <col width="100">
