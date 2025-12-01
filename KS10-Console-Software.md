@@ -99,7 +99,7 @@ The following table summarizes the Console Commands.
           <p>"!" without options will start a bash sub-shell</p>
           <p>"!" with options will execute the options as a program</p>
           <p>For example:</p>
-	  <ul style="list-style: none">
+	  <ul style="list-style: none;">
             <li><b>!</b> - start bash shell</li>
             <li><b>!ls -al</b> - will list a directory</li>
           </ul>
