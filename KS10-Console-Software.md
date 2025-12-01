@@ -73,7 +73,7 @@ The KS10 FPGA Console interface does not even intend to replicate the DEC KS10 C
 The following table summarizes the Console Commands.
 
 <div>
-  <div align="center">
+  <div align="center" id="user-content-toc">
     <table border="1">
       <thead>
         <col width="100">
