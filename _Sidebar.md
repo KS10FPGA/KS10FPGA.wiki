@@ -157,17 +157,18 @@ SPDX-License-Identifier: GPL-2.0
       </li>
 <!--  FPGA/RH11 -->
       <li><a href="RH11-Massbus-Controller">Massbus Controller (RH11)</a>
-              <ul style="list-style: none;">
-          <li><a href="RH11-Massbus-Controller#register-set">Register Set</a>
+      <li><a href="RH11-Massbus-Controller#rh-register-set-summary">Massbus Controller</a></li>
+      <ul style="list-style: none;">
+          <li><a href="RH11-Massbus-Controller#rh-massbuss-register-set">Register Set</a>
             <ul style="list-style: none;">
-              <li><a href="RH11-Massbus-Controller#rh11-control-and-status-1-rhcs1-register">Control/Status Register #1 (RHCS1)</a></li>
-              <li><a href="RH11-Massbus-Controller#rh11-word-count-rhwc-register">Word Count Register (RHWC)</a></li>
-              <li><a href="RH11-Massbus-Controller#rh11-bus-address-rhba-register">Bus Address Register (RHBA)</a></li>
-              <li><a href="RH11-Massbus-Controller#rh11-control-and-status-2-rhcs2-register">Control/Status Register #2 (RHCS2)</a></li>
-              <li><a href="RH11-Massbus-Controller#rh11-data-buffer-rhdb-register">Data Buffer Register (RPDB)</a></li>
+              <li><a href="RH11-Massbus-Controller#rh-control-and-status-1-rhcs1-register">Control/Status Register #1 (RHCS1)</a></li>
+              <li><a href="RH11-Massbus-Controller#rh-word-count-rhwc-register">Word Count Register (RHWC)</a></li>
+              <li><a href="RH11-Massbus-Controller#rh-bus-address-rhba-register">Bus Address Register (RHBA)</a></li>
+              <li><a href="RH11-Massbus-Controller#rh-control-and-status-2-rhcs2-register">Control/Status Register #2 (RHCS2)</a></li>
+              <li><a href="RH11-Massbus-Controller#rh-data-buffer-rhdb-register">Data Buffer Register (RPDB)</a></li>
             </ul>
           </li>
-          <li><a href="RH11-Massbus-Controller#status">FPGA Status</a></li>
+          <li><a href="RH11-Massbus-Controller#rh-status">FPGA Status</a></li>
         </ul>
       </li>
 <!--  FPGA/RP -->
