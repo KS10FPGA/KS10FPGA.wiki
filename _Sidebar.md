@@ -75,15 +75,14 @@ SPDX-License-Identifier: GPL-2.0
 <!-- FPGA/Console Interface -->
       <li><a href="Console-Interface">Console Interface</a>
         <ul style="list-style: none;">
-          <li><a href="Console-Interface#con-console-interface-bus-design">Console Interface Bus Design</a></li>
-          <li><a href="Console-Interface#con-console-interface-memory-map">Console Interface Memory Map</a></li>
-          <li><a href="Console-Interface#con-console-interface-register-set">Console Interface Register Set</a></li>
+          <li><a href="Console-Interface#con-ks10-console-interface">Console Interface Bus Design</a></li>
+          <li><a href="Console-Interface#con-ks10-interface-register-set">Console Interface Memory Map</a></li>
           <ul style="list-style: none;">
-            <li><a href="Console-Interface#con-console-address-register-conar">Console Address Register (CONAR)</a></li>
-            <li><a href="Console-Interface#con-console-data-register-condr">Console Data Register (CONDR)</a></li>
-            <li><a href="Console-Interface#con-console-instruction-register-conir">Console Instruction Register (CONIR)</a></li>
-            <li><a href="Console-Interface#con-console-controlstatus-register-concsr">Console Control/Status Register (CONCSR)</a></li>
-            <li><a href="Console-Interface#con-dz11-console-control-register-dzccr">DZ Console Control Register (DZCCR)</a></li>
+            <li><a href="Console-Interface#con-ks10-console-address-register-conar">Console Address Register (CONAR)</a></li>
+            <li><a href="Console-Interface#con-ks10-console-data-register-condr">Console Data Register (CONDR)</a></li>
+            <li><a href="Console-Interface#con-ks10-console-instruction-register-conir">Console Instruction Register (CONIR)</a></li>
+            <li><a href="Console-Interface#con-ks10-console-controlstatus-register-concsr">Console Control/Status Register (CONCSR)</a></li>
+             <li><a href="Console-Interface#con-dz11-console-control-register-dzccr">DZ Console Control Register (DZCCR)</a></li>
             <li><a href="Console-Interface#con-lp20-console-control-register-lpccr">LP Console Control Register (LPCCR)</a></li>
             <li><a href="Console-Interface#con-magtape-console-control-register-mtccr">MT Console Control Register (MTCCR)</a></li>
             <li><a href="Console-Interface#con-rp-console-control-register-rpccr">RP Console Control Register (RPCCR)</a></li>
