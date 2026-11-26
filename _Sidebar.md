@@ -273,13 +273,13 @@ SPDX-License-Identifier: GPL-2.0
           <li><a href="LP20-Printer-Controller#lp20-interrupts">LP20 Interrupts</a></li>
           <li><a href="LP20-Printer-Controller#lp20-modes">LP20 Modes</a>
             <ul style="list-style: none;">
-              <li><a href="LP20-Printer-Controller#print-mode">Print Mode</a></li>
-              <li><a href="LP20-Printer-Controller#test-mode">Test Mode</a></li>
-              <li><a href="LP20-Printer-Controller#load-davfu-mode">Load DAVFU Mode</a></li>
-              <li><a href="LP20-Printer-Controller#load-translation-ram-mode">Load Translation RAM Mode</a></li>
+              <li><a href="LP20-Printer-Controller#lp-print-mode">Print Mode</a></li>
+              <li><a href="LP20-Printer-Controller#lp-test-mode">Test Mode</a></li>
+              <li><a href="LP20-Printer-Controller#lp-load-davfu-mode">Load DAVFU Mode</a></li>
+              <li><a href="LP20-Printer-Controller#lp-load-translation-ram-mode">Load Translation RAM Mode</a></li>
             </ul>
           </li>
-          <li><a href="LP20-Printer-Controller#fpga-status">FPGA Status</a></li>
+          <li><a href="LP20-Printer-Controller#lp-fpga-status">FPGA Status</a></li>
         </ul>
       </li>
 <!-- FPGA/LP26 -->
