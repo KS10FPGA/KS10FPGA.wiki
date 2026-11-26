@@ -2267,57 +2267,8 @@ SPDX-License-Identifier: GPL-2.0
 <h2>CPU: Status</h2>
 
 <p>
-  The CPU design is very stable with the exception of the Pager.
-  At this point, it is simpler to document what does not work correctly.
+  The CPU design is very stable. There is nothing of concern for usage.
 </p>
-
-<ul>
-  <li>
-    <p>DSKCGB fails the EXTEND/EDIT instruction on the Start Significance
-      (SIGST) pattern only.
-      All other tests pass.
-    </p>
-    <p>See <a href="../issues/4">
-        https://github.com/KS10FPGA/KS10FPGA/issues/4
-      </a>
-      for additional information.
-    </p>
-  </li>
-  <li>
-    <p>DSKDA fails the BLK instruction test. The BLT instruction should
-      be interruptable and is not due to a Pager issue.
-      All other tests pass.
-    </p>
-    <p>See <a href="../issues/5">
-        https://github.com/KS10FPGA/KS10FPGA/issues/5
-      </a>
-      for additional information.
-    </p>
-  </li>
-  <li>
-    <p>DSKEB fails. The KS10 FPGA uses high-speed single-cycle memory
-      and operates at cache speeds.
-      DSKEB measures loop timing and expects to see a faster execution
-      speed with the cache enable - which doesn't occur.
-      DSKEB fails as expected. This is as intended and will not be fixed.
-    </p>
-    <p>See <a href="../issues/6">
-        https://github.com/KS10FPGA/KS10FPGA/issues/6
-      </a>
-      for additional information.
-    </p>
-  </li>
-  <li>
-    <p>DSKEA - DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC has numerous
-      failures. The pager has serious issues.
-    </p>
-  </li>
-  <li>
-    <p>DSKEC - DECSYSTEM KS10 KL-PAGING TEST has numerous failures.
-      The pager has serious issues.
-    </p>
-  </li>
-</ul>
 
 <p>The diagnostic status of the KS10 CPU is summarized below:</p>
 
