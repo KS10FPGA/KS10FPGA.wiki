@@ -284,8 +284,9 @@ SPDX-License-Identifier: GPL-2.0
       </li>
 <!-- FPGA/LP26 -->
       <li><a href="LP26-Line-Printer">LP26 Line Printer</a>
+        <li><a href="LP26-Line-Printer#lp-lp26-characteristics">Printer Characteristics</a></li>
         <ul style="list-style: none;">
-          <li><a href="LP26-Line-Printer#vertical-format-units">Vertical Format Units</a>
+          <li><a href="LP26-Line-Printer#lp-lp26-vertical-format-units">Vertical Format Units</a>
             <ul style="list-style: none;">
               <li><a href="LP26-Line-Printer#tape-controlled-vertical-format-unit-tcvfu">Tape Controlled Vertical Format Units (TCVFU)</a></li>
               <li><a href="LP26-Line-Printer#direct-access-vertical-format-unit-davfu">Direct Access Vertical Format Units (DAVFU)</a></li>
