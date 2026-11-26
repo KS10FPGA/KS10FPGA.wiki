@@ -235,7 +235,7 @@ SPDX-License-Identifier: GPL-2.0
               <li><a href="Massbus-Tape-Controller-(MT)#mt-tape-format-pdp-10-compatible-format">PDP-10 Compatible Format</a></li>
             </ul>
           </ul>
-          <li><a href="Massbus-Tape-Controller-(MT)#mt-rh11tm03tu45-sstatus">RH11/TMO3/TU45 Status</a></li>
+          <li><a href="Massbus-Tape-Controller-(MT)#mt-rh11tm03tu45-status">RH11/TMO3/TU45 Status</a></li>
         </ul>
       </li>
 <!--  FPGA/DZ11 -->
