@@ -69,7 +69,7 @@ SPDX-License-Identifier: GPL-2.0
     <col width="450">
     <tr>
       <td colspan="5" align="center"><b>CON: KS10 Interface Register Inventory</b></td>
-    </tr> 
+    </tr>
     <tr>
       <th>Address</th>
       <th>Width(Bits)</th>
@@ -420,9 +420,10 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p>
-  A write operation is performed by placing the data in the Console Data Register
-  followed by a placing an address in the Console Address Register. The operation
-  is initiated by asserting the GO bit in the Console Control/Status register.
+  A write operation is performed by placing the data in the Console Data
+  Register followed by a placing an address in the Console Address Register.
+  The operation is initiated by asserting the GO bit in the Console
+  Control/Status register.
   The operation is complete when the BUSY bit is negated. The NXD/NXM bit in the
   Console Control/Status register will be asserted if the memory of device does
   not exist.
@@ -438,10 +439,10 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p>
-   The Console Data Register is a 36-bit register that provides the data during a
-   console-initiated memory or IO write transaction. The Console Data Register also
-   receives the data that that is read during a console-initiated memory or IO read
-   transaction.
+   The Console Data Register is a 36-bit register that provides the data during
+   a console-initiated memory or IO write transaction. The Console Data
+   Register also receives the data that that is read during a
+   console-initiated memory or IO read transaction.
 </p>
 
 <p align="center">
@@ -489,7 +490,11 @@ SPDX-License-Identifier: GPL-2.0
     <col width="75">
     <col width="425">
     <tr>
-      <td colspan="5" align="center"><b>CON: KS10 Console Control/Status Register Definitions</b></td>
+      <td colspan="5" align="center">
+        <b>
+          CON: KS10 Console Control/Status Register Definitions
+        </b>
+      </td>
     </tr>
     <tr align="center">
       <th>Bit(s)</th>
@@ -518,10 +523,22 @@ SPDX-License-Identifier: GPL-2.0
       <td>0</td>
       <td align="left">
         <p>GO/Busy</p>
-        <p>When GO is asserted, this bit starts a state-machine that performs a memory or IO transaction.</p>
-        <p>BUSY (read) remains asserted until the memory or IO transaction is completed.</p>
-        <p>When the bus transaction has completed, this bit will be negated automatically.</p>
-        <p>Note: The Console Address Register and Console Data Register should not be modified when this bit is asserted.</p>
+        <p>
+          When GO is asserted, this bit starts a state-machine that performs
+          a memory or IO transaction.
+        </p>
+        <p>
+          BUSY (read) remains asserted until the memory or IO transaction is
+          completed.
+        </p>
+        <p>
+          When the bus transaction has completed, this bit will be negated
+          automatically.
+        </p>
+        <p>
+          Note: The Console Address Register and Console Data Register should
+          not be modified when this bit is asserted.
+        </p>
       </td>
     </tr>
     <tr align="center">
@@ -598,10 +615,13 @@ SPDX-License-Identifier: GPL-2.0
       <td align="left">
         <p>KS10 Execute</p>
         <p>
-	  When EXEC is asserted, the KS10 will exit the HALT State and execute the instruction in
-	  the Console Instruction Register (CONIR).
+	  When EXEC is asserted, the KS10 will exit the HALT State and execute
+           the instruction in the Console Instruction Register (CONIR).
 	</p>
-        <p>The EXEC bit is automatically cleared by the KS10 microcode once it is sampled and is always read as zero.</p>
+        <p>
+          The EXEC bit is automatically cleared by the KS10 microcode once it
+          is sampled and is always read as zero.
+        </p>
         <p>
 	  See the section entitled
           <a href="Console-Interface#controlling-the-ks10">"Controlling the KS10"</a>
@@ -645,7 +665,9 @@ SPDX-License-Identifier: GPL-2.0
       <td>0</td>
       <td align="left">
         <p>This bit generates an interrupt from the Console to the KS10.</p>
-        <p>Writing a ‘1’ will generate the interrupt; writing a '0' does nothing.</p>
+        <p>
+          Writing a ‘1’ will generate the interrupt; writing a '0' does nothing.
+        </p>
         <p>This bit is always read as zero.</p>
       </td>
     </tr>
@@ -3327,7 +3349,7 @@ SPDX-License-Identifier: GPL-2.0
   <thead>
     <col width="100">
     <col width="150">
-    <col width="500"> 
+    <col width="500">
     <tr>
       <td colspan="3" align="center"><b>CON: KS10 CTY Output Word (KS10 Memory Address 000033)</b></td>
     </tr>
