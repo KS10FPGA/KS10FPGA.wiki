@@ -173,29 +173,29 @@ SPDX-License-Identifier: GPL-2.0
 <!--  FPGA/RP -->
       <li><a href="Massbus-Disk-Controller-(RP)">Massbus Disk Controller (RP)</a>
         <ul style="list-style: none;">
-          <li><a href="Massbus-Disk-Controller-(RP)#disk-parameters">Disk Parameters</a></li>
-          <li><a href="Massbus-Disk-Controller-(RP)#disk-addressing">Disk Addressing</a></li>
-          <li><a href="Massbus-Disk-Controller-(RP)#register-set">Register Set</a>
+          <li><a href="Massbus-Disk-Controller-(RP)#rp-massbus-disk-controller-rp">Disk Parameters</a></li>
+          <li><a href="Massbus-Disk-Controller-(RP)#rp-massbus-disk-controller-implementation">Disk Addressing</a></li>
+          <li><a href="Massbus-Disk-Controller-(RP)#rp-device-registers-summary">Register Set</a>
             <ul style="list-style: none;">
-              <li><a href="Massbus-Disk-Controller-(RP)#rpxx-control-and-status-1-register-rpcs1">Disk Address Register (RPDA)</a></li>
-              <li><a href="Massbus-Disk-Controller-(RP)#rpxx-drive-status-register-rpds">Drive Status Register (RPDS)</a></li>
-              <li><a href="Massbus-Disk-Controller-(RP)#rpxx-error-1-register-rper1">Error #1 Register (RPER1)</a></li>
-              <li><a href="Massbus-Disk-Controller-(RP)#rpxx-attention-summary-register-rpas">Attention Summary Register (RPAS)</a></li>
-              <li><a href="Massbus-Disk-Controller-(RP)#rpxx-look-ahead-register-rpla">Look Ahead Register (RPLA)</a></li>
-              <li><a href="Massbus-Disk-Controller-(RP)#rpxx-maintenance-register-rpmr">Maintenance Register (RPMR)</a></li>
-              <li><a href="Massbus-Disk-Controller-(RP)#rpxx-drive-type-register-rpdt">Drive Type Register (RPDT)</a></li>
-              <li><a href="Massbus-Disk-Controller-(RP)#rpxx-serial-number-register-rpsn">Serial Number Register (RPSN)</a></li>
-              <li><a href="Massbus-Disk-Controller-(RP)#rpxx-offset-register-rpof">Offset Register (RPOF)</a></li>
-              <li><a href="Massbus-Disk-Controller-(RP)#rpxx-desired-cylinder-register-rpdc">Desired Cylinder Register (RPDC)</a></li>
-              <li><a href="Massbus-Disk-Controller-(RP)#rpxx-current-cylinder-register-rpcc">Current Cylinder Register (RPCC)</a></li>
-              <li><a href="Massbus-Disk-Controller-(RP)#rpxx-error-status-2-register-rper2">Error Status #2 Register (RPER2)</a></li>
-              <li><a href="Massbus-Disk-Controller-(RP)#rpxx-error-status-3-register-rper3">Error Status #3 Register (RPER3)</a></li>
-              <li><a href="Massbus-Disk-Controller-(RP)#rpxx-error-position-register-rpec1">Error Position Register (RPEC1)</a></li>
-              <li><a href="Massbus-Disk-Controller-(RP)#rpxx-error-pattern-register-rpec2">Error Pattern Register (RPEC2)</a></li>
+              <li><a href="Massbus-Disk-Controller-(RP)#rp-control-and-status-1-register-rpcs1">Disk Address Register (RPDA)</a></li>
+              <li><a href="Massbus-Disk-Controller-(RP)#rp-drive-status-register-rpds">Drive Status Register (RPDS)</a></li>
+              <li><a href="Massbus-Disk-Controller-(RP)#rp-error-1-register-rper1">Error #1 Register (RPER1)</a></li>
+              <li><a href="Massbus-Disk-Controller-(RP)#rp-attention-summary-register-rpas">Attention Summary Register (RPAS)</a></li>
+              <li><a href="Massbus-Disk-Controller-(RP)#rp-look-ahead-register-rpla">Look Ahead Register (RPLA)</a></li>
+              <li><a href="Massbus-Disk-Controller-(RP)#rp-maintenance-register-rpmr">Maintenance Register (RPMR)</a></li>
+              <li><a href="Massbus-Disk-Controller-(RP)#rp-drive-type-register-rpdt">Drive Type Register (RPDT)</a></li>
+              <li><a href="Massbus-Disk-Controller-(RP)#rp-serial-number-register-rpsn">Serial Number Register (RPSN)</a></li>
+              <li><a href="Massbus-Disk-Controller-(RP)#rp-offset-register-rpof">Offset Register (RPOF)</a></li>
+              <li><a href="Massbus-Disk-Controller-(RP)#rp-desired-cylinder-register-rpdc">Desired Cylinder Register (RPDC)</a></li>
+              <li><a href="Massbus-Disk-Controller-(RP)#rp-current-cylinder-register-rpcc">Current Cylinder Register (RPCC)</a></li>
+              <li><a href="Massbus-Disk-Controller-(RP)#rp-error-status-2-register-rper2">Error Status #2 Register (RPER2)</a></li>
+              <li><a href="Massbus-Disk-Controller-(RP)#rp-error-status-3-register-rper3">Error Status #3 Register (RPER3)</a></li>
+              <li><a href="Massbus-Disk-Controller-(RP)#rp-error-position-register-rpec1">Error Position Register (RPEC1)</a></li>
+              <li><a href="Massbus-Disk-Controller-(RP)#rp-error-pattern-register-rpec2">Error Pattern Register (RPEC2)</a></li>
             </ul>
           </li>
-          <li><a href="Massbus-Disk-Controller-(RP)#functions">Disk Controller Functions</a></li>
-          <li><a href="Massbus-Disk-Controller-(RP)#status">FPGA Status</a></li>
+          <li><a href="Massbus-Disk-Controller-(RP)#rp-functions">Disk Controller Functions</a></li>
+          <li><a href="Massbus-Disk-Controller-(RP)#rp-status">FPGA Status</a></li>
         </ul>
       </li>
 <!-- FPGA/MT -->
