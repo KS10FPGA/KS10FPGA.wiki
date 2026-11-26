@@ -105,31 +105,29 @@ SPDX-License-Identifier: GPL-2.0
 <!-- FPGA/CPU -->
       <li><a href="Central-Processing-Unit (CPU)">Central Processing Unit</a>
         <ul style="list-style: none;">
-          <li><a href="Central-Processing-Unit%20(CPU)#arithmetic-logic-unit-alu">Arithmetic Logic Unit (ALU)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#arithmetic-processor-flags-apr">Arithmetic Processor Flags (APR)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#backplane-bus-interface-bus">Backplane Bus Interface (BUS)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#dbm-multiplexer-dbm">DBM Multiplexer (DBM)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#dbus-multiplexer-dbus">DBUS Multiplexer (DBUS)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#byte-dispatch-disp_byte">Byte Dispatch (DISP_BYTE)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#next-instruction-dispatch-disp_ni">Next Instruction Dispatch (DISP_NI)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#page-fail--interrupt-dispatch-disp_pf">Page Fail / Interrupt Dispatch (DISP_PF)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#console-interface-intf">Console Interface (INTF)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#non-existent-device-nxd">Non-existent Device (NXD)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#non-existent-memory-nxm">Non-existent Memory (NXM)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#pager-pager">Pager (PAGER)</a></li>
-          <ul style="list-style: none;">
-            <li><a href="Pager-Problems">Pager-Problems</a></li>
-          </ul>
-          <li><a href="Central-Processing-Unit%20(CPU)#pc-flags-pcflags">PC Flags (PCFLAGS)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#priority-interrupt-pi">Priority Interrupt (PI)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#previous-context-pxct">Previous Context (PXCT)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#ram-file-ramfile">RAM File (RAMFILE)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#instruction-register-ir">Instruction Register (IR)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#step-count-adder-scad">Step Count Adder (SCAD)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#interval-timer-timer">Interval Timer (TIMER)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#readwrite-timing-timing">Read/Write Timing (TIMING)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#virtual-memory-address-vma">Virtual Memory Address (VMA)</a></li>
-          <li><a href="Central-Processing-Unit%20(CPU)#status">FPGA Status</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-arithmetic-logic-unit-alu">Arithmetic Logic Unit (ALU)</a></li>
+
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-arithmetic-processor-flags-apr">Arithmetic Processor Flags (APR)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-backplane-bus-interface-bus">Backplane Bus Interface (BUS)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-dbm-multiplexer-dbm">DBM Multiplexer (DBM)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-dbus-multiplexer-dbus">DBUS Multiplexer (DBUS)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-byte-dispatch-disp_byte">Byte Dispatch (DISP_BYTE)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-next-instruction-dispatch-disp_ni">Next Instruction Dispatch (DISP_NI)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-page-fail--interrupt-dispatch-disp_pf">Page Fail / Interrupt Dispatch (DISP_PF)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-console-interface-intf">Console Interface (INTF)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-non-existent-device-nxd">Non-existent Device (NXD)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-non-existent-memory-nxm">Non-existent Memory (NXM)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-pager-pager">Pager (PAGER)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-pc-flags-pcflags">PC Flags (PCFLAGS)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-priority-interrupt-pi">Priority Interrupt (PI)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-previous-context-pxct">Previous Context (PXCT)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-ram-file-ramfile">RAM File (RAMFILE)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-instruction-register-ir">Instruction Register (IR)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-step-count-adder-scad">Step Count Adder (SCAD)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-interval-timer-timer">Interval Timer (TIMER)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-readwrite-timing-timing">Read/Write Timing (TIMING)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-virtual-memory-address-vma">Virtual Memory Address (VMA)</a></li>
+          <li><a href="Central-Processing-Unit%20(CPU)#cpu-status">FPGA Status</a></li>
         </ul>
       </li>
 <!-- FPGA/MEM -->
