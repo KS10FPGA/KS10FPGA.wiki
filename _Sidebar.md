@@ -82,7 +82,7 @@ SPDX-License-Identifier: GPL-2.0
             <li><a href="Console-Interface#con-ks10-console-data-register-condr">Console Data Register (CONDR)</a></li>
             <li><a href="Console-Interface#con-ks10-console-instruction-register-conir">Console Instruction Register (CONIR)</a></li>
             <li><a href="Console-Interface#con-ks10-console-controlstatus-register-concsr">Console Control/Status Register (CONCSR)</a></li>
-             <li><a href="Console-Interface#con-dz11-console-control-register-dzccr">DZ Console Control Register (DZCCR)</a></li>
+            <li><a href="Console-Interface#con-dz11-console-control-register-dzccr">DZ Console Control Register (DZCCR)</a></li>
             <li><a href="Console-Interface#con-lp20-console-control-register-lpccr">LP Console Control Register (LPCCR)</a></li>
             <li><a href="Console-Interface#con-magtape-console-control-register-mtccr">MT Console Control Register (MTCCR)</a></li>
             <li><a href="Console-Interface#con-rp-console-control-register-rpccr">RP Console Control Register (RPCCR)</a></li>
@@ -106,8 +106,8 @@ SPDX-License-Identifier: GPL-2.0
             <li><a href="Console-Interface#con-ks10-firmware-version-register-fvr">Firmware Version Register (FVER)</a></li>
           </ul>
           <li><a href="Console-Interface#con-ks10-console-communications-area">Console Communications Area</a></li>
-          <li><a href="Console-Interface#con-ks10-controlling-the-ks10">Controlling the KS10</a></li>
-          <li><a href="Console-Interface#con-status">FPGA Status</a></li>
+          <li><a href="Console-Interface#con-ks10-control-interface">Controlling the KS10</a></li>
+          <li><a href="Console-Interface#con-console-status">FPGA Status</a></li>
         </ul>
       </li>
 <!-- FPGA/CPU -->
