@@ -975,7 +975,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p align="center">
-  <img src="images/cpu/pi_block.png">
+  <img src="images/cpu/pi_block.png"><br>
   <b>CPU: Priority Interrupt Block Diagram</b>
 </p>
 
