@@ -21,14 +21,17 @@
 
 <h2>The Console Software</h2>
 
-<p>The KS10 Console Application is a Linux application that is started as follows:</p>
+<p>
+  The KS10 Console Application is a Linux application that is started as
+  follows:
+</p>
 
 <p><b>$</b>&nbsp;./console<p>
 
 <p>
-  At startup and before any other initialization files are processed, the console
-  application will execute the commands the file: "ks10.ini".  If this file is missing,
-  this initialization will be elided.
+  At startup and before any other initialization files are processed, the
+  console application will execute the commands the file: "ks10.ini".  If this
+  file is missing, this initialization will be elided.
 </p>
 
 <p>usage: console [options]</p>
@@ -46,16 +49,22 @@
     <p>
       In addition to verbose debugging, this option will:
       <ul>
-        <li>Perform verbose built-in-tests (BIT) of the KS10 FPGA Interface registers.</li>
-        <li>Print the results of the initialization commands as they are executed.</li>
+        <li>
+          Perform verbose built-in-tests (BIT) of the KS10 FPGA Interface
+          registers.
+        </li>
+        <li>
+          Print the results of the initialization commands as they are
+          executed.
+        </li>
       </ul>
     <p>
   </ul>
   <b>--ini=&lt;inifile&gt;</b>
   <ul>
     <p>
-      Execute the commands in the initialization file "initfile" after startup and after the
-      commands in the file "ks10.ini" have been executed.
+      Execute the commands in the initialization file "initfile" after startup
+      and after the commands in the file "ks10.ini" have been executed.
     </p>
   </ul>
   <b>--ver[sion]</b>
@@ -192,7 +201,7 @@ SMMON CMD -
     <table border="1">
       <thead>
         <col width="130">
-        <col width="670">
+        <col width="650">
         <tr>
           <td colspan="2"><p align="center"><b>Console Commands</b></p></td>
         </tr>
@@ -434,7 +443,7 @@ SMMON CMD -
 	      </ul>
             </p>
           </ul>
-          <p>Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     <b>KS10></b> br0
     br0: breakpoint disabled
@@ -579,7 +588,7 @@ SMMON CMD -
               <p>Normally the KS10 traps should be enabled.</p>
             </ul>
           </ul>
-          <p>Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     SMMON CMD - ^E
     <b>KS10></b> cpu --halt
@@ -658,18 +667,7 @@ SMMON CMD -
             When a <i>length</i> parameter is provided, the command will
             disassmble the number of instructions specified.
           </p>
-          <p>Example:</p>
-          <ul>
-            <p>
-	      <b>KS10></b>&nbsp;<u>dasm 020020 20</u>
-	      <ul>
-		This command will disassemble and print the contents of the
-		memory beginnning at address 020020 (octal) for a length of
-                20 (octal) instructions.
-	      </ul>
-            </p>
-          </ul>
-          <p>Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     <b>KS10></b> dasm 020020 20
     KS10: Memory disassembly:
@@ -809,7 +807,7 @@ SMMON CMD -
               </p>
 	    </ul>
           </ul>
-          <p>Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     <b>KS10></b> dup config
     DUPCCR                    : 0x00000d00
@@ -847,7 +845,7 @@ SMMON CMD -
               <p>Print the DUP11 registers.</p>
             </ul>
 	  </ul>
-          <p>Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     <b>KS10></b> dup dump
     KS10: Register Dump
@@ -879,7 +877,7 @@ SMMON CMD -
               <p>Print the DUP11 registers.</p>
             </ul>
 	  </ul>
-          <p>Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     <b>KS10></b> dup stat
     KS10: Register Dump
@@ -896,9 +894,9 @@ SMMON CMD -
         <td align="left">
           <p><b>DZ11 Interface</b></p>
           <p>
-            The "dz" command provides an interface to to configure and test
+            The "dz" command provides an interface to configure and test
             the DZ11 device.
-          </p>
+         </p>
           <p>Usage: dz [--help] &lt;command&gt; [&lt;options&gt;]</p>
           <p>Valid commands are:</p>
 	  <ul>
@@ -970,7 +968,7 @@ SMMON CMD -
               This command will print the DZ11 configuration.
             </ul>
 	  </ul>
-          <p>Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     <b>KS10></b> dz conf
     CO = Carrier Sense
@@ -1011,7 +1009,7 @@ SMMON CMD -
               <p>This command will dump the DZ11 registers.</p>
             </ul>
 	  </ul>
-          <p>Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     <b>KS10></b> dz stat
     KS10: dz register dump
@@ -1082,7 +1080,7 @@ SMMON CMD -
               <p>This will echo characters typed on line 2 back to line 2.</p>
             </ul>
           </ul>
-          <p>Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     <b>KS10></b> dz test --echo 2
     Characters typed on TTY2 should echo back to TTY2.
@@ -1234,39 +1232,260 @@ SMMON CMD -
             </span>
           </p>
           <p>Usage: hs [--help]</p>
-          <p>The "hs" command prints the contents of the "Halt Status Block".</p>
+          <p>
+            The "hs" command prints the contents of the "Halt Status Block".
+          </p>
           <p>This command accepts no arguments.</p>
-          <p>Transcript:</p>
-          <pre align="left">
-    <b>KS10></b> hs
-    KS10: Halt Cause: Console Halt. (PC=021630)
-          Halt Status Block Address is 376000
-          PC  is 000000021630     HR  is 702300000100
-          MAG is 377777777777     ONE is 000000000001
-          AR  is 000000000100     ARX is 000000000001
-          BR  is 000000376000     BRX is 774777000047
-          EBR is 000000000000     UBR is 400000000000
-          MSK is 777777777777     FLG is 000000000000
-          PI  is 000000000000     X1  is 000001000001
-          TO  is 045201776700     T1  is 000000000002
-          VMA is 140000021630
-          </pre>
         </td>
       </tr>
 <!--- lp command -->
       <tr>
         <td style="vertical-align:top" align="center"><b>lp</b></td>
         <td align="left">
-          <p><b>Line Printer Interface</b></p>
+          <p><b>LP20/LP26 Line Printer Interface</b></p>
+          <p>
+            The "lp" command provides an interface to configure and test
+            the LP20 printer controller and the LP26 printer device.
+          </p>
+          <p>Usage: lp [--help] &lt;command&gt; [&lt;options&gt;]</p>
+          <p>Valid commands are:</p>
+	  <ul>
+	    <b>conf[ig]</b>
+            <ul>
+              <p>
+		The <b>"lp conf[ig]"</b> command allows the
+		LP20/LP26 configuration to be examined or modified.
+	      </p>
+	      <p>See <b>"lp config --help"</b></p>
+            </ul>
+            <b>dump</b>
+            <ul>
+	      <p>
+		The <b>"lp dump"</b> command will dump the LP20
+		registers for debugging purposes.
+	      </p>
+	      <p>See <b>"lp dump --help"</b></p>
+            </ul>
+            <b>prin[t]</b>
+            <ul>
+	      <p>
+		The <b>"lp prin[t]"</b> command will print a file to the LP26.
+	      </p>
+	      <p>See <b>"lp print[t] --help"</b></p>
+            </ul>
+            <b>stat[us]</b>
+            <ul>
+	      <p>
+		The <b>"lp stat[us]"</b> command will dump the LP20
+		registers for debugging purposes.
+	      </p>
+	      <p>See <b>"lp stat[us] --help"</b></p>
+            </ul>
+          </ul>
         </td>
       </tr>
-<!--- mr command -->
+<!--- lp config command -->
+      <tr>
+        <td style="vertical-align:top" align="center"><b>lp conf[ig]</b></td>
+        <td align="left">
+          <p><b>LP20/LP26 Line Printer Configuration</b></p>
+          <p>
+            The "lp config"  command allows the LP20/LP20 configuration to be
+            examined or modified.
+          </p>
+          <p>Usage: lp conf[ig] [--help] &lt;[options]&gt;</p>
+          <p>
+            With no options, this command will display the LP20/LP26
+            configuration.
+          </p>
+          <p>Valid options are:</p>
+          <ul>
+            <b>--help</b>
+            <ul>
+              <p>Print "lp config" help message and exit.</p>
+            </ul>
+            <b>--baud[rate]=&lt;speed&gt;</b>
+            <ul>
+              <p>
+                Set the baudrate for the serial printer. Valid baud rate are:
+              </p>
+              <ul>
+                <p>
+                  50, 75, 110, 134.5, 150, 300,
+                  600, 1200, 1800, 2000, 2400, 3600,
+                  4800, 7200, 9600, 19200, 38400, 57600,
+                  115200, 230400, 480800, 921600.
+                </p>
+              </ul>
+              <p>The default baudrate is 115200 baud.</p>
+              <p>Note: The baudrates are decimal numbers/</p>
+            </ul>
+            <b>--bits={5,&nbsp;6,&nbsp;7,&nbsp;8}</b>
+            <ul>
+              <p>
+                Sets the number of bits-per-character for the printer serial
+                port.
+              </p>
+              <p>The default is 8 bits per character.</p>
+              <p>
+                The printer will likely malfunction if the &lt;bitcnt&gt;
+                is not set to 8. Don't change this unless you know what you
+                are doing.
+              </p>
+            </ul>
+            <b>--on[line]</b>
+            <ul>
+              <p>Set printer on-line. The default is online.</p>
+            </ul>
+            <b>--off[line]</b>
+            <ul>
+              <p>Set printer off-line. The default is online.</p>
+            </ul>
+            <b>--par[ity]={no, even, odd, mark}</b>
+            <ul>
+              <p>Set the parity for the printer serial interface.<p>
+              <p>The default is no parity.</p>
+            </ul>
+            <b>--stop={1,2}</b>
+            <ul>
+              <p>
+                Set the number of stop bits for the printer serial interface.
+                Only one stop bit or two stop bits are valid.
+              </p>
+            </ul>
+            <b>--vfu={o[ptical],&nbsp;d[igital]}</b>
+            <ul>
+              <p>
+                Configure the LP26 too use the Digital Vertical Format Unit
+                (DVFU) or Optical Vertical Format Unit (OVFU).
+              </p>
+              <p>The default is to use a DVFU.</p>
+            </ul>
+          </ul>
+          <p>Example transcript</p>
+          <pre align="left">
+    <b>KS10></b> lp config
+            LPCCR                     : 0x01d90005
+            Vertical Format Unit      : Digital
+            Printer Status            : Online, 6 LPI
+            Printer Serial Config     : "9600,N,8,2,X"
+    <b>KS10></b> lp config --baud=115200 --vfu=o --offline
+    <b>KS10></b> lp config
+            LPCCR                     : 0x02590006
+            Vertical Format Unit      : Optical
+            Printer Status            : Offline, 6 LPI
+            Printer Serial Config     : "115200,N,8,2,X"
+          </pre>
+        </td>
+      </tr>
+<!--- lp dump command -->
+      <tr>
+        <td style="vertical-align:top" align="center"><b>lp dump</b></td>
+        <td align="left">
+          <p><b>LP20 Line Printer Register Dump</b></p>
+          <p>
+            The "lp dump" commmand will print the LP20 registers for debugging
+            purposes.
+          </p>
+          <p>Usage: lp dump</p>
+          <p>This command accepts no arguments.</p>
+          <p>Example transcript:</p>
+          <pre align="left">
+    <b>KS10></b> lp dump
+    KS10: Register Dump
+          UBAS: 000000404000
+          CSRA: 004200
+          CSRB: 110100
+          BAR : 004035
+          BCTR: 000000
+          PCTR: 000000
+          RAMD: 010000
+          CCTR: 000000
+          CBUF: 000012
+          CKSM: 000305
+          PDAT: 000012
+          LPCCR: 0x02590005
+          </pre>
+        </td>
+      </tr>
+<!--- lp print Command -->
+      <tr>
+        <td style="vertical-align:top" align="center"><b>lp prin[t]</b></td>
+        <td align="left">
+          <p><b>Print a file on the LP26</b></p>
+          <p>
+            The "lp print"  command will print a file on the LP26 printer
+            as it is currently configured.
+          </p>
+          <p>Usage: lp print &lt;filename&gt;<p>
+          <p>Example transcript:</p>
+          <pre align="left">
+    <b>KS10></b> lp print ks10.ini
+    <b>KS10></b>
+        </td>
+      </tr>
+<!--- lp stat command -->
+      <tr>
+        <td style="vertical-align:top" align="center"><b>lp stat[us]</b></td>
+        <td align="left">
+          <p><b>LP20 Line Printer Register Dump</b></p>
+          <p>
+            The "lp stat" commmand will print the LP20 registers for debugging
+            purposes.
+          </p>
+          <p>Usage: lp stat</p>
+          <p>This command accepts no arguments.</p>
+          <p>Example transcript:</p>
+          <pre align="left">
+    <b>KS10></b> lp stat
+    KS10: Register Dump
+          UBAS: 000000404000
+          CSRA: 004200
+          CSRB: 110100
+          BAR : 004035
+          BCTR: 000000
+          PCTR: 000000
+          RAMD: 010000
+          CCTR: 000000
+          CBUF: 000012
+          CKSM: 000305
+          PDAT: 000012
+          LPCCR: 0x02590005
+          </pre>
+        </td>
+      </tr>
+<!--- lp test command -->
+      <tr>
+        <td style="vertical-align:top" align="center"><b>lp test</b></td>
+        <td align="left">
+          <p><b>LP20/LP26 Line Printer Test</b></p>
+          <p>
+            The "lp test" command will test the LP20/LP26 by printing a
+            simple message.
+          </p>
+          <p>Usage: lp test</p>
+          <p>This command accepts no arguments.</p>
+          <p>Example transcript:</p>
+          <pre align="left">
+    <b>KS10></b> lp test
+    DMA 49 bytes
+    DMA Completed
+    <b>KS10></b>
+          </pre>
+          <p>The following is output on the printer serial port:</p>
+          <pre align="left">
+    Hello! Test.
+    One.  Two.  Three.  Four.  Five.
+          </pre>
+        </td>
+      </tr>
+  <!--- mr command -->
       <tr>
         <td style="vertical-align:top" align="center"><b>mr</b></td>
         <td align="left">
           <p><b>Master Reset</b></p>
           <p>The "mr" command resets KS10 and all of the peripherals.</p>
-          <p>Usage: mr [--help] [--on | --off | --status]</p>
+          <p>Usage: mr [--help] [{--on | --off | --status}]</p>
           <p>
             With no options will this command will momentarily reset the KS10
             and then allow the KS10 to begin execution from cold start.
@@ -1296,7 +1515,7 @@ SMMON CMD -
               <p>Dislay reset status.</p>
             </ul>
           </ul>
-          <p>Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     <b>KS10></b> mr
     KS10: <span style="color: #00b050">Running.</span>
@@ -1444,7 +1663,7 @@ SMMON CMD -
               TODO
             </ul>
 	  </ul>
-          <p>Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     <b>KS10></b> mt boot
     KS10: mt boot: monitor mode
@@ -1627,7 +1846,7 @@ SMMON CMD -
             The <b>"mt dump"</b> command prints a "dump" of the RH11 registers,
             the TM03 regisers, and the tape transport registgers.
           </p>
-          <p>Example Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     <b>KS10></b> mt dump
           MTCS1 = 004200 (DVA RDY FUN=No-Op)
@@ -1914,7 +2133,7 @@ SMMON CMD -
               </p>
             </ul>
           </ul>
-          <p>Example Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     <b>KS10></b> mt reset
     <b>KS10></b>
@@ -1936,7 +2155,7 @@ SMMON CMD -
           <ul>
             <p>Print "mt rewind" help.</p>
           </ul>
-          <p>Example Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     <b>KS10></b> mt erase
     KS10: Unit 0: Rewind commmand.
@@ -2022,7 +2241,7 @@ SMMON CMD -
         <td align="left">
           <p><b>Magtape Status</b></p>
           <p>The "mt stat" command prints the MT status.</p>
-          <p>Example Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     <b>KS10></b> mt stat
     KS10: MT status is 0x0100000000000000
@@ -2134,7 +2353,7 @@ SMMON CMD -
             of the tape and places the tape transport off-line. This is
             accomplished by issuing an "unload" command to the tape transport.
           </p>
-          <p>Examples Transcript:</p>
+          <p>Examples transcript:</p>
           <pre align="left">
     <b>KS10></b> mt unload
     mt unload: unit 0 unloaded.
@@ -2372,7 +2591,7 @@ SMMON CMD -
               Boot to monitor from disk unit 0 with the default addresses.
             </ul>
 	  </ul>
-          <p>Transcript:</p>
+          <p>Example transcript:</p>
          <pre align="left">
     <b>KS10></b> rp boot --unit=2 --diag
     KS10: Reading Home Block.
@@ -2567,7 +2786,7 @@ SMMON CMD -
 		  <p>TODO</p>
 	        </ul>
               </ul>
-              <p>Transcript:</p>
+              <p>Example transcript:</p>
               <pre align="left">
     <b>KS10></b> rp test --dump
     KS10: RPCS1 = 144200
@@ -2603,7 +2822,7 @@ SMMON CMD -
 		  <p>TODO</p>
 		</ul>
 	      </ul>
-              <p>Transcript:</p>
+              <p>Example transcript:</p>
               <pre align="left">
     <b>KS10></b> rp test --fifo
     KS10: RHDB FIFO test passed.
@@ -2628,7 +2847,7 @@ SMMON CMD -
 		  <p>TODO</p>
 		</ul>
 	      </ul>
-              <p>Transcript:</p>
+              <p>Example transcript:</p>
               <pre align="left">
     <b>KS10></b> rp test --init
     KS10: Disk initialization test passed.
@@ -2743,7 +2962,7 @@ SMMON CMD -
               <p>Step 3 instructions.</p>
             </ul>
           </ul>
-          <p>Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     SMMON CMD - ^E
     <b>KS10></b> cpu --halt
@@ -3004,7 +3223,7 @@ SMMON CMD -
           <p>The "zero memory" command clears all 1MW of KS10 memory.</p>
           <p>Usage: <b>zm</b></p>
           <p>This command accepts no options.</p>
-          <p>Transcript:</p>
+          <p>Example transcript:</p>
           <pre align="left">
     <b>KS10></b> dasm 2000 20
     KS10: Memory disassembly:
