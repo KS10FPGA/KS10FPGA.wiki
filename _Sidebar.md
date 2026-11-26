@@ -258,16 +258,16 @@ SPDX-License-Identifier: GPL-2.0
 <!-- FPGA/LP20 -->
       <li><a href="LP20-Printer-Controller">LP20 Printer Controller</a>
         <ul style="list-style: none;">
-          <li><a href="LP26-Line-Printer">LP20 Registers</a>
+          <li><a href="LP20-Printer-Controller#lp-lp20-registers">LP20 Registers</a>
             <ul style="list-style: none;">
-              <li><a href="LP20-Printer-Controller#controlstatus-a-register-csra">Control/Status Register A (CSRA)</a></li>
-              <li><a href="LP20-Printer-Controller#controlstatus-b-register-csrb">Control/Status Register B (CSRB)</a></li>
-              <li><a href="LP20-Printer-Controller#bus-address-register-bar">Bus Address Register (BAR)</a></li>
-              <li><a href="LP20-Printer-Controller#byte-count-register-bctr">Byte Count Register (BCTR)</a></li>
-              <li><a href="LP20-Printer-Controller#page-count-register-pctr">Page Count Register (PCTR)</a></li>
-              <li><a href="LP20-Printer-Controller#ram-data-register-ramd">RAM Data Register (RAMD)</a></li>
-              <li><a href="LP20-Printer-Controller#column-counter-register-cctr--character-buffer-register-cbuf">Column Counter Register (CCTR) / Character Buffer Register (CBUF)</a></li>
-              <li><a href="LP20-Printer-Controller#checksum-register-cksm--printer-data-register-pdat">Printer Data Register (PDAT) / Checksum Register (CKSM)</a></li>
+              <li><a href="LP20-Printer-Controller#lp-controlstatus-a-register-lpcsra">Control/Status Register A (CSRA)</a></li>
+              <li><a href="LP20-Printer-Controller#lp-controlstatus-b-register-lpcsrb">Control/Status Register B (CSRB)</a></li>
+              <li><a href="LP20-Printer-Controller#lp-bus-address-register-lpbar">Bus Address Register (BAR)</a></li>
+              <li><a href="LP20-Printer-Controller#lp-byte-count-register-lpbctr">Byte Count Register (BCTR)</a></li>
+              <li><a href="LP20-Printer-Controller#lp-page-count-register-lppctr">Page Count Register (PCTR)</a></li>
+              <li><a href="LP20-Printer-Controller#lp-ram-data-register-lpramd">RAM Data Register (RAMD)</a></li>
+              <li><a href="LP20-Printer-Controller#lp-column-counter-register-lpcctr--character-buffer-register-lpcbuf">Column Counter Register (CCTR) / Character Buffer Register (CBUF)</a></li>
+              <li><a href="LP20-Printer-Controller#lp-checksum-register-lpcksm--printer-data-register-lppdat">Printer Data Register (PDAT) / Checksum Register (CKSM)</a></li>
             </ul>
           </li>
           <li><a href="LP20-Printer-Controller#lp20-interrupts">LP20 Interrupts</a></li>
