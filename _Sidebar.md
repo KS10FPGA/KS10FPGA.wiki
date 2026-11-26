@@ -241,18 +241,18 @@ SPDX-License-Identifier: GPL-2.0
 <!--  FPGA/DZ11 -->
       <li><a href="DZ11-Terminal-Multiplexer">DZ11 Terminal Multiplexer</a>
         <ul style="list-style: none;">
-          <li><a href="DZ11-Terminal-Multiplexer#dz11-register-set">Register Set</a>
+          <li><a href="DZ11-Terminal-Multiplexer#dz-dz11-register-set">Register Set</a>
             <ul style="list-style: none;">
-              <li><a href="DZ11-Terminal-Multiplexer#dz11-control-and-status-register-csr">Control/Status Register (CSR)</a></li>
-              <li><a href="DZ11-Terminal-Multiplexer#dz11-receiver-buffer-register-rbuf">Receiver Buffer Register (RBUF)</a></li>
-              <li><a href="DZ11-Terminal-Multiplexer#dz11-line-parameter-register-lpr">Line Parameter Register (LPR)</a></li>
-              <li><a href="DZ11-Terminal-Multiplexer#dz11-transmit-control-register-tcr">Transmit Control Register (TCR)</a></li>
-              <li><a href="DZ11-Terminal-Multiplexer#dz11-modem-status-register-msr">Modem Status Register (MSR)</a></li>
-              <li><a href="DZ11-Terminal-Multiplexer#dz11-transmit-data-register-tdr">Transmit Data Register (TDR)</a></li>
+              <li><a href="DZ11-Terminal-Multiplexer#dz-control-and-status-register-dzcsr">Control/Status Register (CSR)</a></li>
+              <li><a href="DZ11-Terminal-Multiplexer#dz-receiver-buffer-register-dzrbuf">Receiver Buffer Register (RBUF)</a></li>
+              <li><a href="DZ11-Terminal-Multiplexer#dz-line-parameter-register-dzlpr">Line Parameter Register (LPR)</a></li>
+              <li><a href="DZ11-Terminal-Multiplexer#dz-transmit-control-register-dztcr">Transmit Control Register (TCR)</a></li>
+              <li><a href="DZ11-Terminal-Multiplexer#dz-modem-status-register-dzmsr">Modem Status Register (MSR)</a></li>
+              <li><a href="DZ11-Terminal-Multiplexer#dz-transmit-data-register-dztdr">Transmit Data Register (TDR)</a></li>
             </ul>
           </li>
-          <li><a href="DZ11-Terminal-Multiplexer#dz11-interrupts">DZ11 Interrupts</a></li>
-          <li><a href="DZ11-Terminal-Multiplexer#dz11-status">FPGA Status</a></li>
+          <li><a href="DZ11-Terminal-Multiplexer#dz-interrupts">DZ11 Interrupts</a></li>
+          <li><a href="DZ11-Terminal-Multiplexer#dz-status">FPGA Status</a></li>
         </ul>
       </li>
 <!-- FPGA/LP20 -->
