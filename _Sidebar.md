@@ -305,11 +305,11 @@ SPDX-License-Identifier: GPL-2.0
           </li>
           <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-dup11-registers">DUP11 Registers</a>
             <ul style="list-style: none;">
-              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-dup11-registers">DUP11 Receiver Control/Status Register (RXCSR)</a></li>
-              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-dup11-received-data-buffer-rxdbuf">DUP11 Received Data Buffer (RXDBUF)</a></li>
-              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-dup11-parameter-controlstatus-register-parcsr">DUP11 Parameter Control/Status Register (PARCSR)</a></li>
-              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-dup11-transmitter-controlstatus-register-txcsr">DUP11 Transmitter Control/Status Register (TXCSR)</a></li>
-              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-dup11-transmitter-data-buffer-txdbuf">DUP11 Transmitter Data Buffer (TXDBUF)</a></li>
+              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-receiver-controlstatus-register-rxcsr">DUP11 Receiver Control/Status Register (RXCSR)</a></li>
+              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-received-data-buffer-rxdbuf">DUP11 Received Data Buffer (RXDBUF)</a></li>
+              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-parameter-controlstatus-register-parcsr">DUP11 Parameter Control/Status Register (PARCSR)</a></li>
+              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-transmitter-controlstatus-register-txcsr">DUP11 Transmitter Control/Status Register (TXCSR)</a></li>
+              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-transmitter-data-buffer-txdbuf">DUP11 Transmitter Data Buffer (TXDBUF)</a></li>
             </ul>
           </li>
           <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-dup11-interrupts">DUP11 Interrupts</a>
