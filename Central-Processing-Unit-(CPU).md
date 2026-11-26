@@ -2344,17 +2344,11 @@ DSKCCA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (3) . . . <span style="co
 DSKCDA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (4) . . . <span style="color: #00b050">Pass</span>
 DSKCEA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (5) . . . <span style="color: #00b050">Pass</span>
 DSKCFC0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (6) . . . <span style="color: #00b050">Pass</span>
-DSKCGB0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (7) . . .   <a href="../issues/4"><span style="color: #ff0000"><u>Fail</u></span></a>
-DSKDAB0 DECSYSTEM 2020 CPU AND MEMORY RELIABILITY DIAGNOSTIC . .   <a href="../issues/5"><span style="color: #ff0000"><u>Fail</u></span></a>
-DSKEAA0 DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC  . . . . . . .   <a href="../issues/1"><span style="color: #ff0000"><u>Fail</u></span></a>
-DSKEBA0 KS10 - CACHE DIAGNOSTIC  . . . . . . . . . . . . . . . . <a href="../issues/6"><span style="color: #00b050"><u>Pass</u></span></a>
-DSKECB0 KS10 - KL-PAGING DIAGNOSTIC  . . . . . . . . . . . . . .   <a href="../issues/7"><span style="color: #ff0000"><u>Fail</u></span></a>
+DSKCGB0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (7) . . . <span style="color: #00b050">Pass</span>
+DSKDAB0 DECSYSTEM 2020 CPU AND MEMORY RELIABILITY DIAGNOSTIC . .   <a href="../issues/36"><span style="color: #00b050"><u>Pass</u></span></a>
+DSKEAA0 DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC  . . . . . . . <span style="color: #00b050">Pass</span>
+DSKEBA0 KS10 - CACHE DIAGNOSTIC  . . . . . . . . . . . . . . . .   <a href="../issues/37"><span style="color: #00b050"><u>Pass</u></span></a>
+DSKECB0 KS10 - KL-PAGING DIAGNOSTIC  . . . . . . . . . . . . . .   <a href="../issues/38"><span style="color: #00b050"><u>Pass</u></span></a>
 DSKFAA0 DECSYSTEM 2020 INSTRUCTION TIMING DIAGNOSTIC . . . . . . <span style="color: #00b050">Pass</span>
 
 </pre>
-
-<p>
-  Click on the underlined <span style="color: #00b050"><u>Pass</u></span>/<span style="color: #ff0000"><u>Fail</u></span>
-  issues links in the table above for more information regarding status.
-</p>
-
