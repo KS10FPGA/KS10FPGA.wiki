@@ -199,43 +199,44 @@ SPDX-License-Identifier: GPL-2.0
         </ul>
       </li>
 <!-- FPGA/MT -->
-      <li><a href="Massbus-Tape-Controller-(MT)#tm03tu77-mt-tape-simulator">Massbus Tape Controller (MT)</a>
+      <li><a href="Massbus-Tape-Controller-(MT)mt-massbus-tape-controller-mt">Massbus Tape Controller (MT)</a>
         <ul style="list-style: none;">
-          <li><a href="Massbus-Tape-Controller-(MT)#device-registers-summary">Device Registers Summary</a></li>
-          <li><a href="Massbus-Tape-Controller-(MT)#register-set">Register Set</a>
+          <li><a href="Massbus-Tape-Controller-(MT)#mt-device-registers-summary">Device Registers Summary</a></li>
+          <li><a href="Massbus-Tape-Controller-(MT)#mt-register-set">Register Set</a>
             <ul style="list-style: none;">
               <li><a href="Massbus-Tape-Controller-(MT)#mt-control-and-status-1-register-mtcs1">Control and Status Register #1 (MTCS1)</a></li>
-              <li><a href="RH11-Massbus-Controller#rh11-word-count-rhwc-register">Word Count Register (MTWC)</a></li>
-              <li><a href="RH11-Massbus-Controller#rh11-bus-address-rhba-register">Bus Address Register (MTBA)</a></li>
+
+              <li><a href="RH11-Massbus-Controller#rh-word-count-rhwc-register">Word Count Register (MTWC)</a></li>
+              <li><a href="RH11-Massbus-Controller#rh-bus-address-rhba-register">Bus Address Register (MTBA)</a></li>
               <li><a href="Massbus-Tape-Controller-(MT)#mt-frame-count-register-mtfc">Frame Count Register (MTFC)</a></li>
-              <li><a href="RH11-Massbus-Controller#rh11-control-and-status-2-rhcs2-register">Control and Status Register #2 (MTCS2)</a></li>
+              <li><a href="RH11-Massbus-Controller#rh-control-and-status-2-rhcs2-register">Control and Status Register #2 (MTCS2)</a></li>
               <li><a href="Massbus-Tape-Controller-(MT)#mt-drive-status-register-mtds">Drive Status Register (MTDS)</a></li>
               <li><a href="Massbus-Tape-Controller-(MT)#mt-error-register-mter">Error Register (MTER)</a></li>
               <li><a href="Massbus-Tape-Controller-(MT)#mt-attention-summary-register-mtas">Attention Summary Register (MTAS)</a></li>
               <li><a href="Massbus-Tape-Controller-(MT)#mt-character-check-register-mtcc">Check Character Register (MTCC)</a></li>
-              <li><a href="RH11-Massbus-Controller#rh11-data-buffer-rhdb-register">Data Buffer Register (MTDB)</a></li>
+              <li><a href="RH11-Massbus-Controller#rh-data-buffer-rhdb-register">Data Buffer Register (MTDB)</a></li>
               <li><a href="Massbus-Tape-Controller-(MT)#mt-maintenance-register-mtmr">Maintenance Register (MTMR)</a></li>
               <li><a href="Massbus-Tape-Controller-(MT)#mt-drive-type-register-mtdt">Drive Type Register (MTDT)</a></li>
               <li><a href="Massbus-Tape-Controller-(MT)#mt-serial-number-register-mtsn">Serial Number Register (MTSN)</a></li>
               <li><a href="Massbus-Tape-Controller-(MT)#mt-tape-control-register-mttc">Tape Control Register (MTTC)</a></li>
             </ul>
           </li>
-          <li><a href="Massbus-Tape-Controller-(MT)#functions">Functions</a></li>
+          <li><a href="Massbus-Tape-Controller-(MT)mt-#functions">Functions</a></li>
           <li><a href="Massbus-Tape-Controller-(MT)#mt-data-interface-register-mtdir">MT Data Interface Register (MTDIR)</a></li>
-          <li><a href="Massbus-Tape-Controller-(MT)#timing-parameters">Timing Parameters</a></li>
-          <li><a href="Massbus-Tape-Controller-(MT)#console-processor-software">Console Processor Software</a></li>
+          <li><a href="Massbus-Tape-Controller-(MT)#mt-timing-parameters">Timing Parameters</a></li>
+          <li><a href="Massbus-Tape-Controller-(MT)#mt-console-processor-software">Console Processor Software</a></li>
           <ul style="list-style: none;">
-            <li><a href="Massbus-Tape-Controller-(MT)#beginning-of-tape-bot">Beginning of Tape (BOT)</a></li>
-            <li><a href="Massbus-Tape-Controller-(MT)#end-of-tape-eot">End of Tape (EOT)</a></li>
-            <li><a href="Massbus-Tape-Controller-(MT)#tape-formatting">PDP-10 Tape Formatting</a></li>
+            <li><a href="Massbus-Tape-Controller-(MT)#mt-beginning-of-tape-bot">Beginning of Tape (BOT)</a></li>
+            <li><a href="Massbus-Tape-Controller-(MT)#mt-end-of-tape-eot">End of Tape (EOT)</a></li>
+            <li><a href="Massbus-Tape-Controller-(MT)#mt-tape-formatting">PDP-10 Tape Formatting</a></li>
             <ul style="list-style: none;">
-              <li><a href="Massbus-Tape-Controller-(MT)#pdp-10-core-dump-format">PDP-10 Core Dump Format</a></li>
-              <li><a href="Massbus-Tape-Controller-(MT)#pdp-10-seven-track-format">PDP-10 Seven Track Format</a></li>
-              <li><a href="Massbus-Tape-Controller-(MT)#pdp-10-ascii-format">PDP-10 ASCII Format</a></li>
-              <li><a href="Massbus-Tape-Controller-(MT)#pdp-10-compatible-format">PDP-10 Compatible Format</a></li>
+              <li><a href="Massbus-Tape-Controller-(MT)#mt-tape-format-pdp-10-core-dump-format">PDP-10 Core Dump Format</a></li>
+              <li><a href="Massbus-Tape-Controller-(MT)#mt-tape-format-pdp-10-seven-track-format">PDP-10 Seven Track Format</a></li>
+              <li><a href="Massbus-Tape-Controller-(MT)#mt-tape-format-pdp-10-ascii-format">PDP-10 ASCII Format</a></li>
+              <li><a href="Massbus-Tape-Controller-(MT)#mt-tape-format-pdp-10-compatible-format">PDP-10 Compatible Format</a></li>
             </ul>
           </ul>
-          <li><a href="Massbus-Tape-Controller-(MT)#status">Status</a></li>
+          <li><a href="Massbus-Tape-Controller-(MT)#mt-rh11tm03tu45-sstatus">RH11/TMO3/TU45 Status</a></li>
         </ul>
       </li>
 <!--  FPGA/DZ11 -->
