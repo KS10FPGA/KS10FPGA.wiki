@@ -87,12 +87,14 @@ SPDX-License-Identifier: GPL-2.0
             <li><a href="Console-Interface#con-magtape-console-control-register-mtccr">MT Console Control Register (MTCCR)</a></li>
             <li><a href="Console-Interface#con-rp-console-control-register-rpccr">RP Console Control Register (RPCCR)</a></li>
             <li><a href="Console-Interface#con-dup11-console-control-register-dupccr">DUP Console Control Register (DUPCCR)</a></li>
-            <li><a href="Console-Interface#con-kmc11-console-control-register-kmcccr">KMC Console Control Register (KMCCCR)</a></li>
-            <li><a href="Console-Interface#con-instruction-trace-register-itr">Instruction Trace Register (ITR)</a></li>
+            <li><a href="Console-Interface#con-kmc11-console-register-kmcccr">KMC Console Control Register (KMCCCR)</a></li>
+            <li><a href="Console-Interface#con-ks10-breakpoint-address-registers-brar03">KS10 Breakpoint Address Registers (BRAR[0:3])</a></li>
+            <li><a href="Console-Interface#con-ks10-breakpoint-mask-registers-brmr03">KS10 Breakpoint Mask Registers (BRMR[0:3])</a></li>
+            <li><a href="Console-Interface#con-ks10-instruction-trace-register-itr">Instruction Trace Register (ITR)</a></li>
             <li><a href="Console-Interface#con-pc-and-ir-pcir-registers">Program Counter and Instruction Register (PCIR)</a></li>
-            <li><a href="Console-Interface#con-mt-data-interface-register">MT Data Interface Register (MTDIR)</a></li>
-            <li><a href="Console-Interface#con-mt-debug-register">MT Debug Register (MTDEBUG)</a></li>
-            <li><a href="Console-Interface#con-rp-debug-register">RP Debug Register (RPDEBUG)</a></li>
+            <li><a href="Console-Interface#con-mt-data-interface-register-mtdir">MT Data Interface Register (MTDIR)</a></li>
+            <li><a href="Console-Interface#con-mt-debug-register-mtdebug">MT Debug Register (MTDEBUG)</a></li>
+            <li><a href="Console-Interface#con-rp-debug-register-rpdebug">RP Debug Register (RPDEBUG)</a></li>
             <li><a href="Console-Interface#con-breakpoint-address-register-brar">Breakpoint Address Register #0 (BRAR0)</a></li>
             <li><a href="Console-Interface#con-breakpoint-mask-register-brmr">Breakpoint Mask Register #0 (BRMR0)</a></li>
             <li><a href="Console-Interface#con-breakpoint-address-register-brar">Breakpoint Address Register #1 (BRAR1)</a></li>
@@ -101,9 +103,10 @@ SPDX-License-Identifier: GPL-2.0
             <li><a href="Console-Interface#con-breakpoint-mask-register-brmr">Breakpoint Mask Register #2 (BRMR2)</a></li>
             <li><a href="Console-Interface#con-breakpoint-address-register-brar">Breakpoint Address Register #3 (BRAR3)</a></li>
             <li><a href="Console-Interface#con-breakpoint-mask-register-brmr">Breakpoint Mask Register #3 (BRMR3)</a></li>
-            <li><a href="Console-Interface#con-firmware-version-register-fvr">Firmware Version Register (FVER)</a></li>
+            <li><a href="Console-Interface#con-ks10-firmware-version-register-fvr">Firmware Version Register (FVER)</a></li>
           </ul>
-          <li><a href="Console-Interface#con-controlling-the-ks10">Controlling the KS10</a></li>
+          <li><a href="Console-Interface#con-ks10-console-communications-area">Console Communications Area</a></li>
+          <li><a href="Console-Interface#con-ks10-controlling-the-ks10">Controlling the KS10</a></li>
           <li><a href="Console-Interface#con-status">FPGA Status</a></li>
         </ul>
       </li>
