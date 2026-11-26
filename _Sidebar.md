@@ -145,7 +145,7 @@ SPDX-License-Identifier: GPL-2.0
           <li><a href="IO-Bus-Bridge#uba-register-set">Register Set</a>
             <ul style="list-style: none;">
               <li><a href="IO-Bus-Bridge#uba-status-register-ubasr">Control/Status Register (CSR)</a></li>
-              <li><a href="IO-Bus-Bridge#uba-maintenance-register">Maintenance Register (MR)</a></li>
+              <li><a href="IO-Bus-Bridge#uba-maintenance-register-ubamr">Maintenance Register (MR)</a></li>
             </ul>
           </li>
           <li><a href="IO-Bus-Bridge#uba-address-translation-paging">IO Address Translation (Paging)</a></li>
