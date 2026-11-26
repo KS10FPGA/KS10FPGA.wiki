@@ -71,7 +71,7 @@ SPDX-License-Identifier: GPL-2.0
     <col width="250">
     <tr>
       <td colspan="6" align="center"><b>RH: Configuration</b></td>
-    </tr> 
+    </tr>
     <tr>
       <th>Device</th>
       <th>UBA</th>
@@ -147,7 +147,7 @@ SPDX-License-Identifier: GPL-2.0
     <col width="450">
     <tr>
       <td colspan="4" align="center"><b>RH: Device Registers</b></td>
-    </tr> 
+    </tr>
     <tr>
       <th>Unibus<br>Address</th>
       <th>Register<br>Name</th>
@@ -228,7 +228,7 @@ SPDX-License-Identifier: GPL-2.0
     <col width="300">
     <tr>
       <td colspan="5" align="center"><b>RH: Massbus Register Address Cross Reference</b></td>
-    </tr> 
+    </tr>
     <tr>
       <th>Reg # (octal)</th>
       <th>RP Register Name</th>
@@ -380,7 +380,7 @@ SPDX-License-Identifier: GPL-2.0
     <col width="450">
     <tr>
       <td colspan="4" align="center"><b>RH: Control and Status Register #1 (RHCS1) – IO Address 776700/772440</b></td>
-    </tr> 
+    </tr>
     <tr>
       <th>Bit(s)</th>
       <th>Mnemonic</th>
@@ -640,7 +640,7 @@ SPDX-License-Identifier: GPL-2.0
     <col width="450">
     <tr>
       <td colspan="4" align="center"><b>RH: Word Count Register (RHWC) – IO Address 776702/772442</b></td>
-    </tr> 
+    </tr>
     <tr>
       <th>Bit(s)</th>
       <th>Mnemonic</th>
@@ -699,7 +699,7 @@ SPDX-License-Identifier: GPL-2.0
     <col width="450">
     <tr>
       <td colspan="4" align="center"><b>RH: Bus Address Register (RHBA) – IO Address 776704/772444</b></td>
-    </tr> 
+    </tr>
     <tr>
       <th>Bit(s)</th>
       <th>Mnemonic</th>
@@ -778,7 +778,7 @@ SPDX-License-Identifier: GPL-2.0
     <col width="450">
     <tr>
       <td colspan="4" align="center"><b>RH: Control and Status Register #2 (RHCS2) – IO Address 776710/772450</b></td>
-    </tr> 
+    </tr>
     <tr>
       <th>Bit(s)</th>
       <th>Mnemonic</th>
@@ -1174,7 +1174,7 @@ SPDX-License-Identifier: GPL-2.0
     <col width="450">
     <tr>
       <td colspan="4" align="center"><b>RH: Data Buffer Register (RHDB) – IO Address 776722/772462</b></td>
-    </tr> 
+    </tr>
     <tr>
       <th>Bit(s)</th>
       <th>Mnemonic</th>
@@ -1297,7 +1297,7 @@ DSRMB   DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC <span style="co
 </pre>
 
 <p>
-  \* This includes expected failures because the RP06 Diagnostic Mode is not
+  * This includes expected failures because the RP06 Diagnostic Mode is not
   implemented. The RP06 Diagnostic Mode is only used by the diagnostic program
   and is not required for any of the Monitor programs.
   See <a href="https://github.com/KS10FPGA/KS10FPGA/issues/8">
