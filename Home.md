@@ -8,7 +8,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>The Digital Equipment Corporation (DEC) KS10 was a low cost implementation
   of the popular PDP-10 mainframe computer.
   I learned to how to program computers while typing on a VT52 on the
-  Penn State KA10 - and I’ve always wanted to own a PDP-10.
+  Penn State KA10 - and Iâ€™ve always wanted to own a PDP-10.
   That'll never happen, but maybe I can build my own...
 </p>
 
@@ -159,11 +159,11 @@ DSKCCA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (3) . . . . . . . . . . .
 DSKCDA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (4) . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKCEA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (5) . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKCFC0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (6) . . . . . . . . . . . <span style="color: #00b050">Pass</span>
-DSKCGB0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (7) . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/issues/4">Fail</a>
+DSKCGB0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (7) . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKDAB0 DECSYSTEM 2020 CPU AND MEMORY RELIABILITY DIAGNOSTIC . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/issues/5">Fail</a>
-DSKEAA0 DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC  . . . . . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/issues/1">Fail</a>
+DSKEAA0 DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC  . . . . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKEBA0 KS10 - CACHE DIAGNOSTIC  . . . . . . . . . . . . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/issues/6">Pass*</a>
-DSKECB0 KS10 - KL-PAGING DIAGNOSTIC  . . . . . . . . . . . . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/issues/7">Fail</a>
+DSKECB0 KS10 - KL-PAGING DIAGNOSTIC  . . . . . . . . . . . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKFAA0 DECSYSTEM 2020 INSTRUCTION TIMING DIAGNOSTIC . . . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSDUAB0 DSDUA DECSYSTEM 2020 DUP-11 DIAGNOSTICS  . . . . . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSDZAB0 DECSYSTEM 2020 DZ11 ASYNC. LINE MUX DIAGNOSTICS (DSDZA). . . . . . . . . <span style="color: #00b050">Pass</span>
@@ -182,15 +182,23 @@ DSTUB   DECSYSTEM 2020 RH11-TM02/03-TU16/TU45/TU77 RELIABILITY DIAGNOSTIC(DSTUB)
 DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ] . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 </pre>
 
-<p>* This includes expected failures because the cache is not implemented.
+<p>
+  * This includes expected failures because the cache is not implemented.
   The FPGA main memory uses very fast Synchronous SRAM that can perform
   reads and writes in a single CPU clock cycle - just like a cache.
 </p>
 
-<p>** This includes expected failures because parts of the RP06
+<p> 
+  ** This includes expected failures because parts of the RP06
   Diagnostic Mode is not implemented.
   The RP06 Diagnostic Mode is only used by the diagnostic program
   and is not required for any of the Monitor programs.
+</p>
+
+<p>
+  *** This includes expected failures because the DSKEC KL-PAGING
+  DIAGNOSTIC mode detects mis-protected page failures that were
+  allowed by the extended address range.
 </p>
 
 <h2>DEC KS10 Documentation</h1>
