@@ -312,7 +312,7 @@ SPDX-License-Identifier: GPL-2.0
               <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-transmitter-data-buffer-txdbuf">DUP11 Transmitter Data Buffer (TXDBUF)</a></li>
             </ul>
           </li>
-          <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-dup11-interrupts">DUP11 Interrupts</a>
+          <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-interrupts">DUP11 Interrupts</a>
             <ul style="list-style: none;">
               <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-receiver-interrupt">Receiver Interrupt</a></li>
               <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-transmitter-interrupt">Transmitter Interrupt</a></li>
