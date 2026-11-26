@@ -760,7 +760,7 @@ SPDX-License-Identifier: GPL-2.0
 </p>
 
 <p>
-  The DAVFU memory can be cleared (and the DAVFU made "Not Ready" by
+  The DAVFU memory can be cleared (and the DAVFU made "Not Ready") by
   any of the following methods:
   <ol>
     <li>Sending two Start Load Codes, or</li>
