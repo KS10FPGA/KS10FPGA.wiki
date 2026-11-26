@@ -43,7 +43,7 @@ SPDX-License-Identifier: GPL-2.0
 <p>The block diagram of the KS10 FPGA System is illustrated below:</p>
 
 <p align="center">
-  <img src="images/KS10blk.png"/><br>
+  <img src="images/ks10blk.png"/><br>
   <b>KS10: FPGA Block Diagram</b>
 </p>
 
