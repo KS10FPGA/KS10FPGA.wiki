@@ -132,10 +132,11 @@ SPDX-License-Identifier: GPL-2.0
 <!-- FPGA/MEM -->
       <li><a href="Memory-Controller-and-Memory">Memory Controller and Memory</a>
         <ul style="list-style: none;">
-          <li><a href="Memory-Controller-and-Memory#memory-controller-register-set">Memory Controller Register Set</a></li>
-          <li><a href="Memory-Controller-and-Memory#memory-status-register-msr">Memory Status Register</a></li>
-          <li><a href="Memory-Controller-and-Memory#ssram-memory-interface">SSRAM Memory Interface</a></li>
-          <li><a href="Memory-Controller-and-Memory#status">FPGA Status</a></li>
+          <li><a href="Memory-Controller-and-Memory#mem-adp-modifications-to-memory-controller">ADP Modifications to Memory Controller</a></li>
+          <li><a href="Memory-Controller-and-Memory#mem-memory-controller-register-set">Memory Controller Register Set</a></li>
+          <li><a href="Memory-Controller-and-Memory#mem-memory-status-register-msr">Memory Status Register</a></li>
+          <li><a href="Memory-Controller-and-Memory#mem-ssram-memory-interface">SSRAM Memory Interface</a></li>
+          <li><a href="Memory-Controller-and-Memory#mem-status">FPGA Status</a></li>
         </ul>
       </li>
 <!-- FPGA/UBA -->
