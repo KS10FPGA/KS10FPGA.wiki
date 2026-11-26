@@ -205,7 +205,6 @@ SPDX-License-Identifier: GPL-2.0
           <li><a href="Massbus-Tape-Controller-(MT)#mt-register-set">Register Set</a>
             <ul style="list-style: none;">
               <li><a href="Massbus-Tape-Controller-(MT)#mt-control-and-status-1-register-mtcs1">Control and Status Register #1 (MTCS1)</a></li>
-
               <li><a href="RH11-Massbus-Controller#rh-word-count-rhwc-register">Word Count Register (MTWC)</a></li>
               <li><a href="RH11-Massbus-Controller#rh-bus-address-rhba-register">Bus Address Register (MTBA)</a></li>
               <li><a href="Massbus-Tape-Controller-(MT)#mt-frame-count-register-mtfc">Frame Count Register (MTFC)</a></li>
