@@ -297,28 +297,28 @@ SPDX-License-Identifier: GPL-2.0
 <!-- FPGA/DUP11 -->
       <li><a href="DUP11-Bit-Synchronous-Serial-Interface">DUP11 Bit Synchronous Serial Interface</a>
         <ul style="list-style: none;">
-          <li><a href="DUP11-Bit-Synchronous-Serial-Interface#synchronous-serial-protocols">Synchronous Serial Protocols</a>
+          <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-synchronous-serial-protocols">Synchronous Serial Protocols</a>
             <ul style="list-style: none;">
-              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#sdlcadccp-protocol">SDLC/ADCCP Protocol</a></li>
-              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#ddcmpbisync-protocol">DDCMP/BISYNC Protocol</a></li>
+              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-sdlcadccp-protocol">SDLC/ADCCP Protocol</a></li>
+              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-ddcmpbisync-protocol">DDCMP/BISYNC Protocol</a></li>
             </ul>
           </li>
-          <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup11-registers">DUP11 Registers</a>
+          <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-dup11-registers">DUP11 Registers</a>
             <ul style="list-style: none;">
-              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup11-registers">DUP11 Receiver Control/Status Register (RXCSR)</a></li>
-              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup11-received-data-buffer-rxdbuf">DUP11 Received Data Buffer (RXDBUF)</a></li>
-              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup11-parameter-controlstatus-register-parcsr">DUP11 Parameter Control/Status Register (PARCSR)</a></li>
-              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup11-transmitter-controlstatus-register-txcsr">DUP11 Transmitter Control/Status Register (TXCSR)</a></li>
-              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup11-transmitter-data-buffer-txdbuf">DUP11 Transmitter Data Buffer (TXDBUF)</a></li>
+              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-dup11-registers">DUP11 Receiver Control/Status Register (RXCSR)</a></li>
+              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-dup11-received-data-buffer-rxdbuf">DUP11 Received Data Buffer (RXDBUF)</a></li>
+              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-dup11-parameter-controlstatus-register-parcsr">DUP11 Parameter Control/Status Register (PARCSR)</a></li>
+              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-dup11-transmitter-controlstatus-register-txcsr">DUP11 Transmitter Control/Status Register (TXCSR)</a></li>
+              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-dup11-transmitter-data-buffer-txdbuf">DUP11 Transmitter Data Buffer (TXDBUF)</a></li>
             </ul>
           </li>
-          <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup11-interrupts">DUP11 Interrupts</a>
+          <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-dup11-interrupts">DUP11 Interrupts</a>
             <ul style="list-style: none;">
-              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#receiver-interrupt">Receiver Interrupt</a></li>
-              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#transmitter-interrupt">Transmitter Interrupt</a></li>
+              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-receiver-interrupt">Receiver Interrupt</a></li>
+              <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-transmitter-interrupt">Transmitter Interrupt</a></li>
             </ul>
           </li>
-          <li><a href="DUP11-Bit-Synchronous-Serial-Interface#fpga-status">FPGA Status</a></li>
+          <li><a href="DUP11-Bit-Synchronous-Serial-Interface#dup-fpga-status">FPGA Status</a></li>
         </ul>
       </li>
 <!-- FPGA/KMC11 -->
