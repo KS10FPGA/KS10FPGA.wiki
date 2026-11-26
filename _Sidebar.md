@@ -95,14 +95,6 @@ SPDX-License-Identifier: GPL-2.0
             <li><a href="Console-Interface#con-mt-data-interface-register-mtdir">MT Data Interface Register (MTDIR)</a></li>
             <li><a href="Console-Interface#con-mt-debug-register-mtdebug">MT Debug Register (MTDEBUG)</a></li>
             <li><a href="Console-Interface#con-rp-debug-register-rpdebug">RP Debug Register (RPDEBUG)</a></li>
-            <li><a href="Console-Interface#con-breakpoint-address-register-brar">Breakpoint Address Register #0 (BRAR0)</a></li>
-            <li><a href="Console-Interface#con-breakpoint-mask-register-brmr">Breakpoint Mask Register #0 (BRMR0)</a></li>
-            <li><a href="Console-Interface#con-breakpoint-address-register-brar">Breakpoint Address Register #1 (BRAR1)</a></li>
-            <li><a href="Console-Interface#con-breakpoint-mask-register-brmr">Breakpoint Mask Register #1 (BRMR1)</a></li>
-            <li><a href="Console-Interface#con-breakpoint-address-register-brar">Breakpoint Address Register #2 (BRAR2)</a></li>
-            <li><a href="Console-Interface#con-breakpoint-mask-register-brmr">Breakpoint Mask Register #2 (BRMR2)</a></li>
-            <li><a href="Console-Interface#con-breakpoint-address-register-brar">Breakpoint Address Register #3 (BRAR3)</a></li>
-            <li><a href="Console-Interface#con-breakpoint-mask-register-brmr">Breakpoint Mask Register #3 (BRMR3)</a></li>
             <li><a href="Console-Interface#con-ks10-firmware-version-register-fvr">Firmware Version Register (FVER)</a></li>
           </ul>
           <li><a href="Console-Interface#con-ks10-console-communications-area">Console Communications Area</a></li>
