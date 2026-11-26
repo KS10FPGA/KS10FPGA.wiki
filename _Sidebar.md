@@ -144,13 +144,14 @@ SPDX-License-Identifier: GPL-2.0
         <ul style="list-style: none;">
           <li><a href="IO-Bus-Bridge#uba-register-set">Register Set</a>
             <ul style="list-style: none;">
-              <li><a href="IO-Bus-Bridge#paging-memory">Paging Memory</a></li>
-              <li><a href="IO-Bus-Bridge#control-status-register-ubacsr">Control/Status Register (CSR)</a></li>
-              <li><a href="IO-Bus-Bridge#maintenance-register">Maintenance Register (MR)</a></li>
+              <li><a href="IO-Bus-Bridge#uba-status-register-ubasr">Control/Status Register (CSR)</a></li>
+              <li><a href="IO-Bus-Bridge#uba-maintenance-register">Maintenance Register (MR)</a></li>
             </ul>
           </li>
-          <li><a href="IO-Bus-Bridge#io-address-translation-paging">IO Address Translation (Paging)</a></li>
-          <li><a href="IO-Bus-Bridge#io-data-translation">IO Data Translation</a></li>
+          <li><a href="IO-Bus-Bridge#uba-address-translation-paging">IO Address Translation (Paging)</a></li>
+          <li><a href="IO-Bus-Bridge#uba-paging-memory-ubapag">Paging Memory (UBAPAG)</a></li>
+          <li><a href="IO-Bus-Bridge#uba-page-failure">Page Failure</a></li>
+          <li><a href="IO-Bus-Bridge#uba-io-data-translation">IO Data Translation</a></li>
           <li><a href="IO-Bus-Bridge#status">FPGA Status</a></li>
         </ul>
       </li>
