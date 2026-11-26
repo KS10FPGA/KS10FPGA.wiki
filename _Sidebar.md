@@ -61,14 +61,14 @@ SPDX-License-Identifier: GPL-2.0
     <ul style="list-style: none;">
       <li><a href="KS10-Blackplane-Bus">KS10 Backplane Bus</a>
         <ul style="list-style: none;">
-          <li><a href="KS10-Blackplane-Bus#memory-read-bus-cycle">Memory Read Bus Cycle</a></li>
-          <li><a href="KS10-Blackplane-Bus#bus-ks10-memory-write-bus-cycle">Memory Write Bus Cycle</a></li>
-          <li><a href="KS10-Blackplane-Bus#bus-ks10-word-io-read-bus-cycle-36-bit-or-16-bit">Word IO Read Bus Cycle</a></li>
-          <li><a href="KS10-Blackplane-Bus#bus-ks10-byte-io-read-bus-cycle">Byte IO Read Bus Cycle</a></li>
-          <li><a href="KS10-Blackplane-Bus#bus-ks10-word-io-write-bus-cycle-36-bit-or-16-bit">Word IO Write Bus Cycle</a></li>
-          <li><a href="KS10-Blackplane-Bus#bus-ks10-byte-io-write-bus-cycle">Byte IO Write Bus Cycle</li>
-          <li><a href="KS10-Blackplane-Bus#bus-ks10-who-are-you-wru-bus-cycle">Who Are You (WRU) Bus Cycle</a></li>
-          <li><a href="KS10-Blackplane-Bus#bus-ks10-interrupt-vector-bus-cycle">Interrupt Vector Bus Cycle</a></li>
+          <li><a href="KS10-Blackplane-Bus#memory-read-cycle">Memory Read Bus Cycle</a></li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-memory-write-cycle">Memory Write Bus Cycle</a></li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-word-io-read-cycle-36-bit-or-16-bit">Word IO Read Bus Cycle</a></li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-byte-io-read-cycle">Byte IO Read Bus Cycle</a></li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-word-io-write-cycle-36-bit-or-16-bit">Word IO Write Bus Cycle</a></li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-byte-io-write-cycle">Byte IO Write Bus Cycle</li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-who-are-you-wru-cycle">Who Are You (WRU) Bus Cycle</a></li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-interrupt-vector-cycle">Interrupt Vector Bus Cycle</a></li>
           <li><a href="KS10-Blackplane-Bus#bus-ks10-interrupt-sequence">Interrupt Sequence</a></li>
         </ul>
       </li>
