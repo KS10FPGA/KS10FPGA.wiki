@@ -2270,6 +2270,8 @@ SPDX-License-Identifier: GPL-2.0
   The CPU design is very stable. There is nothing of concern for usage.
 </p>
 
+<h2>CPU: FPGA Status</h2>
+
 <p>The diagnostic status of the KS10 CPU is summarized below:</p>
 
 <pre>
