@@ -75,37 +75,37 @@ SPDX-License-Identifier: GPL-2.0
 <!-- FPGA/Console Interface -->
       <li><a href="Console-Interface">Console Interface</a>
         <ul style="list-style: none;">
-          <li><a href="Console-Interface#console-interface-bus-design">Console Interface Bus Design</a></li>
-          <li><a href="Console-Interface#console-interface-memory-map">Console Interface Memory Map</a></li>
-          <li><a href="Console-Interface#console-interface-register-set">Console Interface Register Set</a></li>
+          <li><a href="Console-Interface#con-console-interface-bus-design">Console Interface Bus Design</a></li>
+          <li><a href="Console-Interface#con-console-interface-memory-map">Console Interface Memory Map</a></li>
+          <li><a href="Console-Interface#con-console-interface-register-set">Console Interface Register Set</a></li>
           <ul style="list-style: none;">
-            <li><a href="Console-Interface#console-address-register-conar">Console Address Register (CONAR)</a></li>
-            <li><a href="Console-Interface#console-data-register-condr">Console Data Register (CONDR)</a></li>
-            <li><a href="Console-Interface#console-instruction-register-conir">Console Instruction Register (CONIR)</a></li>
-            <li><a href="Console-Interface#console-controlstatus-register-concsr">Console Control/Status Register (CONCSR)</a></li>
-            <li><a href="Console-Interface#dz11-console-control-register-dzccr">DZ Console Control Register (DZCCR)</a></li>
-            <li><a href="Console-Interface#lp20-console-control-register-lpccr">LP Console Control Register (LPCCR)</a></li>
-            <li><a href="Console-Interface#magtape-console-control-register-mtccr">MT Console Control Register (MTCCR)</a></li>
-            <li><a href="Console-Interface#rp-console-control-register-rpccr">RP Console Control Register (RPCCR)</a></li>
-            <li><a href="Console-Interface#dup11-console-control-register-dupccr">DUP Console Control Register (DUPCCR)</a></li>
-            <li><a href="Console-Interface#kmc11-console-control-register-kmcccr">KMC Console Control Register (KMCCCR)</a></li>
-            <li><a href="Console-Interface#instruction-trace-register-itr">Instruction Trace Register (ITR)</a></li>
-            <li><a href="Console-Interface#pc-and-ir-pcir-registers">Program Counter and Instruction Register (PCIR)</a></li>
-            <li><a href="Console-Interface#mt-data-interface-register">MT Data Interface Register (MTDIR)</a></li>
-            <li><a href="Console-Interface#mt-debug-register">MT Debug Register (MTDEBUG)</a></li>
-            <li><a href="Console-Interface#rp-debug-register">RP Debug Register (RPDEBUG)</a></li>
-            <li><a href="Console-Interface#breakpoint-address-register-brar">Breakpoint Address Register #0 (BRAR0)</a></li>
-            <li><a href="Console-Interface#breakpoint-mask-register-brmr">Breakpoint Mask Register #0 (BRMR0)</a></li>
-            <li><a href="Console-Interface#breakpoint-address-register-brar">Breakpoint Address Register #1 (BRAR1)</a></li>
-            <li><a href="Console-Interface#breakpoint-mask-register-brmr">Breakpoint Mask Register #1 (BRMR1)</a></li>
-            <li><a href="Console-Interface#breakpoint-address-register-brar">Breakpoint Address Register #2 (BRAR2)</a></li>
-            <li><a href="Console-Interface#breakpoint-mask-register-brmr">Breakpoint Mask Register #2 (BRMR2)</a></li>
-            <li><a href="Console-Interface#breakpoint-address-register-brar">Breakpoint Address Register #3 (BRAR3)</a></li>
-            <li><a href="Console-Interface#breakpoint-mask-register-brmr">Breakpoint Mask Register #3 (BRMR3)</a></li>
-            <li><a href="Console-Interface#firmware-version-register-fvr">Firmware Version Register (FVER)</a></li>
+            <li><a href="Console-Interface#con-console-address-register-conar">Console Address Register (CONAR)</a></li>
+            <li><a href="Console-Interface#con-console-data-register-condr">Console Data Register (CONDR)</a></li>
+            <li><a href="Console-Interface#con-console-instruction-register-conir">Console Instruction Register (CONIR)</a></li>
+            <li><a href="Console-Interface#con-console-controlstatus-register-concsr">Console Control/Status Register (CONCSR)</a></li>
+            <li><a href="Console-Interface#con-dz11-console-control-register-dzccr">DZ Console Control Register (DZCCR)</a></li>
+            <li><a href="Console-Interface#con-lp20-console-control-register-lpccr">LP Console Control Register (LPCCR)</a></li>
+            <li><a href="Console-Interface#con-magtape-console-control-register-mtccr">MT Console Control Register (MTCCR)</a></li>
+            <li><a href="Console-Interface#con-rp-console-control-register-rpccr">RP Console Control Register (RPCCR)</a></li>
+            <li><a href="Console-Interface#con-dup11-console-control-register-dupccr">DUP Console Control Register (DUPCCR)</a></li>
+            <li><a href="Console-Interface#con-kmc11-console-control-register-kmcccr">KMC Console Control Register (KMCCCR)</a></li>
+            <li><a href="Console-Interface#con-instruction-trace-register-itr">Instruction Trace Register (ITR)</a></li>
+            <li><a href="Console-Interface#con-pc-and-ir-pcir-registers">Program Counter and Instruction Register (PCIR)</a></li>
+            <li><a href="Console-Interface#con-mt-data-interface-register">MT Data Interface Register (MTDIR)</a></li>
+            <li><a href="Console-Interface#con-mt-debug-register">MT Debug Register (MTDEBUG)</a></li>
+            <li><a href="Console-Interface#con-rp-debug-register">RP Debug Register (RPDEBUG)</a></li>
+            <li><a href="Console-Interface#con-breakpoint-address-register-brar">Breakpoint Address Register #0 (BRAR0)</a></li>
+            <li><a href="Console-Interface#con-breakpoint-mask-register-brmr">Breakpoint Mask Register #0 (BRMR0)</a></li>
+            <li><a href="Console-Interface#con-breakpoint-address-register-brar">Breakpoint Address Register #1 (BRAR1)</a></li>
+            <li><a href="Console-Interface#con-breakpoint-mask-register-brmr">Breakpoint Mask Register #1 (BRMR1)</a></li>
+            <li><a href="Console-Interface#con-breakpoint-address-register-brar">Breakpoint Address Register #2 (BRAR2)</a></li>
+            <li><a href="Console-Interface#con-breakpoint-mask-register-brmr">Breakpoint Mask Register #2 (BRMR2)</a></li>
+            <li><a href="Console-Interface#con-breakpoint-address-register-brar">Breakpoint Address Register #3 (BRAR3)</a></li>
+            <li><a href="Console-Interface#con-breakpoint-mask-register-brmr">Breakpoint Mask Register #3 (BRMR3)</a></li>
+            <li><a href="Console-Interface#con-firmware-version-register-fvr">Firmware Version Register (FVER)</a></li>
           </ul>
-          <li><a href="Console-Interface#controlling-the-ks10">Controlling the KS10</a></li>
-          <li><a href="Console-Interface#status">FPGA Status</a></li>
+          <li><a href="Console-Interface#con-controlling-the-ks10">Controlling the KS10</a></li>
+          <li><a href="Console-Interface#con-status">FPGA Status</a></li>
         </ul>
       </li>
 <!-- FPGA/CPU -->
