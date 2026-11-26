@@ -270,8 +270,8 @@ SPDX-License-Identifier: GPL-2.0
               <li><a href="LP20-Printer-Controller#lp-checksum-register-lpcksm--printer-data-register-lppdat">Printer Data Register (PDAT) / Checksum Register (CKSM)</a></li>
             </ul>
           </li>
-          <li><a href="LP20-Printer-Controller#lp20-interrupts">LP20 Interrupts</a></li>
-          <li><a href="LP20-Printer-Controller#lp20-modes">LP20 Modes</a>
+          <li><a href="LP20-Printer-Controller#lp-interrupts">LP20 Interrupts</a></li>
+          <li><a href="LP20-Printer-Controller#lp-modes">LP20 Modes</a>
             <ul style="list-style: none;">
               <li><a href="LP20-Printer-Controller#lp-print-mode">Print Mode</a></li>
               <li><a href="LP20-Printer-Controller#lp-test-mode">Test Mode</a></li>
