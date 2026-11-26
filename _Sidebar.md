@@ -106,7 +106,6 @@ SPDX-License-Identifier: GPL-2.0
       <li><a href="Central-Processing-Unit (CPU)">Central Processing Unit</a>
         <ul style="list-style: none;">
           <li><a href="Central-Processing-Unit%20(CPU)#cpu-arithmetic-logic-unit-alu">Arithmetic Logic Unit (ALU)</a></li>
-
           <li><a href="Central-Processing-Unit%20(CPU)#cpu-arithmetic-processor-flags-apr">Arithmetic Processor Flags (APR)</a></li>
           <li><a href="Central-Processing-Unit%20(CPU)#cpu-backplane-bus-interface-bus">Backplane Bus Interface (BUS)</a></li>
           <li><a href="Central-Processing-Unit%20(CPU)#cpu-dbm-multiplexer-dbm">DBM Multiplexer (DBM)</a></li>
