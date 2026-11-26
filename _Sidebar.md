@@ -11,10 +11,10 @@ SPDX-License-Identifier: GPL-2.0
 
   <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki">Home</a>
     <ul style="list-style: none;">
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki#project-goals">Project Goals</a></li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki#the-dec-ks10">The DEC KS10</a></li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki#the-ks10-fpga">The KS10 FPGA</a></li>
-      <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki#ks10-documentation">DEC KS10 Documentation</a></li>
+      <li><a href="project-goals">Project Goals</a></li>
+      <li><a href="the-dec-ks10">The DEC KS10</a></li>
+      <li><a href="the-ks10-fpga">The KS10 FPGA</a></li>
+      <li><a href="ks10-documentation">DEC KS10 Documentation</a></li>
     </ul>
   </li>
 
@@ -61,15 +61,15 @@ SPDX-License-Identifier: GPL-2.0
     <ul style="list-style: none;">
       <li><a href="KS10-Blackplane-Bus">KS10 Backplane Bus</a>
         <ul style="list-style: none;">
-          <li><a href="KS10-Blackplane-Bus#memory-read-bus-cycle">Memory Read Bus Cycle</a></li>
-          <li><a href="KS10-Blackplane-Bus#memory-write-bus-cycle">Memory Write Bus Cycle</a></li>
-          <li><a href="KS10-Blackplane-Bus#word-io-read-bus-cycle-36-bit-or-16-bit">Word IO Read Bus Cycle</a></li>
-          <li><a href="KS10-Blackplane-Bus#byte-io-read-bus-cycle">Byte IO Read Bus Cycle</a></li>
-          <li><a href="KS10-Blackplane-Bus#word-io-write-bus-cycle-36-bit-or-16-bit">Word IO Write Bus Cycle</a></li>
-          <li><a href="KS10-Blackplane-Bus#byte-io-write-bus-cycle">Byte IO Write Bus Cycle</li>
-          <li><a href="KS10-Blackplane-Bus#who-are-you-wru-bus-cycle">Who Are You (WRU) Bus Cycle</a></li>
-          <li><a href="KS10-Blackplane-Bus#interrupt-vector-bus-cycle">Interrupt Vector Bus Cycle</a></li>
-          <li><a href="KS10-Blackplane-Bus#interrupt-sequence">Interrupt Sequence</a></li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-memory-read-bus-cycle">Memory Read Bus Cycle</a></li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-memory-write-bus-cycle">Memory Write Bus Cycle</a></li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-word-io-read-bus-cycle-36-bit-or-16-bit">Word IO Read Bus Cycle</a></li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-byte-io-read-bus-cycle">Byte IO Read Bus Cycle</a></li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-word-io-write-bus-cycle-36-bit-or-16-bit">Word IO Write Bus Cycle</a></li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-byte-io-write-bus-cycle">Byte IO Write Bus Cycle</li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-who-are-you-wru-bus-cycle">Who Are You (WRU) Bus Cycle</a></li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-interrupt-vector-bus-cycle">Interrupt Vector Bus Cycle</a></li>
+          <li><a href="KS10-Blackplane-Bus#bus-ks10-interrupt-sequence">Interrupt Sequence</a></li>
         </ul>
       </li>
 <!-- FPGA/Console Interface -->
