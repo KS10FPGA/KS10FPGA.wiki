@@ -12,9 +12,9 @@ SPDX-License-Identifier: GPL-2.0
   <li><a href="https://github.com/KS10FPGA/KS10FPGA/wiki">Home</a>
     <ul style="list-style: none;">
       <li><a href="Home#project-goals">Project Goals</a></li>
-      <li><a href="the-dec-ks10">The DEC KS10</a></li>
-      <li><a href="the-ks10-fpga">The KS10 FPGA</a></li>
-      <li><a href="ks10-documentation">DEC KS10 Documentation</a></li>
+      <li><a href="Home#the-dec-ks10">The DEC KS10</a></li>
+      <li><a href="Home#the-ks10-fpga">The KS10 FPGA</a></li>
+      <li><a href="Home#ks10-documentation">DEC KS10 Documentation</a></li>
     </ul>
   </li>
 
