@@ -324,21 +324,22 @@ SPDX-License-Identifier: GPL-2.0
 <!-- FPGA/KMC11 -->
       <li><a href="KMC11-General-Purpose-Microprocessor">KMC11 General Purpose Microprocessor</a>
         <ul style="list-style: none;">
-          <li><a href="KMC11-General-Purpose-Microprocessor#kmc11-interface-registers">KMC11 Interface Registers</a>
+          <li><a href="KMC11-General-Purpose-Microprocessor#kmc-kmc11-register-summary">KMC11 Interface Registers</a>
             <ul style="list-style: none;">
-              <li><a href="KMC11-General-Purpose-Microprocessor#kmc11-control-and-status-registers">KMC11 Control and Status Registers</a></li>
-              <li><a href="KMC11-General-Purpose-Microprocessor#kmc11-maintenance-register">KMC11 Maintenance Register</a></li>
-              <li><a href="KMC11-General-Purpose-Microprocessor#kmc11-maintenance-address-register">KMC11 Maintenance Address Register</a></li>
-              <li><a href="KMC11-General-Purpose-Microprocessor#kmc11-maintenance-instruction-register">KMC11 Maintenance Instruction Register</a></li>
+              <li><a href="KMC11-General-Purpose-Microprocessor#kmc-control-and-status-registers">KMC11 Control and Status Registers</a></li>
+              <li><a href="KMC11-General-Purpose-Microprocessor#kmc-maintenance-register">KMC11 Maintenance Register</a></li>
+              <li><a href="KMC11-General-Purpose-Microprocessor#kmc-maintenance-address-register">KMC11 Maintenance Address Register</a></li>
+              <li><a href="KMC11-General-Purpose-Microprocessor#kmc-maintenance-instruction-register">KMC11 Maintenance Instruction Register</a></li>
             </ul>
           </li>
-          <li><a href="KMC11-General-Purpose-Microprocessor#kmc11-microprocessor-registers">KMC11 Microprocessor Registers</a>
+          <li><a href="KMC11-General-Purpose-Microprocessor#kmc-microprocessor-registers">KMC11 Microprocessor Registers</a>
             <ul style="list-style: none;">
-              <li><a href="KMC11-General-Purpose-Microprocessor#kmc11-misc-register">KMC11 MISC Register</a></li>
-              <li><a href="KMC11-General-Purpose-Microprocessor#kmc11-npr-control-register">KMC11 NPR Control Register</a></li>
+              <li><a href="KMC11-General-Purpose-Microprocessor#kmc-misc-register-kmcmisc">KMC11 MISC Register</a></li>
+              <li><a href="KMC11-General-Purpose-Microprocessor#kmc-npr-control-register-kmcnprc">KMC11 NPR Control Register</a></li>
             </ul>
           </li>
-          <li><a href="KMC11-General-Purpose-Microprocessor#kmc11-status">KMC11 Status</a></li>
+          <li><a href="KMC11-General-Purpose-Microprocessor#kmc-dskma-transcript">DSKMA Transcript</a></li>
+          <li><a href="KMC11-General-Purpose-Microprocessor#kmc-status">KMC11 Status</a></li>
         </ul>
       </li>
 <!-- FPGA/UBE -->
