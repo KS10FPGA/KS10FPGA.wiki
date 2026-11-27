@@ -139,7 +139,7 @@ SPDX-License-Identifier: GPL-2.0
 <h2>KS10 FPGA Status</h2>
 
 <pre>
-DSKAAA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 1) . . . . . . . . . . . . <a href="https:DSKAA.md">Pass</a>
+DSKAAA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 1) . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/DSKAA.md">Pass</a>
 DSKABA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 2) . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKACA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 3) . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKADA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 4) . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
