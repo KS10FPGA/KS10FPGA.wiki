@@ -81,61 +81,61 @@ SPDX-License-Identifier: GPL-2.0
     <tr align="center">
       <td>0x00</td>
       <td>36</td>
-      <td><a href="Console-Interface#console-address-register-conar">CONAR</a></td>
+      <td><a href="Console-Interface#con-ks10-console-address-register-conar">CONAR</a></td>
       <td align="left">Console Address Register</td>
     </tr>
     <tr align="center">
       <td>0x08</td>
       <td>36</td>
-      <td><a href="Console-Interface#console-data-register-condr">CONDR</a></td>
+      <td><a href="Console-Interface#con-ks10-console-data-register-condr">CONDR</a></td>
       <td align="left">Console Data Register</td>
     </tr>
     <tr align="center">
       <td>0x10</td>
       <td>36</td>
-      <td><a href="Console-Interface#console-instruction-register-conir">CONIR</a></td>
+      <td><a href="Console-Interface#con-ks10-console-instruction-register-conir">CONIR</a></td>
       <td align="left">Console Instruction Register</td>
     </tr>
     <tr align="center">
       <td>0x18</td>
       <td>32</td>
-      <td><a href="Console-Interface#console-controlstatus-register-concsr">CONCSR</a></td>
+      <td><a href="Console-Interface#con-ks10-console-controlstatus-register-concsr">CONCSR</a></td>
       <td align="left">Console Control/Status Register</td>
     </tr>
     <tr align="center">
       <td>0x1c</td>
       <td>32</td>
-      <td><a href="Console-Interface#dz11-console-control-register-dzccr">DZCCR</a></td>
+      <td><a href="Console-Interface#con-dz11-console-control-register-dzccr">DZCCR</a></td>
       <td align="left">DZ11 Console Control Register </td>
     </tr>
     <tr align="center">
       <td>0x20</td>
       <td>32</td>
-      <td><a href="Console-Interface#lp20-console-control-register-lpccr">LPCCR</a></td>
+      <td><a href="Console-Interface#con-lp20-console-control-register-lpccr">LPCCR</a></td>
       <td align="left">LP20 Console Control Register</td>
     </tr>
     <tr align="center">
       <td>0x24</td>
       <td>32</td>
-      <td><a href="Console-Interface#rp-console-control-register-rpccr">RPCCR</a></td>
+      <td><a href="Console-Interface#con-rp-console-control-register-rpccr">RPCCR</a></td>
       <td align="left">RPxx Console Control Register </td>
     </tr>
     <tr align="center">
       <td>0x28</td>
       <td>32</td>
-      <td><a href="Console-Interface#magtape-console-control-register-mtccr">MTCCR</a></td>
+      <td><a href="Console-Interface#con-magtape-console-control-register-mtccr">MTCCR</a></td>
       <td align="left">MT Console Control Register </td>
     </tr>
     <tr align="center">
       <td>0x2c</td>
       <td>32</td>
-      <td><a href="Console-Interface#dup11-console-control-register-dupccr">DUPCCR</a></td>
+      <td><a href="Console-Interface#con-dup11-console-control-register-dupccr">DUPCCR</a></td>
       <td align="left">DUP11 Console Control Register </td>
     </tr>
     <tr align="center">
       <td>0x30</td>
       <td>32</td>
-      <td><a href="Console-Interface#kmc11-console-control-register-kmcccr">KMCCCR</a></td>
+      <td><a href="Console-Interface#con-kmc11-console-control-register-kmcccr">KMCCCR</a></td>
       <td align="left">KMC11 Console Control Register (not implemented)</td>
     </tr>
     <tr align="center">
@@ -183,31 +183,31 @@ SPDX-License-Identifier: GPL-2.0
     <tr align="center">
       <td>0x50</td>
       <td>64</td>
-      <td><a href="Console-Interface#instruction-trace-register-itr">ITR</a></td>
+      <td><a href="Console-Interface#con-ks10-instruction-trace-register-itr">ITR</a></td>
       <td align="left">Instruction Trace Register</td>
     </tr>
     <tr align="center">
       <td>0x58</td>
       <td>64</td>
-      <td><a href="Console-Interface#pc-and-ir-pcir-registers">PCIR</a></td>
+      <td><a href="Console-Interface#con-pc-and-ir-pcir-registers">PCIR</a></td>
       <td align="left">PC and IR Registers</td>
     </tr>
     <tr align="center">
       <td>0x60</td>
       <td>64</td>
-      <td><a href="Console-Interface#mt-data-interface-register">MTDIR</a></td>
+      <td><a href="Console-Interface#con-mt-data-interface-register">MTDIR</a></td>
       <td align="left">MT Data Interface Register</td>
     </tr>
     <tr align="center">
       <td>0x68</td>
       <td>64</td>
-      <td><a href="Console-Interface#mt-debug-register">MTDEBUG</a></td>
+      <td><a href="Console-Interface#con-mt-debug-register">MTDEBUG</a></td>
       <td align="left">MT Debug Register</td>
     </tr>
     <tr align="center">
       <td>0x70</td>
       <td>64</td>
-      <td><a href="Console-Interface#rp-debug-register">RPDEBUG</a></td>
+      <td><a href="Console-Interface#con-rp-debug-register">RPDEBUG</a></td>
       <td align="left">RP Debug Register</td>
     </tr>
     <tr align="center">
@@ -225,49 +225,49 @@ SPDX-License-Identifier: GPL-2.0
     <tr align="center">
       <td>0x80</td>
       <td>36</td>
-      <td><a href="Console-Interface#breakpoint-address-registers-brar03">BRAR[0]</a></td>
+      <td><a href="Console-Interface#con-breakpoint-address-registers-brar03">BRAR[0]</a></td>
       <td align="left">Breakpoint Address Register #0</td>
     </tr>
     <tr align="center">
       <td>0x88</td>
       <td>36</td>
-      <td><a href="Console-Interface#breakpoint-mask-registers-brmr03">BRMR[0]</a></td>
+      <td><a href="Console-Interface#con-breakpoint-mask-registers-brmr03">BRMR[0]</a></td>
       <td align="left">Breakpoint Mask Register #0</td>
     </tr>
     <tr align="center">
       <td>0x90</td>
       <td>36</td>
-      <td><a href="Console-Interface#breakpoint-address-registers-brar03">BRAR[1]</a></td>
+      <td><a href="Console-Interface#con-breakpoint-address-registers-brar03">BRAR[1]</a></td>
       <td align="left">Breakpoint Address Register #1</td>
     </tr>
     <tr align="center">
       <td>0x98</td>
       <td>36</td>
-      <td><a href="Console-Interface#breakpoint-mask-registers-brmr03">BRMR[1]</a></td>
+      <td><a href="Console-Interface#con-breakpoint-mask-registers-brmr03">BRMR[1]</a></td>
       <td align="left">Breakpoint Mask Register #1</td>
     </tr>
     <tr align="center">
       <td>0xa0</td>
       <td>36</td>
-      <td><a href="Console-Interface#breakpoint-address-registers-brar03">BRAR[2]</a></td>
+      <td><a href="Console-Interface#con-breakpoint-address-registers-brar03">BRAR[2]</a></td>
       <td align="left">Breakpoint Address Register #2</td>
     </tr>
     <tr align="center">
       <td>0xa8</td>
       <td>36</td>
-      <td><a href="Console-Interface#breakpoint-mask-registers-brmr03">BRMR[2]</a></td>
+      <td><a href="Console-Interface#con-breakpoint-mask-registers-brmr03">BRMR[2]</a></td>
       <td align="left">Breakpoint Mask Register #2</td>
     </tr>
     <tr align="center">
       <td>0xb0</td>
       <td>36</td>
-      <td><a href="Console-Interface#breakpoint-address-registers-brar03">BRAR[3]</a></td>
+      <td><a href="Console-Interface#con-breakpoint-address-registers-brar03">BRAR[3]</a></td>
       <td align="left">Breakpoint Address Register #3</td>
     </tr>
     <tr align="center">
       <td>0xb8</td>
       <td>36</td>
-      <td><a href="Console-Interface#breakpoint-mask-registers-brmr03">BRMR[3]</a></td>
+      <td><a href="Console-Interface#con-breakpoint-mask-registers-brmr03">BRMR[3]</a></td>
       <td align="left">Breakpoint Mask Register #3</td>
     </tr>
     <tr align="center">
@@ -363,7 +363,7 @@ SPDX-License-Identifier: GPL-2.0
     <tr align="center">
       <td>0xf8</td>
       <td>64</td>
-      <td><a href="Console-Interface#firmware-version-register-fvr">FVR</a></td>
+      <td><a href="Console-Interface#con-ks10-firmware-version-register-fvr">FVR</a></td>
       <td align="left">Firmware Version Register</td>
     </tr>
   </tbody>
