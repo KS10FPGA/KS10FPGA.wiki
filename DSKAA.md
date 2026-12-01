@@ -1,4 +1,4 @@
-</pre><!--
+<!--
 Copyright 2023 Rob Doyle
 SPDX-License-Identifier: GPL-2.0
 -->
