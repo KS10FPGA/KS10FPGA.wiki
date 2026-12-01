@@ -141,7 +141,7 @@ SPDX-License-Identifier: GPL-2.0
 <pre>
 DSKAAA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 1) . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSKAA.md">Pass</a>
 DSKABA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 2) . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSKAB.md">Pass</a>
-DSKACA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 3) . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
+DSKACA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 3) . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSKAC.md">Pass</a>
 DSKADA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 4) . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKAEA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 5) . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKAFA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 6) . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
