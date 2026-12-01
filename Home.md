@@ -151,7 +151,7 @@ DSKAIA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC ( 9) . . . . . . . . . . . .
 DSKAJA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (10) . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSKAJ.md">Pass</a>
 DSKAKA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (11) . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSKAK.md">Pass</a>
 DSKALA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (12) . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSKAL.md">Pass</a>
-DSKAMA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (13) . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSKAKM.md">Pass</a>
+DSKAMA0 DECSYSTEM 2020 BASIC INSTRUCTION DIAGNOSTIC (13) . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSKAM.md">Pass</a>
 DSKBAA0 DECSYSTEM 2020 BASIC INSTRUCTION RELIABILITY DIAGNOSTIC  . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKCAA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (1) . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKCBA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (2) . . . . . . . . . . . <span style="color: #00b050">Pass</span>
