@@ -1,4 +1,4 @@
-<h1>DSKAK.md</h1>
+<h1>DSKAK</h1>
 <pre>
   * SMMON [DSQDC] - DECSYSTEM 2020 DIAGNOSTIC MONITOR - VER 0.3 *<br>
   SMMON CMD - dskak<br<
