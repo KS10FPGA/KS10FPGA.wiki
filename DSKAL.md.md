@@ -1,4 +1,4 @@
-<h1>DSKAL.md</h1>
+<h1>DSKAL</h1>
 <pre>
   * SMMON [DSQDC] - DECSYSTEM 2020 DIAGNOSTIC MONITOR - VER 0.3 *<br>
   SMMON CMD - dskal<br>
