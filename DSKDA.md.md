@@ -22,5 +22,3 @@
   END PASS 1.
   END PASS 2.
 </pre>
-
-END PASS 3.
