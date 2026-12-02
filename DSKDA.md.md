@@ -1,3 +1,5 @@
+Be sure to enable "cpu --speed=ks10 --memsize=512k before running this program.
+
 <h1>DSKDA</h1>
 <pre>
   * SMMON [DSQDC] - DECSYSTEM 2020 DIAGNOSTIC MONITOR - VER 0.3 *<br>
