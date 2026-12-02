@@ -1,4 +1,4 @@
-<h1>DSMMS</h1>
+<h1>DSMMA</h1>
 <pre>
   * SMMON [DSQDC] - DECSYSTEM 2020 DIAGNOSTIC MONITOR - VER 0.3 *<br>
   SMMON CMD - dsmma<br>
