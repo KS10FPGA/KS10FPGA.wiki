@@ -160,7 +160,7 @@ DSKCDA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (4) . . . . . . . . . . .
 DSKCEA0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (5) . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSKCE.md">Pass</a>
 DSKCFC0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (6) . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSKCF.md">Pass</a>
 DSKCGB0 DECSYSTEM 2020 ADVANCED INSTRUCTION DIAGNOSTIC (7) . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSKCG.md">Pass</a>
-DSKDAB0 DECSYSTEM 2020 CPU AND MEMORY RELIABILITY DIAGNOSTIC . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/issues/36">Pass</a>
+DSKDAB0 DECSYSTEM 2020 CPU AND MEMORY RELIABILITY DIAGNOSTIC . . . . . . . . . .   <a href="https://github.com/KS10FPGA/KS10FPGA/issues/36">Pass</a>
 DSKEAA0 DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC  . . . . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKEBA0 KS10 - CACHE DIAGNOSTIC  . . . . . . . . . . . . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/issues/37">Pass</a>
 DSKECB0 KS10 - KL-PAGING DIAGNOSTIC  . . . . . . . . . . . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
