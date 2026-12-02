@@ -1,0 +1,22 @@
+<h1>DSUBA</h1>
+<pre>
+  * SMMON [DSQDC] - DECSYSTEM 2020 DIAGNOSTIC MONITOR - VER 0.3 *<br>
+  SMMON CMD - dsuba<br>
+  DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ]
+  VERSION 0.4, SV=0.3, CPU#=2020, MCV=130, MCO=470, HO=0, KASW=003740 000000<br>
+  TTY SWITCH CONTROL ? - 0,S OR Y <CR> - 0
+  SWITCHES = 000000 000000<br>
+  MEMORY MAP =
+  FROM     TO          SIZE/K
+  00000000 03777777       1024<br>
+  <br>
+  WHICH UNIBUS ADAPTER? (1,3,4):<br>4<br>
+  UBE     BASE ADDRESS    VECTOR<br>
+  ______________________________
+  01      4770000         0510
+  02      4770020         0520
+  03      4770040         0530
+  04      4770060         0540<br>
+  END PASS 1.
+  END PASS 2.
+</pre>
