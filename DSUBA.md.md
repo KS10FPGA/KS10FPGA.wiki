@@ -9,14 +9,13 @@
   MEMORY MAP =
   FROM     TO          SIZE/K
   00000000 03777777       1024<br>
-  <br>
-  WHICH UNIBUS ADAPTER? (1,3,4):<br>4<br>
-  UBE     BASE ADDRESS    VECTOR<br>
+  WHICH UNIBUS ADAPTER? (1,3,4):<b>4</b><br>
+  UBE     BASE ADDRESS    VECTOR<
   ______________________________
   01      4770000         0510
   02      4770020         0520
   03      4770040         0530
-  04      4770060         0540<br>
+  04      4770060         0540
   END PASS 1.
   END PASS 2.
 </pre>
