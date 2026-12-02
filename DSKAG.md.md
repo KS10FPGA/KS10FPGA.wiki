@@ -1,0 +1,5 @@
+<h1>DSKAG</h1>
+<pre>
+  * SMMON [DSQDC] - DECSYSTEM 2020 DIAGNOSTIC MONITOR - VER 0.3 *<br>
+  SMMON CMD - dskag
+</pre>
