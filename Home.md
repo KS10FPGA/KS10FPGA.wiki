@@ -164,7 +164,7 @@ DSKDAB0 DECSYSTEM 2020 CPU AND MEMORY RELIABILITY DIAGNOSTIC . . . . . . . . . .
 DSKEAA0 DECSYSTEM 2020 PAGING HARDWARE DIAGNOSTIC  . . . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSKEA.md">Pass</a>
 DSKEBA0 KS10 - CACHE DIAGNOSTIC  . . . . . . . . . . . . . . . . . . . . . . . .   <a href="https://github.com/KS10FPGA/KS10FPGA/issues/37">Pass</a>
 DSKECB0 KS10 - KL-PAGING DIAGNOSTIC  . . . . . . . . . . . . . . . . . . . . . .   <a href="https://github.com/KS10FPGA/KS10FPGA/issues/38">Pass</a>
-DSKFAA0 DECSYSTEM 2020 INSTRUCTION TIMING DIAGNOSTIC . . . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
+DSKFAA0 DECSYSTEM 2020 INSTRUCTION TIMING DIAGNOSTIC . . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSKFA.md">Pass</a>
 DSDUAB0 DSDUA DECSYSTEM 2020 DUP-11 DIAGNOSTICS  . . . . . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
 DSDZAB0 DECSYSTEM 2020 DZ11 ASYNC. LINE MUX DIAGNOSTICS (DSDZA). . . . . . . . . <span style="color: #00b050">Pass</span>
 DSKMAA0 DECSYSTEM 2020 KMC11 DIAGNOSTICS . . . . . . . . . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
