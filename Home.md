@@ -168,8 +168,8 @@ DSKFAA0 DECSYSTEM 2020 INSTRUCTION TIMING DIAGNOSTIC . . . . . . . . . . . . . .
 DSDUAB0 DSDUA DECSYSTEM 2020 DUP-11 DIAGNOSTICS  . . . . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSDUA.md">Pass</a>
 DSDZAB0 DECSYSTEM 2020 DZ11 ASYNC. LINE MUX DIAGNOSTICS (DSDZA). . . . . . . . .   <a href="https://github.com/KS10FPGA/KS10FPGA/issues/43">Fail</a>
 DSKMAA0 DECSYSTEM 2020 KMC11 DIAGNOSTICS . . . . . . . . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSKMA.md">Pass</a>
-DSLPA   DECSYSTEM 2020 LINE PRINTER DIAGNOSTIC [DSLPA] . . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
-DSLTA   DECSYSTEM 2020 TELETYPE TEST . . . . . . . . . . . . . . . . . . . . . . <span style="color: #00b050">Pass</span>
+DSLPA   DECSYSTEM 2020 LINE PRINTER DIAGNOSTIC [DSLPA] . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSLPA.md">Pass</a>
+DSLTA   DECSYSTEM 2020 TELETYPE TEST . . . . . . . . . . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSLTA.md">Pass</a>
 DSMMAB0 DECSYSTEM 2020 KS10 1024K MEMORY DIAGNOSTIC (DSMMA)  . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSMMA.md">Pass</a>
 DSMMBA0 DECSYSTEM 2020 BLT/FLOATING 1-0 MEMORY EXERCISER TEST (DSMMB)  . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSMMB.md">Pass</a>
 DSMMCB0 DECSYSTEM 2020 FAST AC DIAGNOSTIC (DSMMC)  . . . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSMMC.md">Pass</a>
