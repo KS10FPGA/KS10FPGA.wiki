@@ -189,14 +189,7 @@ DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ] . . . . . . . . . . .
 </p>
 
 <p>
-  ** This includes expected failures because parts of the RP06
-  Diagnostic Mode is not implemented.
-  The RP06 Diagnostic Mode is only used by the diagnostic program
-  and is not required for any of the Monitor programs.
-</p>
-
-<p>
-  *** This includes expected failures because the DSKEC KL-PAGING
+  * This includes expected failures because the DSKEC KL-PAGING
   DIAGNOSTIC mode detects mis-protected page failures that were
   allowed by the extended address range.
 </p>
