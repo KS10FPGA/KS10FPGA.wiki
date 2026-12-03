@@ -587,6 +587,16 @@ SMMON CMD -
               <p>Enable or disable the KS10 traps system.</p>
               <p>Normally the KS10 traps should be enabled.</p>
             </ul>
+            <b>--speed {full | ks10}</b>
+            <ul>
+              <p>Enable or disable the full KS10 speed.</p>
+              <p>Normally the KS10 full speed should be enabled.</p>
+            </ul>
+            <b>--memsize {512k | 1M}</b>
+            <ul>
+              <p>Set memory size to 512k or 1M bytes.</p>
+              <p>Normally the KS10 is set to 1M bytes.</p>
+            </ul>
           </ul>
           <p>Example transcript:</p>
           <pre align="left">
