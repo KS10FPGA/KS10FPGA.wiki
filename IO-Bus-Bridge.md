@@ -104,7 +104,7 @@ WHICH UNIBUS ADAPTER? (1,3,4):
   <tbody>
     <tr align="center">
       <td>763000<br>-<br>763077</td>
-      <td><a href="IO-Bus-Bridge#uba-paging-memory">UBAPAG</a></td>
+      <td><a href="IO-Bus-Bridge#uba-paging-memory-ubapag">UBAPAG</a></td>
       <td>36-bit word<br>(R/W)</td>
       <td align="left">IO Bridge Paging RAM</td>
     </tr>
