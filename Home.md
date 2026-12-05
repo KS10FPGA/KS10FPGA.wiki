@@ -173,7 +173,7 @@ DSLTA   DECSYSTEM 2020 TELETYPE TEST . . . . . . . . . . . . . . . . . . . . . .
 DSMMAB0 DECSYSTEM 2020 KS10 1024K MEMORY DIAGNOSTIC (DSMMA)  . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSMMA.md">Pass</a>
 DSMMBA0 DECSYSTEM 2020 BLT/FLOATING 1-0 MEMORY EXERCISER TEST (DSMMB)  . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSMMB.md">Pass</a>
 DSMMCB0 DECSYSTEM 2020 FAST AC DIAGNOSTIC (DSMMC)  . . . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSMMC.md">Pass</a>
-DSMMDC0 DECSYSTEM 2020 MEMORY DIAGNOSTIC (DSMMD) . . . . . . . . . . . . . . . .   <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSMMD.md">????</a>
+DSMMDC0 DECSYSTEM 2020 MEMORY DIAGNOSTIC (DSMMD) . . . . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSMMD.md">Pass</a>
 DSRMAB0 DECSYSTEM 2020 RM03-RH11 BASIC DRIVE DIAGNOSTIC  . . . . . . . . . . . .   <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSRMA.md">????</a>
 DSRMB   DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSRMB.md">Pass</a>
 DSRPAC0 DECSYSTEM 2020 RP06-RH11 BASIC DRIVE DIAGNOSTIC [DSRPA]  . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSRPA.md">Pass</a>
