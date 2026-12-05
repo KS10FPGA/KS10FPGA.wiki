@@ -98,6 +98,14 @@ SPDX-License-Identifier: GPL-2.0
       <td>772440</td>
       <td align="left">Tape Controller</td>
     </tr>
+    <tr align="center">
+      <td>RH11 #4</td>
+      <td>UBA4</td>
+      <td>6</td>
+      <td>000510</td>
+      <td>4770000</td>
+      <td align="left">UBA Monitors</td>
+    </tr>
   </tbody>
 </table>
 
