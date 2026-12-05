@@ -199,7 +199,7 @@ SPDX-License-Identifier: GPL-2.0
         </ul>
       </li>
 <!-- FPGA/MT -->
-      <li><a href="Massbus-Tape-Controller-(MT)mt-massbus-tape-controller-mt">Massbus Tape Controller (MT)</a>
+      <li><a href="Massbus-Tape-Controller-(MT)#mt-massbus-tape-controller-mt">Massbus Tape Controller (MT)</a>
         <ul style="list-style: none;">
           <li><a href="Massbus-Tape-Controller-(MT)#mt-device-registers-summary">Device Registers Summary</a></li>
           <li><a href="Massbus-Tape-Controller-(MT)#mt-register-set">Register Set</a>
