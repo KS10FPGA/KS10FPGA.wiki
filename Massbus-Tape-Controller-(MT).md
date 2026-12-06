@@ -734,10 +734,13 @@ SPDX-License-Identifier: GPL-2.0
       <td>R</td>
       <td align="left">
         <p>Drive Ready</p>
-        <p>DRY is asserted by the selected Tape Control Unit (TCU).</p>
-        <p>DRY is asserted at the completion of every command.</p>
         <p>DRY is negated at the start of every valid command.</p>
-        <p>DRY is GO (MTCS1[GO]) negated.
+        DRY is asserted when:
+        <ol>
+          <li>the selected Tape Control Unit (TCU) is altered, or</li>
+          <li>the completion of every command.</li>
+        </ol>
+        <p>DRY is generally !GO or (MTCS1[GO]) negated.
       </td>
     </tr>
     <tr align="center">
