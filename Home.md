@@ -187,12 +187,6 @@ DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ] . . . . . . . . . . .
   reads and writes in a single CPU clock cycle - just like a cache.
 </p>
 
-<p>
-  * This includes expected failures because the DSKEC KL-PAGING
-  DIAGNOSTIC mode detects mis-protected page failures that were
-  allowed by the extended address range.
-</p>
-
 <h2>DEC KS10 Documentation</h1>
 
 <p>The KS10 Hardware Documents (schematics) are available from:
