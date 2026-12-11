@@ -1537,10 +1537,152 @@ SPDX-License-Identifier: GPL-2.0
   </tbody>
 </table>
 
+<h3>CON: DUP11 Line Bridge Register</h3>
+
+<p>
+  This register is unique to the KS10 FPGA.
+</p>
+
+<table border="1" align="center">
+  <thead>
+    <col width="100">
+    <col width="100">
+    <col width="100">
+    <col width="450">
+    <tr>
+      <td colspan="4" align="center"><b>CON: DUP11 Line Bridge Register</b></td>
+    </tr>
+    <tr align="center">
+      <th>Bit(s)</th>
+      <th>Mnemonic</th>
+      <th>R/W</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr align="center">
+      <td>7-0</td>
+      <td>RX/TX Data</td>
+      <td>R/W</td>
+      <td align="left">
+        <p>RX/TX Data</p>
+      </td>
+    </tr>
+    <tr align="center">
+      <td>8</td>
+      <td>ABORT</td>
+      <td>R/W</td>
+      <td align="left"></td>
+    </tr>
+    <tr align="center">
+      <td>9</td>
+      <td>-</td>
+      <td>R/W</td>
+      <td align="left">
+        <p>Reserved</p>
+      </td>
+    </tr>
+    <tr align="center">
+      <td>10</td>
+      <td>TXOFL/CLRTX</td>
+      <td>R/W</td>
+      <td align="left">Clear TX Overflow</td>
+    </tr>
+    <tr align="center">
+      <td>11</td>
+      <td>TXMT</td>
+      <td>R/W</td>
+      <td align="left">TX Empty</td>
+    </tr>
+    <tr align="center">
+      <td>12</td>
+      <td>RXFULL</td>
+      <td>R/W</td>
+      <td align="left">RX Full</td>
+    </tr>
+    <tr align="center">
+      <td>13</td>
+      <td>RXEMPTY</td>
+      <td>R/W</td>
+      <td align="left">RX Empty</td>
+    </tr>
+    <tr align="center">
+      <td>16</td>
+      <td>BRGEN</td>
+      <td>R</td>
+      <td align="left">Bridge Enabled</td>
+    </tr>
+    <tr align="center">
+      <td>23:20</td>
+      <td>LINSPD</td>
+      <td>R/W</td>
+      <td align="left">Line Speed</td>
+    </tr>
+    <tr align="center">
+      <td>31-24</td>
+      <td>RXFIFO</td>
+      <td>R/W</td>
+      <td align="left">RXFIFO Interface</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>CON: DUP11 Line Bridge TX Data</h3>
+
+<p>
+  This register is unique to the KS10 FPGA.
+</p>
+
+<table border="1" align="center">
+  <thead>
+    <col width="100">
+    <col width="100">
+    <col width="100">
+    <col width="450">
+    <tr>
+      <td colspan="4" align="center"><b>CON: DUP11 Line Bridge TX Data</b></td>
+    </tr>
+    <tr align="center">
+      <th>Bit(s)</th>
+      <th>Mnemonic</th>
+      <th>R/W</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr align="center">
+      <td>0:7</td>
+      <td>DATA</td>
+      <td>R</td>
+      <td align="left">Received Data</td>
+    </tr>
+    <tr align="center">
+      <td>8</td>
+      <td>ABRT</td>
+      <td>R</td>
+      <td align="left">Abort</td>
+    </tr>
+    <tr align="center">
+      <td>9</td>
+      <td>VALID</td>
+      <td>R</td>
+      <td align="left">Valid</td>
+    </tr>
+    <tr align="center">
+      <td>31-10</td>
+      <td>-</td>
+      <td>R</td>
+      <td align="left">
+        <p>Reserved.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
 <h3>CON: KMC11 Control Register (KMCCCR)</h3>
 
 <p>
-  This address is reserved for the KMCCCR. The KMCCCR is not implmented
+  This address is reserved for the KMCCCR. The KMCCCR is not implemented
   at this time.
 </p>
 
