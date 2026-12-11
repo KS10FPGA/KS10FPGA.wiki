@@ -1561,7 +1561,7 @@ SPDX-License-Identifier: GPL-2.0
   </thead>
   <tbody>
     <tr align="center">
-      <td>7-0</td>
+      <td>0-7</td>
       <td>RX/TX Data</td>
       <td>R/W</td>
       <td align="left">
@@ -1613,13 +1613,13 @@ SPDX-License-Identifier: GPL-2.0
       <td align="left">Bridge Enabled</td>
     </tr>
     <tr align="center">
-      <td>23:20</td>
+      <td>20:23</td>
       <td>LINSPD</td>
       <td>R/W</td>
       <td align="left">Line Speed</td>
     </tr>
     <tr align="center">
-      <td>31-24</td>
+      <td>24-31</td>
       <td>RXFIFO</td>
       <td>R/W</td>
       <td align="left">RXFIFO Interface</td>
@@ -1651,7 +1651,7 @@ SPDX-License-Identifier: GPL-2.0
   </thead>
   <tbody>
     <tr align="center">
-      <td>0:7</td>
+      <td>7:0</td>
       <td>DATA</td>
       <td>R</td>
       <td align="left">Received Data</td>
@@ -1669,7 +1669,7 @@ SPDX-License-Identifier: GPL-2.0
       <td align="left">Valid</td>
     </tr>
     <tr align="center">
-      <td>31-10</td>
+      <td>10-31</td>
       <td>-</td>
       <td>R</td>
       <td align="left">
