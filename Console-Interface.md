@@ -1613,7 +1613,7 @@ SPDX-License-Identifier: GPL-2.0
       <td align="left">Bridge Enabled</td>
     </tr>
     <tr align="center">
-      <td>20:23</td>
+      <td>20-23</td>
       <td>LINSPD</td>
       <td>R/W</td>
       <td align="left">Line Speed</td>
@@ -1651,7 +1651,7 @@ SPDX-License-Identifier: GPL-2.0
   </thead>
   <tbody>
     <tr align="center">
-      <td>7:0</td>
+      <td>0-7</td>
       <td>DATA</td>
       <td>R</td>
       <td align="left">Received Data</td>
