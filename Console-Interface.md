@@ -141,14 +141,14 @@ SPDX-License-Identifier: GPL-2.0
     <tr align="center">
       <td>0x34</td>
       <td>32</td>
-      <td>-</td>
-      <td align="left">Reserved</td>
+      <td><a href="Console-Interface#con-dup11-line-bridge-register">DUPLBR</a></td>
+      <td align="left">DUP11 Line Bridge Register</td>
     </tr>
     <tr align="center">
       <td>0x38</td>
       <td>32</td>
-      <td>-</td>
-      <td align="left">Reserved</td>
+      <td><a href="Console-Interface#con-dup11-line-bridge-tx-data">DUPLBTXD</a></td>
+      <td align="left">DUP11 Line Bridge TX Data</td>
     </tr>
     <tr align="center">
       <td>0x3c</td>
