@@ -1533,6 +1533,7 @@ SPDX-License-Identifier: GPL-2.0
       <td>RXFIFO</td>
       <td>R/W</td>
       <td align="left">RXFIFO Interface</td>
+
     </tr>
   </tbody>
 </table>
@@ -1570,9 +1571,9 @@ SPDX-License-Identifier: GPL-2.0
     </tr>
     <tr align="center">
       <td>8</td>
-      <td>ABORT</td>
+      <td>TXFABRT</td>
       <td>R/W</td>
-      <td align="left"></td>
+      <td align="left">TXFABRT</td>
     </tr>
     <tr align="center">
       <td>9</td>
@@ -1584,45 +1585,45 @@ SPDX-License-Identifier: GPL-2.0
     </tr>
     <tr align="center">
       <td>10</td>
-      <td>TXOFL/CLRTX</td>
+      <td>TXOVF</td>
       <td>R/W</td>
-      <td align="left">Clear TX Overflow</td>
+      <td align="left">TXOVF</td>
     </tr>
     <tr align="center">
       <td>11</td>
-      <td>TXMT</td>
+      <td>TXE</td>
       <td>R/W</td>
-      <td align="left">TX Empty</td>
+      <td align="left">Transmitter Empty</td>
     </tr>
     <tr align="center">
       <td>12</td>
-      <td>RXFULL</td>
+      <td>RXF</td>
       <td>R/W</td>
       <td align="left">RX Full</td>
     </tr>
     <tr align="center">
       <td>13</td>
-      <td>RXEMPTY</td>
+      <td>RXE</td>
       <td>R/W</td>
       <td align="left">RX Empty</td>
     </tr>
     <tr align="center">
       <td>16</td>
-      <td>BRGEN</td>
+      <td>Line</td>
       <td>R</td>
-      <td align="left">Bridge Enabled</td>
+      <td align="left">Line Bridge Enabled</td>
     </tr>
     <tr align="center">
       <td>20-23</td>
       <td>LINSPD</td>
       <td>R/W</td>
-      <td align="left">Line Speed</td>
+      <td align="left">Connected</td>
     </tr>
     <tr align="center">
       <td>24-31</td>
-      <td>RXFIFO</td>
+      <td>SPEED</td>
       <td>R/W</td>
-      <td align="left">RXFIFO Interface</td>
+      <td align="left">Line Speed</td>
     </tr>
   </tbody>
 </table>
@@ -1654,19 +1655,19 @@ SPDX-License-Identifier: GPL-2.0
       <td>0-7</td>
       <td>DATA</td>
       <td>R</td>
-      <td align="left">Received Data</td>
+      <td align="left">Data</td>
     </tr>
     <tr align="center">
       <td>8</td>
-      <td>ABRT</td>
+      <td>TXFABRT</td>
       <td>R</td>
-      <td align="left">Abort</td>
+      <td align="left">TXFABRT</td>
     </tr>
     <tr align="center">
       <td>9</td>
-      <td>VALID</td>
+      <td>TXVALID</td>
       <td>R</td>
-      <td align="left">Valid</td>
+      <td align="left">TX Valid</td>
     </tr>
     <tr align="center">
       <td>10-31</td>
