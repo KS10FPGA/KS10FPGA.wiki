@@ -202,7 +202,9 @@ DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ] . . . . . . . . . . .
 </p>
 
 <p>The latest revision of the KS10 FPGA Processor Manual is available from:
-  KS10 FPGA Processor Manual (Rev 47)] ](https://github.com/KS10FPGA/KS10FPGA/wiki/ks10_manual_rd47.pdf)
+  <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/ks10_manual_rd47.pdf">
+    KS10 FPGA Processor Manual (Rev 47)
+  </a>
   Please note that the Processor Manual is not actively maintained as most
   of the documentation has been shifted to this WIKI.
 </p>
