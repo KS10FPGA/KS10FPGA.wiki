@@ -195,8 +195,14 @@ DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ] . . . . . . . . . . .
   </a>
 </p>
 
-<p>KS10 Software is available from:
+<p>The KS10 Software is available from:
   <a href="http://pdp-10.trailing-edge.com/">
     http://pdp-10.trailing-edge.com/
   </a>
+</p>
+
+<p>The latest revision of the KS10 FPGA Processor Manual is available from:
+  KS10 FPGA Processor Manual (Rev 47)] ](https://github.com/KS10FPGA/KS10FPGA/wiki/ks10_manual_rd47.pdf)
+  Please note that the Processor Manual is not actively maintained as most
+  of the documentation has been shifted to this WIKI.
 </p>
