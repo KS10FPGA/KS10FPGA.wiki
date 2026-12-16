@@ -128,13 +128,7 @@ SPDX-License-Identifier: GPL-2.0
   <b>KS10 FPGA Block Diagram</b>
 </p
 
-<p>The latest revision of the KS10 FPGA Processor Manual is available from:
-  <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/ks10_manual_rd47.pdf">
-    KS10 FPGA Processor Manual (Rev 47)]
-  </a>
-  Please note that the Processor Manual is not actively maintained as most of
-  the documentation has been shifted to this WIKI.
-</p>
+<h2>KS10 FPGA Operation</h2>
 
 <h2>KS10 FPGA Status</h2>
 
