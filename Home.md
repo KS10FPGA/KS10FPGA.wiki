@@ -133,7 +133,7 @@ SPDX-License-Identifier: GPL-2.0
 <h3>KS10 FPGA TOPS-10 Operation</h3>
 
 <p>The KS10 FPGA TOPS-10 Operation is available by reading:
-  <a href="http://https://github.com/KS10FPGA/KS10FPGA/wiki/TOPS-10.md">
+  <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/TOPS-10.md">
     TOPS-10 Operation.
   </a>
 </p>
@@ -141,7 +141,7 @@ SPDX-License-Identifier: GPL-2.0
 <h3>KS10 FPGA TOPS-20 Operation</h3>
 
 <p>The KS10 FPGA TOPS-20 Operation is available by reading:
-  <a href="http://https://github.com/KS10FPGA/KS10FPGA/wiki/TOPS-20.md">
+  <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/TOPS-20.md">
     TOPS-20 Operation.
   </a>
 </p>
