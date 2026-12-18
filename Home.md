@@ -186,7 +186,7 @@ DSMMCB0 DECSYSTEM 2020 FAST AC DIAGNOSTIC (DSMMC)  . . . . . . . . . . . . . . .
 DSMMDC0 DECSYSTEM 2020 MEMORY DIAGNOSTIC (DSMMD) . . . . . . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSMMD.md">Pass</a>
 DSRMB   DECSYSTEM 2020 RH11 - RM03/RP06 - RELIABILITY DIAGNOSTIC . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSRMB.md">Pass</a>
 DSRPAC0 DECSYSTEM 2020 RP06-RH11 BASIC DRIVE DIAGNOSTIC [DSRPA]  . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSRPA.md">Pass</a>
-DSTUA   DECSYSTEM 2020 RH11-TM02/03-TU45/TU77 BASIC DEVICE DIAGNOSTIC (DSTUA)  .   <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSTUA.md">????</a>  
+DSTUA   DECSYSTEM 2020 RH11-TM02/03-TU45/TU77 BASIC DEVICE DIAGNOSTIC (DSTUA)  . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSTUA.md">Pass</a>  
 DSTUB   DECSYSTEM 2020 RH11-TM02/03-TU16/TU45/TU77 RELIABILITY DIAGNOSTIC(DSTUB) <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSTUB.md">Pass</a>
 DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ] . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSUBA.md">Pass</a>
 </pre>
