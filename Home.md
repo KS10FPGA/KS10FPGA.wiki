@@ -89,8 +89,16 @@ SPDX-License-Identifier: GPL-2.0
   </ul>
 </p>
 
-<p>The CPU, Console, Memory Controller, and Unibus Adapters boards
+<p>
+  The CPU, Console, Memory Controller, and Unibus Adapters boards
   are all interconnected by the KS10 backplane bus.
+</p>
+
+<p>
+  The DUP11 and KMC11 have been grouped together such that the two
+  units can operate as a simple DECNET router. This has been
+  joined to a pyDecNet router which interfaces to other PDP-11 
+  equipment. Files can be transferred back and forth.
 </p>
 
 <h2>The KS10 FPGA</h1>
