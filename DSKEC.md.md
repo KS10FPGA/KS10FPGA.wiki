@@ -1,7 +1,6 @@
 <h1>DSKEC<h1>
 <p>
-KS10> cp --speed=ks10 --memsize=512K<br>
-cp speed: CPU runs at KS10 speed<br>
+KS10> cp --memsize=512K<br>
 cp memsize: memory is 512K words<br><br>
 </p>
 <pre>
