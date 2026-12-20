@@ -60,3 +60,9 @@
   TEST 153: SWIRL TEST PATTERN
   *a
 </pre>
+
+<h2>The Line Printed output is:</h2>
+
+<pre>
+
+</pre>
