@@ -120,30 +120,6 @@ WHICH UNIBUS ADAPTER? (1,3,4):
       <td>36-bit word<br>(W)</td>
       <td align="left">IO Bridge Maintenance Register</td>
     </tr>
-    <tr align="center">
-      <td>763110</td>
-      <td></td>
-      <td>36-bit word<br>(R)</td>
-      <td align="left"></td>
-    </tr>
-    <tr align="center">
-      <td>763111</td>
-      <td></td>
-      <td>36-bit word<br>(R)</td>
-      <td align="left"></td>
-    </tr>
-    <tr align="center">
-      <td>763112</td>
-      <td></td>
-      <td>36-bit word<br>(R)</td>
-      <td align="left"></td>
-    </tr>
-    <tr align="center">
-      <td>763113</td>
-      <td></td>
-      <td>36-bit word<br>(R)</td>
-      <td align="left"></td>
-    </tr>
   </tbody>
 </table>
 
