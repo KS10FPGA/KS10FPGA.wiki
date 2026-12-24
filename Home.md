@@ -84,6 +84,7 @@ SPDX-License-Identifier: GPL-2.0
     <li>Synchronous COM Unit (DUP11)</li>
     <li>General Purpose Processor (KMC11)</li>
     <li>Printer controller and printer (LP20/LP26)</li>
+    <li>TCU-150 Timing Control Unit</li>
     <li>3rd Unibus Adapter (UBA4)</li>
     <li>Unibus Exercisers</li>
   </ul>
