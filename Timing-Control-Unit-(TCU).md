@@ -8,7 +8,8 @@
 </p>
 
 <p>
-  The Timing Control Unit can provide you with the following information:
+  The Timing Control Unit can provide you with the following timing
+  information:
   <ol>
     <li>Year, Month, and Days</li>
     <li>Hours and Minutes</li>
