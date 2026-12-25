@@ -342,6 +342,19 @@ SPDX-License-Identifier: GPL-2.0
           <li><a href="KMC11-General-Purpose-Microprocessor#kmc-status">KMC11 Status</a></li>
         </ul>
       </li>
+<!-- FPGA/TCU -->
+      <li><a href="Timing-Control-Unit-(TCU)">Timing Control Unit (TCU)</a>
+        <ul style="list-style: none;">
+          <li><a href="Timing-Control-Unit-(TCU)">Register Set</a>
+            <ul style="list-style: none;">
+              <li><a href="Timing-Control-Unit-(TCU)#YYYYMMDD">Year, Month, Day</a></li>
+              <li><a href="Timing-Control-Unit-(TCU)#HHMM">Hour, Minutes</a></li>
+              <li><a href="Timing-Control-Unit-(TCU)#SS">Seconds</a></li>
+              <li><a href="Timing-Control-Unit-(TCU)#Status">Status</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
 <!-- FPGA/UBE -->
       <li><a href="Unibus-Adapter-Exerciser">Unibus Adapter Exerciser (UBE)</a>
         <ul style="list-style: none;">
