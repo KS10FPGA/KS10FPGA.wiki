@@ -44,21 +44,21 @@
   <tbody>
     <tr align="center">
       <td>3760770</td>
-      <td><a href="Timing-Control-Unit-%28TCU%29/#tcu-the-year-month-and-day-control">YYYYMMDD</a></td>
+      <td><a href="Timing-Control-Unit-%28TCU%29/#tcu-the-year-month-and-day-control">Year, Month, and Day</a></td>
       <td>36-bit word<br>(R/W)</td>
-      <td align="left">YYYYMMDD Register</td>
+      <td align="left">Year, Month, and Day Register</td>
     </tr>
     <tr align="center">
       <td>3760772</td>
-      <td><a href="Timing-Control-Unit-%28TCU%29/#tcu-the-hours-and-minutes-control">HHMM</a></td>
+      <td><a href="Timing-Control-Unit-%28TCU%29/#tcu-the-hours-and-minutes-control">Hour and Minute</a></td>
       <td>36-bit word<br>(R/W)</td>
-      <td align="left">HHMM Register</td>
+      <td align="left">Hour and Minute Register</td>
     </tr>
     <tr align="center">
       <td>3760774</td>
-      <td><a href="Timing-Control-Unit-%28TCU%29/#tcu-the-seconds-control">SS</a></td>
+      <td><a href="Timing-Control-Unit-%28TCU%29/#tcu-the-seconds-control">Seconds</a></td>
       <td>36-bit word<br>(R/W)</td>
-      <td align="left">SS Register</td>
+      <td align="left">Seconds Register</td>
     </tr>
     <tr align="center">
       <td>3760776</td>
@@ -71,6 +71,10 @@
 
 <h2>TCU: The Year, Month, and Day Control</h2>
 
+<p>
+  This register contains the year, month, and day of the time.
+</p>
+
 <p align="center">
   <img width="404" height="44" alt="tcuYYYYMMDD" src="https://github.com/user-attachments/assets/08ca046e-6a33-4577-94b4-d466b52b2694" /><br>
   <b>TCU: The Year, Month, and Day control</b>
@@ -78,12 +82,12 @@
 
 <table border="1" align="center">
   <thead>
-    <col width="51">
-    <col width="79">
-    <col width="41">
-    <col width="855">
+    <col width="100">
+    <col width="100">
+    <col width="100">
+    <col width="800">
     <tr>
-      <td colspan="4" align="center"><b>TCU: YYYYMMDD – IO Address 3760770</b></td>
+      <td colspan="4" align="center"><b>TCU: Year, Month, and Day – IO Address 3760770</b></td>
     </tr>
     <tr align="center">
       <th>Bit(s)</th>
@@ -95,82 +99,152 @@
   <tbody>
     <tr align="center">
       <td>15-9</td>
-      <td>YEAR</td>
+      <td>Year</td>
       <td>R/W</td>
       <td align="left">
         <p>Year</p>
-        <p>Year is asserted when:
-          <ul>
-            <li>Data is written to the YYYYMMDD register.</li>
-          </ul>
-        </p>
-        <p>Year is negated by:
-          <ul>
-            <li>The KS10 Unibus 3 is reset.</li>
-          </ul>
-        </p>
+        <p>Year is asserted when data is written to this register.</p>
+        <p>Year is negated when the Unibus 3 is reset.</li>
       </td>
     </tr>
     <tr align="center">
       <td>8-5</td>
-      <td>MONTH</td>
+      <td>Month</td>
       <td>R/W</td>
       <td align="left">
         <p>Month</p>
-        <p>Month is asserted when:
-          <ul>
-            <li>Data is written to the YYYYMMDD register.</li>
-          </ul>
-	</p>
-        <p>Year is negated by:
-          <ul>
-            <li>The KS10 Unibus 3 is reset.</li>
-          </ul>
-	</p>	
+        <p>Month is asserted when data is written to this register</p>
+        <p>Month is negated when the Unibus 3 is reset</p>
       </td>
     </tr>
     <tr align="center">
       <td>4-0</td>
-      <td>DAY</td>
+      <td>Day</td>
       <td>R/W</td>
       <td align="left">
         <p>Day</p>
-        <p>Day is asserted when:
-          <ul>
-            <li>Data is written to the YYYYMMDD register.</li>
-          </ul>
-	</p>	
-        <p>Year is negated by:
-	  <ul>
-            <li>The KS10 Unibus 3 is reset.</li>
-          </ul>
-	</p>	
+        <p>Day is asserted when data is written to this register</p>
+        <p>Day is negated when the Unibus 3 is reset</p>
       </td>
     </tr>
   </tbody>
 </table>
 
-
-
-
 <h2>TCU: The Hours and Minutes Control</h2>
+
+<p>
+  This register contains the hour and minute of the time.
+</p>
 
 <p align="center">
   <img width="404" height="44" alt="tcuHHMM" src="https://github.com/user-attachments/assets/d3610d40-b0c2-45d7-a1e0-e971fa435b9b" /><br>
   <b>TCU: The Hour and Minutes Control</b>
 </p>
 
-
-
+<table border="1" align="center">
+  <thead>
+    <col width="100">
+    <col width="100">
+    <col width="100">
+    <col width="800">
+    <tr>
+      <td colspan="4" align="center"><b>TCU: Hours and Minutes– IO Address 3760772</b></td>
+    </tr>
+    <tr align="center">
+      <th>Bit(s)</th>
+      <th>Mnemonic</th>
+      <th>R/W</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr align="center">
+      <td>15-13</td>
+      <td>-</td>
+      <td>R</td>
+      <td align="left">
+        <p>Always read as zero</p>
+      </td>
+    </tr>
+    <tr align="center">
+      <td>12-8</td>
+      <td>Hour</td>
+      <td>R/W</td>
+      <td align="left">
+        <p>Hour</p>
+        <p>Hour is asserted when data is written to this register.</p>
+        <p>Hour is negated when the Unibus 3 is reset.</li>
+      </td>
+    </tr>
+    <tr align="center">
+      <td>7-6</td>
+      <td>-</td>
+      <td>R</td>
+      <td align="left">
+        <p>Always read as zero</p>
+      </td>
+    </tr>
+    <tr align="center">
+      <td>5-0</td>
+      <td>Minutes</td>
+      <td>R/W</td>
+      <td align="left">
+        <p>Day</p>
+        <p>Minutes is asserted when data is written to this register</p>
+        <p>Minutes is negated when the Unibus 3 is reset</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 <h2>TCU: The Seconds Control</h2>
+
+<p>
+  This register contains the seconds of the time.
+</p>
 
 <p align="center">
   <img width="404" height="44" alt="tcuSS" src="https://github.com/user-attachments/assets/84c91f11-ad15-46fc-a893-31d1a2388b59" /><br>
   <b>TCU: The Seconds Control</b>
 </p>
 
-
+<table border="1" align="center">
+  <thead>
+    <col width="100">
+    <col width="100">
+    <col width="100">
+    <col width="800">
+    <tr>
+      <td colspan="4" align="center"><b>TCU: Seconds – IO Address 3760774</b></td>
+    </tr>
+    <tr align="center">
+      <th>Bit(s)</th>
+      <th>Mnemonic</th>
+      <th>R/W</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr align="center">
+      <td>15-6</td>
+      <td>-</td>
+      <td>R</td>
+      <td align="left">
+        <p>Always read as zero</p>
+      </td>
+    </tr>
+    <tr align="center">
+      <td>5-0</td>
+      <td>Seconds</td>
+      <td>R/W</td>
+      <td align="left">
+        <p>Seconds</p>
+        <p>Seconds is asserted when data is written to this register</p>
+        <p>Seconds is negated when the K10 Unibus 3 is reset</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 <h2>TCU: Status Register</h2>
 
@@ -185,10 +259,10 @@
 
 <table border="1" align="center">
   <thead>
-    <col width="51">
-    <col width="79">
-    <col width="41">
-    <col width="855">
+    <col width="100">
+    <col width="100">
+    <col width="100">
+    <col width="800">
     <tr>
       <td colspan="4" align="center"><b>TCU: Status – IO Address 3760776</b></td>
     </tr>
