@@ -1,8 +1,4 @@
 
-<img width="404" height="44" alt="tcuHHMM" src="https://github.com/user-attachments/assets/d3610d40-b0c2-45d7-a1e0-e971fa435b9b" />
-<img width="400" height="42" alt="tcuSS" src="https://github.com/user-attachments/assets/84c91f11-ad15-46fc-a893-31d1a2388b59" />
-<img width="398" height="39" alt="tcuSSpng" src="https://github.com/user-attachments/assets/cb0a6384-ce48-437f-97cf-37bcb041460c" />
-<img width="398" height="41" alt="tcuYYYYMMDD" src="https://github.com/user-attachments/assets/08ca046e-6a33-4577-94b4-d466b52b2694" />
 
 <h1>The Timing Control Unit (TCU)</h1>
 
@@ -72,18 +68,22 @@
   </tbody>
 </table>
 
-<h3>The Year, Month, and Day Control</h3>
-<h3>The Hours and Minutes Control</h3>
+<h2>The Year, Month, and Day Control</h2>
 
-<p>
-</p>
+<img width="404" height="44" alt="tcuYYYYMMDD" src="https://github.com/user-attachments/assets/08ca046e-6a33-4577-94b4-d466b52b2694" />
 
-<h3>The Seconds Control</h3>
 
-<p>
-</p>
+<h2>The Hours and Minutes Control</h2>
 
-<h3>The Status Control</h3>
+<img width="404" height="44" alt="tcuHHMM" src="https://github.com/user-attachments/assets/d3610d40-b0c2-45d7-a1e0-e971fa435b9b" />
 
-<p>
-</p>
+
+<h2>The Seconds Control</h2>
+
+<img width="404" height="44" alt="tcuSS" src="https://github.com/user-attachments/assets/84c91f11-ad15-46fc-a893-31d1a2388b59" />
+
+
+<h2>The Status Control</h2>
+
+<img width="404" height="44" alt="tcuSTATUS" src="https://github.com/user-attachments/assets/2232046a-1100-4a4d-afac-5ab5ba6a0444" />
+
