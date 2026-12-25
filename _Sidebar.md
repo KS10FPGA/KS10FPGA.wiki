@@ -347,10 +347,10 @@ SPDX-License-Identifier: GPL-2.0
         <ul style="list-style: none;">
           <li><a href="Timing-Control-Unit-(TCU)">TCU: Register Set</a>
             <ul style="list-style: none;">
-              <li><a href="TCU-Timing-Control-Unit-#YYYYMMDD">Year, Month, Day</a></li>
-              <li><a href="TCU-Timing-Control-Unit-#HHMM">Hour, Minutes</a></li>
-              <li><a href="TCU-Timing-Control-Unit-#SS">Seconds</a></li>
-              <li><a href="TCU-Timing-Control-Unit-#Status">Status</a></li>
+              <li><a href="Timing-Control-Unit-%28TCU%29/#tcu-the-year-month-and-day-control">Year, Month, Day</a></li>
+              <li><a href="Timing-Control-Unit-%28TCU%29/#tcu-the-hours-and-minutes-control">Hour, Minutes</a></li>
+              <li><a href="Timing-Control-Unit-%28TCU%29/#tcu-the-seconds-control">Seconds</a></li>
+              <li><a href="Timing-Control-Unit-%28TCU%29/#tcu-status-register">Status</a></li>
             </ul>
           </li>
         </ul>
