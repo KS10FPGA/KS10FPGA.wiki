@@ -6,7 +6,7 @@
 <p>
   The Timing Control Unit can provide you with the following information:
   <ol>
-    <li>Year, Month and Days</li>
+    <li>Year, Month, and Days</li>
     <li>Hours and Minutes</li>
     <li>Second</li>
     <li>System Status</li>
@@ -17,3 +17,13 @@
   command initialize the YYYY, MM, DD, HH, MM, and SS data fields from
   the host computer.
 </p>
+<h2>The Timing Controller Unit Register Set</h2>
+
+<h3>The Year, Month, and Day Control</h3>
+
+
+<h3>The Hours and Minutes Control</h3>
+
+<h3>The Seconds Control</h3>
+
+<h3>The Status Control</h3>
