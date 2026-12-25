@@ -41,24 +41,24 @@
   <tbody>
     <tr align="center">
       <td>760770</td>
-      <td><a href="TDU: YYYYMMDD Register">YYYYMMDD Register</a></td>
+      <td><a href="TDU YYYYMMDD Register">YYYYMMDD Register</a></td>
       <td>36-bit word<br>(R/W)</td>
       <td align="left">YYYYMMDD Register</td>
     </tr>
     <tr align="center">
-      <td>763100</td>
-      <td><a href="TDU: HHMM Register">HHMM Register</a></td>
+      <td>760772</td>
+      <td><a href="TDU HHMM Register">HHMM Register</a></td>
       <td>36-bit word<br>(R/W)</td>
       <td align="left">HHMM Register</td>
     </tr>
     <tr align="center">
-      <td>763101</td>
-      <td><a href="TDU: SS Register">SS Register</a></td>
+      <td>760774</td>
+      <td><a href="TDU SS Register">SS Register</a></td>
       <td>36-bit word<br>(R/W)</td>
       <td align="left">SS Register</td>
     </tr>
     <tr align="center">
-      <td>763101</td>
+      <td>760776</td>
       <td><a href="TDU Status Register">Status Register</a></td>
       <td>36-bit word<br>(R)</td>
       <td align="left">Status Register</td>
