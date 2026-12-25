@@ -1,15 +1,15 @@
 <h1>The Timing Control Unit (TCU)</h1>
 <p>
   The Digital Pathways Timing Control Unit (TCU-l50) is a self supporting
-  time keeper designed to operate in a small peripheral slot of the PDP-11.
+  time keeper designed to operate in a UBA slot of the KS10 processor.
 </p>
 <p>
   The Timing Control Unit can provide you with the following information:
   <ol>
-    <li>year, month and days</li>
-    <li>hour and minutes</li>
-    <li>second</li>
-    <li>system status</li>
+    <li>Year, Month and Days</li>
+    <li>Hours and Minutes</li>
+    <li>Second</li>
+    <li>System Status</li>
   </ol>
 </p>
 <p>
