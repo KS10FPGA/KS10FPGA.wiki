@@ -345,12 +345,12 @@ SPDX-License-Identifier: GPL-2.0
 <!-- FPGA/TCU -->
       <li><a href="Timing-Control-Unit-(TCU)">Timing Control Unit (TCU)</a>
         <ul style="list-style: none;">
-          <li><a href="Timing-Control-Unit-(TCU)">Register Set</a>
+          <li><a href="Timing-Control-Unit-(TCU)">TCU: Register Set</a>
             <ul style="list-style: none;">
-              <li><a href="Timing-Control-Unit-(TCU)#YYYYMMDD">Year, Month, Day</a></li>
-              <li><a href="Timing-Control-Unit-(TCU)#HHMM">Hour, Minutes</a></li>
-              <li><a href="Timing-Control-Unit-(TCU)#SS">Seconds</a></li>
-              <li><a href="Timing-Control-Unit-(TCU)#Status">Status</a></li>
+              <li><a href="TCU-Timing-Control-Unit-#YYYYMMDD">Year, Month, Day</a></li>
+              <li><a href="TCU-Timing-Control-Unit-#HHMM">Hour, Minutes</a></li>
+              <li><a href="TCU-Timing-Control-Unit-#SS">Seconds</a></li>
+              <li><a href="TCU-Timing-Control-Unit-#Status">Status</a></li>
             </ul>
           </li>
         </ul>
