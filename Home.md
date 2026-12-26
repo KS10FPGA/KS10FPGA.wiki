@@ -201,6 +201,7 @@ DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ] . . . . . . . . . . .
 </pre>
 
 <p>Add DSRHA</p>
+<p>DSCDA - paper tape reader</p>
 
 <p>
   * This includes expected failures because the cache is not implemented.
