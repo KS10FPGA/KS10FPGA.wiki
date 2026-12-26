@@ -202,6 +202,7 @@ DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ] . . . . . . . . . . .
 
 <p>Add DSRHA</p>
 <p>DSCDA - paper tape reader</p>
+<p>DSPCA/DSPCB - PCL20 Analyzer</p>
 <p>DSRMA - RM03</p>
 
 <p>
