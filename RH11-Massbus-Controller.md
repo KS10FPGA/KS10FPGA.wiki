@@ -103,7 +103,7 @@ SPDX-License-Identifier: GPL-2.0
       <td>UBA4</td>
       <td>6</td>
       <td>000510</td>
-      <td>4770000</td>
+      <td>770000</td>
       <td align="left">UBA Monitors</td>
     </tr>
   </tbody>
