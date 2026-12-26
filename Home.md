@@ -200,6 +200,8 @@ DSTUB   DECSYSTEM 2020 RH11-TM02/03-TU16/TU45/TU77 RELIABILITY DIAGNOSTIC(DSTUB)
 DSUBAC0 DECSYSTEM 2020 UNIBUS ADAPTER EXERCISER  [ DSUBA ] . . . . . . . . . . . <a href="https://github.com/KS10FPGA/KS10FPGA/wiki/DSUBA.md">Pass</a>
 </pre>
 
+<p>Add DSRHA</p>
+
 <p>
   * This includes expected failures because the cache is not implemented.
   The FPGA main memory uses very fast Synchronous SRAM that can perform
